@@ -1,2668 +1,455 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قواعد البيانات — شرح مبسط من الصفر (SQL Server)</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <title>Youssef almohamady | بوابة المذاكرة</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23dc2626'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='900' fill='%23ffffff'%3EY%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Cairo', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
   <style>
     :root {
-      --bg-paper: #f8f5f5;
-      --paper-line: rgba(185, 28, 28, 0.08);
-      --card-bg: #ffffff;
-      --card-border: #1f1f24;
-      --card-shadow: 4px 4px 0px #141418;
-      --text-main: #18181b;
-      --text-muted: #52525b;
-      --sidebar-bg: #0c0c0f;
-      --sidebar-panel: #16161b;
-      --accent-red: #dc2626;
-      --accent-red-hover: #ef4444;
-      --accent-red-soft: #fef2f2;
-      --callout-amber-bg: #fffbeb;
-      --callout-amber-border: #d97706;
-      --callout-green-bg: #f0fdf4;
-      --callout-green-border: #16a34a;
-      --callout-red-bg: #fef2f2;
-      --callout-red-border: #dc2626;
-      --code-bg: #0f0f13;
-      --table-head: #141418;
-      --table-stripe: #faf7f7;
+      --bg-page: #f4f4f6;
+      --bg-card: #ffffff;
+      --text-main: #111114;
+      --text-muted: #71717a;
+      --border-subtle: rgba(24, 24, 27, 0.1);
+      --accent: #dc2626;
     }
-
-    body.dark-mode {
-      --bg-paper: #09090b;
-      --paper-line: rgba(220, 38, 38, 0.11);
-      --card-bg: #131318;
-      --card-border: #3f3f46;
-      --card-shadow: 4px 4px 0px #dc2626;
+    html.dark {
+      --bg-page: #0a0a0d;
+      --bg-card: #131318;
       --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --sidebar-bg: #050507;
-      --sidebar-panel: #121216;
-      --accent-red-soft: rgba(220, 38, 38, 0.15);
-      --callout-amber-bg: rgba(217, 119, 6, 0.12);
-      --callout-amber-border: #f59e0b;
-      --callout-green-bg: rgba(22, 163, 74, 0.12);
-      --callout-green-border: #22c55e;
-      --callout-red-bg: rgba(220, 38, 38, 0.14);
-      --callout-red-border: #ef4444;
-      --code-bg: #08080a;
-      --table-head: #991b1b;
-      --table-stripe: #18181f;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent: #dc2626;
     }
-
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-paper);
-      background-image:
-        linear-gradient(to bottom, transparent 31px, var(--paper-line) 32px);
-      background-size: 100% 32px;
-      color: var(--text-main);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .sidebar {
-      background-color: var(--sidebar-bg);
-      color: #f4f4f5;
-      scrollbar-width: thin;
-      scrollbar-color: #dc2626 #18181b;
-    }
-    .sidebar::-webkit-scrollbar { width: 6px; }
-    .sidebar::-webkit-scrollbar-track { background: #18181b; }
-    .sidebar::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 99px; }
-
-    .nb-card {
-      background: var(--card-bg);
-      border: 2px dashed var(--card-border);
-      border-radius: 16px;
-      box-shadow: var(--card-shadow);
-    }
-
-    .nb-card-solid {
-      background: var(--card-bg);
-      border: 2px solid var(--card-border);
-      border-radius: 16px;
-      box-shadow: var(--card-shadow);
-    }
-
-    .banner-hero {
-      background: linear-gradient(135deg, #09090b 0%, #1c0b0d 55%, #991b1b 100%);
-      border: 2px solid #dc2626;
-      box-shadow: 5px 5px 0px #dc2626;
-    }
-
-    .callout-red {
-      background: var(--callout-red-bg);
-      border-right: 5px solid var(--callout-red-border);
-    }
-    .callout-amber {
-      background: var(--callout-amber-bg);
-      border-right: 5px solid var(--callout-amber-border);
-    }
-    .detailed-panel {
-      background: var(--card-bg);
-      border: 2px solid #dc2626;
-      border-radius: 16px;
-      box-shadow: 5px 5px 0px #dc2626;
-      overflow: hidden;
-    }
-    .detailed-panel-header {
-      background: linear-gradient(90deg, #991b1b 0%, #141418 100%);
-      color: #fff;
-      padding: 12px 18px;
-    }
-    .btn-detail-toggle {
-      background: #0c0c0f;
-      color: #fff;
-      border: 2px solid #f87171;
-      transition: all 0.15s ease;
-    }
-    .btn-detail-toggle:hover { background: #dc2626; border-color: #fff; }
-    .btn-detail-toggle.active {
-      background: #dc2626;
-      color: #fff;
-      border-color: #fff;
-      box-shadow: 0 0 0 2px rgba(248,113,113,0.4);
-    }
-
-    .acc-item {
-      border: 1.5px solid rgba(113,113,122,0.35);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--card-bg);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .acc-item:hover {
-      border-color: #dc2626;
-    }
-    .acc-item.open {
-      border-color: #dc2626;
-      box-shadow: 3px 3px 0px #dc2626;
-    }
-    .acc-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      text-align: right;
-      font-weight: 800;
-      font-size: 13.5px;
-      background: transparent;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-    .acc-btn .acc-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      background: var(--accent-red-soft);
-      color: #dc2626;
-      font-size: 12px;
-      flex-shrink: 0;
-      transition: transform 0.2s ease, background 0.15s ease, color 0.15s ease;
-    }
-    .acc-item.open .acc-btn .acc-arrow {
-      transform: rotate(180deg);
-      background: #dc2626;
-      color: #fff;
-    }
-    .acc-body {
-      display: none;
-      padding: 0 14px 12px 14px;
-      font-size: 13px;
-      line-height: 1.75;
-      color: var(--text-main);
-      border-top: 1px dashed rgba(220,38,38,0.3);
-      padding-top: 10px;
-      background: rgba(220,38,38,0.03);
-    }
-    .acc-item.open .acc-body {
-      display: block;
-    }
-    body.dark-mode .acc-body {
-      background: rgba(220,38,38,0.07);
-    }
-
-    .erd-canvas {
-      background: #ffffff;
-      border: 2px solid #18181b;
-      border-radius: 14px;
-      padding: 10px;
-      overflow-x: auto;
-    }
-    body.dark-mode .erd-canvas {
-      background: #101015;
-      border-color: #dc2626;
-    }
-    .erd-canvas svg {
-      display: block;
-      margin: 0 auto;
-      max-width: 100%;
-      height: auto;
       font-family: 'Cairo', system-ui, sans-serif;
-    }
-    .cs-pill {
-      transition: all 0.15s ease;
-    }
-    .cs-pill:hover {
-      background: #dc2626;
-      color: #fff;
-      border-color: #dc2626;
-    }
-
-    .syn-row {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      direction: ltr;
-      text-align: left;
-      font-family: 'Fira Code', ui-monospace, monospace;
-      font-size: 12.5px;
-      background: #0c0c0f;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #dc2626;
+      flex-direction: column;
     }
-    .syn-fixed {
-      background: #dc2626;
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 700;
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.5rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .syn-var {
-      background: #27272a;
-      color: #fde047;
-      border: 1px dashed #fde047;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 600;
+    .course-tile:hover {
+      transform: translateY(-4px);
+      border-color: rgba(220, 38, 38, 0.65);
+      box-shadow: 0 14px 30px -12px rgba(220, 38, 38, 0.28);
     }
-    .syn-sym {
-      color: #f4f4f5;
-      font-weight: 700;
+    .clock-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.75rem;
+      box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.45);
     }
-    .mini-q-btn.correct {
-      background: #16a34a !important;
-      color: #fff !important;
-      border-color: #15803d !important;
-    }
-    .mini-q-btn.wrong {
-      background: #dc2626 !important;
-      color: #fff !important;
-      border-color: #991b1b !important;
-    }
-
-    .callout-green {
-      background: var(--callout-green-bg);
-      border-right: 5px solid var(--callout-green-border);
-    }
-
-    .sql-block {
-      background: var(--code-bg);
-      color: #f8fafc;
-      font-family: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
-      direction: ltr;
-      text-align: left;
-      border: 1.5px solid #dc2626;
-    }
-
-    .sql-kw { color: #f87171; font-weight: 600; }
-    .sql-str { color: #86efac; }
-    .sql-cmt { color: #94a3b8; font-style: italic; }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .data-table th {
-      background: var(--table-head);
-      color: #ffffff;
-      padding: 10px 12px;
-      font-weight: 700;
-      text-align: right;
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-    .data-table td {
-      padding: 9px 12px;
-      border: 1px solid rgba(113,113,122,0.28);
-      vertical-align: top;
-    }
-    .data-table tr:nth-child(even) td {
-      background: var(--table-stripe);
-    }
-
-    .nav-item {
-      transition: all 0.15s ease;
-    }
-    .nav-item.active {
-      background: #dc2626;
-      color: #ffffff;
-      border-color: #f87171;
-      font-weight: 800;
-    }
-    .nav-item:not(.active):hover {
-      background: #1f1f26;
-      border-color: #dc2626;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 60;
-      background: #0c0c0f;
-      color: #fff;
-      border: 2px solid #dc2626;
-      box-shadow: 4px 4px 0px #dc2626;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      transform: translateY(80px);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-    }
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .btn-red {
-      background: #dc2626;
-      color: #fff;
-      border: 2px solid #141418;
-      box-shadow: 3px 3px 0px #141418;
-      transition: transform 0.1s ease, background 0.15s ease;
-    }
-    .btn-red:hover { background: #ef4444; transform: translate(-1px, -1px); }
-    .btn-red:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px #141418; }
-
-    body.dark-mode .btn-red {
-      border-color: #7f1d1d;
-      box-shadow: 3px 3px 0px #7f1d1d;
-    }
-
-    .btn-dark {
-      background: #18181b;
-      color: #fff;
-      border: 2px solid #dc2626;
-      box-shadow: 3px 3px 0px #dc2626;
-      transition: transform 0.1s ease, background 0.15s ease;
-    }
-    .btn-dark:hover { background: #27272a; transform: translate(-1px, -1px); }
-
-    @media (max-width: 1023px) {
-      #sidebar {
-        position: fixed;
-        top: 0;
-        right: 0;
-        height: 100vh;
-        width: 295px;
-        max-width: 86vw;
-        z-index: 50;
-        transform: translateX(100%);
-        transition: transform 0.25s ease;
-      }
-      #sidebar.open {
-        transform: translateX(0);
-      }
-    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col lg:flex-row">
-
-  <!-- Mobile Header -->
-  <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#0c0c0f] text-white border-b-2 border-red-600">
-    <div class="flex items-center gap-2.5">
-      <button id="mobileMenuBtn" class="px-3 py-1.5 rounded-lg bg-red-600 font-bold text-sm" aria-label="فتح القائمة">☰ المنهج</button>
-      <span class="font-extrabold text-sm sm:text-base">قواعد البيانات <span class="text-red-400">SQL</span></span>
+<body class="antialiased">
+  <!-- Minimal Top Bar -->
+  <header class="max-w-5xl w-full mx-auto px-5 pt-6 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-red-600 text-white font-black text-base flex items-center justify-center shadow-sm">
+        Y
+      </div>
+      <span class="font-extrabold text-sm sm:text-base tracking-tight">Youssef almohamady</span>
     </div>
-    <div class="flex items-center gap-2">
-      <span id="mobileProgressBadge" class="text-xs font-bold bg-zinc-800 border border-red-600 px-2.5 py-1 rounded-full">0%</span>
-      <button id="themeToggleMobile" class="px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-xs font-bold" title="تبديل الوضع الليلي">🌙</button>
-    </div>
+    <button id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition" style="background: var(--bg-card);">
+      ☀️ نهاري
+    </button>
   </header>
 
-  <!-- Mobile Backdrop -->
-  <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/60 z-40 lg:hidden"></div>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-5 py-8 sm:py-12 flex flex-col justify-center gap-10">
+    <!-- Top Widgets: Live Clock + Big Focus Timer -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+      <!-- Live Clock Card -->
+      <div class="clock-panel px-6 py-8 text-center flex flex-col justify-center space-y-2 relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-l from-transparent via-red-600 to-transparent opacity-80"></div>
+        <div id="liveDate" class="text-sm font-semibold opacity-70">—</div>
+        <div id="liveTime" dir="ltr" class="tabular-nums text-4xl sm:text-5xl font-black tracking-tight text-red-600 dark:text-red-500">00:00:00</div>
+        <div id="liveGreeting" class="text-xs font-semibold opacity-60 pt-1">—</div>
+        <div class="pt-3 mt-2 border-t border-zinc-500/15 flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span id="nextExamText" class="font-bold opacity-85">—</span>
+          <span id="examCountdown" class="px-3 py-1 rounded-full bg-red-600/15 text-red-500 border border-red-600/35 font-black text-[11px]">—</span>
+        </div>
+      </div>
 
-  <!-- Right Sidebar (RTL Navigation) -->
-  <aside id="sidebar" class="sidebar w-full lg:w-[310px] lg:sticky lg:top-0 lg:h-screen flex-shrink-0 border-l-2 border-red-600 flex flex-col">
-    <div class="p-4 border-b border-zinc-800">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-600/50 mb-1.5">
-            SQL Server • نظري + عملي
+      <!-- Spacious Focus Timer Card -->
+      <div class="clock-panel px-6 py-7 text-center flex flex-col justify-center gap-4 relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-l from-transparent via-red-600 to-transparent opacity-50"></div>
+        <div class="text-xs font-bold opacity-65 tracking-wide">مؤقت التركيز</div>
+        <div id="pomoDisplay" dir="ltr" class="tabular-nums text-4xl sm:text-5xl font-black tracking-tight">25:00</div>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button type="button" data-pomo="15" class="pomo-preset px-3 py-1.5 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition">15 د</button>
+          <button type="button" data-pomo="25" class="pomo-preset px-3 py-1.5 rounded-full text-xs font-bold border border-red-600 bg-red-600 text-white transition">25 د</button>
+          <button type="button" data-pomo="50" class="pomo-preset px-3 py-1.5 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition">50 د</button>
+          <div class="flex items-center gap-1">
+            <input id="pomoCustom" type="number" min="1" max="180" placeholder="دقيقة" class="w-16 px-2.5 py-1.5 rounded-full text-xs font-bold text-center bg-transparent border border-zinc-500/30 focus:border-red-600 outline-none" />
+            <button type="button" id="pomoSetBtn" class="px-2.5 py-1.5 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition">ضبط</button>
           </div>
-          <h1 class="text-lg font-black leading-tight text-white">قواعد البيانات</h1>
-          <p class="text-xs text-zinc-400 mt-0.5">شرح مبسط من الصفر للامتحان</p>
-          <p class="text-[11px] font-bold text-red-400 mt-1">by Youssef almohamady</p>
         </div>
-        <button id="themeToggleDesktop" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-700 hover:border-red-500 text-base" title="تبديل الوضع الليلي/الفاتح">🌙</button>
-        <button id="closeSidebarBtn" class="lg:hidden px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-200 font-bold text-sm">✕</button>
-      </div>
-
-      <!-- Search -->
-      <div class="mt-3 relative">
-        <input id="searchInput" type="text" placeholder="ابحث في المنهج أو أوامر SQL..." class="w-full rounded-xl bg-zinc-900 border border-zinc-700 focus:border-red-500 focus:outline-none px-3.5 py-2 text-xs text-white placeholder-zinc-400" />
-        <button id="clearSearchBtn" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs font-bold">✕</button>
-      </div>
-
-      <!-- Progress -->
-      <div class="mt-3 bg-zinc-900 border border-zinc-800 rounded-xl p-2.5">
-        <div class="flex items-center justify-between text-xs mb-1.5">
-          <span class="font-bold text-zinc-200">تقدمك في المنهج</span>
-          <span id="progressText" class="font-black text-red-400">0%</span>
-        </div>
-        <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden border border-zinc-700">
-          <div id="progressBar" class="h-full bg-gradient-to-l from-red-500 to-red-700 transition-all duration-300" style="width: 0%;"></div>
-        </div>
-        <div class="flex items-center justify-between mt-1.5 text-[11px] text-zinc-400">
-          <span id="progressCount">0 من 13 درس</span>
-          <button id="resetProgressBtn" class="text-red-400 hover:text-red-300 underline font-semibold">تصفير</button>
+        <div class="flex items-center justify-center gap-2">
+          <button type="button" id="pomoToggle" class="px-6 py-2 rounded-full text-xs font-extrabold bg-red-600 hover:bg-red-500 text-white shadow-md shadow-red-600/20 transition">ابدأ</button>
+          <button type="button" id="pomoReset" title="إعادة ضبط" class="px-3.5 py-2 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition">↺ إعادة</button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Navigation List -->
-    <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-4">
-      <!-- Populated by JS -->
-    </nav>
-    <div class="p-3 border-t border-zinc-800 text-center text-[11px] text-zinc-400">
-      إعداد وتصميم: <span class="text-red-400 font-bold">Youssef almohamady</span>
-    </div>
-  </aside>
+    <!-- Multi-Goal Checklist Card -->
+    <section class="surface-card p-5 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-extrabold">أهداف اليوم</h2>
+        <span id="goalsCount" class="text-[11px] font-bold opacity-60">0 / 0</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <input id="goalInput" type="text" placeholder="اكتب هدف واضغط Enter أو إضافة..." class="flex-1 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-transparent border border-zinc-500/30 focus:border-red-600 outline-none transition" />
+        <button id="addGoalBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition flex-shrink-0">+ إضافة</button>
+      </div>
+      <ul id="goalsList" class="space-y-2"></ul>
+    </section>
 
-  <!-- Main Content Area -->
-  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
-    <div id="mainContent">
-      <!-- Populated by JS -->
-    </div>
+    <!-- Calm 2-Column Courses Grid (Ordered by Exam Date) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+      <a href="databases.html" class="surface-card course-tile p-6 flex items-center gap-4 group border-red-600/30 hover:border-red-500">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-600 to-rose-800 text-white flex items-center justify-center shadow-lg shadow-red-600/20 flex-shrink-0 group-hover:scale-105 transition">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="font-extrabold text-base sm:text-lg leading-snug">قواعد البيانات</h2>
+          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">Databases</p>
+          <p class="text-[11px] font-bold text-red-500/90 mt-1.5">الاثنين 28/12 • 9–11 ص • Café_B2 • كرسي 28</p>
+          <div class="mt-2 h-[3px] w-full rounded-full bg-zinc-500/20 overflow-hidden">
+            <div id="dbProgressLine" class="h-full bg-red-600 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+      </a>
+
+      <button type="button" data-course="مبادئ الاستثمار" class="surface-card course-tile p-6 flex items-center gap-4 text-right group border-amber-500/25 hover:border-amber-500">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 text-white flex items-center justify-center shadow-lg shadow-amber-500/20 flex-shrink-0 group-hover:scale-105 transition">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="font-extrabold text-base sm:text-lg leading-snug">مبادئ الاستثمار</h2>
+          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">Principles of Investment</p>
+          <p class="text-[11px] font-bold opacity-60 mt-1.5">الأربعاء 30/12 • 12–2 م • Café_B1 • كرسي 11</p>
+        </div>
+      </button>
+
+      <button type="button" data-course="تصميم برامج الحاسب الآلي" class="surface-card course-tile p-6 flex items-center gap-4 text-right group border-violet-500/25 hover:border-violet-500">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-800 text-white flex items-center justify-center shadow-lg shadow-violet-600/20 flex-shrink-0 group-hover:scale-105 transition">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8 9-3 3 3 3m8-6 3 3-3 3m-2-9-4 12"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="font-extrabold text-base sm:text-lg leading-snug">تصميم برامج الحاسب الآلي</h2>
+          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">Design of Computer Programs</p>
+          <p class="text-[11px] font-bold opacity-60 mt-1.5">الأحد 10/1 • 9–11 ص • Café_B3 • كرسي 19</p>
+        </div>
+      </button>
+
+      <button type="button" data-course="تصميم مواقع إلكترونية" class="surface-card course-tile p-6 flex items-center gap-4 text-right group border-pink-500/25 hover:border-pink-500">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-700 text-white flex items-center justify-center shadow-lg shadow-pink-600/20 flex-shrink-0 group-hover:scale-105 transition">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="font-extrabold text-base sm:text-lg leading-snug">تصميم مواقع إلكترونية</h2>
+          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">Web Design</p>
+          <p class="text-[11px] font-bold opacity-60 mt-1.5">الأربعاء 13/1 • 12–2 م • L12_B • كرسي 7</p>
+        </div>
+      </button>
+
+      <button type="button" data-course="البنية التحتية لتكنولوجيا المعلومات" class="surface-card course-tile p-6 flex items-center gap-4 text-right group border-sky-500/25 hover:border-sky-500">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-800 text-white flex items-center justify-center shadow-lg shadow-sky-600/20 flex-shrink-0 group-hover:scale-105 transition">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M12 10v4"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="font-extrabold text-base sm:text-lg leading-snug">البنية التحتية لتكنولوجيا المعلومات</h2>
+          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">IT Infrastructure</p>
+          <p class="text-[11px] font-bold opacity-60 mt-1.5">السبت 16/1 • 9–11 ص • LIB • كرسي 6</p>
+        </div>
+      </button>
+
+      <button type="button" data-course="مبادئ الاقتصاد الكلي" class="surface-card course-tile p-6 flex items-center gap-4 text-right group border-emerald-500/25 hover:border-emerald-500">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-800 text-white flex items-center justify-center shadow-lg shadow-emerald-600/20 flex-shrink-0 group-hover:scale-105 transition">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V9m4 12V9m6 12V9m4 12V9M2 9l10-6 10 6H2Z"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="font-extrabold text-base sm:text-lg leading-snug">مبادئ الاقتصاد الكلي</h2>
+          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">Principles of Macroeconomics</p>
+          <p class="text-[11px] font-bold opacity-60 mt-1.5">السبت 23/1 • 12–2 م • Café_B5 • كرسي 6</p>
+        </div>
+      </button>
+    </section>
   </main>
 
-  <!-- Toast -->
-  <div id="toast" class="toast"></div>
+  <!-- Subtle Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-5 py-5 text-center text-[11px] font-semibold opacity-45">
+    Youssef almohamady
+  </footer>
+
+  <!-- Minimal Toast for Unlinked Courses -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#131318] text-white border border-red-600/60 text-xs font-bold shadow-xl">
+    —
+  </div>
 
   <script>
-    // ===================== STORAGE HELPERS =====================
-    const STORAGE_KEY = 'db_study_hub_redblack_v1';
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return { completed: {}, darkMode: false, detailedMode: false };
+    // Live Arabic Clock & Date
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ar-EG', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      const h24 = now.getHours();
+      const period = h24 >= 12 ? 'م' : 'ص';
+      const h12 = h24 % 12 || 12;
+      const hh = String(h12).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('liveDate').textContent = dateStr;
+      document.getElementById('liveTime').textContent = `${hh}:${mm}:${ss} ${period}`;
+
+      const h = now.getHours();
+      let greet = 'يومك سعيد ومذاكرة موفقة';
+      if (h >= 5 && h < 12) greet = 'صباح الخير — بداية هادية للمذاكرة';
+      else if (h >= 12 && h < 17) greet = 'مساء النور — كمّل على مهلك';
+      else if (h >= 17 && h < 22) greet = 'مساء الخير — وقت مناسب للتركيز';
+      else greet = 'ليلة هادية — خد استراحة لما تخلص';
+      document.getElementById('liveGreeting').textContent = greet;
     }
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-    }
+    updateClock();
+    setInterval(updateClock, 1000);
 
-    const appState = loadState();
-    let currentView = 'lesson-1';
-    let searchQuery = '';
-
-    // ===================== CURRICULUM DATA (GROUNDED) =====================
-    const LESSONS = [
-      {
-        id: 'lesson-1',
-        num: 1,
-        group: 'الجزء 1: الأساسيات النظري',
-        title: 'البيانات والمعلومات',
-        source: 'PDF1.pdf',
-        summary: 'الفرق الأساسي بين البيانات الخام والمعلومات المفيدة، ومكونات النظام وخصائص كل منهما.',
-        keywords: 'بيانات معلومات نظام مدخلات معالجة مخرجات تغذية عكسية يدوي ميكانيكي الكتروني',
-        blocks: [
-          {
-            type: 'callout-red',
-            title: 'ابدأ من هنا — الخلاصة',
-            html: '<p><strong>البيانات (Data):</strong> حقائق خام وأرقام وحروف غير منظمة لسه ما اتعالجتش، لوحدها مش بتديك معنى كافي تاخد بيه قرار.</p><p class="mt-2"><strong>المعلومات (Information):</strong> بيانات اتعملها <strong>معالجة (Processing)</strong> وبقت منظمة وليها معنى وقيمة تساعدك تفهم موقف أو تاخد قرار.</p>'
-          },
-          {
-            type: 'grid',
-            title: 'مكونات النظام الأربعة (System Components)',
-            items: [
-              { label: '1. المدخلات (Inputs)', desc: 'البيانات الخام اللي بتدخل النظام عشان تتعالج.' },
-              { label: '2. المعالجة (Processing)', desc: 'العمليات الحسابية أو المنطقية والفرز اللي بيحول البيانات لمعلومة.' },
-              { label: '3. المخرجات (Outputs)', desc: 'المعلومات والتقارير النهائية اللي بتطلع للمستخدم.' },
-              { label: '4. التغذية العكسية (Feedback)', desc: 'مراجعة المخرجات وتصحيح المدخلات أو المعالجة لتحسين الأداء.' }
-            ]
-          },
-          {
-            type: 'table',
-            title: 'طرق معالجة البيانات (3 طرق)',
-            headers: ['الطريقة', 'الفكرة ببساطة'],
-            rows: [
-              ['المعالجة اليدوية (Manual)', 'تتم بالإنسان وأدوات بسيطة (ورقة وقلم) — بطيئة ومناسبة للحجم الصغير.'],
-              ['المعالجة الميكانيكية (Mechanical)', 'باستخدام آلات ميكانيكية وحاسبات تقليدية لتقليل المجهود اليدوي.'],
-              ['المعالجة الإلكترونية (Electronic)', 'باستخدام الكمبيوتر وقواعد البيانات — الأسرع والأدق والأكثر قدرة على التخزين.']
-            ]
-          },
-          {
-            type: 'accordion',
-            title: 'خصائص البيانات (6 خصائص) — اضغط على أي خاصية لشرحها',
-            cols: 2,
-            items: [
-              { title: '1. الصدق والدقة', body: 'إن البيانات تكون حقيقية وصحيحة وخالية من الأخطاء وقت جمعها وإدخالها، لأن أي بيانات غلط بتطلع معلومات غلط (Garbage In, Garbage Out).' },
-              { title: '2. الملاءمة', body: 'تكون البيانات مرتبطة فعلًا بالموضوع أو النظام اللي بنجمعه عشانه، ومش بنجمع بيانات عشوائية ملهاش لازمة.' },
-              { title: '3. الكفاية', body: 'توافر قدر كافي من البيانات يغطي جوانب المشكلة أو العملية، بحيث متبقاش ناقصة فتضلل المعالجة.' },
-              { title: '4. التوقيت', body: 'تجميع البيانات وإدخالها في الوقت المناسب قبل ما تفقد قيمتها أو تصبح قديمة.' },
-              { title: '5. الشكل المناسب', body: 'ترتيب وتنسيق البيانات بصورة واضحة وموحدة تسهل إدخالها للنظام ومعالجتها (أرقام، نصوص، تواريخ).' },
-              { title: '6. القابلية للقياس / الاقتصادية', body: 'سهولة قياس البيانات وتكلفتها — <strong>ملاحظة مراجعة 2:</strong> الأهمية النسبية للبيانات لازم تتجاوز تكلفة الحصول عليها (الوقت والفلوس أقل بكتير من الفايدة).' }
-            ]
-          },
-          {
-            type: 'accordion',
-            title: 'خصائص المعلومات (10 خصائص) — اضغط على أي خاصية لشرحها',
-            cols: 2,
-            items: [
-              { title: '1. الدقة', body: 'المعلومات تكون خالية من الأخطاء والتحريف وتعكس الواقع بدقة عالية.' },
-              { title: '2. التوقيت المناسب', body: 'وصول المعلومة لمتخذ القرار في اللحظة اللي محتاجها فيها بالظبط — المعلومة المتأخرة ملهاش قيمة.' },
-              { title: '3. الشمولية (الكفاية)', body: 'تغطية المعلومة لكل التفاصيل المطلوبة لاتخاذ القرار من غير ما تسيب جزء مؤثر ناقص.' },
-              { title: '4. الملاءمة', body: 'إن المعلومة تكون مناسبة ومباشرة للمشكلة أو القرار اللي قدام المدير.' },
-              { title: '5. الوضوح والإيجاز', body: 'تقديم المعلومة بشكل سهل الفهم وخالي من الحشو والتعقيد. <strong>(الملخّص لتحديد المشكلة، والتفصيلي لاتخاذ القرار).</strong>' },
-              { title: '6. المرونة', body: 'إمكانية استخدام نفس المعلومة في أكتر من غرض أو عرضها بأكتر من شكل (جدول، رسم بياني، تقرير).' },
-              { title: '7. القابلية للتحقق', body: 'لو شخص تاني راجع نفس البيانات بنفس الطريقة يطلعله نفس النتيجة والمعلومة.' },
-              { title: '8. إمكانية الوصول', body: 'سهولة وصول الشخص المصرح له للمعلومة بسرعة من غير عوائق تقنية.' },
-              { title: '9. الحيادية (الموضوعية)', body: 'المعلومة تكون محايدة ومش متفصلة عشان تخدم وجهة نظر معينة.' },
-              { title: '10. الأمان والسرية', body: 'حماية المعلومة من الوصول غير المصرح به أو التعديل أو التسريب.' }
-            ]
-          },
-          {
-            type: 'callout-amber',
-            title: 'تركة امتحان من مراجعة 1 (س2 و س3)',
-            html: 'الشكل <strong>الملخّص (Summary)</strong> للمعلومات يُستخدم <strong>لتحديد المشكلة</strong> وليس لاتخاذ القرار! أما الشكل <strong>التفصيلي (Detailed)</strong> فهو اللي بيُستخدم لاتخاذ القرار.'
-          }
-,
-          {
-            type: 'miniquiz',
-            title: 'تذاكر وتحل فوراً (اختبار سريع على الدرس 1)',
-            questions: [
-              {
-                q: 'الشكل الملخّص (Summary) للمعلومات يُستخدم في:',
-                opts: ['اتخاذ القرار', 'تحديد المشكلة', 'إدخال البيانات الخام'],
-                a: 1,
-                exp: 'تركة مراجعة 1: الملخّص لتحديد المشكلة، والتفصيلي لاتخاذ القرار.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'lesson-2',
-        num: 2,
-        group: 'الجزء 1: الأساسيات النظري',
-        title: 'مقدمة قواعد البيانات',
-        source: 'PDF2.pdf',
-        summary: 'مفهوم قاعدة البيانات، خاصية الدوام والاستمرارية، الهيكل، ودورها في الأعمال والتجارة الإلكترونية.',
-        keywords: 'قواعد بيانات جدول سجل حقل استمرارية دوام atomicity isolation تجارة الكترونية انواع',
-        blocks: [
-          {
-            type: 'callout-red',
-            title: 'يعني إيه قاعدة بيانات (Database)؟',
-            html: 'هي مجموعة منظمة ومترابطة من البيانات مخزنة إلكترونيًا بحيث يسهل الوصول لها وتحديثها وإدارتها. من أهم خصائصها <strong>الاستمرارية / الدوام (Persistence)</strong> يعني البيانات مش بتضيع لما تقفل الجهاز أو البرنامج.'
-          },
-          {
-            type: 'callout-green',
-            title: 'الهرم / الهيكل التنظيمي للبيانات',
-            html: '<div class="flex flex-wrap items-center gap-2 font-bold text-sm"><span class="px-3 py-1 rounded-lg bg-black text-white">قاعدة بيانات (Database)</span><span>←</span><span class="px-3 py-1 rounded-lg bg-red-600 text-white">جدول (Table)</span><span>←</span><span class="px-3 py-1 rounded-lg bg-zinc-800 text-white">سجل / صف (Record/Row)</span><span>←</span><span class="px-3 py-1 rounded-lg border-2 border-red-600">حقل / عمود (Field/Column)</span></div>'
-          },
-          {
-            type: 'table',
-            title: 'دور قواعد البيانات في الأعمال والتجارة الإلكترونية',
-            headers: ['المفهوم', 'معناه وأهميته'],
-            rows: [
-              ['Atomicity (الذرية)', 'العملية يا إما تتم كلها كاملة أو تتلغي كلها — مفيش حاجة اسمها نص عملية (زي تحويل فلوس).'],
-              ['Isolation (العزل)', 'كل عملية (Transaction) بتتنفذ بمعزل عن التانية عشان البيانات متدخلش في بعض.'],
-              ['Data Integrity (سلامة البيانات)', 'البيانات تفضل صحيحة ومتسقة ومفيش تناقض بين الجداول.'],
-              ['تحسين عربة التسوق', 'تحليل بيانات التصفح والبحث وإضافة المنتجات اللي العملاء بيدوروا عليها فعليًا (من مراجعة 2).']
-            ]
-          },
-          {
-            type: 'accordion',
-            title: 'أنواع قواعد البيانات (8 أنواع) — اضغط على أي نوع لشرحه',
-            cols: 2,
-            items: [
-              { title: '1. العلائقية (Relational)', body: 'أشهر نوع (زي SQL Server)، بتخزن البيانات في جداول (صفوف وأعمدة) مرتبطة ببعض بمفاتيح.' },
-              { title: '2. الهرمية (Hierarchical)', body: 'بتنظم البيانات زي الشجرة (أب ← أبناء)، كل ابن ليه أب واحد فقط.' },
-              { title: '3. الشبكية (Network)', body: 'شبه الهرمية لكن أكتر مرونة — السجل الابن يقدر يرتبط بأكتر من سجل أب.' },
-              { title: '4. كائنية التوجه (Object-Oriented)', body: 'بتخزن البيانات على هيئة كائنات (Objects) زي البرمجة الكائنية (OOP).' },
-              { title: '5. غير العلائقية (NoSQL)', body: 'مصممة للبيانات الضخمة وغير المنظمة (مستندات، مفاتيح وقيم) بدون جداول ثابتة.' },
-              { title: '6. الموزعة (Distributed)', body: 'البيانات متوزعة على أكتر من سيرفر أو موقع جغرافي لكن بتبان للمستخدم كقاعدة واحدة.' },
-              { title: '7. السحابية (Cloud)', body: 'مستضافة على السحابة (الإنترنت) زي Azure أو AWS وبتوفر مرونة عالية في التوسع.' },
-              { title: '8. المركزية (Centralized)', body: 'كل البيانات متخزنة في سيرفر/مكان واحد مركزي والكل بيتصل بيه.' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'lesson-3',
-        num: 3,
-        group: 'الجزء 1: الأساسيات النظري',
-        title: 'القواعد العلائقية و DBMS',
-        source: 'PDF3.pdf',
-        summary: 'خصائص ومراحل تصميم القواعد العلائقية، وظائف وأهداف DBMS، ومكونات نظام قاعدة البيانات والمستخدمين.',
-        keywords: 'علائقية dbms نظام ادارة قواعد البيانات مراحل تصميم وظائف اهداف اساسي اداري مستخدمين',
-        blocks: [
-          {
-            type: 'callout-red',
-            title: 'مراحل تصميم قاعدة البيانات العلائقية (4 مراحل)',
-            html: '<ol class="list-decimal pr-5 space-y-1"><li>تحليل المتطلبات وتحديد الكيانات.</li><li>تصميم مخطط العلاقات (ERD).</li><li>تحويل المخطط لجداول وتحديد المفاتيح الأساسية والأجنبية.</li><li>التطبيع والتحقق من سلامة التصميم وعدم التكرار.</li></ol>'
-          },
-          {
-            type: 'grid',
-            title: 'مقارنة أهداف نظام إدارة قواعد البيانات (DBMS)',
-            items: [
-              { label: 'الأهداف الأساسية (Primary)', desc: 'تسهيل التخزين والوصول والاسترجاع بسرعة ودقة وأمان.' },
-              { label: 'الأهداف الإدارية (Administrative)', desc: 'توفير تقارير، دعم التخطيط، وتنظيم الصلاحيات والنسخ الاحتياطي.' }
-            ]
-          },
-          {
-            type: 'callout-amber',
-            title: 'تركة مهمة من مراجعة 1 (س55 و س77)',
-            html: 'الهدف <strong>الأساسي</strong> لنظام DBMS هو <strong>تسهيل الوصول والتخزين والاسترجاع</strong> — مش التخطيط واتخاذ القرار! (وكمان ملحوظة تصحيح في PDF3: كلمة «طريقة الفرز» اتكتبت بالغلط <code>Storing</code> بدل <code>Sorting</code>).'
-          },
-          {
-            type: 'accordion',
-            title: 'مكونات نظام قاعدة البيانات (6) ووظائف DBMS (7) والمستخدمين (5)',
-            cols: 2,
-            items: [
-              { title: 'الوظيفة 1: تعريف البيانات (DDL)', body: 'إنشاء وتحديد هياكل الجداول وأسماء الأعمدة وأنواع البيانات والقيود.' },
-              { title: 'الوظيفة 2: معالجة البيانات (DML/DQL)', body: 'إضافة وتعديل وحذف واسترجاع البيانات بسرعة ودقة.' },
-              { title: 'الوظيفة 3: الأمن والصلاحيات', body: 'التحكم في مين يقدر يشوف أو يعدل أو يمسح البيانات.' },
-              { title: 'الوظيفة 4: النسخ الاحتياطي والاسترجاع', body: 'أخذ Backup تلقائي واسترجاع البيانات لو حصل عطل أو فقدان.' },
-              { title: 'الوظيفة 5: سلامة البيانات (Integrity)', body: 'منع التكرار والتناقض والتأكد إن القيم بتطابق القيود.' },
-              { title: 'الوظيفة 6: إدارة التزامن (Concurrency)', body: 'تنظيم دخول أكتر من مستخدم في نفس الوقت من غير ما البيانات تبوظ.' },
-              { title: 'الوظيفة 7: قاموس البيانات (Data Dictionary)', body: 'تخزين بيانات وصفية (Metadata) عن الجداول والأعمدة والعلاقات.' },
-              { title: 'مكونات النظام الـ 6', body: '1. البيانات (Data) • 2. الأجهزة (Hardware) • 3. البرمجيات (DBMS) • 4. المستخدمين (Users) • 5. الإجراءات (Procedures) • 6. لغة الاستعلام/الوصول (SQL).' },
-              { title: 'أنواع المستخدمين الـ 5', body: '1. مدير القاعدة (DBA) • 2. المصممون • 3. المبرمجون/المطورون • 4. المحللون • 5. المستخدمون النهائيون (End Users).' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'lesson-4',
-        num: 4,
-        group: 'الجزء 1: الأساسيات النظري',
-        title: 'ذكاء الأعمال (BI)',
-        source: 'تعريف ذكاء الاعمال.pdf',
-        summary: 'الفرق الواضح بين قاعدة البيانات، DBMS، وذكاء الأعمال لدعم اتخاذ القرار.',
-        keywords: 'ذكاء الاعمال bi business intelligence قرارات تحليل مقارنة',
-        blocks: [
-          {
-            type: 'callout-red',
-            title: 'تعريف ذكاء الأعمال (Business Intelligence)',
-            html: 'مجموعة من الأدوات والتقنيات والعمليات اللي بتجمع البيانات الخام وتحللها وتحولها لمؤشرات وتقارير واضحة تساعد الإدارة تاخد قرارات استراتيجية صح.'
-          },
-          {
-            type: 'table',
-            title: 'الفرق الجوهري (سؤال امتحان مضمون)',
-            headers: ['المصطلح', 'الدور الأساسي في كلمتين'],
-            rows: [
-              ['قواعد البيانات (Databases)', '<strong>التخزين</strong> — المكان اللي بتتخزن فيه البيانات منظمة.'],
-              ['نظام DBMS', '<strong>الإدارة والتنظيم</strong> — البرنامج اللي بيتحكم في القاعدة ويسمح بالتخزين والاسترجاع والتعديل.'],
-              ['ذكاء الأعمال (BI)', '<strong>التحليل ودعم القرار</strong> — تحويل البيانات المتخزنة لرؤى وتقارير للإدارة.']
-            ]
-          }
-        ]
-      },
-      {
-        id: 'lesson-5',
-        num: 5,
-        group: 'الجزء 2: التصميم والنمذجة (ERD)',
-        title: 'نمذجة البيانات (Data Modeling)',
-        source: 'CH4.pdf',
-        summary: 'مستويات النمذجة الثلاثة: المفاهيمي والمنطقي والمادي مع أمثلة عملية.',
-        keywords: 'نمذجة مفاهيمي منطقي مادي conceptual logical physical فهارس قيود انواع بيانات',
-        blocks: [
-          {
-            type: 'table',
-            title: 'أنواع النمذجة الثلاثة',
-            headers: ['المستوى', 'بيعمل إيه؟', 'أمثلة من المنهج'],
-            rows: [
-              ['المفاهيمي (Conceptual)', 'نظرة عامة عالية المستوى: الكيانات الرئيسية والعلاقات بينها بس من غير تفاصيل تقنية.', 'مثال الجامعة أو معرض السيارات (طالب ← يسجل ← مقرر).'],
-              ['المنطقي (Logical)', 'تفصيل الصفات (Attributes) والمفاتيح الأساسية والأجنبية (`PK` / `FK`) وعلاقات الجداول، لكن مستقل عن نوع الـ DBMS.', 'تحديد جدول `Student` وأعمدته وربطه بجدول `Course`.'],
-              ['المادي (Physical)', 'التنفيذ الفعلي على قاعدة البيانات: <strong>أنواع البيانات (`INT`, `VARCHAR`)، القيود (`Constraints`)، الفهارس (`Indexes`)، ومكان التخزين.</strong>', 'أرشيف Amazon S3 Glacier أو كود `CREATE TABLE` على SQL Server.']
-            ]
-          },
-          {
-            type: 'callout-amber',
-            title: 'تركة امتحان من مراجعة 1 (س79)',
-            html: 'لو جالك صح وغلط: <em>«أنواع البيانات والقيود والفهارس تحددها النمذجة المنطقية»</em> ← الإجابة <strong>خطأ (False)</strong>! الحاجات دي بتتحدد في <strong>النمذجة المادية (Physical)</strong>.'
-          }
-,
-          {
-            type: 'miniquiz',
-            title: 'تذاكر وتحل فوراً (اختبار سريع على نمذجة البيانات)',
-            questions: [
-              {
-                q: 'أنواع البيانات (INT, VARCHAR) والفهارس (Indexes) والقيود تُحدد في:',
-                opts: ['النمذجة المفاهيمية', 'النمذجة المنطقية', 'النمذجة المادية (Physical)'],
-                a: 2,
-                exp: 'النمذجة المادية هي مرحلة التنفيذ الفعلي جوه الـ DBMS.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'lesson-6',
-        num: 6,
-        group: 'الجزء 2: التصميم والنمذجة (ERD)',
-        title: 'مخطط العلاقات ERD',
-        source: 'PDF5.pdf',
-        summary: 'الكيانات القوية والضعيفة، أنواع الصفات الـ 5، أنواع العلاقات، والمشاركة الكلية والجزئية.',
-        keywords: 'erd كيان ضعيف صفة مركبة مشتقة متعددة القيم مفتاح اساسي علاقة ذاتية كلية جزئية',
-        blocks: [
-          {
-            type: 'svg',
-            svgId: 'erd-symbols',
-            title: 'دليل رموز رسمة ERD (عربي + إنجليزي)',
-            caption: 'الكيان القوي = مستطيل مفرد • الكيان الضعيف = مستطيل مزدوج • العلاقة = معين • الصفة المشتقة = بيضاوي متقطع'
-          },
-          {
-            type: 'grid',
-            title: 'الكيانات (Entities)',
-            items: [
-              { label: 'كيان عادي / قوي (Regular)', desc: 'مستطيل بخط واحد — ليه مفتاح أساسي خاص بيه مستقل بذاته (زي `Student` أو `Employee`).' },
-              { label: 'كيان ضعيف (Weak Entity)', desc: 'مستطيل بخطين — بيعتمد في وجوده على كيان قوي ومش ليه PK كامل لوحده (تصحيح من مراجعة 2: «رقم الهوية» وليس «رقم السويد»).' }
-            ]
-          },
-          {
-            type: 'table',
-            title: 'أنواع الصفات (Attributes) — الـ 5 أنواع',
-            headers: ['نوع الصفة', 'الشرح ومثال'],
-            rows: [
-              ['بسيطة (Simple)', 'لا يمكن تقسيمها — زي العمر أو الاسم لغير العاقل (تركة س9 في مراجعة 1).'],
-              ['مفتاح أساسي (Primary Key)', 'يميز كل سجل ولا يتكرر ولا يقبل `NULL` — وتحته خط. لكل كيان <strong>مفتاح أساسي واحد فقط</strong> (س35).'],
-              ['مركبة (Composite)', 'تتقسم لأجزاء أصغر — زي الاسم (الأول، الأوسط، العائلة) أو العنوان (الشارع، المدينة).'],
-              ['متعددة القيم (Multivalued)', 'شكل بيضاوي مزدوج — ليها أكتر من قيمة لنفس الشخص، زي أكتر من رقم تليفون.'],
-              ['مشتقة (Derived)', 'شكل بيضاوي متقطع — بتتحسب من صفة تانية ومش بتتخزن عادةً، زي العمر (من تاريخ الميلاد).']
-            ]
-          },
-          {
-            type: 'list',
-            title: 'العلاقات ودرجة المشاركة',
-            items: [
-              '<strong>1:1 (واحد لواحد):</strong> زي مواطن له بطاقة رقم قومي واحدة.',
-              '<strong>1:M (واحد لمتعدد):</strong> زي مواطن يقدر يقدم أكتر من شكوى.',
-              '<strong>M:N (متعدد لمتعدد):</strong> زي دكتور يعالج مرضى كثير، ومريض يتعالج عند دكاترة كثير (زي مثال المركز الطبي: <em>يعالج</em> و<em>يحتاج تحاليل</em>).',
-              '<strong>العلاقة الذاتية (Recursive):</strong> الكيان يرتبط بنفسه (زي موظف بيدير موظفين تانيين).',
-              '<strong>العلاقة الثلاثية (Ternary):</strong> بتربط 3 كيانات مع بعض في نفس الوقت (مذكورة في مراجعة 1 س38).',
-              '<strong>المشاركة:</strong> خط <strong>مزدوج (Total/كلية)</strong> يعني لازم كل سجل يشترك في العلاقة؛ خط <strong>مفرد (Partial/جزئية)</strong> يعني اختياري.'
-            ]
-          }
-,
-          {
-            type: 'miniquiz',
-            title: 'تذاكر وتحل فوراً (اختبار سريع على ERD)',
-            questions: [
-              {
-                q: 'العلاقة اللي بتظهر في المركز الطبي بين «المريض» و«الطبيب» هي:',
-                opts: ['1 : 1', '1 : M', 'M : N'],
-                a: 2,
-                exp: 'الطبيب يعالج أكتر من مريض، والمريض ممكن يتعالج عند أكتر من طبيب (M:N).'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'lesson-7',
-        num: 7,
-        group: 'الجزء 2: التصميم والنمذجة (ERD)',
-        title: 'قواعد التحويل من ERD لجداول',
-        source: 'PDF5 + مراجعة 2',
-        summary: 'إزاي تحول أي رسمة ERD لجداول حقيقية وترتيب إنشاء الجداول في SQL Server.',
-        keywords: 'تحويل erd جدول وسيط junction composite key foreign key 1:m m:n',
-        blocks: [
-          {
-            type: 'callout-green',
-            title: 'قاعدة التحويل الذهبية',
-            html: '<ul class="list-disc pr-5 space-y-2"><li><strong>علاقة 1:M:</strong> بناخد الـ <code>Primary Key</code> من ناحية الـ <strong>1</strong> ونحطه كـ <code>Foreign Key</code> في جدول الـ <strong>M</strong>.</li><li><strong>علاقة M:N:</strong> بنعمل <strong>جدول وسيط (Junction Table)</strong> جديد ياخد الـ <code>PK</code> بتاع الجدولين كـ <code>FK</code>، والاتنين مع بعض يعملوا <code>Composite Primary Key</code>. (مش شرط الجدول الوسيط يتسمى باسم العلاقة — زي علاقة <em>يتعامل</em> بقت جدول <code>deals</code>!).</li></ul>'
-          },
-          {
-            type: 'callout-amber',
-            title: 'نبدأ ننشئ أنهي جدول الأول؟ (س16 مراجعة 1)',
-            html: 'في SQL Server، دايمًا ابدأ بإنشاء الجداول/الكيانات اللي <strong>مش بتستقبل Foreign Keys</strong> الأول، وبعدين الجداول اللي بتعتمد عليها عشان مفيش خطأ يطلعلك.'
-          }
-        ]
-      },
-      {
-        id: 'lesson-8',
-        num: 8,
-        group: 'الجزء 3: العملي (SQL Server)',
-        title: 'لغة SQL وأوامر DDL (شرح تفصيلي)',
-        source: 'ddl.pdf',
-        summary: 'شرح شامل لـ CREATE و ALTER (ADD / DROP / ALTER) و TRUNCATE و DROP مع تشريح الأجزاء الثابتة والمتغيرة واختبار فوري.',
-        keywords: 'sql ddl create alter add drop column alter column truncate primary key foreign key unique not null',
-        blocks: [
-          {
-            type: 'anatomy',
-            title: 'تشريح أكواد DDL: إيه الثابت وإيه المتغير؟',
-            patterns: [
-              {
-                label: '1) إنشاء قاعدة بيانات (CREATE DATABASE)',
-                tokens: [{k:'f',t:'CREATE DATABASE'},{k:'v',t:'db_name'},{k:'s',t:';'}],
-                note: 'بينشئ قاعدة بيانات جديدة فاضية بالاسم اللي تختاره.'
-              },
-              {
-                label: '2) إنشاء جدول (CREATE TABLE)',
-                tokens: [{k:'f',t:'CREATE TABLE'},{k:'v',t:'table_name'},{k:'s',t:'('},{k:'v',t:'col_name'},{k:'f',t:'datatype'},{k:'f',t:'CONSTRAINT'},{k:'s',t:');'}],
-                note: 'بينشئ هيكل الجدول (الأعمدة + نوع البيانات + القيود).'
-              },
-              {
-                label: '3) تعديل جدول — إضافة عمود (ALTER ADD)',
-                tokens: [{k:'f',t:'ALTER TABLE'},{k:'v',t:'table_name'},{k:'f',t:'ADD'},{k:'v',t:'new_col'},{k:'f',t:'datatype'},{k:'s',t:';'}],
-                note: 'بيزود عمود جديد على جدول موجود بالفعل (كل الصفوف القديمة بتاخد NULL فيه مبدئيًا).'
-              },
-              {
-                label: '4) تعديل جدول — حذف عمود (ALTER DROP COLUMN)',
-                tokens: [{k:'f',t:'ALTER TABLE'},{k:'v',t:'table_name'},{k:'f',t:'DROP COLUMN'},{k:'v',t:'col_name'},{k:'s',t:';'}],
-                note: 'بيمسح عمود كامل نهائيًا من هيكل الجدول.'
-              },
-              {
-                label: '5) تعديل جدول — تغيير نوع/حجم عمود (ALTER ALTER COLUMN)',
-                tokens: [{k:'f',t:'ALTER TABLE'},{k:'v',t:'table_name'},{k:'f',t:'ALTER COLUMN'},{k:'v',t:'col_name'},{k:'f',t:'new_datatype'},{k:'s',t:';'}],
-                note: 'بيغيّر نوع البيانات أو حجم العمود في SQL Server (مثال: من VARCHAR(20) لـ VARCHAR(100)).'
-              },
-              {
-                label: '6) تفريغ الجدول (TRUNCATE TABLE)',
-                tokens: [{k:'f',t:'TRUNCATE TABLE'},{k:'v',t:'table_name'},{k:'s',t:';'}],
-                note: 'بيمسح كل الصفوف/البيانات مرة واحدة ويسيب هيكل الجدول والأعمدة زي ما هم — <strong>ولا يقبل WHERE أبدًا</strong>!'
-              }
-            ]
-          },
-          {
-            type: 'accordion',
-            title: 'مجموعات SQL الخمسة والقيود الأربعة — اضغط للشرح',
-            cols: 2,
-            items: [
-              { title: 'DDL (تعريف الهيكل)', body: 'أوامر التعامل مع شكل وهياكل الجداول وقواعد البيانات: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>.' },
-              { title: 'DML (تعديل البيانات)', body: 'أوامر التعامل مع الصفوف جوه الجدول: <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>.' },
-              { title: 'DQL (الاستعلام)', body: 'أمر <code>SELECT</code> لاسترجاع وعرض البيانات بشروط وترتيب.' },
-              { title: 'DCL و TCL (الصلاحيات والمعاملات)', body: 'DCL للصلاحيات (<code>GRANT</code>, <code>REVOKE</code>)، و TCL للمعاملات (<code>COMMIT</code>, <code>ROLLBACK</code>).' },
-              { title: 'قيد PRIMARY KEY', body: 'يميز كل صف بشكل فريد — لا يتكرر ولا يقبل قيمة <code>NULL</code>. لكل كيان PK واحد فقط.' },
-              { title: 'قيد FOREIGN KEY', body: 'يربط عمود في جدول بـ Primary Key في جدول تاني لضمان ترابط البيانات.' },
-              { title: 'قيد NOT NULL', body: 'يجبر المستخدم يدخل قيمة في العمود وميسيبوش فاضي.' },
-              { title: 'قيد UNIQUE', body: 'يمنع تكرار القيمة في العمود (زي الإيميل أو الرقم القومي) لكن ممكن يقبل NULL.' }
-            ]
-          },
-          {
-            type: 'callout-amber',
-            title: 'تركات وتصحيحات ddl.pdf المهمة',
-            html: '<ul class="list-disc pr-5 space-y-1"><li><strong>أمر ALTER:</strong> لا يستخدم <code>WHERE</code> أبدًا (تصحيح مراجعة 1 س32).</li><li><strong>عدد مجموعات SQL:</strong> النص بيقول 3 لكن الرسمة الصح فيها <strong>5 مجموعات</strong>.</li><li><strong>نوع CHAR(n):</strong> الرقم بين قوسين هو الطول الثابت/الأقصى للحروف (لحد 8000 حرف) وليس أدنى قيمة.</li><li><strong>NVARCHAR(n):</strong> يدعم اللغة العربية (Unicode).</li></ul>'
-          },
-          {
-            type: 'code',
-            title: 'مثال عملي كامل: CREATE + ALTER (3 أشكال) + TRUNCATE + DROP',
-            code: `-- 1) إنشاء قاعدة بيانات وجدول
-CREATE DATABASE CompanyDB;
-
-CREATE TABLE company (
-    company_id INT PRIMARY KEY,
-    company_name NVARCHAR(100) NOT NULL,
-    email VARCHAR(100) UNIQUE
-);
-
--- 2) أشكال ALTER الثلاثة
-ALTER TABLE company ADD salary MONEY;              -- إضافة عمود
-ALTER TABLE company ALTER COLUMN email VARCHAR(150); -- تغيير حجم/نوع عمود
-ALTER TABLE company DROP COLUMN salary;            -- حذف عمود
-
--- 3) جدول وسيط (M:N) بمفتاح مركب
-CREATE TABLE deals (
-    company_id INT,
-    project_id INT,
-    PRIMARY KEY (company_id, project_id),
-    FOREIGN KEY (company_id) REFERENCES company(company_id)
-);
-
--- 4) TRUNCATE: يمسح كل البيانات فقط ويسيب هيكل deals فاضي
-TRUNCATE TABLE deals;
-
--- 5) DROP: يمسح جدول deals بالكامل (هيكل + بيانات)
-DROP TABLE deals;`
-          },
-          {
-            type: 'miniquiz',
-            title: 'تذاكر وتحل فوراً (اختبار سريع على DDL)',
-            questions: [
-              {
-                q: 'عايز تغيّر حجم عمود Phone من VARCHAR(15) إلى VARCHAR(25) في SQL Server، هتكتب إيه؟',
-                opts: ['ALTER TABLE Citizen ADD Phone VARCHAR(25);', 'ALTER TABLE Citizen ALTER COLUMN Phone VARCHAR(25);', 'UPDATE Citizen SET Phone = VARCHAR(25);'],
-                a: 1,
-                exp: 'تغيير نوع أو حجم عمود موجود بيتم بـ ALTER COLUMN.'
-              },
-              {
-                q: 'الفرق بين TRUNCATE TABLE deals و DROP TABLE deals هو:',
-                opts: ['الاتنين بيمسحوا الجدول كله', 'TRUNCATE يمسح البيانات ويسيب الهيكل، و DROP يمسح الجدول بالكامل', 'TRUNCATE بيقبل WHERE و DROP لأ'],
-                a: 1,
-                exp: 'TRUNCATE بيفضّي الصفوف فقط ويسيب الأعمدة، أما DROP بيشيل الجدول من القاعدة نهائيًا.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'lesson-9',
-        num: 9,
-        group: 'الجزء 3: العملي (SQL Server)',
-        title: 'أوامر التعديل DML (شرح تفصيلي)',
-        source: 'DML.pdf',
-        summary: 'تشريح كامل لـ INSERT و UPDATE و DELETE (الثابت والمتغير)، مقارنة DELETE vs TRUNCATE vs DROP، واختبار فوري.',
-        keywords: 'dml insert into values update set delete from truncate where',
-        blocks: [
-          {
-            type: 'anatomy',
-            title: 'تشريح أوامر DML: إيه الثابت وإيه المتغير؟',
-            patterns: [
-              {
-                label: '1) إضافة صف جديد (INSERT INTO)',
-                tokens: [{k:'f',t:'INSERT INTO'},{k:'v',t:'table_name'},{k:'s',t:'('},{k:'v',t:'col1, col2'},{k:'s',t:')'},{k:'f',t:'VALUES'},{k:'s',t:'('},{k:'v',t:'val1, val2'},{k:'s',t:');'}],
-                note: 'لازم عدد وترتيب القيم يطابق عدد وترتيب الأعمدة. للنصوص العربية في SQL Server حط N قبل علامة التنصيص.'
-              },
-              {
-                label: '2) تعديل صفوف موجودة (UPDATE)',
-                tokens: [{k:'f',t:'UPDATE'},{k:'v',t:'table_name'},{k:'f',t:'SET'},{k:'v',t:'col1 = val1'},{k:'f',t:'WHERE'},{k:'v',t:'condition'},{k:'s',t:';'}],
-                note: 'تحذير مهم: لو نسيت شرط WHERE كل صفوف الجدول هتتعدّل بنفس القيمة!'
-              },
-              {
-                label: '3) حذف صفوف محددة (DELETE)',
-                tokens: [{k:'f',t:'DELETE FROM'},{k:'v',t:'table_name'},{k:'f',t:'WHERE'},{k:'v',t:'condition'},{k:'s',t:';'}],
-                note: 'بيمسح الصفوف اللي تحقق الشرط فقط ويسيب هيكل الجدول سليم.'
-              }
-            ]
-          },
-          {
-            type: 'code',
-            title: 'أمثلة DML المصححة (SQL Server — من مراجعة 2)',
-            code: `-- 1. إضافة صف جديد (مع تحديد أسماء الأعمدة)
-INSERT INTO Citizen (National_ID, Name, Phone, Address)
-VALUES (101, N'أحمد علي', '01012345678', N'بنها');
-
--- 2. تحديث بيانات موجودة (لا تنسَ WHERE!)
-UPDATE Citizen
-SET Phone = '01099998888'
-WHERE National_ID = 101;
-
--- 3. حذف صف معين مع بقاء هيكل الجدول
-DELETE FROM Citizen
-WHERE National_ID = 101;`
-          },
-          {
-            type: 'table',
-            title: 'مقارنة الامتحان المضمونة: DELETE vs TRUNCATE vs DROP',
-            headers: ['الأمر', 'التصنيف', 'بيعمل إيه؟', 'بيقبل WHERE؟'],
-            rows: [
-              ['<code>DELETE</code>', 'DML', 'يمسح صفوف محددة (أو كلها) ويسيب الجدول موجود.', 'آه ✓'],
-              ['<code>TRUNCATE</code>', 'DDL', 'يمسح كل الصفوف دفعة واحدة ويسيب هيكل الجدول فاضي.', 'لأ ✗'],
-              ['<code>DROP</code>', 'DDL', 'يمسح الجدول نفسه بالهيكل والبيانات نهائيًا.', 'لأ ✗']
-            ]
-          },
-          {
-            type: 'miniquiz',
-            title: 'تذاكر وتحل فوراً (اختبار سريع على DML)',
-            questions: [
-              {
-                q: 'إيه اللي يحصل لو نفذت UPDATE Citizen SET Address = N\'القاهرة\'; بدون WHERE؟',
-                opts: ['هيطلع خطأ Error', 'هيغيّر عنوان كل المواطنين في الجدول للقاهرة', 'مش هيغيّر أي حاجة'],
-                a: 1,
-                exp: 'بدون WHERE أمر UPDATE بيتطبق على كل صفوف الجدول دفعة واحدة!'
-              },
-              {
-                q: 'أنهي أمر يُصنف ضمن DML ويقبل شرط WHERE؟',
-                opts: ['TRUNCATE', 'DROP', 'DELETE'],
-                a: 2,
-                exp: 'DELETE أمر DML وبيقبل WHERE لمسح صفوف محددة.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'lesson-10',
-        num: 10,
-        group: 'الجزء 3: العملي (SQL Server)',
-        title: 'الاستعلام DQL و SELECT (كل الطرق)',
-        source: 'لغة DQL.pdf',
-        summary: 'تشريح جملة SELECT (الثابت والمتغير)، الـ 6 طرق لكتابة الاستعلام، رموز LIKE، والتريكات + حل فوري.',
-        keywords: 'dql select from as where and or in between order by asc desc like % _',
-        blocks: [
-          {
-            type: 'anatomy',
-            title: 'تشريح جملة SELECT القياسية (إيه الثابت وإيه المتغير؟)',
-            patterns: [
-              {
-                label: 'الهيكل الكامل لأي استعلام SELECT بالترتيب الإلزامي',
-                tokens: [
-                  {k:'f',t:'SELECT'},{k:'v',t:'col1, col2 (أو *)'},
-                  {k:'f',t:'FROM'},{k:'v',t:'table_name'},
-                  {k:'f',t:'WHERE'},{k:'v',t:'condition'},
-                  {k:'f',t:'ORDER BY'},{k:'v',t:'col'},{k:'f',t:'ASC / DESC'},{k:'s',t:';'}
-                ],
-                note: 'الجزء الأول (SELECT ... FROM ...) إجباري في المنهج. أما WHERE و ORDER BY اختياريين حسب المطلوب.'
-              }
-            ]
-          },
-          {
-            type: 'accordion',
-            title: 'الـ 6 طرق لكتابة SELECT — اضغط على كل طريقة لمثالها',
-            cols: 2,
-            items: [
-              { title: '1. عرض كل الأعمدة (SELECT *)', body: 'بنستخدم النجمة <code>*</code> عشان نعرض الجدول كله:<br><code>SELECT * FROM Citizen;</code>' },
-              { title: '2. عرض أعمدة محددة فقط', body: 'اكتب أسماء الأعمدة وبينهم فاصلة:<br><code>SELECT National_ID, Name FROM Citizen;</code>' },
-              { title: '3. اسم مستعار مؤقت (AS Alias)', body: 'بيغيّر اسم العمود <strong>في العرض فقط</strong> مش في قاعدة البيانات:<br><code>SELECT Name AS [الاسم] FROM Citizen;</code>' },
-              { title: '4. التصفية بشرط (WHERE & <>)', body: 'للمقارنة استخدم <code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&lt;&gt;</code> أو <code>!=</code> (لا يساوي):<br><code>SELECT * FROM Citizen WHERE National_ID &lt;&gt; 15;</code>' },
-              { title: '5. النطاق والقائمة (BETWEEN / IN)', body: '<code>BETWEEN</code> لنطاق أرقام، و<code>IN</code> لقائمة قيم:<br><code>WHERE Salary BETWEEN 5000 AND 15000</code><br><code>WHERE Dept IN (\'IT\', \'HR\')</code>' },
-              { title: '6. الفرز (ORDER BY) الافتراضي ASC', body: 'الوضع الافتراضي <strong>تصاعدي (ASC)</strong>. لو عايز تنازلي اكتب <code>DESC</code>:<br><code>SELECT * FROM Citizen ORDER BY Name DESC;</code>' }
-            ]
-          },
-          {
-            type: 'table',
-            title: 'رموز LIKE الأربعة (مصححة من لغة DQL.pdf)',
-            headers: ['النمط', 'المعنى', 'مثال بيطابقه'],
-            rows: [
-              ["<code>'A%'</code>", 'يبدأ بحرف A (النسبة = أي عدد حروف)', 'Ahmed, Ali'],
-              ["<code>'%A'</code>", 'ينتهي بحرف A', 'Sara, Hana'],
-              ["<code>'%A%'</code>", 'يحتوي على حرف A في أي مكان', 'Omar, Karim'],
-              ["<code>'_A%'</code>", 'تاني حرف هو A (الشرطة = حرف واحد فقط)', 'Salma, Rami']
-            ]
-          },
-          {
-            type: 'callout-amber',
-            title: 'تريكات SELECT في الامتحان',
-            html: '<ul class="list-disc pr-5 space-y-1"><li><strong>علامة لا يساوي:</strong> <code>&lt;&gt;</code> أو <code>!=</code> (مش <code>&gt;</code> لوحدها).</li><li><strong>ORDER BY:</strong> الافتراضي <code>ASC</code> تصاعدي مش <code>DESC</code>.</li><li><strong>AS:</strong> بتغير اسم العمود في نتيجة الشاشة فقط مش في الجدول الأصلي.</li><li><strong>SELECT بدون FROM:</strong> في المنهج (س26 مراجعة 1) متعلمة <strong>خطأ (False)</strong>.</li></ul>'
-          },
-          {
-            type: 'miniquiz',
-            title: 'تذاكر وتحل فوراً (اختبار سريع على SELECT)',
-            questions: [
-              {
-                q: 'لو كتبت ORDER BY Age من غير ما تكتب ASC أو DESC، الترتيب هيكون إيه؟',
-                opts: ['تصاعدي (ASC)', 'تنازلي (DESC)', 'عشوائي'],
-                a: 0,
-                exp: 'الترتيب الافتراضي في SQL دايمًا تصاعدي ASC.'
-              },
-              {
-                q: 'أي شرط يجيب كل الموظفين اللي اسمهم تاني حرف فيه هو m؟',
-                opts: ["WHERE Name LIKE 'm%'", "WHERE Name LIKE '_m%'", "WHERE Name LIKE '%m'"],
-                a: 1,
-                exp: 'الشرطة السفلية (_) بتحجز مكان الحرف الأول، وبعدين m يعني تاني حرف.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'lesson-11',
-        num: 11,
-        group: 'الجزء 4: المراجعة والمسائل',
-        title: 'تنبيهات وأخطاء ملفات المنهج',
-        source: 'مراجعة 1.pdf + PDFs',
-        summary: 'قائمة الأخطاء المطبعية وتصحيحات الأسئلة الـ 6 اللي في ملف مراجعة 1 عشان متقعش فيها.',
-        keywords: 'اخطاء تصحيحات مراجعة 1 س22 س32 س56 س64 س65 س79',
-        blocks: [
-          {
-            type: 'table',
-            title: 'الأسئلة الـ 6 المصححة في مراجعة 1.pdf (80 سؤال صح وغلط)',
-            headers: ['رقم السؤال', 'المشكلة في الملف', 'الصح والشرح'],
-            rows: [
-              ['س22', 'نوع العلاقة وقع من النص ومتعلمة خطأ.', 'في علاقة <code>M:N</code> مش شرط الجدول الوسيط يتسمى باسم العلاقة (مثال: <em>يتعامل</em> ← <code>deals</code>).'],
-              ['س32', '«جملة ALTER يمكن أن تكتب بدون WHERE» متعلمة خطأ.', '<strong>التصحيح: صح (True).</strong> أمر ALTER لتعديل هيكل الجدول ولا يستخدم WHERE أصلًا.'],
-              ['س56', '«CHAR يتم تحديد أدنى قيمة لها بين قوسين» متعلمة صح.', 'خطأ صياغة: الرقم بين القوسين يحدد <strong>الطول الثابت/الأقصى للحروف</strong> (لحد 8000 حرف).'],
-              ['س64', 'رمز «لا يساوي» ظهر <code>(&gt;)</code> بالخطأ.', 'رمز لا يساوي في SQL هو <code>&lt;&gt;</code> أو <code>!=</code>.'],
-              ['س65', 'الإجابة مقطوعة: «الوضع الافتراضي في ORDER BY هو DESC».', '<strong>الإجابة: خطأ (False).</strong> الافتراضي تصاعدي <code>ASC</code>.'],
-              ['س79', 'الإجابة مقطوعة: «أنواع البيانات والقيود تحددها النمذجة المنطقية».', '<strong>الإجابة: خطأ (False).</strong> تحددها <strong>النمذجة المادية (Physical)</strong>.']
-            ]
-          },
-          {
-            type: 'list',
-            title: 'حاجات ناقصة من مراجعة 2.pdf وذاكرها من المحاضرات',
-            items: [
-              '<strong>PDF1:</strong> مكونات النظام الأربعة وجدول خصائص المعلومات الـ 10.',
-              '<strong>PDF2:</strong> خاصية الدوام والاستمرارية وأنواع قواعد البيانات الـ 8.',
-              '<strong>PDF3:</strong> مكونات النظام الـ 6 والأهداف الأساسية مقابل الإدارية.',
-              '<strong>PDF5:</strong> علاقة 1:1، العلاقة الذاتية، وحالتي مركز الصيانة والمركز الطبي.',
-              '<strong>SQL:</strong> أوامر CREATE والقيود، DROP، TRUNCATE vs DELETE، ORDER BY، AS، و LIKE.'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'lesson-12',
-        num: 12,
-        group: 'الجزء 4: المراجعة والمسائل',
-        title: 'حل جميع الـ Case Studies (مرسومة + SQL)',
-        source: 'مسائل خط اليد والشيت',
-        summary: 'السؤال الكامل + رسمة الـ ERD + الكيانات والعلاقات (عربي/إنجليزي) + أكواد SQL Server الجاهزة لكل Case Study.',
-        keywords: 'case study مسائل حل مواطن شكوى طوارئ عيادة طبية مطعم فندق erd رسمة sql',
-        blocks: [
-          {
-            type: 'callout-red',
-            title: 'اختار الـ Case Study اللي عايزها (4 حالات عملية محلولة 100%)',
-            html: '<p class="text-xs sm:text-sm mb-2">كل Case Study تحتها: <strong>نص السؤال ← رسمة الـ ERD ← الكيانات والعلاقات (عربي/إنجليزي) ← كود SQL Server الصحيح</strong>.</p><div class="flex flex-wrap gap-2 text-xs font-bold"><span class="px-2.5 py-1 rounded-lg bg-black text-white">1. المواطن والشكاوى (Citizen)</span><span class="px-2.5 py-1 rounded-lg bg-red-600 text-white">2. العيادة الطبية (Clinic)</span><span class="px-2.5 py-1 rounded-lg bg-zinc-800 text-white">3. المطعم (Restaurant)</span><span class="px-2.5 py-1 rounded-lg bg-red-800 text-white">4. الفندق (Hotel)</span></div>'
-          },
-          // CASE STUDY 1
-          {
-            type: 'callout-amber',
-            title: 'Case Study 1: نظام المواطن والشكاوى والطوارئ (Citizen & Complaints)',
-            html: '<strong>المطلوب في السؤال:</strong> تصميم قاعدة بيانات لنظام مواطنين حيث لكل مواطن (رقم قومي، اسم، تليفون، عنوان)، ويمكن للمواطن تقديم عدة مقترحات/شكاوى، كما يمكنه التواصل مع جهات الطوارئ (إسعاف، مطافئ، نجدة). <strong>وأكواد SQL المطلوبة:</strong> إدخال مقترح، حذف صفة التليفون، حذف قاعدة بيانات <code>system</code>، والاستعلام عن مواطن برقمه القومي 15.'
-          },
-          {
-            type: 'svg',
-            svgId: 'cs-citizen',
-            title: 'رسمة ERD — Case Study 1 (المواطن والشكاوى والطوارئ)',
-            caption: 'الكيان Citizen يرتبط 1:M مع Complaint، ويرتبط M:N مع Emergency_Service عبر جدول وسيط Contact_Log'
-          },
-          {
-            type: 'code',
-            title: 'Case Study 1 — كود إنشاء الجداول + المطلوب في الامتحان (SQL Server)',
-            code: `-- 1) إنشاء الجداول بالترتيب الصحيح (الجداول بدون FK أولاً)
-CREATE TABLE Citizen (
-    National_ID INT PRIMARY KEY,
-    Name NVARCHAR(100) NOT NULL,
-    Phone VARCHAR(20),
-    Address NVARCHAR(150)
-);
-
-CREATE TABLE Emergency_Service (
-    Service_Code INT PRIMARY KEY,
-    Service_Name NVARCHAR(50) NOT NULL,
-    Phone VARCHAR(20)
-);
-
-CREATE TABLE Complaint (
-    Complaint_Code INT PRIMARY KEY,
-    Content NVARCHAR(500) NOT NULL,
-    Citizen_National_ID INT,
-    FOREIGN KEY (Citizen_National_ID) REFERENCES Citizen(National_ID)
-);
-
--- جدول وسيط لعلاقة (M:N) بين المواطن وجهات الطوارئ
-CREATE TABLE Contact_Log (
-    National_ID INT,
-    Service_Code INT,
-    Contact_Date DATETIME,
-    PRIMARY KEY (National_ID, Service_Code),
-    FOREIGN KEY (National_ID) REFERENCES Citizen(National_ID),
-    FOREIGN KEY (Service_Code) REFERENCES Emergency_Service(Service_Code)
-);
-
--- 2) أوامر الامتحان المطلوبة نصاً:
-INSERT INTO Complaint (Complaint_Code, Content, Citizen_National_ID)
-VALUES (101, N'محتوى المقترح', 15);
-
-ALTER TABLE Citizen DROP COLUMN Phone;
-
-DROP DATABASE system;
-
-SELECT National_ID, Name, Address
-FROM Citizen
-WHERE National_ID = 15;`
-          },
-          // CASE STUDY 2
-          {
-            type: 'callout-amber',
-            title: 'Case Study 2: نظام حجز العيادة الطبية (Medical Clinic Booking)',
-            html: '<strong>المطلوب في السؤال:</strong> تصميم نظام حجز عيادات يشمل المستخدم/المريض (<code>User</code>)، العيادة (<code>Clinic</code>)، الطبيب (<code>Doctor</code>)، التحاليل المعملية (<code>Lab_Test</code>)، وسجل الحجز (<code>Booking</code>) مع توضيح العلاقات والتحويل لجداول.'
-          },
-          {
-            type: 'svg',
-            svgId: 'cs-clinic',
-            title: 'رسمة ERD — Case Study 2 (العيادة الطبية)',
-            caption: 'المريض يحجز أكثر من موعد (1:M) في عيادة (M:1)، ويستشير أكثر من طبيب (M:N) عبر جدول وسيط Consultation'
-          },
-          {
-            type: 'code',
-            title: 'Case Study 2 — أكواد SQL Server الجاهزة',
-            code: `CREATE TABLE Users (
-    User_ID INT PRIMARY KEY,
-    Name NVARCHAR(100) NOT NULL,
-    Phone VARCHAR(20)
-);
-
-CREATE TABLE Clinic (
-    Clinic_ID INT PRIMARY KEY,
-    Clinic_Name NVARCHAR(100) NOT NULL,
-    Location NVARCHAR(150)
-);
-
-CREATE TABLE Doctor (
-    Doctor_ID INT PRIMARY KEY,
-    Name NVARCHAR(100) NOT NULL,
-    Specialty NVARCHAR(80)
-);
-
-CREATE TABLE Lab_Test (
-    Test_ID INT PRIMARY KEY,
-    Test_Name NVARCHAR(100) NOT NULL,
-    Price MONEY
-);
-
-CREATE TABLE Booking (
-    Booking_ID INT PRIMARY KEY,
-    Booking_Date DATE,
-    Status NVARCHAR(30),
-    User_ID INT,
-    Clinic_ID INT,
-    Test_ID INT,
-    FOREIGN KEY (User_ID) REFERENCES Users(User_ID),
-    FOREIGN KEY (Clinic_ID) REFERENCES Clinic(Clinic_ID),
-    FOREIGN KEY (Test_ID) REFERENCES Lab_Test(Test_ID)
-);
-
--- جدول وسيط لعلاقة (M:N) بين المريض والطبيب
-CREATE TABLE Consultation (
-    User_ID INT,
-    Doctor_ID INT,
-    Consult_Date DATE,
-    PRIMARY KEY (User_ID, Doctor_ID),
-    FOREIGN KEY (User_ID) REFERENCES Users(User_ID),
-    FOREIGN KEY (Doctor_ID) REFERENCES Doctor(Doctor_ID)
-);`
-          },
-          // CASE STUDY 3
-          {
-            type: 'callout-amber',
-            title: 'Case Study 3: نظام إدارة المطعم (Restaurant System)',
-            html: '<strong>المطلوب في السؤال:</strong> تصميم قاعدة بيانات مطعم تربط بين العميل (<code>Customer</code>)، الترابيزة (<code>Table</code>)، الوجبات (<code>Meal</code>)، الطلب (<code>Order</code>)، وطريقة الدفع (<code>Payment_Method</code>).'
-          },
-          {
-            type: 'svg',
-            svgId: 'cs-restaurant',
-            title: 'رسمة ERD — Case Study 3 (نظام المطعم)',
-            caption: 'الطلب الواحد يضم عدة وجبات (M:N) عبر جدول وسيط Order_Meal، ويرتبط بترابيزة واحدة وطريقة دفع واحدة (M:1)'
-          },
-          {
-            type: 'code',
-            title: 'Case Study 3 — أكواد SQL Server الجاهزة',
-            code: `CREATE TABLE Customer (Customer_ID INT PRIMARY KEY, Name NVARCHAR(100), Phone VARCHAR(20));
-CREATE TABLE Restaurant_Table (Table_ID INT PRIMARY KEY, Capacity INT);
-CREATE TABLE Meal (Meal_ID INT PRIMARY KEY, Meal_Name NVARCHAR(100), Price MONEY);
-CREATE TABLE Payment_Method (Method_ID INT PRIMARY KEY, Method_Name NVARCHAR(50));
-
-CREATE TABLE Orders (
-    Order_ID INT PRIMARY KEY,
-    Order_Date DATETIME,
-    Customer_ID INT,
-    Table_ID INT,
-    Method_ID INT,
-    FOREIGN KEY (Customer_ID) REFERENCES Customer(Customer_ID),
-    FOREIGN KEY (Table_ID) REFERENCES Restaurant_Table(Table_ID),
-    FOREIGN KEY (Method_ID) REFERENCES Payment_Method(Method_ID)
-);
-
--- جدول وسيط لعلاقة (M:N) بين الطلب والوجبات
-CREATE TABLE Order_Meal (
-    Order_ID INT,
-    Meal_ID INT,
-    Qty INT,
-    PRIMARY KEY (Order_ID, Meal_ID),
-    FOREIGN KEY (Order_ID) REFERENCES Orders(Order_ID),
-    FOREIGN KEY (Meal_ID) REFERENCES Meal(Meal_ID)
-);`
-          },
-          // CASE STUDY 4
-          {
-            type: 'callout-amber',
-            title: 'Case Study 4: نظام إدارة الفندق (Hotel System)',
-            html: '<strong>المطلوب في السؤال:</strong> تصميم نظام فندق يشمل العميل (<code>Customer</code>)، الغرفة (<code>Room</code>)، الحجز (<code>Booking</code>)، الشكاوى (<code>Complaint</code>)، موظف الشكاوى (<code>Complaints_Staff</code>)، والمدفوعات (<code>Payment</code>).'
-          },
-          {
-            type: 'svg',
-            svgId: 'cs-hotel',
-            title: 'رسمة ERD — Case Study 4 (نظام الفندق)',
-            caption: 'العميل له حجوزات (1:M) وشكاوى (1:M)، وكل حجز مرتبط بغرفة (M:1) ومدفوعات (1:M)'
-          },
-          {
-            type: 'code',
-            title: 'Case Study 4 — أكواد SQL Server الجاهزة',
-            code: `CREATE TABLE Hotel_Customer (Customer_ID INT PRIMARY KEY, Name NVARCHAR(100), Phone VARCHAR(20));
-CREATE TABLE Room (Room_ID INT PRIMARY KEY, Room_Type NVARCHAR(50), Price_Per_Night MONEY);
-CREATE TABLE Complaints_Staff (Staff_ID INT PRIMARY KEY, Staff_Name NVARCHAR(100));
-
-CREATE TABLE Hotel_Booking (
-    Booking_ID INT PRIMARY KEY,
-    Check_In DATE,
-    Check_Out DATE,
-    Customer_ID INT,
-    Room_ID INT,
-    FOREIGN KEY (Customer_ID) REFERENCES Hotel_Customer(Customer_ID),
-    FOREIGN KEY (Room_ID) REFERENCES Room(Room_ID)
-);
-
-CREATE TABLE Payment (
-    Payment_ID INT PRIMARY KEY,
-    Amount MONEY,
-    Booking_ID INT,
-    FOREIGN KEY (Booking_ID) REFERENCES Hotel_Booking(Booking_ID)
-);
-
-CREATE TABLE Hotel_Complaint (
-    Complaint_ID INT PRIMARY KEY,
-    Details NVARCHAR(300),
-    Customer_ID INT,
-    Staff_ID INT,
-    FOREIGN KEY (Customer_ID) REFERENCES Hotel_Customer(Customer_ID),
-    FOREIGN KEY (Staff_ID) REFERENCES Complaints_Staff(Staff_ID)
-);`
-          }
-        ]
-      },
-      {
-        id: 'lesson-13',
-        num: 13,
-        group: 'الجزء 4: المراجعة والمسائل',
-        title: 'خطة المذاكرة بالترتيب الصح',
-        source: 'خطة المذاكرة',
-        summary: 'الترتيب الأمثل عشان تلم النظري والعملي والمراجعات من غير تشتيت.',
-        keywords: 'خطة مذاكرة ترتيب نظري عملي مراجعة',
-        blocks: [
-          {
-            type: 'table',
-            title: 'خطة المراجعة السريعة (4 خطوات)',
-            headers: ['المرحلة', 'الملفات بالترتيب', 'تركز على إيه؟'],
-            rows: [
-              ['1. النظري', '<code>PDF1</code> ← <code>PDF2</code> ← <code>PDF3</code> ← <code>تعريف ذكاء الاعمال</code>', 'التعريفات، المقارنات، والأهداف الأساسية vs الإدارية.'],
-              ['2. التصميم (ارسم بإيدك)', '<code>CH4</code> ← <code>PDF5</code>', 'رسم الكيانات، الصفات الـ 5، خط المشاركة (مفرد/مزدوج)، والعلاقة الذاتية.'],
-              ['3. العملي (SQL Server)', '<code>ddl</code> ← <code>DML</code> ← <code>لغة DQL</code>', 'طبّق بإيدك على مثال company/deals ومختبر SQL اللي جوه الموقع ده.'],
-              ['4. المراجعة النهائية', '<code>مراجعة 1</code> ← <code>مراجعة 2</code>', 'حل اختبارات الصح والغلط وMCQ هنا مع التركيز على الأسئلة المصححة.']
-            ]
-          }
-        ]
-      }
-    ];
-
-    // ===================== DETAILED PDF EXPLANATIONS =====================
-    const DETAILED_CONTENT = {
-      'lesson-1': {
-        badge: 'شرح مفصل • PDF1.pdf',
-        title: 'التفاصيل الكاملة للبيانات والمعلومات ومكونات النظام',
-        sections: [
-          {
-            heading: 'الفرق الدقيق بين البيانات (Data) والمعلومات (Information)',
-            body: '<p class="mb-2">في الامتحان المقالي أو الصح والغلط، خد بالك إن <strong>البيانات</strong> هي المادة الخام (زي درجات الطلاب أو أرقام المبيعات قبل أي ترتيب)، ومينفعش تعتمد عليها لوحدها في اتخاذ قرار لأنها مش موضحة السياق.</p><p>لما بنعمل عليها <strong>معالجة (Processing)</strong> — زي الجمع، الفرز، التصنيف، أو حساب المتوسط — بتتحول إلى <strong>معلومات</strong> واضحة تساعد الإدارة تفهم الوضع الحالي وتاخد قرار سليم. ولازم دايمًا تفتكر مبدأ: <em>الأهمية النسبية للبيانات تتجاوز تكلفة الحصول عليها</em> (يعني الفايدة اللي هتكسبها أكبر بكتير من الوقت والفلوس اللي دفعتهم عشان تجمعها).</p>'
-          },
-          {
-            heading: 'مكونات النظام الأربعة (دورة حياة البيانات)',
-            body: '<ul class="list-disc pr-5 space-y-1.5"><li><strong>المدخلات (Inputs):</strong> كل البيانات الخام اللي بتدخل النظام من مصادر داخلية أو خارجية.</li><li><strong>المعالجة (Processing):</strong> العمليات الحسابية والمنطقية، الفرز، الترتيب، والحفظ لتحويل المدخلات لمخرجات.</li><li><strong>المخرجات (Outputs):</strong> التقارير والمؤشرات والنتائج النهائية (معلومات).</li><li><strong>التغذية العكسية (Feedback):</strong> مقارنة المخرجات بالأهداف المطلوبة لتصحيح أي خطأ في المدخلات أو طريقة المعالجة.</li></ul>'
-          },
-          {
-            heading: 'خصائص البيانات (6) مقابل خصائص المعلومات (10)',
-            body: '<p class="mb-2"><strong>خصائص البيانات (6):</strong> الصدق والدقة، الملاءمة، الكفاية، التوقيت، الشكل المناسب، والقابلية للقياس.</p><p><strong>خصائص المعلومات (10):</strong> الدقة، التوقيت المناسب، الشمولية، الملاءمة، الوضوح والإيجاز، المرونة، القابلية للتحقق، إمكانية الوصول، الحيادية، والأمان/السرية.</p><p class="mt-2 font-bold text-red-600">تركة مهمة: الشكل الملخّص للمعلومات يُستخدم لتحديد المشكلة، أما الشكل التفصيلي فيُستخدم لاتخاذ القرار (مراجعة 1 س2 و س3).</p>'
-          }
-        ]
-      },
-      'lesson-2': {
-        badge: 'شرح مفصل • PDF2.pdf',
-        title: 'مفهوم قواعد البيانات، خصائص المعاملات، ودورها في التجارة الإلكترونية',
-        sections: [
-          {
-            heading: 'خاصية الدوام والاستمرارية (Persistence)',
-            body: '<p>البيانات في الذاكرة المؤقتة (RAM) بتضيع أول ما تقفل البرنامج، لكن في <strong>قاعدة البيانات (Database)</strong> بتتصف بـ <strong>الاستمرارية / الدوام</strong> لأنها متخزنة بشكل دائم على وسائط تخزين إلكترونية ومش بتتمسح إلا لما تطلب حذفها صراحةً.</p>'
-          },
-          {
-            heading: 'الهيكل الهرمي للبيانات',
-            body: '<p>كل <strong>قاعدة بيانات</strong> بتتكون من مجموعة <strong>جداول (Tables)</strong> مترابطة؛ وكل جدول بيتكون من <strong>سجلات/صفوف (Records/Rows)</strong> (كل صف بيمثل كيان واحد زي طالب أو مواطن)؛ وكل صف بيتقسم لـ <strong>حقول/أعمدة (Fields/Columns)</strong> (كل عمود بيمثل صفة واحدة زي الاسم أو الرقم القومي).</p>'
-          },
-          {
-            heading: 'خصائص المعاملات ودورها في الأعمال (Business & E-Commerce)',
-            body: '<ul class="list-disc pr-5 space-y-1.5"><li><strong>Atomicity (الذرية):</strong> مبدأ «الكل أو لا شيء» — أي معاملة (Transaction) إما تتنفذ بالكامل أو تتلغي بالكامل بدون تنفيذ جزئي.</li><li><strong>Isolation (العزل):</strong> كل معاملة بتتنفذ معزولة عن باقي المعاملات المتزامنة عشان متتداخلش القيم.</li><li><strong>Data Integrity (سلامة البيانات):</strong> التأكد من إن البيانات صحيحة ومتسقة ومفيش تناقض بين الجداول.</li><li><strong>تحسين عربة التسوق:</strong> قاعدة البيانات بتساعد المتاجر الإلكترونية تحلل بيانات التصفح والبحث عشان تضيف المنتجات اللي العملاء بيدوروا عليها فعليًا.</li></ul>'
-          },
-          {
-            heading: 'أنواع قواعد البيانات الثمانية',
-            body: '<p>1. العلائقية (Relational) — 2. الهرمية (Hierarchical) — 3. الشبكية (Network) — 4. كائنية التوجه (Object-Oriented) — 5. غير العلائقية (NoSQL) — 6. الموزعة (Distributed) — 7. السحابية (Cloud) — 8. المركزية (Centralized).</p>'
-          }
-        ]
-      },
-      'lesson-3': {
-        badge: 'شرح مفصل • PDF3.pdf',
-        title: 'القواعد العلائقية، وظائف DBMS، ومكونات النظام',
-        sections: [
-          {
-            heading: 'مراحل تصميم قاعدة البيانات العلائقية (4 مراحل)',
-            body: '<ol class="list-decimal pr-5 space-y-1"><li>جمع وتحليل المتطلبات وتحديد البيانات والكيانات المطلوبة.</li><li>تصميم نموذج البيانات ومخطط العلاقات (ERD).</li><li>تحويل المخطط إلى جداول وتحديد المفاتيح الأساسية والأجنبية (PK/FK).</li><li>مراجعة التصميم والتأكد من سلامة البيانات وتقليل التكرار.</li></ol>'
-          },
-          {
-            heading: 'الأهداف الأساسية مقابل الإدارية لنظام DBMS',
-            body: '<p class="mb-2"><strong>الأهداف الأساسية (Primary):</strong> تسهيل التخزين، والوصول السريع، والاسترجاع الدقيق والآمن للبيانات (هو ده السؤال اللي جه في مراجعة 1 س55 و س77 — <em>مش التخطيط واتخاذ القرار</em>).</p><p><strong>الأهداف الإدارية (Administrative):</strong> دعم التخطيط والإدارة، تنظيم صلاحيات المستخدمين، وتوفير تقارير منظمة ونسخ احتياطي.</p>'
-          },
-          {
-            heading: 'الوظائف الـ 7 لنظام DBMS والمكونات الـ 6 وأنواع المستخدمين الـ 5',
-            body: '<ul class="list-disc pr-5 space-y-1.5"><li><strong>الوظائف الـ 7:</strong> تعريف البيانات، معالجة البيانات، الأمن والصلاحيات، النسخ الاحتياطي والاسترجاع، سلامة البيانات، إدارة التزامن، وقاموس البيانات (Data Dictionary).</li><li><strong>مكونات النظام الـ 6:</strong> البيانات، الأجهزة، البرمجيات (DBMS)، المستخدمون، الإجراءات والقواعد، ولغة الاستعلام.</li><li><strong>المستخدمون الـ 5:</strong> مدير قاعدة البيانات (DBA)، المصممون، المبرمجون، المحللون، والمستخدمون النهائيون.</li></ul><p class="mt-2 text-xs text-amber-600 dark:text-amber-400 font-bold">تصحيح PDF3: جنب «طريقة الفرز» اتكتب بالغلط (Storing) والصح هو (Sorting).</p>'
-          }
-        ]
-      },
-      'lesson-4': {
-        badge: 'شرح مفصل • تعريف ذكاء الاعمال.pdf',
-        title: 'المقارنة المفصلة بين Databases و DBMS و Business Intelligence',
-        sections: [
-          {
-            heading: 'ليه مش كلهم حاجة واحدة؟',
-            body: '<p class="mb-2">كتير بيتلخبطوا بين التلاتة، فاحفظهم كـ 3 طبقات فوق بعض:</p><ol class="list-decimal pr-5 space-y-1.5"><li><strong>قاعدة البيانات (Database):</strong> دي المخزن نفسه اللي فيه الجداول والسجلات (دورها: <strong>التخزين</strong>).</li><li><strong>نظام إدارة قواعد البيانات (DBMS):</strong> زي Microsoft SQL Server — ده البرنامج اللي بيدير المخزن وينظم الصلاحيات والاسترجاع (دوره: <strong>الإدارة والتنظيم</strong>).</li><li><strong>ذكاء الأعمال (BI):</strong> ده طبقة التحليل اللي بتسحب البيانات من قاعدة البيانات وتطلعلك Dashboards وتقارير ذكية تساعد المدير ياخد قرار (دوره: <strong>التحليل ودعم اتخاذ القرار</strong>).</li></ol>'
-          }
-        ]
-      },
-      'lesson-5': {
-        badge: 'شرح مفصل • CH4.pdf',
-        title: 'مستويات نمذجة البيانات الثلاثة بالتفصيل والأمثلة',
-        sections: [
-          {
-            heading: 'الفرق بين المفاهيمي والمنطقي والمادي',
-            body: '<ul class="list-disc pr-5 space-y-2"><li><strong>النمذجة المفاهيمية (Conceptual):</strong> أول خطوة خالص، بتركز على الصورة الكبيرة (إيه هي الكيانات الرئيسية والعلاقة بينها) من غير أي تفاصيل تقنية أو أنواع بيانات. مثال: الجامعة (طالب، دكتور، مقرر) أو معرض السيارات.</li><li><strong>النمذجة المنطقية (Logical):</strong> بتدخل في التفاصيل الهيكلية: كل جدول فيه إيه من صفات (Attributes)، إيه الـ Primary Key وإيه الـ Foreign Key، لكن لسه مش مرتبطة بنوع DBMS معين.</li><li><strong>النمذجة المادية (Physical):</strong> دي مرحلة التنفيذ الفعلي جوه برنامج زي SQL Server: بنحدد <strong>أنواع البيانات (INT, VARCHAR, NVARCHAR)</strong>، <strong>القيود (Constraints)</strong>، <strong>الفهارس (Indexes)</strong>، وطريقة التخزين الفعلي (زي أرشيف Amazon S3 Glacier).</li></ul><p class="mt-2 font-bold text-red-600">تركة مراجعة 1 (س79): أنواع البيانات والقيود والفهارس بتتحدد في النمذجة <u>المادية</u> وليس المنطقية.</p>'
-          }
-        ]
-      },
-      'lesson-6': {
-        badge: 'شرح مفصل • PDF5.pdf',
-        title: 'تفاصيل مخطط العلاقات ERD وحالتي مركز الصيانة والمركز الطبي',
-        sections: [
-          {
-            heading: 'الفرق بين الكيان القوي والكيان الضعيف',
-            body: '<p><strong>الكيان العادي/القوي (Regular Entity):</strong> مستطيل بخط واحد، ليه Primary Key مستقل (زي الطالب أو المريض).<br><strong>الكيان الضعيف (Weak Entity):</strong> مستطيل بخط مزدوج، مش بيقدر يوجد لوحده وبيعتمد على كيان قوي (تصحيح من مراجعة 2: «رقم الهوية» وليس «رقم السويد»).</p>'
-          },
-          {
-            heading: 'تفصيل الصفات الـ 5 وأشكالها في الرسم',
-            body: '<ul class="list-disc pr-5 space-y-1.5"><li><strong>بسيطة (Simple):</strong> قيمة واحدة لا تتقسم (زي العمر، أو الاسم لغير العاقل — س9 مراجعة 1).</li><li><strong>مفتاح أساسي (Primary Key):</strong> صفة تحته خط، لا تتكرر ولا تقبل NULL. لكل كيان مفتاح أساسي واحد فقط (س35).</li><li><strong>مركبة (Composite):</strong> بتتفرع لأجزاء أصغر (تصحيح مراجعة 2: الاسم ← الأول / الأوسط / العائلة، بدل «اسم الأم / اله»).</li><li><strong>متعددة القيم (Multivalued):</strong> بيضاوي مزدوج (زي وجود أكتر من رقم تليفون للعميل).</li><li><strong>مشتقة (Derived):</strong> بيضاوي متقطع، بتتحسب من صفة تانية زي العمر من تاريخ الميلاد.</li></ul>'
-          },
-          {
-            heading: 'العلاقات وحالات PDF5 (المركز الطبي ومركز الصيانة)',
-            body: '<p class="mb-2">في <strong>المركز الطبي:</strong> علاقة الطبيب بالمريض (<em>يعالج</em>) هي علاقة <strong>M:N</strong>، وعلاقة المريض بالتحاليل (<em>يحتاج تحاليل</em>) هي أيضًا <strong>M:N</strong>. وكمان خد بالك من <strong>العلاقة الذاتية (Recursive)</strong> لما الكيان يرتبط بنفسه (موظف يدير موظفين)، و<strong>العلاقة الثلاثية (Ternary)</strong> اللي بتربط 3 كيانات مع بعض (س38 مراجعة 1).</p><p><strong>المشاركة:</strong> خط <strong>مزدوج (Total/كلية)</strong> يعني لازم كل سجل يشارك؛ خط <strong>مفرد (Partial/جزئية)</strong> يعني اختياري.</p>'
-          }
-        ]
-      },
-      'lesson-7': {
-        badge: 'شرح مفصل • قواعد التحويل',
-        title: 'خطوات تحويل أي رسمة ERD إلى جداول SQL Server بدون أخطاء',
-        sections: [
-          {
-            heading: 'الخطوات العملية بالترتيب',
-            body: '<ol class="list-decimal pr-5 space-y-1.5"><li><strong>ابدأ بالكيانات المستقلة:</strong> أنشئ الجداول اللي مش بتستقبل أي Foreign Key الأول (تركة مراجعة 1 س16).</li><li><strong>علاقة 1:1:</strong> انقل المفتاح الأساسي لأحد الجدولين كـ FK + UNIQUE في الجدول التاني.</li><li><strong>علاقة 1:M:</strong> خد الـ PK من ناحية الـ 1 وحطه كـ FK في ناحية الـ M (أمثلة: المواطن 1:M الشكوى، العميل 1:M الطلب).</li><li><strong>علاقة M:N:</strong> اعمل جدول وسيط (Junction Table) يجمع المفتاحين كـ Foreign Keys ويشكلوا معًا Composite Primary Key. مش شرط الجدول يتسمى بنفس اسم العلاقة (زي علاقة يتعامل → deals).</li></ol>'
-          }
-        ]
-      },
-      'lesson-8': {
-        badge: 'شرح مفصل • ddl.pdf',
-        title: 'تصنيف أوامر SQL وأنواع البيانات وأخطاء ddl.pdf',
-        sections: [
-          {
-            heading: 'مجموعات أوامر SQL الخمسة (تصحيح ddl.pdf)',
-            body: '<p class="mb-2">في نص ملف <code>ddl.pdf</code> مكتوب 3 مجموعات، لكن الرسمة الصحيحة في الملف نفسه بتعرض <strong>5 مجموعات</strong>:</p><ul class="list-disc pr-5 space-y-1"><li><strong>DDL (Data Definition Language):</strong> <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code> (تتعامل مع الهيكل).</li><li><strong>DML (Data Manipulation Language):</strong> <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> (تتعامل مع الصفوف).</li><li><strong>DQL (Data Query Language):</strong> <code>SELECT</code> (الاستعلام وعرض البيانات).</li><li><strong>DCL (Data Control Language):</strong> صلاحيات الوصول والأمان (<code>GRANT</code>, <code>REVOKE</code>).</li><li><strong>TCL (Transaction Control Language):</strong> التحكم في المعاملات (<code>COMMIT</code>, <code>ROLLBACK</code>).</li></ul>'
-          },
-          {
-            heading: 'أنواع البيانات المهمة وتصحيحات ddl.pdf',
-            body: '<ul class="list-disc pr-5 space-y-1.5"><li><strong>INT:</strong> أعداد صحيحة من -2<sup>31</sup> إلى 2<sup>31</sup>-1 (الأسس كانت مدمجة مع الأرقام في الملف).</li><li><strong>SMALLINT:</strong> أعداد صحيحة أصغر حتى 2<sup>15</sup>-1.</li><li><strong>CHAR(n):</strong> نص بطول ثابت/أقصى (حتى 8000 حرف) — وليس «أدنى قيمة» كما ورد خطأً في مراجعة 1 س56.</li><li><strong>NVARCHAR(n):</strong> نص متغير الطول يدعم اليونيكود (اللغة العربية).</li><li><strong>تصحيحين في ddl.pdf:</strong> كلمة <code>Primary ked</code> في جدول <code>deals</code> الصح بتاعها <code>PRIMARY KEY</code>، وفي مثال إضافة عمود <code>salary</code> النص كاتب <code>DOUBLE</code> لكن الكود تحته كاتب <code>MONEY</code>.</li></ul>'
-          }
-        ]
-      },
-      'lesson-9': {
-        badge: 'شرح مفصل • DML.pdf',
-        title: 'تفاصيل INSERT و UPDATE و DELETE والمقارنة مع TRUNCATE',
-        sections: [
-          {
-            heading: 'القواعد المهمة عند كتابة أوامر DML',
-            body: '<ul class="list-disc pr-5 space-y-1.5"><li><strong>INSERT:</strong> لو حددت أسماء الأعمدة لازم القيم في <code>VALUES</code> تكون بنفس الترتيب ونفس العدد. ولو القيمة نص عربي في SQL Server يفضل تحط قبلها حرف <code>N</code> زي <code>N\'بنها\'</code>.</li><li><strong>UPDATE:</strong> أوعى تنسى شرط <code>WHERE</code> وإلا هيعدّل كل صفوف الجدول دفعة واحدة!</li><li><strong>DELETE vs TRUNCATE:</strong> الاتنين بيمسحوا البيانات ويسيبوا هيكل الجدول، لكن <code>DELETE</code> أمر DML وبيقبل <code>WHERE</code>، أما <code>TRUNCATE</code> أمر DDL وبيمسح كل الصفوف مرة واحدة بدون <code>WHERE</code>.</li></ul>'
-          }
-        ]
-      },
-      'lesson-10': {
-        badge: 'شرح مفصل • لغة DQL.pdf',
-        title: 'تفاصيل الاستعلام SELECT و WHERE و ORDER BY و LIKE',
-        sections: [
-          {
-            heading: 'ترتيب كتابة جملة الاستعلام',
-            body: '<p>الترتيب القياسي: <code>SELECT</code> (تحديد الأعمدة أو <code>*</code> أو <code>AS</code>) ← <code>FROM</code> (اسم الجدول) ← <code>WHERE</code> (الشرط باستخدام <code>=</code>, <code>&lt;&gt;</code>, <code>AND</code>, <code>OR</code>, <code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code>) ← <code>ORDER BY</code> (الفرز: <code>ASC</code> افتراضي تصاعدي، أو <code>DESC</code> تنازلي).</p>'
-          },
-          {
-            heading: 'تصحيح جدول رموز LIKE من لغة DQL.pdf',
-            body: '<p>في ملف الـ PDF الرمزين <code>%</code> و <code>_</code> اتلخبطوا في تنسيق الجدول، بس الأمثلة الأربعة الصح هما:</p><ul class="list-disc pr-5 space-y-1 mt-1"><li><code>\'A%\'</code> ← يبدأ بحرف A (النسبة المئوية = أي عدد من الحروف).</li><li><code>\'%A\'</code> ← ينتهي بحرف A.</li><li><code>\'%A%\'</code> ← يحتوي على حرف A في أي موضع.</li><li><code>\'_A%\'</code> ← تاني حرف هو A (الشرطة السفلية = حرف واحد فقط بالضبط).</li></ul>'
-          }
-        ]
-      },
-      'lesson-11': {
-        badge: 'شرح مفصل • مراجعة 1 و 2',
-        title: 'ملخص الأخطاء المطبعية وتصحيحات المراجعات',
-        sections: [
-          {
-            heading: 'تصحيحات مراجعة 2.pdf',
-            body: '<ul class="list-disc pr-5 space-y-1.5"><li>في رسمة الكيان الضعيف: «رقم السويد» ← الصح <strong>رقم الهوية</strong>.</li><li>في مثال النمذجة المادية: <code>PRIMARY EY</code> ← الصح <strong><code>PRIMARY KEY</code></strong>.</li><li>في مثال الصفة المركبة: «اسم الأم / اله» ← الصح <strong>الاسم الأوسط / العائلة</strong>.</li><li>الأوامر المكتوبة في مراجعة 2 كان فيها صيغ ناقصة أو مقلوبة، واتحطلك هنا في الدروس 8 و 9 و 10 الصيغ المصححة لـ SQL Server.</li></ul>'
-          },
-          {
-            heading: 'نقطة SELECT بدون FROM (مراجعة 1 س26)',
-            body: '<p>في SQL Server عمليًا تقدر تكتب <code>SELECT 1+1</code> بدون <code>FROM</code>، لكن في منهجك (س26 مراجعة 1) الإجابة المعتمدة هي <strong>خطأ (False)</strong> لأن الاستعلام عن جدول بيحتاج تحديد الجدول بـ <code>FROM</code> — فالتزم بإجابة المنهج في الامتحان.</p>'
-          }
-        ]
-      },
-      'lesson-12': {
-        badge: 'شرح مفصل • مسائل خط اليد',
-        title: 'تحليل الكيانات والعلاقات لكل مسألة عملية',
-        sections: [
-          {
-            heading: 'تفصيل مسألة 1 (المواطن والشكاوى والطوارئ)',
-            body: '<p>المواطن الواحد يقدر يقدم أكتر من شكوى/مقترح (<strong>1:M</strong>)، عشان كده <code>Citizen_National_ID</code> بيروح كـ FK في جدول <code>Complaint</code>. أما جهات الطوارئ (إسعاف، مطافئ، نجدة) فالمواطن يقدر يتواصل مع أكتر من جهة وكل جهة بيتصل بيها أكتر من مواطن (<strong>M:N</strong>)، فبنعمل جدول وسيط <code>Contact_Log</code> فيه <code>National_ID</code> و <code>Service_Code</code> وتاريخ/وقت الاتصال.</p>'
-          },
-          {
-            heading: 'تفصيل مسألة 2 (العيادة) ومسألة 3 (المطعم والفندق)',
-            body: '<ul class="list-disc pr-5 space-y-1.5"><li><strong>العيادة الطبية:</strong> <code>User</code> ← 1:M → <code>Booking</code> ← M:1 → <code>Clinic</code>، وكمان حجز تحاليل مع <code>Lab_Test</code>، وعلاقة <code>User</code> ← M:N → <code>Doctor</code> (جدول وسيط <code>Consultation</code>).</li><li><strong>نظام المطعم:</strong> <code>Customer</code> (1:M) <code>Order</code>، <code>Order</code> (M:1) <code>Table</code>، <code>Order</code> (M:N) <code>Meal</code>، <code>Order</code> (M:1) <code>Payment_Method</code>.</li><li><strong>نظام الفندق:</strong> <code>Customer</code> (1:M) <code>Booking</code> (M:1) <code>Room</code>، و<code>Booking</code> (1:M) <code>Payment</code>، و<code>Customer</code> (1:M) <code>Complaint</code> (M:1) <code>Complaints_Staff</code>.</li></ul>'
-          }
-        ]
-      },
-      'lesson-13': {
-        badge: 'شرح مفصل • نصائح المذاكرة',
-        title: 'إزاي تستفيد أقصى استفادة من خطة الـ 4 مراحل',
-        sections: [
-          {
-            heading: 'توزيع وقتك قبل الامتحان',
-            body: '<ol class="list-decimal pr-5 space-y-1.5"><li><strong>اقرأ كل درس في وضع الملخص</strong> الأول عشان تاخد الفكرة العامة وتبني خريطة ذهنية.</li><li><strong>فعّل زرار «الشرح المفصل»</strong> في الدروس اللي تحس إنك محتاج تقرأها بعمق زي ما هي في الـ PDF.</li><li><strong>ارسم بإيدك</strong> مخطط ERD للعيادة والمطعم والفندق وطبّق تحويلهم بـ «محوّل العلاقات» جوه الموقع.</li><li><strong>اقفل بحل اختبار صح وغلط (الأسئلة المصححة) واختبار MCQ</strong> عشان تضمن إنك مش هتقع في أي تركة.</li></ol>'
-          }
-        ]
-      }
-    };
-
-    // ===================== QUIZ DATA =====================
-    const TF_QUESTIONS = [
-      { q: 'الشكل الملخّص للمعلومات يُستخدم لاتخاذ القرار، بينما التفصيلي لتحديد المشكلة.', a: false, flag: true, ref: 'مراجعة 1 • س2 و س3', exp: 'العكس! الشكل الملخّص لتحديد المشكلة، والتفصيلي لاتخاذ القرار.' },
-      { q: 'في علاقة M:N يجب أن يُسمى الجدول الوسيط بنفس اسم العلاقة تمامًا.', a: false, flag: true, ref: 'مراجعة 1 • س22', exp: 'خطأ، مش شرط يتسمى بنفس اسم العلاقة (مثال: علاقة «يتعامل» اتحولت لجدول deals في ddl.pdf).' },
-      { q: 'في جملة الاستعلام ALTER يمكن أن تُكتب بدون استخدام WHERE.', a: true, flag: true, ref: 'مراجعة 1 • س32 (مصحح)', exp: 'صح! (في الملف متعلمة خطأ بالغلط). أمر ALTER يعدّل هيكل الجدول ولا يستخدم WHERE أصلًا.' },
-      { q: 'الرقم بين القوسين في نوع البيانات CHAR(n) يحدد أدنى قيمة مسموح بها.', a: false, flag: true, ref: 'مراجعة 1 • س56 (مصحح)', exp: 'خطأ! الرقم يحدد الطول الثابت/الأقصى لعدد الحروف (حتى 8000 حرف) وليس أدنى قيمة.' },
-      { q: 'رمز «لا يساوي» في لغة SQL هو (>) فقط.', a: false, flag: true, ref: 'مراجعة 1 • س64 (مصحح)', exp: 'خطأ! رمز لا يساوي هو <> أو !=، أما > لوحدها معناها «أكبر من».' },
-      { q: 'الوضع الافتراضي في أمر ORDER BY هو الترتيب التنازلي DESC.', a: false, flag: true, ref: 'مراجعة 1 • س65', exp: 'خطأ! الوضع الافتراضي هو الترتيب التصاعدي ASC.' },
-      { q: 'أنواع البيانات والقيود والفهارس يتم تحديدها في مرحلة النمذجة المنطقية.', a: false, flag: true, ref: 'مراجعة 1 • س79', exp: 'خطأ! دي بتتحدد في مرحلة النمذجة المادية (Physical Modeling).' },
-      { q: 'الهدف الأساسي لنظام DBMS هو تسهيل الوصول والتخزين والاسترجاع.', a: true, flag: false, ref: 'مراجعة 1 • س55 و س77', exp: 'صح! التخطيط واتخاذ القرار مش الهدف الأساسي لـ DBMS.' },
-      { q: 'الاسم لغير العاقل يُعتبر صفة بسيطة (Simple Attribute).', a: true, flag: false, ref: 'مراجعة 1 • س9', exp: 'صح! لأنك مش بتقسمه لأول وأوسط وأخير زي اسم الإنسان.' },
-      { q: 'يُفضل البدء بإنشاء الجداول التي لا تستقبل مفاتيح أجنبية (Foreign Keys).', a: true, flag: false, ref: 'مراجعة 1 • س16', exp: 'صح! عشان الجدول اللي فيه FK يعرف يشير لجدول موجود بالفعل.' },
-      { q: 'يمكن أن يحتوي الكيان الواحد على أكثر من مفتاح أساسي (Primary Key).', a: false, flag: false, ref: 'مراجعة 1 • س35', exp: 'خطأ! كل كيان ليه مفتاح أساسي واحد فقط (وقد يكون مركبًا من عمودين).' },
-      { q: 'نوع البيانات NVARCHAR يدعم اليونيكود (Unicode) مثل اللغة العربية.', a: true, flag: false, ref: 'مراجعة 1 • س36', exp: 'صح! عكس VARCHAR العادي.' },
-      { q: 'الاسم المستعار باستخدام AS يُغيّر اسم العمود نهائيًا داخل قاعدة البيانات.', a: false, flag: false, ref: 'مراجعة 1 • س76', exp: 'خطأ! بيغير اسم العمود في نتيجة العرض فقط.' },
-      { q: 'وفقًا لقاعدة المنهج، يمكن كتابة SELECT بدون FROM عند الاستعلام عن جدول.', a: false, flag: false, ref: 'مراجعة 1 • س26', exp: 'خطأ في المنهج: لازم تحدد الجدول باستخدام FROM.' }
-    ];
-
-    const MCQ_QUESTIONS = [
-      {
-        q: 'أي مما يلي يمثل خاصية Atomicity في قواعد البيانات؟',
-        opts: ['تنفيذ العملية كاملة أو إلغاؤها كاملة', 'عزل كل عملية عن الأخرى', 'ضغط حجم الصور فقط', 'تشفير كلمة المرور'],
-        a: 0,
-        exp: 'Atomicity (الذرية) معناها العملية يا تتم كلها يا تتلغي كلها.'
-      },
-      {
-        q: 'الدور الأساسي لذكاء الأعمال (BI) مقارنة بقواعد البيانات هو:',
-        opts: ['التخزين فقط', 'الإدارة وتنظيم الصلاحيات', 'التحليل ودعم اتخاذ القرار', 'إنشاء مفاتيح أجنبية'],
-        a: 2,
-        exp: 'قواعد البيانات للتخزين، DBMS للإدارة والتنظيم، و BI للتحليل ودعم القرار.'
-      },
-      {
-        q: 'عند تحويل علاقة M:N من مخطط ERD إلى جداول، ماذا نفعل؟',
-        opts: ['نضع PK في أي جدول', 'نحذف أحد الجدولين', 'ننشئ جدولًا وسيطًا بمفتاح أساسي مركب', 'نستخدم أمر DROP'],
-        a: 2,
-        exp: 'بنعمل جدول وسيط (Junction Table) يجمع المفتاحين الأساسيين كـ Foreign Keys ويشكلوا مع بعض Composite PK.'
-      },
-      {
-        q: 'أي أمر مما يلي يمسح كل صفوف الجدول دفعة واحدة بدون WHERE ويسيب الهيكل؟',
-        opts: ['DROP TABLE', 'TRUNCATE TABLE', 'ALTER TABLE', 'UPDATE'],
-        a: 1,
-        exp: 'TRUNCATE (من أوامر DDL) بيمسح البيانات كلها ويسيب هيكل الجدول.'
-      },
-      {
-        q: 'أي نمط في LIKE يرجّع كل الأسماء التي ثاني حرف فيها هو A؟',
-        opts: ["'A%'", "'%A'", "'%A%'", "'_A%'"],
-        a: 3,
-        exp: 'الشرطة السفلية (_) تمثل حرفًا واحدًا بالضبط، فـ _A% معناها أي حرف أول ثم A ثم أي باقي.'
-      },
-      {
-        q: 'الصفة المشتقة (Derived Attribute) مثل «العمر» تُرسم في ERD كـ:',
-        opts: ['مستطيل مزدوج', 'بيضاوي متقطع', 'معين', 'خط مزدوج'],
-        a: 1,
-        exp: 'الصفة المشتقة شكلها بيضاوي متقطع لأنها بتتحسب من صفة تانية زي تاريخ الميلاد.'
-      },
-      {
-        q: 'المرحلة التي نحدد فيها الفهارس (Indexes) والقيود وأنواع البيانات هي:',
-        opts: ['النمذجة المفاهيمية', 'النمذجة المنطقية', 'النمذجة المادية (Physical)', 'التغذية العكسية'],
-        a: 2,
-        exp: 'النمذجة المادية هي مرحلة التنفيذ الفعلي بأنواع البيانات والقيود والفهارس.'
-      },
-      {
-        q: 'أي من الأوامر التالية يُصنف ضمن لغة DML؟',
-        opts: ['CREATE', 'ALTER', 'UPDATE', 'TRUNCATE'],
-        a: 2,
-        exp: 'UPDATE (مع INSERT و DELETE) من أوامر التعديل في البيانات DML.'
-      },
-      {
-        q: 'في SQL Server، لتغيير حجم عمود موجود من VARCHAR(20) إلى VARCHAR(100) نستخدم:',
-        opts: ['ALTER TABLE t ADD c VARCHAR(100)', 'ALTER TABLE t ALTER COLUMN c VARCHAR(100)', 'UPDATE t SET c = VARCHAR(100)', 'CREATE COLUMN c VARCHAR(100)'],
-        a: 1,
-        exp: 'أمر ALTER COLUMN هو المسؤول عن تعديل نوع أو حجم عمود موجود بالفعل.'
-      },
-      {
-        q: 'ما نتيجة تنفيذ SELECT Name AS [الاسم] FROM Citizen؟',
-        opts: ['تغيير اسم العمود في قاعدة البيانات للأبد', 'تغيير اسم العمود في نتيجة العرض فقط', 'حذف عمود Name', 'إنشاء جدول جديد'],
-        a: 1,
-        exp: 'الاسم المستعار (AS) يؤثر على شكل النتيجة المعروضة فقط ولا يعدّل هيكل الجدول.'
-      },
-      {
-        q: 'أي مما يلي يصف «الكيان الضعيف» (Weak Entity) في ERD؟',
-        opts: ['مستطيل مفرد وله PK مستقل', 'مستطيل مزدوج ويعتمد في وجوده على كيان قوي', 'معين مزدوج', 'بيضاوي متقطع'],
-        a: 1,
-        exp: 'الكيان الضعيف يُرسم بمستطيل مزدوج ويعتمد على كيان قوي.'
-      },
-      {
-        q: 'أفضل ترتيب لإنشاء الجداول في SQL Server عند وجود علاقات بينها هو:',
-        opts: ['البدء بالجداول التي تحتوي على Foreign Keys', 'البدء بالجداول التي لا تستقبل Foreign Keys', 'ترتيب عشوائي', 'البدء بالجدول الوسيط أولاً'],
-        a: 1,
-        exp: 'تركة مراجعة 1 (س16): ننشئ الجداول المستقلة (بدون FK) الأول عشان الجداول التابعة تعرف تشير لها.'
-      }
-    ];
-
-    // ===================== INTERACTIVE SQL SIMULATOR STATE =====================
-    const INITIAL_CITIZENS = [
-      { National_ID: 15, Name: 'أحمد علي', Phone: '01012345678', Address: 'بنها', Age: 21 },
-      { National_ID: 22, Name: 'سارة محمد', Phone: '01198765432', Address: 'القاهرة', Age: 23 },
-      { National_ID: 34, Name: 'رامي حسن', Phone: '01245678901', Address: 'طنطا', Age: 25 },
-      { National_ID: 48, Name: 'منى خالد', Phone: '01055544433', Address: 'بنها', Age: 20 }
-    ];
-    let simCols = ['National_ID', 'Name', 'Phone', 'Address', 'Age'];
-    let simRows = JSON.parse(JSON.stringify(INITIAL_CITIZENS));
-    let simLastResult = null;
-    let simLastSQL = 'SELECT * FROM Citizen;';
-    let simBeforeSnapshot = null;
-
-    // ===================== TOAST & COPY =====================
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function copyText(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ الكود ✓')).catch(() => fallbackCopy(text));
+    // Theme Toggle
+    const THEME_KEY = 'bis_portal_theme_v1';
+    const themeBtn = document.getElementById('themeToggle');
+    function applyTheme(mode) {
+      if (mode === 'light') {
+        document.documentElement.classList.remove('dark');
+        themeBtn.textContent = '🌙 ليلي';
       } else {
-        fallbackCopy(text);
+        document.documentElement.classList.add('dark');
+        themeBtn.textContent = '☀️ نهاري';
       }
+      localStorage.setItem(THEME_KEY, mode);
     }
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    themeBtn.addEventListener('click', () => {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    });
+
+    // Subtle Toast for courses not built yet
+    let toastTimer;
+    document.querySelectorAll('[data-course]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const toast = document.getElementById('toast');
+        toast.textContent = `صفحة «${btn.dataset.course}» هتتربط هنا أول ما نجهزها`;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+      });
+    });
+
+    // Spacious Focus Timer (Presets + Custom Minutes)
+    let pomoMinutes = 25;
+    let pomoRemaining = 25 * 60;
+    let pomoTimer = null;
+    const pomoDisplay = document.getElementById('pomoDisplay');
+    const pomoToggle = document.getElementById('pomoToggle');
+    const pomoCustom = document.getElementById('pomoCustom');
+
+    function renderPomo() {
+      const m = String(Math.floor(pomoRemaining / 60)).padStart(2, '0');
+      const s = String(pomoRemaining % 60).padStart(2, '0');
+      pomoDisplay.textContent = `${m}:${s}`;
+    }
+    function stopPomo() {
+      if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
+      pomoToggle.textContent = 'ابدأ';
+    }
+    function clearPresetStyles() {
+      document.querySelectorAll('.pomo-preset').forEach(b => {
+        b.className = 'pomo-preset px-3 py-1.5 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition';
+      });
+    }
+    function playChime() {
       try {
-        document.execCommand('copy');
-        showToast('تم نسخ الكود ✓');
-      } catch (e) {
-        showToast('مقدرتش أنسخ تلقائيًا');
-      }
-      document.body.removeChild(ta);
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 660;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.8);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.8);
+      } catch {}
     }
-
-    function highlightSQL(code) {
-      const esc = code
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-      const lines = esc.split('\n').map(line => {
-        if (line.trim().startsWith('--')) return `<span class="sql-cmt">${line}</span>`;
-        let s = line.replace(/(N?'[^']*')/g, '<span class="sql-str">$1</span>');
-        s = s.replace(/\b(SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|ALTER|DROP|DATABASE|COLUMN|ADD|TRUNCATE|PRIMARY|KEY|FOREIGN|REFERENCES|NOT|NULL|UNIQUE|INT|VARCHAR|NVARCHAR|MONEY|DATE|AS|ORDER|BY|ASC|DESC|AND|OR|IN|BETWEEN|LIKE)\b/gi, '<span class="sql-kw">$1</span>');
-        return s;
+    document.querySelectorAll('.pomo-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopPomo();
+        pomoMinutes = Number(btn.dataset.pomo);
+        pomoRemaining = pomoMinutes * 60;
+        renderPomo();
+        clearPresetStyles();
+        btn.className = 'pomo-preset px-3 py-1.5 rounded-full text-xs font-bold border border-red-600 bg-red-600 text-white transition';
       });
-      return lines.join('\n');
-    }
-
-    // ===================== THEME =====================
-    function applyTheme() {
-      document.body.classList.toggle('dark-mode', !!appState.darkMode);
-      const icon = appState.darkMode ? '☀️' : '🌙';
-      const d = document.getElementById('themeToggleDesktop');
-      const m = document.getElementById('themeToggleMobile');
-      if (d) d.textContent = icon;
-      if (m) m.textContent = icon;
-    }
-    function toggleTheme() {
-      appState.darkMode = !appState.darkMode;
-      saveState();
-      applyTheme();
-    }
-
-    // ===================== SIDEBAR & PROGRESS =====================
-    function updateProgressUI() {
-      const done = LESSONS.filter(l => appState.completed[l.id]).length;
-      const pct = Math.round((done / LESSONS.length) * 100);
-      document.getElementById('progressText').textContent = `${pct}%`;
-      document.getElementById('progressBar').style.width = `${pct}%`;
-      document.getElementById('progressCount').textContent = `${done} من ${LESSONS.length} درس`;
-      document.getElementById('mobileProgressBadge').textContent = `${pct}%`;
-    }
-
-    function renderSidebar() {
-      const nav = document.getElementById('sidebarNav');
-      const q = searchQuery.trim().toLowerCase();
-
-      const groups = {};
-      LESSONS.forEach(l => {
-        const hay = `${l.title} ${l.source} ${l.summary} ${l.keywords}`.toLowerCase();
-        if (q && !hay.includes(q)) return;
-        if (!groups[l.group]) groups[l.group] = [];
-        groups[l.group].push(l);
-      });
-
-      let html = '';
-      Object.keys(groups).forEach(gName => {
-        html += `<div><div class="text-[11px] font-extrabold text-red-400 px-2 mb-1.5 tracking-wide">${gName}</div><div class="space-y-1">`;
-        groups[gName].forEach(l => {
-          const isActive = currentView === l.id;
-          const isDone = !!appState.completed[l.id];
-          html += `
-            <button data-nav="${l.id}" class="nav-item w-full text-right flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border border-zinc-800 text-xs ${isActive ? 'active' : 'text-zinc-200'}">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-5 h-5 flex-shrink-0 rounded-md flex items-center justify-center text-[10px] font-black ${isActive ? 'bg-black text-white' : 'bg-zinc-800 text-red-400'}">${l.num}</span>
-                <span class="truncate">${l.title}</span>
-              </div>
-              ${isDone ? '<span class="text-green-400 font-black flex-shrink-0">✓</span>' : ''}
-            </button>
-          `;
-        });
-        html += `</div></div>`;
-      });
-
-      const tools = [
-        { id: 'tool-sql', label: 'مختبر SQL التفاعلي', icon: '⚡' },
-        { id: 'tool-erd', label: 'محوّل العلاقات (ERD→SQL)', icon: '🧩' },
-        { id: 'tool-tf', label: 'صح وغلط (مراجعة 1)', icon: '✅' },
-        { id: 'tool-mcq', label: 'اختبار MCQ شامل', icon: '🎯' }
-      ];
-      const filteredTools = q ? tools.filter(t => t.label.toLowerCase().includes(q)) : tools;
-      if (filteredTools.length) {
-        html += `<div><div class="text-[11px] font-extrabold text-red-400 px-2 mb-1.5 tracking-wide">أدوات وتدريب عملي</div><div class="space-y-1">`;
-        filteredTools.forEach(t => {
-          const isActive = currentView === t.id;
-          html += `
-            <button data-nav="${t.id}" class="nav-item w-full text-right flex items-center gap-2 px-2.5 py-2 rounded-xl border border-zinc-800 text-xs ${isActive ? 'active' : 'text-zinc-200'}">
-              <span>${t.icon}</span>
-              <span>${t.label}</span>
-            </button>
-          `;
-        });
-        html += `</div></div>`;
-      }
-
-      if (!html) {
-        html = `<div class="text-center text-xs text-zinc-400 py-8">مفيش نتائج مطابقة لـ «${q}»</div>`;
-      }
-
-      nav.innerHTML = html;
-      nav.querySelectorAll('[data-nav]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentView = btn.dataset.nav;
-          renderSidebar();
-          renderMain();
-          closeMobileMenu();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-
-      updateProgressUI();
-    }
-
-    // ===================== SVG ERD DIAGRAM BUILDERS =====================
-    function erdBox(x, y, w, h, ar, en, weak = false) {
-      const cx = x + w / 2;
-      const cy = y + h / 2;
-      const fill = appState.darkMode ? '#18181f' : '#ffffff';
-      const stroke = weak ? '#dc2626' : (appState.darkMode ? '#f4f4f5' : '#111115');
-      const txtMain = appState.darkMode ? '#f4f4f5' : '#111115';
-      const txtSub = '#dc2626';
-      return `
-        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
-        ${weak ? `<rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="5" fill="none" stroke="${stroke}" stroke-width="1.6"/>` : ''}
-        <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="13" font-weight="800" fill="${txtMain}">${ar}</text>
-        <text x="${cx}" y="${cy + 13}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${txtSub}">${en}</text>
-      `;
-    }
-    function erdDiamond(cx, cy, rw, rh, label) {
-      const pts = `${cx},${cy - rh} ${cx + rw},${cy} ${cx},${cy + rh} ${cx - rw},${cy}`;
-      return `
-        <polygon points="${pts}" fill="#dc2626" stroke="#111115" stroke-width="2"/>
-        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">${label}</text>
-      `;
-    }
-    function erdAttr(cx, cy, rx, ry, label, kind = 'simple') {
-      const fill = appState.darkMode ? '#1f1f29' : '#fef2f2';
-      const stroke = '#dc2626';
-      const dash = kind === 'derived' ? 'stroke-dasharray="5,3"' : '';
-      const txt = appState.darkMode ? '#f4f4f5' : '#18181b';
-      const ul = kind === 'pk' ? 'text-decoration="underline" font-weight="800"' : 'font-weight="700"';
-      return `
-        <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="1.6" ${dash}/>
-        ${kind === 'multi' ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx-4}" ry="${ry-4}" fill="none" stroke="${stroke}" stroke-width="1.2"/>` : ''}
-        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="10" ${ul} fill="${txt}">${label}</text>
-      `;
-    }
-    function erdLine(x1, y1, x2, y2, card = '', dbl = false) {
-      const stroke = appState.darkMode ? '#e4e4e7' : '#18181b';
-      const mx = (x1 + x2) / 2;
-      const my = (y1 + y2) / 2 - 7;
-      let lines = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${dbl ? 1.8 : 2.2}"/>`;
-      if (dbl) {
-        const dy = Math.abs(y2 - y1) < 10 ? 4 : 0;
-        const dx = Math.abs(y2 - y1) < 10 ? 0 : 4;
-        lines = `<line x1="${x1-dx}" y1="${y1-dy}" x2="${x2-dx}" y2="${y2-dy}" stroke="${stroke}" stroke-width="1.7"/>
-                 <line x1="${x1+dx}" y1="${y1+dy}" x2="${x2+dx}" y2="${y2+dy}" stroke="${stroke}" stroke-width="1.7"/>`;
-      }
-      const badge = card ? `<text x="${mx}" y="${my}" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">${card}</text>` : '';
-      return lines + badge;
-    }
-
-    function getERDSvgById(id) {
-      if (id === 'erd-symbols') {
-        return `<svg viewBox="0 0 740 210" xmlns="http://www.w3.org/2000/svg">
-          ${erdBox(20, 20, 125, 52, 'كيان قوي', 'Regular Entity', false)}
-          ${erdBox(165, 20, 125, 52, 'كيان ضعيف', 'Weak Entity', true)}
-          ${erdDiamond(380, 46, 62, 30, 'علاقة / Rel')}
-          ${erdLine(465, 46, 565, 46, 'مفرد: جزئية', false)}
-          ${erdLine(590, 46, 710, 46, 'مزدوج: كلية', true)}
-          ${erdAttr(85, 145, 62, 26, 'صفة بسيطة Simple', 'simple')}
-          ${erdAttr(235, 145, 66, 26, 'مفتاح أساسي PK', 'pk')}
-          ${erdAttr(395, 145, 72, 26, 'متعددة القيم Multi', 'multi')}
-          ${erdAttr(560, 145, 68, 26, 'مشتقة Derived', 'derived')}
-        </svg>`;
-      }
-      if (id === 'cs-citizen') {
-        return `<svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg">
-          <!-- Attributes for Citizen -->
-          ${erdLine(380, 95, 295, 42)}
-          ${erdLine(380, 95, 380, 32)}
-          ${erdLine(380, 95, 465, 42)}
-          ${erdLine(380, 95, 380, 195)}
-          ${erdAttr(290, 36, 55, 20, 'National_ID', 'pk')}
-          ${erdAttr(380, 26, 40, 18, 'Name', 'simple')}
-          ${erdAttr(470, 36, 46, 18, 'Phone', 'simple')}
-          ${erdAttr(380, 205, 52, 20, 'Address', 'simple')}
-          <!-- Citizen <-> Complaint (1:M) -->
-          ${erdLine(315, 122, 232, 122, '1')}
-          ${erdLine(152, 122, 120, 122, 'M', true)}
-          ${erdDiamond(195, 122, 46, 28, 'يقدم')}
-          ${erdBox(10, 96, 118, 52, 'الشكوى / المقترح', 'Complaint')}
-          ${erdAttr(69, 205, 58, 20, 'Complaint_Code', 'pk')}
-          ${erdLine(69, 148, 69, 185)}
-          <!-- Citizen <-> Emergency (M:N) -->
-          ${erdLine(445, 122, 515, 122, 'M')}
-          ${erdLine(602, 122, 632, 122, 'N')}
-          ${erdDiamond(558, 122, 48, 28, 'يتصل بـ')}
-          ${erdBox(630, 96, 120, 52, 'جهات الطوارئ', 'Emergency_Svc')}
-          ${erdAttr(690, 205, 58, 20, 'Service_Code', 'pk')}
-          ${erdLine(690, 148, 690, 185)}
-          <!-- Center Citizen -->
-          ${erdBox(315, 95, 130, 54, 'المواطن', 'Citizen')}
-          <!-- Legend Note -->
-          <text x="558" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">جدول وسيط: Contact_Log</text>
-          <text x="380" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#71717a">Citizen (1:M) Complaint  •  Citizen (M:N) Emergency_Service</text>
-        </svg>`;
-      }
-      if (id === 'cs-clinic') {
-        return `<svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg">
-          <!-- User <-> Booking (1:M) -->
-          ${erdLine(130, 125, 225, 125, '1')}
-          ${erdLine(305, 125, 360, 125, 'M', true)}
-          ${erdDiamond(265, 125, 44, 26, 'يحجز')}
-          <!-- Booking <-> Clinic (M:1) -->
-          ${erdLine(480, 125, 535, 125, 'M')}
-          ${erdLine(615, 125, 645, 125, '1')}
-          ${erdDiamond(575, 125, 44, 26, 'في')}
-          <!-- User <-> Doctor (M:N) -->
-          ${erdLine(70, 152, 70, 210, 'M')}
-          ${erdLine(112, 232, 230, 232, 'N')}
-          ${erdDiamond(70, 232, 46, 26, 'يستشير')}
-          <!-- Booking <-> Lab_Test (M:1) -->
-          ${erdLine(420, 152, 420, 210, 'M')}
-          ${erdLine(464, 232, 560, 232, '1')}
-          ${erdDiamond(420, 232, 46, 26, 'يتضمن')}
-          <!-- Boxes -->
-          ${erdBox(12, 98, 120, 54, 'المريض / المستخدم', 'User / Patient')}
-          ${erdBox(360, 98, 120, 54, 'الحجز', 'Booking')}
-          ${erdBox(640, 98, 110, 54, 'العيادة', 'Clinic')}
-          ${erdBox(230, 206, 120, 52, 'الطبيب', 'Doctor')}
-          ${erdBox(560, 206, 130, 52, 'التحليل المعملي', 'Lab_Test')}
-          <text x="165" y="254" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">وسيط: Consultation</text>
-          <text x="380" y="282" text-anchor="middle" font-size="10.5" font-weight="700" fill="#71717a">User (1:M) Booking (M:1) Clinic • User (M:N) Doctor • Booking (M:1) Lab_Test</text>
-        </svg>`;
-      }
-      if (id === 'cs-restaurant') {
-        return `<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
-          <!-- Customer 1:M Order -->
-          ${erdLine(130, 115, 220, 115, '1')}
-          ${erdLine(300, 115, 355, 115, 'M', true)}
-          ${erdDiamond(260, 115, 42, 26, 'يطلب')}
-          <!-- Order M:N Meal -->
-          ${erdLine(475, 115, 535, 115, 'M')}
-          ${erdLine(615, 115, 645, 115, 'N')}
-          ${erdDiamond(575, 115, 42, 26, 'يحتوي')}
-          <!-- Order M:1 Table -->
-          ${erdLine(415, 142, 415, 188, 'M')}
-          ${erdLine(375, 212, 295, 212, '1')}
-          ${erdDiamond(415, 212, 42, 25, 'على')}
-          <!-- Order M:1 Payment -->
-          ${erdLine(455, 212, 550, 212, '1')}
-          ${erdLine(415, 142, 415, 188)}
-          <!-- Boxes -->
-          ${erdBox(12, 88, 118, 54, 'العميل', 'Customer')}
-          ${erdBox(355, 88, 120, 54, 'الطلب', 'Order')}
-          ${erdBox(640, 88, 110, 54, 'الوجبة', 'Meal')}
-          ${erdBox(180, 186, 118, 52, 'الترابيزة', 'Table')}
-          ${erdBox(550, 186, 140, 52, 'طريقة الدفع', 'Payment_Method')}
-          <text x="575" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">وسيط: Order_Meal</text>
-          <text x="380" y="268" text-anchor="middle" font-size="10.5" font-weight="700" fill="#71717a">Customer (1:M) Order (M:N) Meal • Order (M:1) Table & Payment_Method</text>
-        </svg>`;
-      }
-      if (id === 'cs-hotel') {
-        return `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg">
-          <!-- Customer 1:M Booking -->
-          ${erdLine(128, 95, 215, 95, '1')}
-          ${erdLine(295, 95, 350, 95, 'M', true)}
-          ${erdDiamond(255, 95, 42, 26, 'يحجز')}
-          <!-- Booking M:1 Room -->
-          ${erdLine(468, 95, 535, 95, 'M')}
-          ${erdLine(615, 95, 645, 95, '1')}
-          ${erdDiamond(575, 95, 42, 26, 'غرفة')}
-          <!-- Booking 1:M Payment -->
-          ${erdLine(409, 122, 409, 175, '1')}
-          ${erdLine(448, 200, 545, 200, 'M')}
-          ${erdDiamond(409, 200, 42, 26, 'سداد')}
-          <!-- Customer 1:M Complaint -->
-          ${erdLine(70, 122, 70, 175, '1')}
-          ${erdLine(112, 200, 195, 200, 'M')}
-          ${erdDiamond(70, 200, 42, 26, 'يشتكي')}
-          <!-- Complaint M:1 Staff -->
-          ${erdLine(255, 226, 255, 248)}
-          <!-- Boxes -->
-          ${erdBox(12, 68, 116, 54, 'العميل', 'Customer')}
-          ${erdBox(350, 68, 118, 54, 'الحجز', 'Booking')}
-          ${erdBox(640, 68, 110, 54, 'الغرفة', 'Room')}
-          ${erdBox(545, 174, 130, 52, 'المدفوعات', 'Payment')}
-          ${erdBox(195, 174, 120, 52, 'الشكوى', 'Complaint')}
-          ${erdBox(180, 248, 150, 44, 'موظف الشكاوى', 'Complaints_Staff')}
-          <text x="530" y="275" text-anchor="middle" font-size="10.5" font-weight="700" fill="#71717a">Customer (1:M) Booking (M:1) Room • Booking (1:M) Payment • Complaint (M:1) Staff</text>
-        </svg>`;
-      }
-      return '';
-    }
-
-    function buildMapperERDSvg(e1, e2, type) {
-      if (type === '1:M') {
-        return `<svg viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg">
-          ${erdLine(175, 60, 275, 60, '1')}
-          ${erdLine(365, 60, 465, 60, 'M', true)}
-          ${erdDiamond(320, 60, 48, 28, '1 : M')}
-          ${erdBox(25, 34, 150, 52, e1, 'PK → يُنقل')}
-          ${erdBox(465, 34, 150, 52, e2, 'يستقبل FK')}
-        </svg>`;
-      }
-      if (type === 'M:N') {
-        return `<svg viewBox="0 0 640 155" xmlns="http://www.w3.org/2000/svg">
-          ${erdLine(165, 55, 270, 55, 'M')}
-          ${erdLine(370, 55, 475, 55, 'N')}
-          ${erdDiamond(320, 55, 52, 28, 'M : N')}
-          ${erdBox(20, 29, 145, 52, e1, 'PK1')}
-          ${erdBox(475, 29, 145, 52, e2, 'PK2')}
-          <line x1="320" y1="83" x2="320" y2="104" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
-          ${erdBox(205, 102, 230, 44, `${e1}_${e2}`, 'Composite PK (PK1 + PK2)')}
-        </svg>`;
-      }
-      if (type === '1:1') {
-        return `<svg viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg">
-          ${erdLine(175, 60, 275, 60, '1')}
-          ${erdLine(365, 60, 465, 60, '1')}
-          ${erdDiamond(320, 60, 48, 28, '1 : 1')}
-          ${erdBox(25, 34, 150, 52, e1, 'PK')}
-          ${erdBox(465, 34, 150, 52, e2, 'FK + UNIQUE')}
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 640 135" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 380 48 C 470 15, 470 105, 380 76" fill="none" stroke="#dc2626" stroke-width="2.2"/>
-        ${erdDiamond(455, 62, 46, 26, 'يدير')}
-        ${erdBox(200, 36, 180, 52, e1, 'Recursive (PK + Manager_ID FK)')}
-      </svg>`;
-    }
-
-    // ===================== RENDER LESSON =====================
-    function renderLesson(lesson) {
-      const isDone = !!appState.completed[lesson.id];
-      const idx = LESSONS.findIndex(l => l.id === lesson.id);
-      const prev = idx > 0 ? LESSONS[idx - 1] : null;
-      const next = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
-
-      let blocksHtml = '';
-      lesson.blocks.forEach((b, bIdx) => {
-        if (b.type === 'callout-red' || b.type === 'callout-amber' || b.type === 'callout-green') {
-          const badge = b.type === 'callout-amber'
-            ? '<span class="inline-flex items-center gap-1 text-[11px] font-black px-2 py-0.5 rounded-md bg-amber-500 text-black mb-2">⚠ تركة امتحان</span>'
-            : b.type === 'callout-green'
-            ? '<span class="inline-flex items-center gap-1 text-[11px] font-black px-2 py-0.5 rounded-md bg-green-600 text-white mb-2">✓ قاعدة / مثال</span>'
-            : '<span class="inline-flex items-center gap-1 text-[11px] font-black px-2 py-0.5 rounded-md bg-red-600 text-white mb-2">● الخلاصة</span>';
-          blocksHtml += `
-            <div class="nb-card ${b.type} p-4 sm:p-5">
-              ${badge}
-              <h3 class="font-black text-base mb-1.5">${b.title}</h3>
-              <div class="text-sm sm:text-[15px] leading-relaxed">${b.html}</div>
-            </div>`;
-        } else if (b.type === 'grid') {
-          blocksHtml += `
-            <div class="nb-card p-4 sm:p-5">
-              <h3 class="font-black text-base mb-3 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>${b.title}</h3>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${b.items.map(it => `
-                  <div class="rounded-xl p-3.5 border-2 border-zinc-800/20 bg-black/[0.03] dark:bg-white/[0.03]">
-                    <div class="font-extrabold text-sm text-red-600 mb-1">${it.label}</div>
-                    <p class="text-xs sm:text-sm leading-relaxed opacity-90">${it.desc}</p>
-                  </div>
-                `).join('')}
-              </div>
-            </div>`;
-        } else if (b.type === 'table') {
-          blocksHtml += `
-            <div class="nb-card p-4 sm:p-5 overflow-hidden">
-              <h3 class="font-black text-base mb-3 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>${b.title}</h3>
-              <div class="overflow-x-auto rounded-xl border border-zinc-300 dark:border-zinc-700">
-                <table class="data-table text-xs sm:text-sm">
-                  <thead><tr>${b.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
-                  <tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
-                </table>
-              </div>
-            </div>`;
-        } else if (b.type === 'accordion') {
-          const accGridCls = b.cols === 2 ? 'grid grid-cols-1 md:grid-cols-2 gap-2.5' : 'space-y-2.5';
-          const accKey = `${lesson.id}_${bIdx}`;
-          blocksHtml += `
-            <div class="nb-card p-4 sm:p-5">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <h3 class="font-black text-base flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>${b.title}
-                </h3>
-                <div class="flex items-center gap-1.5">
-                  <button data-acc-all="${accKey}" data-acc-action="open" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white transition">فتح الكل</button>
-                  <button data-acc-all="${accKey}" data-acc-action="close" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-zinc-500 hover:border-red-600 transition">قفل الكل</button>
-                </div>
-              </div>
-              <div class="${accGridCls}" data-acc-group="${accKey}">
-                ${b.items.map(it => `
-                  <div class="acc-item ${appState.detailedMode ? 'open' : ''}">
-                    <button type="button" class="acc-btn">
-                      <span>${it.title}</span>
-                      <span class="acc-arrow">▾</span>
-                    </button>
-                    <div class="acc-body">${it.body}</div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>`;
-        } else if (b.type === 'list') {
-          blocksHtml += `
-            <div class="nb-card p-4 sm:p-5">
-              <h3 class="font-black text-base mb-2.5 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>${b.title}</h3>
-              <ul class="space-y-2 text-sm leading-relaxed list-disc pr-5">
-                ${b.items.map(it => `<li>${it}</li>`).join('')}
-              </ul>
-            </div>`;
-        } else if (b.type === 'svg') {
-          blocksHtml += `
-            <div class="nb-card p-4 sm:p-5">
-              <h3 class="font-black text-base mb-3 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>${b.title}</h3>
-              <div class="erd-canvas">${getERDSvgById(b.svgId)}</div>
-              ${b.caption ? `<p class="text-xs text-center font-bold opacity-75 mt-2">${b.caption}</p>` : ''}
-            </div>`;
-        } else if (b.type === 'anatomy') {
-          blocksHtml += `
-            <div class="nb-card p-4 sm:p-5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="font-black text-base flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>${b.title}</h3>
-                <div class="flex items-center gap-2 text-[11px] font-bold">
-                  <span class="px-2 py-0.5 rounded bg-red-600 text-white">ثابت (تحفظه زي ما هو)</span>
-                  <span class="px-2 py-0.5 rounded bg-zinc-800 text-yellow-300 border border-dashed border-yellow-300">متغير (إنت بتسميه)</span>
-                </div>
-              </div>
-              <div class="space-y-2.5">
-                ${b.patterns.map(p => `
-                  <div>
-                    <div class="text-xs font-extrabold mb-1 text-red-600">${p.label}</div>
-                    <div class="syn-row">${p.tokens.map(t => `<span class="${t.k === 'f' ? 'syn-fixed' : t.k === 'v' ? 'syn-var' : 'syn-sym'}">${t.t}</span>`).join('')}</div>
-                    ${p.note ? `<p class="text-xs opacity-85 mt-1">${p.note}</p>` : ''}
-                  </div>
-                `).join('')}
-              </div>
-            </div>`;
-        } else if (b.type === 'miniquiz') {
-          const mqKey = `mq_${lesson.id}_${bIdx}`;
-          blocksHtml += `
-            <div class="nb-card-solid p-4 sm:p-5 space-y-3 border-red-600">
-              <h3 class="font-black text-base flex items-center gap-2">🎯 ${b.title}</h3>
-              <div class="space-y-3">
-                ${b.questions.map((q, qi) => `
-                  <div class="p-3 rounded-xl border border-zinc-400/40 bg-black/[0.02] dark:bg-white/[0.02] space-y-2" data-mq-wrap="${mqKey}_${qi}">
-                    <p class="text-sm font-bold">${qi + 1}. ${q.q}</p>
-                    <div class="flex flex-wrap gap-2">
-                      ${q.opts.map((opt, oi) => `
-                        <button type="button" data-mq-btn="${mqKey}_${qi}" data-mq-correct="${oi === q.a ? '1' : '0'}" data-mq-exp="${encodeURIComponent(q.exp)}" class="mini-q-btn px-3 py-1.5 rounded-lg border-2 border-zinc-500 text-xs font-bold hover:border-red-600 transition">${opt}</button>
-                      `).join('')}
-                    </div>
-                    <div class="text-xs font-bold hidden" data-mq-msg="${mqKey}_${qi}"></div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>`;
-        } else if (b.type === 'code') {
-          const codeId = `code_${lesson.id}_${bIdx}`;
-          blocksHtml += `
-            <div class="nb-card-solid overflow-hidden">
-              <div class="flex items-center justify-between px-4 py-2.5 bg-[#0c0c0f] text-white border-b border-red-600">
-                <span class="text-xs font-bold flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-red-500"></span>${b.title}</span>
-                <button data-copy-code="${codeId}" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white">نسخ الكود</button>
-              </div>
-              <pre class="sql-block p-4 text-xs sm:text-[13px] overflow-x-auto leading-relaxed m-0" id="${codeId}">${highlightSQL(b.code)}</pre>
-              <textarea class="hidden" id="${codeId}_raw">${b.code}</textarea>
-            </div>`;
-        }
-      });
-
-      const container = document.getElementById('mainContent');
-      container.innerHTML = `
-        <div class="space-y-5">
-          <div class="banner-hero rounded-2xl p-5 sm:p-7 text-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-black">درس ${lesson.num}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold">${lesson.source}</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="toggleDetailedBtn" class="btn-detail-toggle px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm ${appState.detailedMode ? 'active' : ''}">
-                  ${appState.detailedMode ? '⚡ قفل كل التفاصيل' : '📖 افتح كل الشروحات'}
-                </button>
-                <button id="toggleDoneBtn" class="px-4 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition ${isDone ? 'bg-green-600 border-green-300 text-white' : 'bg-white text-black border-black hover:bg-red-50'}">
-                  ${isDone ? '✓ خلصت الدرس ده' : 'علّم «خلصت»'}
-                </button>
-              </div>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-black leading-tight">${lesson.title}</h2>
-            <p class="text-sm text-zinc-200 mt-2 max-w-3xl leading-relaxed">${lesson.summary}</p>
-          </div>
-
-          ${blocksHtml}
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 pb-6">
-            ${prev ? `<button data-jump="${prev.id}" class="btn-dark px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold">→ السابق: ${prev.title}</button>` : '<div></div>'}
-            ${next ? `<button data-jump="${next.id}" class="btn-red px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold">التالي: ${next.title} ←</button>` : `<button data-jump="tool-sql" class="btn-red px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold">جرّب مختبر SQL ←</button>`}
-          </div>
-        </div>
-      `;
-
-      const tdBtn = document.getElementById('toggleDetailedBtn');
-      if (tdBtn) tdBtn.addEventListener('click', () => {
-        appState.detailedMode = !appState.detailedMode;
-        saveState();
-        renderLesson(lesson);
-        showToast(appState.detailedMode ? 'تم فتح كل الشروحات المفصلة 📖' : 'تم قفل التفاصيل للعرض السريع ⚡');
-      });
-
-      container.querySelectorAll('.acc-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          btn.closest('.acc-item').classList.toggle('open');
-        });
-      });
-
-      container.querySelectorAll('[data-acc-all]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const grp = container.querySelector(`[data-acc-group="${btn.dataset.accAll}"]`);
-          if (!grp) return;
-          const open = btn.dataset.accAction === 'open';
-          grp.querySelectorAll('.acc-item').forEach(item => item.classList.toggle('open', open));
-        });
-      });
-
-      document.getElementById('toggleDoneBtn').addEventListener('click', () => {
-        appState.completed[lesson.id] = !appState.completed[lesson.id];
-        saveState();
-        renderSidebar();
-        renderLesson(lesson);
-        showToast(appState.completed[lesson.id] ? 'برافو! اتعلّم خلصت ✓' : 'تم إلغاء علامة خلصت');
-      });
-
-      container.querySelectorAll('[data-copy-code]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const raw = document.getElementById(btn.dataset.copyCode + '_raw').value;
-          copyText(raw);
-        });
-      });
-
-      container.querySelectorAll('[data-mq-btn]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.mqBtn;
-          const wrap = container.querySelector(`[data-mq-wrap="${key}"]`);
-          const msg = container.querySelector(`[data-mq-msg="${key}"]`);
-          if (!wrap || !msg) return;
-          wrap.querySelectorAll('.mini-q-btn').forEach(b => b.classList.remove('correct', 'wrong'));
-          const ok = btn.dataset.mqCorrect === '1';
-          btn.classList.add(ok ? 'correct' : 'wrong');
-          msg.classList.remove('hidden');
-          msg.className = 'text-xs font-bold ' + (ok ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400');
-          msg.textContent = (ok ? '✓ إجابة صح! ' : '✗ غلط — ') + decodeURIComponent(btn.dataset.mqExp);
-        });
-      });
-
-      container.querySelectorAll('[data-jump]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentView = btn.dataset.jump;
-          renderSidebar();
-          renderMain();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-    }
-
-    // ===================== TOOL 1: INTERACTIVE SQL SIMULATOR =====================
-    function renderTableHTML(cols, rows) {
-      if (!rows.length) return `<div class="p-4 text-center text-xs font-bold opacity-70">مفيش صفوف مطابقة (0 rows)</div>`;
-      return `
-        <div class="overflow-x-auto rounded-xl border border-zinc-400/40">
-          <table class="data-table text-xs">
-            <thead><tr>${cols.map(c => `<th style="direction:ltr;text-align:left;">${c}</th>`).join('')}</tr></thead>
-            <tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${r[c] === undefined || r[c] === null ? '<span class="text-red-500 italic">NULL</span>' : r[c]}</td>`).join('')}</tr>`).join('')}</tbody>
-          </table>
-        </div>`;
-    }
-
-    function renderSQLTool() {
-      const container = document.getElementById('mainContent');
-      const displayRows = simLastResult ? simLastResult.rows : simRows;
-      const displayCols = simLastResult ? simLastResult.cols : simCols;
-
-      container.innerHTML = `
-        <div class="space-y-5">
-          <div class="banner-hero rounded-2xl p-5 sm:p-7 text-white">
-            <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-xs font-black">تطبيق عملي</span>
-            <h2 class="text-2xl sm:text-3xl font-black mt-2">مختبر SQL Server التفاعلي</h2>
-            <p class="text-sm text-zinc-200 mt-1">جرّب أوامر SELECT و LIKE و INSERT و UPDATE و DELETE و ALTER على جدول <code>Citizen</code> وشوف الجدول <strong>قبل وبعد</strong> التنفيذ.</p>
-          </div>
-
-          <div class="nb-card p-4 sm:p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-black text-base">اختار الأمر اللي عايز تنفذه</h3>
-              <button id="simResetBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition">↺ إرجاع الجدول الأصلي</button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              <button data-preset="all" class="btn-dark px-3 py-2 rounded-xl text-xs font-bold text-right">SELECT * FROM Citizen</button>
-              <button data-preset="id15" class="btn-dark px-3 py-2 rounded-xl text-xs font-bold text-right">WHERE National_ID = 15</button>
-              <button data-preset="likeA" class="btn-dark px-3 py-2 rounded-xl text-xs font-bold text-right">LIKE N'_ا%' (تاني حرف ا)</button>
-              <button data-preset="orderDesc" class="btn-dark px-3 py-2 rounded-xl text-xs font-bold text-right">ORDER BY Age DESC</button>
-              <button data-preset="banha" class="btn-dark px-3 py-2 rounded-xl text-xs font-bold text-right">سكان بنها (WHERE Address)</button>
-              <button data-preset="insert" class="btn-red px-3 py-2 rounded-xl text-xs font-bold text-right">+ INSERT مواطن جديد</button>
-              <button data-preset="update" class="btn-red px-3 py-2 rounded-xl text-xs font-bold text-right">✎ UPDATE سن أحمد ← 22</button>
-              <button data-preset="delete" class="btn-red px-3 py-2 rounded-xl text-xs font-bold text-right">✕ DELETE رقم 34</button>
-              <button data-preset="alterAdd" class="btn-red px-3 py-2 rounded-xl text-xs font-bold text-right">+ ALTER ADD Email</button>
-              <button data-preset="alterCol" class="btn-red px-3 py-2 rounded-xl text-xs font-bold text-right">⇄ ALTER COLUMN Phone</button>
-              <button data-preset="truncate" class="btn-red px-3 py-2 rounded-xl text-xs font-bold text-right">⚠ TRUNCATE TABLE</button>
-            </div>
-
-            <div class="border-t border-dashed border-zinc-400 pt-3">
-              <div class="text-xs font-bold mb-2">أو جرّب بحث LIKE بنفسك على عمود الاسم (<code>Name</code>):</div>
-              <div class="flex flex-wrap gap-2">
-                <input id="simLikeInput" type="text" placeholder="مثال: أ% أو %ا أو %م%" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border-2 border-zinc-700 bg-transparent text-sm focus:border-red-600 focus:outline-none" />
-                <button id="simLikeRunBtn" class="btn-red px-4 py-2 rounded-xl text-xs font-bold">نفّذ LIKE</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="nb-card-solid overflow-hidden">
-            <div class="flex items-center justify-between px-4 py-2.5 bg-[#0c0c0f] text-white border-b border-red-600">
-              <span class="text-xs font-bold">الكود المُنفّذ (SQL Server)</span>
-              <button id="copySimSqlBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-500">نسخ</button>
-            </div>
-            <pre class="sql-block p-4 text-xs sm:text-sm overflow-x-auto m-0">${highlightSQL(simLastSQL)}</pre>
-          </div>
-
-          ${simBeforeSnapshot ? `
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div class="nb-card p-4">
-                <h4 class="font-black text-sm mb-2 text-zinc-500">حالة الجدول <strong>قبل</strong> التنفيذ</h4>
-                ${renderTableHTML(simBeforeSnapshot.cols, simBeforeSnapshot.rows)}
-              </div>
-              <div class="nb-card p-4 border-red-600">
-                <h4 class="font-black text-sm mb-2 text-red-600">حالة الجدول <strong>بعد</strong> التنفيذ</h4>
-                ${renderTableHTML(displayCols, displayRows)}
-              </div>
-            </div>
-          ` : `
-            <div class="nb-card p-4 sm:p-5">
-              <div class="flex items-center justify-between mb-2">
-                <h4 class="font-black text-sm">نتيجة الجدول <code>Citizen</code> (${displayRows.length} صفوف)</h4>
-              </div>
-              ${renderTableHTML(displayCols, displayRows)}
-            </div>
-          `}
-        </div>
-      `;
-
-      document.getElementById('copySimSqlBtn').addEventListener('click', () => copyText(simLastSQL));
-      document.getElementById('simResetBtn').addEventListener('click', () => {
-        simCols = ['National_ID', 'Name', 'Phone', 'Address', 'Age'];
-        simRows = JSON.parse(JSON.stringify(INITIAL_CITIZENS));
-        simLastResult = null;
-        simBeforeSnapshot = null;
-        simLastSQL = 'SELECT * FROM Citizen;';
-        renderSQLTool();
-        showToast('رجّعنا الجدول الأصلي ↺');
-      });
-
-      document.getElementById('simLikeRunBtn').addEventListener('click', () => {
-        const pattern = document.getElementById('simLikeInput').value.trim();
-        if (!pattern) return showToast('اكتب نمط الأول زي أ%');
-        const regexStr = '^' + pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$';
-        const re = new RegExp(regexStr);
-        simBeforeSnapshot = null;
-        simLastSQL = `SELECT National_ID, Name, Address\nFROM Citizen\nWHERE Name LIKE N'${pattern}';`;
-        simLastResult = {
-          cols: ['National_ID', 'Name', 'Address'],
-          rows: simRows.filter(r => re.test(r.Name))
-        };
-        renderSQLTool();
-      });
-
-      container.querySelectorAll('[data-preset]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const p = btn.dataset.preset;
-          simBeforeSnapshot = null;
-          simLastResult = null;
-
-          if (p === 'all') {
-            simLastSQL = 'SELECT * FROM Citizen;';
-          } else if (p === 'id15') {
-            simLastSQL = "SELECT National_ID, Name, Phone, Address\nFROM Citizen\nWHERE National_ID = 15;";
-            simLastResult = { cols: ['National_ID', 'Name', 'Phone', 'Address'], rows: simRows.filter(r => r.National_ID === 15) };
-          } else if (p === 'likeA') {
-            simLastSQL = "SELECT National_ID, Name\nFROM Citizen\nWHERE Name LIKE N'_ا%';";
-            simLastResult = { cols: ['National_ID', 'Name'], rows: simRows.filter(r => /^.ا/.test(r.Name)) };
-          } else if (p === 'orderDesc') {
-            simLastSQL = 'SELECT Name, Age, Address\nFROM Citizen\nORDER BY Age DESC;';
-            simLastResult = { cols: ['Name', 'Age', 'Address'], rows: [...simRows].sort((a, b) => b.Age - a.Age) };
-          } else if (p === 'banha') {
-            simLastSQL = "SELECT *\nFROM Citizen\nWHERE Address = N'بنها';";
-            simLastResult = { cols: simCols, rows: simRows.filter(r => r.Address === 'بنها') };
-          } else if (p === 'insert') {
-            simBeforeSnapshot = { cols: [...simCols], rows: JSON.parse(JSON.stringify(simRows)) };
-            const newId = Math.max(0, ...simRows.map(r => r.National_ID)) + 10;
-            simRows.push({ National_ID: newId, Name: 'عمر طارق', Phone: '01511122233', Address: 'الإسكندرية', Age: 22 });
-            simLastSQL = `INSERT INTO Citizen (National_ID, Name, Phone, Address, Age)\nVALUES (${newId}, N'عمر طارق', '01511122233', N'الإسكندرية', 22);`;
-            showToast('تم إضافة صف جديد ✓');
-          } else if (p === 'update') {
-            simBeforeSnapshot = { cols: [...simCols], rows: JSON.parse(JSON.stringify(simRows)) };
-            simRows = simRows.map(r => r.National_ID === 15 ? { ...r, Age: 22 } : r);
-            simLastSQL = "UPDATE Citizen\nSET Age = 22\nWHERE National_ID = 15;";
-            showToast('تم تحديث الصف ✓');
-          } else if (p === 'delete') {
-            simBeforeSnapshot = { cols: [...simCols], rows: JSON.parse(JSON.stringify(simRows)) };
-            simRows = simRows.filter(r => r.National_ID !== 34);
-            simLastSQL = "DELETE FROM Citizen\nWHERE National_ID = 34;";
-            showToast('تم حذف الصف 34 ✓');
-          } else if (p === 'alterAdd') {
-            if (!simCols.includes('Email')) {
-              simBeforeSnapshot = { cols: [...simCols], rows: JSON.parse(JSON.stringify(simRows)) };
-              simCols.push('Email');
-              simLastSQL = "ALTER TABLE Citizen\nADD Email VARCHAR(100);";
-              showToast('تم إضافة عمود Email ✓');
-            } else {
-              simLastSQL = "-- العمود Email موجود بالفعل في الجدول!";
-              showToast('العمود موجود بالفعل');
-            }
-          } else if (p === 'alterCol') {
-            simBeforeSnapshot = { cols: [...simCols], rows: JSON.parse(JSON.stringify(simRows)) };
-            simLastSQL = "-- تغيير حجم/نوع عمود موجود (لا يحذف البيانات)\nALTER TABLE Citizen\nALTER COLUMN Phone VARCHAR(25);";
-            showToast('تم تعديل نوع العمود Phone ✓');
-          } else if (p === 'truncate') {
-            simBeforeSnapshot = { cols: [...simCols], rows: JSON.parse(JSON.stringify(simRows)) };
-            simRows = [];
-            simLastSQL = "-- مسح جميع الصفوف دفعة واحدة مع بقاء هيكل الأعمدة\nTRUNCATE TABLE Citizen;";
-            showToast('تم تفريغ الجدول وبقاء الهيكل ⚠');
+    });
+    document.getElementById('pomoSetBtn').addEventListener('click', () => {
+      const val = parseInt(pomoCustom.value, 10);
+      if (!val || val < 1 || val > 180) return;
+      stopPomo();
+      clearPresetStyles();
+      pomoMinutes = val;
+      pomoRemaining = val * 60;
+      renderPomo();
+      pomoCustom.value = '';
+    });
+    pomoCustom.addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('pomoSetBtn').click();
+    });
+    pomoToggle.addEventListener('click', () => {
+      if (pomoTimer) {
+        stopPomo();
+      } else {
+        if (pomoRemaining <= 0) pomoRemaining = pomoMinutes * 60;
+        pomoToggle.textContent = 'إيقاف';
+        pomoTimer = setInterval(() => {
+          if (pomoRemaining > 0) {
+            pomoRemaining--;
+            renderPomo();
+          } else {
+            stopPomo();
+            playChime();
+            const toast = document.getElementById('toast');
+            toast.textContent = 'عاشت إيدك! خلّصت جلسة التركيز';
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
           }
-          renderSQLTool();
-        });
-      });
-    }
-
-    // ===================== TOOL 2: ERD -> TABLES MAPPER =====================
-    function renderERDTool() {
-      const container = document.getElementById('mainContent');
-      container.innerHTML = `
-        <div class="space-y-5">
-          <div class="banner-hero rounded-2xl p-5 sm:p-7 text-white">
-            <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-xs font-black">أداة تصميم</span>
-            <h2 class="text-2xl sm:text-3xl font-black mt-2">محوّل العلاقات (ERD → SQL Tables)</h2>
-            <p class="text-sm text-zinc-200 mt-1">اختار نوع العلاقة واكتب اسم الكيانين، وهطلعلك القاعدة وكود <code>CREATE TABLE</code> جاهز لـ SQL Server.</p>
-          </div>
-
-          <div class="nb-card p-4 sm:p-5 space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-bold mb-1">الكيان الأول (Entity 1)</label>
-                <input id="erdE1" type="text" value="Citizen" class="w-full px-3 py-2 rounded-xl border-2 border-zinc-700 bg-transparent text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">نوع العلاقة</label>
-                <select id="erdType" class="w-full px-3 py-2 rounded-xl border-2 border-zinc-700 bg-white dark:bg-zinc-900 text-sm font-bold">
-                  <option value="1:M">1 : M (واحد لمتعدد)</option>
-                  <option value="M:N">M : N (متعدد لمتعدد)</option>
-                  <option value="1:1">1 : 1 (واحد لواحد)</option>
-                  <option value="REC">Recursive (علاقة ذاتية)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">الكيان الثاني (Entity 2)</label>
-                <input id="erdE2" type="text" value="Complaint" class="w-full px-3 py-2 rounded-xl border-2 border-zinc-700 bg-transparent text-sm" />
-              </div>
-            </div>
-            <button id="erdGenBtn" class="btn-red px-5 py-2.5 rounded-xl text-sm font-bold">حوّل لجداول SQL</button>
-          </div>
-
-          <div id="erdOutput" class="space-y-4"></div>
-        </div>
-      `;
-
-      function generate() {
-        const e1 = (document.getElementById('erdE1').value.trim() || 'TableA').replace(/\s+/g, '_');
-        const e2 = (document.getElementById('erdE2').value.trim() || 'TableB').replace(/\s+/g, '_');
-        const type = document.getElementById('erdType').value;
-        const pk1 = `${e1}_ID`;
-        const pk2 = `${e2}_ID`;
-
-        let rule = '';
-        let sql = '';
-
-        if (type === '1:M') {
-          rule = `في علاقة <strong>1:M</strong>: بننشئ جدول <code>${e1}</code> الأول (ناحية الـ 1)، وبعدين جدول <code>${e2}</code> (ناحية الـ M) وبناخد <code>${pk1}</code> نحطه جواه كـ <strong>Foreign Key</strong>.`;
-          sql = `CREATE TABLE ${e1} (\n    ${pk1} INT PRIMARY KEY,\n    Name NVARCHAR(100) NOT NULL\n);\n\nCREATE TABLE ${e2} (\n    ${pk2} INT PRIMARY KEY,\n    Details NVARCHAR(255),\n    ${pk1} INT,\n    FOREIGN KEY (${pk1}) REFERENCES ${e1}(${pk1})\n);`;
-        } else if (type === 'M:N') {
-          const junc = `${e1}_${e2}`;
-          rule = `في علاقة <strong>M:N</strong>: بننشئ الجدولين الأساسيين الأول، وبعدين نعمل <strong>جدول وسيط (Junction Table)</strong> اسمه <code>${junc}</code> (أو أي اسم واضح زي deals) فيه المفتاحين مع بعض كـ <strong>Composite Primary Key</strong> وكل واحد فيهم Foreign Key.`;
-          sql = `CREATE TABLE ${e1} (\n    ${pk1} INT PRIMARY KEY,\n    Name NVARCHAR(100) NOT NULL\n);\n\nCREATE TABLE ${e2} (\n    ${pk2} INT PRIMARY KEY,\n    Title NVARCHAR(100) NOT NULL\n);\n\n-- الجدول الوسيط\nCREATE TABLE ${junc} (\n    ${pk1} INT,\n    ${pk2} INT,\n    PRIMARY KEY (${pk1}, ${pk2}),\n    FOREIGN KEY (${pk1}) REFERENCES ${e1}(${pk1}),\n    FOREIGN KEY (${pk2}) REFERENCES ${e2}(${pk2})\n);`;
-        } else if (type === '1:1') {
-          rule = `في علاقة <strong>1:1</strong>: بناخد الـ Primary Key بتاع أحد الجدولين ونحطه كـ <strong>Foreign Key + UNIQUE</strong> في الجدول التاني عشان نضمن إن كل صف يرتبط بصف واحد فقط.`;
-          sql = `CREATE TABLE ${e1} (\n    ${pk1} INT PRIMARY KEY,\n    Name NVARCHAR(100) NOT NULL\n);\n\nCREATE TABLE ${e2} (\n    ${pk2} INT PRIMARY KEY,\n    ${pk1} INT UNIQUE,\n    FOREIGN KEY (${pk1}) REFERENCES ${e1}(${pk1})\n);`;
-        } else {
-          rule = `في <strong>العلاقة الذاتية (Recursive)</strong>: الكيان بيرتبط بنفسه! بنعمل عمود <code>Manager_ID</code> جوه نفس جدول <code>${e1}</code> ويشير لـ <code>${pk1}</code> في نفس الجدول.`;
-          sql = `CREATE TABLE ${e1} (\n    ${pk1} INT PRIMARY KEY,\n    Name NVARCHAR(100) NOT NULL,\n    Manager_ID INT NULL,\n    FOREIGN KEY (Manager_ID) REFERENCES ${e1}(${pk1})\n);`;
-        }
-
-        document.getElementById('erdOutput').innerHTML = `
-          <div class="nb-card p-4">
-            <h3 class="font-black text-sm mb-2">الرسمة التوضيحية للـ ERD</h3>
-            <div class="erd-canvas">${buildMapperERDSvg(e1, e2, type)}</div>
-          </div>
-          <div class="nb-card callout-green p-4">
-            <h3 class="font-black text-sm mb-1">قاعدة التحويل</h3>
-            <p class="text-sm leading-relaxed">${rule}</p>
-          </div>
-          <div class="nb-card-solid overflow-hidden">
-            <div class="flex items-center justify-between px-4 py-2.5 bg-[#0c0c0f] text-white border-b border-red-600">
-              <span class="text-xs font-bold">كود SQL Server الجاهز</span>
-              <button id="copyErdSqlBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-500">نسخ الكود</button>
-            </div>
-            <pre class="sql-block p-4 text-xs sm:text-sm overflow-x-auto m-0">${highlightSQL(sql)}</pre>
-          </div>
-        `;
-        document.getElementById('copyErdSqlBtn').addEventListener('click', () => copyText(sql));
+        }, 1000);
       }
+    });
+    document.getElementById('pomoReset').addEventListener('click', () => {
+      stopPomo();
+      pomoRemaining = pomoMinutes * 60;
+      renderPomo();
+    });
 
-      document.getElementById('erdGenBtn').addEventListener('click', generate);
-      generate();
+    // Multi-Goal Checklist (localStorage)
+    const GOALS_KEY = 'bis_portal_goals_v2';
+    const goalInput = document.getElementById('goalInput');
+    const goalsList = document.getElementById('goalsList');
+    const goalsCount = document.getElementById('goalsCount');
+    let goals = [];
+    try {
+      const raw = localStorage.getItem(GOALS_KEY);
+      if (raw) goals = JSON.parse(raw) || [];
+    } catch { goals = []; }
+
+    function saveGoals() {
+      localStorage.setItem(GOALS_KEY, JSON.stringify(goals));
     }
-
-    // ===================== TOOL 3: TRUE / FALSE QUIZ =====================
-    let tfFilterFlags = false;
-    let tfAnswers = {};
-
-    function renderTFTool() {
-      const container = document.getElementById('mainContent');
-      const list = tfFilterFlags ? TF_QUESTIONS.filter(q => q.flag) : TF_QUESTIONS;
-      const answeredCount = list.filter(q => tfAnswers[q.q] !== undefined).length;
-      const correctCount = list.filter(q => tfAnswers[q.q] === q.a).length;
-
-      container.innerHTML = `
-        <div class="space-y-5">
-          <div class="banner-hero rounded-2xl p-5 sm:p-7 text-white">
-            <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-xs font-black">تدريب مراجعة 1</span>
-            <h2 class="text-2xl sm:text-3xl font-black mt-2">اختبار صح وغلط (أهم التركات والتصحيحات)</h2>
-            <p class="text-sm text-zinc-200 mt-1">يشمل الأسئلة اللي كان فيها أخطاء أو إجابات مقطوعة في ملف <code>مراجعة 1.pdf</code>.</p>
-          </div>
-
-          <div class="nb-card p-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <button id="tfShowAll" class="px-3 py-1.5 rounded-xl text-xs font-bold border-2 ${!tfFilterFlags ? 'bg-red-600 text-white border-black' : 'border-zinc-400'}">الكل (${TF_QUESTIONS.length})</button>
-              <button id="tfShowFlags" class="px-3 py-1.5 rounded-xl text-xs font-bold border-2 ${tfFilterFlags ? 'bg-red-600 text-white border-black' : 'border-zinc-400'}">الأسئلة المصححة فقط (${TF_QUESTIONS.filter(x => x.flag).length})</button>
-            </div>
-            <div class="flex items-center gap-3 text-xs font-black">
-              <span>النتيجة: <span class="text-red-600">${correctCount} / ${answeredCount}</span></span>
-              <button id="tfResetBtn" class="underline text-red-600">إعادة الحل</button>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            ${list.map((item, i) => {
-              const userAns = tfAnswers[item.q];
-              const isAnswered = userAns !== undefined;
-              const isRight = userAns === item.a;
-              return `
-                <div class="nb-card p-4 space-y-2.5 ${isAnswered ? (isRight ? 'callout-green' : 'callout-red') : ''}">
-                  <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
-                    <span class="px-2 py-0.5 rounded bg-black text-white">${item.ref}</span>
-                    ${item.flag ? '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">⚠ سؤال فيه تصحيح</span>' : ''}
-                  </div>
-                  <p class="font-bold text-sm sm:text-[15px]">${i + 1}. ${item.q}</p>
-                  <div class="flex items-center gap-2">
-                    <button data-tf-q="${encodeURIComponent(item.q)}" data-tf-val="true" class="px-4 py-1.5 rounded-xl text-xs font-black border-2 transition ${isAnswered && userAns === true ? (isRight ? 'bg-green-600 text-white border-green-800' : 'bg-red-600 text-white border-red-800') : 'border-zinc-600 hover:border-red-600'}">✓ صح</button>
-                    <button data-tf-q="${encodeURIComponent(item.q)}" data-tf-val="false" class="px-4 py-1.5 rounded-xl text-xs font-black border-2 transition ${isAnswered && userAns === false ? (isRight ? 'bg-green-600 text-white border-green-800' : 'bg-red-600 text-white border-red-800') : 'border-zinc-600 hover:border-red-600'}">✗ غلط</button>
-                  </div>
-                  ${isAnswered ? `<div class="text-xs sm:text-sm pt-1 font-semibold">${isRight ? 'إجابة صحيحة! ' : 'إجابة غير صحيحة — '}${item.exp}</div>` : ''}
-                </div>`;
-            }).join('')}
-          </div>
-        </div>
-      `;
-
-      document.getElementById('tfShowAll').addEventListener('click', () => { tfFilterFlags = false; renderTFTool(); });
-      document.getElementById('tfShowFlags').addEventListener('click', () => { tfFilterFlags = true; renderTFTool(); });
-      document.getElementById('tfResetBtn').addEventListener('click', () => { tfAnswers = {}; renderTFTool(); showToast('تم تصفير اختبار صح وغلط'); });
-
-      container.querySelectorAll('[data-tf-q]').forEach(btn => {
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function renderGoals() {
+      const done = goals.filter(g => g.done).length;
+      goalsCount.textContent = `${done} / ${goals.length}`;
+      if (goals.length === 0) {
+        goalsList.innerHTML = '';
+        return;
+      }
+      goalsList.innerHTML = goals.map((g, i) => `
+        <li class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border border-zinc-500/20 bg-zinc-500/5">
+          <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+            <input type="checkbox" data-goal-toggle="${i}" ${g.done ? 'checked' : ''} class="w-4 h-4 accent-red-600 flex-shrink-0 cursor-pointer" />
+            <span class="text-xs sm:text-sm font-semibold truncate ${g.done ? 'line-through opacity-50' : ''}">${escapeHtml(g.text)}</span>
+          </label>
+          <button type="button" data-goal-del="${i}" class="px-2 py-0.5 rounded-lg text-xs font-black opacity-55 hover:opacity-100 hover:text-red-500 transition" title="حذف">×</button>
+        </li>
+      `).join('');
+      goalsList.querySelectorAll('[data-goal-toggle]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          goals[Number(cb.dataset.goalToggle)].done = cb.checked;
+          saveGoals(); renderGoals();
+        });
+      });
+      goalsList.querySelectorAll('[data-goal-del]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const qText = decodeURIComponent(btn.dataset.tfQ);
-          tfAnswers[qText] = btn.dataset.tfVal === 'true';
-          renderTFTool();
+          goals.splice(Number(btn.dataset.goalDel), 1);
+          saveGoals(); renderGoals();
         });
       });
     }
-
-    // ===================== TOOL 4: MCQ QUIZ =====================
-    let mcqAnswers = {};
-    function renderMCQTool() {
-      const container = document.getElementById('mainContent');
-      const answeredCount = Object.keys(mcqAnswers).length;
-      const correctCount = MCQ_QUESTIONS.filter((q, i) => mcqAnswers[i] === q.a).length;
-
-      container.innerHTML = `
-        <div class="space-y-5">
-          <div class="banner-hero rounded-2xl p-5 sm:p-7 text-white">
-            <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-xs font-black">اختبار شامل</span>
-            <h2 class="text-2xl sm:text-3xl font-black mt-2">اختبار MCQ على المنهج كله</h2>
-            <p class="text-sm text-zinc-200 mt-1">أسئلة اختيار من متعدد بتغطي النظري، BI، ERD، و SQL Server مع تصحيح فوري.</p>
-          </div>
-
-          <div class="nb-card p-4 flex items-center justify-between gap-3">
-            <span class="text-sm font-black">درجتك: <span class="text-red-600">${correctCount} / ${MCQ_QUESTIONS.length}</span> (حليت ${answeredCount})</span>
-            <button id="mcqResetBtn" class="btn-dark px-3 py-1.5 rounded-xl text-xs font-bold">إعادة الاختبار</button>
-          </div>
-
-          <div class="space-y-4">
-            ${MCQ_QUESTIONS.map((item, idx) => {
-              const userAns = mcqAnswers[idx];
-              const isAnswered = userAns !== undefined;
-              return `
-                <div class="nb-card p-4 sm:p-5 space-y-3">
-                  <h3 class="font-black text-sm sm:text-base">${idx + 1}. ${item.q}</h3>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    ${item.opts.map((opt, oIdx) => {
-                      let cls = 'border-zinc-400/60 hover:border-red-600';
-                      if (isAnswered) {
-                        if (oIdx === item.a) cls = 'bg-green-600 text-white border-green-700 font-bold';
-                        else if (oIdx === userAns) cls = 'bg-red-600 text-white border-red-700 font-bold';
-                        else cls = 'opacity-60 border-zinc-400/40';
-                      }
-                      return `<button data-mcq-i="${idx}" data-mcq-o="${oIdx}" class="text-right px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm transition ${cls}">${opt}</button>`;
-                    }).join('')}
-                  </div>
-                  ${isAnswered ? `<div class="callout-amber rounded-lg p-2.5 text-xs sm:text-sm font-semibold">${userAns === item.a ? '✓ صح! ' : '✗ غلط — '}${item.exp}</div>` : ''}
-                </div>`;
-            }).join('')}
-          </div>
-        </div>
-      `;
-
-      document.getElementById('mcqResetBtn').addEventListener('click', () => { mcqAnswers = {}; renderMCQTool(); showToast('تم تصفير الاختبار'); });
-      container.querySelectorAll('[data-mcq-i]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          mcqAnswers[Number(btn.dataset.mcqI)] = Number(btn.dataset.mcqO);
-          renderMCQTool();
-        });
-      });
+    function addGoal() {
+      const txt = goalInput.value.trim();
+      if (!txt) return;
+      goals.push({ text: txt, done: false });
+      goalInput.value = '';
+      saveGoals(); renderGoals();
     }
+    document.getElementById('addGoalBtn').addEventListener('click', addGoal);
+    goalInput.addEventListener('keydown', e => { if (e.key === 'Enter') addGoal(); });
+    renderGoals();
 
-    // ===================== MAIN ROUTER =====================
-    function renderMain() {
-      if (currentView === 'tool-sql') return renderSQLTool();
-      if (currentView === 'tool-erd') return renderERDTool();
-      if (currentView === 'tool-tf') return renderTFTool();
-      if (currentView === 'tool-mcq') return renderMCQTool();
-      const lesson = LESSONS.find(l => l.id === currentView) || LESSONS[0];
-      renderLesson(lesson);
+    // Thin Progress Line for Databases Card
+    try {
+      const dbRaw = localStorage.getItem('db_study_hub_redblack_v1');
+      if (dbRaw) {
+        const parsed = JSON.parse(dbRaw);
+        const doneArr = Array.isArray(parsed.completed) ? parsed.completed : (Array.isArray(parsed.done) ? parsed.done : []);
+        const pct = Math.min(100, Math.round((doneArr.length / 14) * 100));
+        document.getElementById('dbProgressLine').style.width = pct + '%';
+      }
+    } catch {}
+
+    // Automatic Official Exam Schedule Countdown
+    const EXAM_SCHEDULE = [
+      { name: 'قواعد البيانات', date: '2026-12-28', time: '09:00–11:00', hall: 'Café_B2', seat: '28' },
+      { name: 'مبادئ الاستثمار', date: '2026-12-30', time: '12:00–14:00', hall: 'Café_B1', seat: '11' },
+      { name: 'تصميم برامج الحاسب الآلي', date: '2027-01-10', time: '09:00–11:00', hall: 'Café_B3', seat: '19' },
+      { name: 'تصميم مواقع إلكترونية', date: '2027-01-13', time: '12:00–14:00', hall: 'L12_B', seat: '7' },
+      { name: 'البنية التحتية لتكنولوجيا المعلومات', date: '2027-01-16', time: '09:00–11:00', hall: 'LIB', seat: '6' },
+      { name: 'مبادئ الاقتصاد الكلي', date: '2027-01-23', time: '12:00–14:00', hall: 'Café_B5', seat: '6' }
+    ];
+    function renderNextExam() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const next = EXAM_SCHEDULE.find(e => new Date(e.date + 'T00:00:00') >= today);
+      const textEl = document.getElementById('nextExamText');
+      const badgeEl = document.getElementById('examCountdown');
+      if (!next) {
+        textEl.textContent = 'كل الامتحانات خلصت — بالتوفيق في النتيجة!';
+        badgeEl.classList.add('hidden');
+        return;
+      }
+      const target = new Date(next.date + 'T00:00:00');
+      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+      textEl.textContent = `الامتحان الجاي: ${next.name} (${next.hall} • كرسي ${next.seat})`;
+      badgeEl.classList.remove('hidden');
+      if (diff > 1) badgeEl.textContent = `باقي ${diff} يوم`;
+      else if (diff === 1) badgeEl.textContent = 'بكرة — بالتوفيق!';
+      else badgeEl.textContent = 'النهارده — بالتوفيق!';
     }
-
-    // ===================== MOBILE MENU =====================
-    function openMobileMenu() {
-      document.getElementById('sidebar').classList.add('open');
-      document.getElementById('sidebarBackdrop').classList.remove('hidden');
-    }
-    function closeMobileMenu() {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('sidebarBackdrop').classList.add('hidden');
-    }
-
-    // ===================== INIT =====================
-    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileMenu);
-    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileMenu);
-    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileMenu);
-    document.getElementById('themeToggleDesktop').addEventListener('click', toggleTheme);
-    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
-
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    searchInput.addEventListener('input', e => {
-      searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle('hidden', !searchQuery);
-      renderSidebar();
-    });
-    clearSearchBtn.addEventListener('click', () => {
-      searchQuery = '';
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      renderSidebar();
-    });
-
-    document.getElementById('resetProgressBtn').addEventListener('click', () => {
-      appState.completed = {};
-      saveState();
-      renderSidebar();
-      renderMain();
-      showToast('تم تصفير التقدم ↺');
-    });
-
-    applyTheme();
-    renderSidebar();
-    renderMain();
+    renderNextExam();
   </script>
 </body>
 </html>
