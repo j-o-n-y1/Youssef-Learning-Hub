@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مبادئ الاستثمار — Principles of Investment | Youssef almohamady</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23052e16'/%3E%3Cpath d='M16 14 L32 34 L48 14 L38 14 L32 23 L26 14 Z M27 33 L37 33 L37 52 L27 52 Z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f2fbf7;
+      --paper-line: rgba(5, 150, 105, 0.08);
+      --card-bg: #ffffff;
+      --card-border: #0f2922;
+      --card-shadow: 4px 4px 0px #064e3b;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --sidebar-bg: #041b15;
+      --sidebar-panel: #082920;
+      --accent: #059669;
+      --accent-bright: #10b981;
+      --accent-gold: #d97706;
+      --accent-soft: #ecfdf5;
+      --callout-amber-bg: #fffbeb;
+      --callout-amber-border: #d97706;
+      --callout-green-bg: #ecfdf5;
+      --callout-green-border: #059669;
+      --callout-blue-bg: #eff6ff;
+      --callout-blue-border: #2563eb;
+      --callout-red-bg: #fef2f2;
+      --callout-red-border: #dc2626;
+      --table-head: #064e3b;
+      --table-stripe: #f0fdf4;
+    }
+
+    body.dark-mode {
+      --bg-paper: #06100d;
+      --paper-line: rgba(16, 185, 129, 0.09);
+      --card-bg: #0c1b16;
+      --card-border: #1f4d3f;
+      --card-shadow: 4px 4px 0px #059669;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --sidebar-bg: #030d0a;
+      --sidebar-panel: #071914;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --callout-amber-bg: rgba(217, 119, 6, 0.12);
+      --callout-amber-border: #f59e0b;
+      --callout-green-bg: rgba(16, 185, 129, 0.12);
+      --callout-green-border: #34d399;
+      --callout-blue-bg: rgba(37, 99, 235, 0.12);
+      --callout-blue-border: #60a5fa;
+      --callout-red-bg: rgba(220, 38, 38, 0.12);
+      --callout-red-border: #f87171;
+      --table-head: #065f46;
+      --table-stripe: #091612;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--paper-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text-main);
+      margin: 0;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-en {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .notebook-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      border-radius: 16px;
+    }
+
+    .sidebar-container {
+      background: var(--sidebar-bg);
+      border-left: 2px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .nav-item {
+      border: 1.5px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff !important;
+      border-color: #6ee7b7;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.38);
+    }
+
+    .callout-amber {
+      background: var(--callout-amber-bg);
+      border-right: 5px solid var(--callout-amber-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .callout-green {
+      background: var(--callout-green-bg);
+      border-right: 5px solid var(--callout-green-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .callout-blue {
+      background: var(--callout-blue-bg);
+      border-right: 5px solid var(--callout-blue-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .callout-red {
+      background: var(--callout-red-bg);
+      border-right: 5px solid var(--callout-red-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .formula-box {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin: 8px 0;
+    }
+    .formula-ar {
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: #047857;
+    }
+    body.dark-mode .formula-ar { color: #6ee7b7; }
+    .formula-en {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Clean styled tables */
+    .inv-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1.5px solid var(--card-border);
+      margin: 10px 0;
+    }
+    table.inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 420px;
+    }
+    table.inv-table th {
+      background: var(--table-head);
+      color: #fff;
+      padding: 9px 10px;
+      font-weight: 800;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    table.inv-table td {
+      padding: 8px 10px;
+      text-align: center;
+      font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.18);
+    }
+    table.inv-table tr:nth-child(even) td {
+      background: var(--table-stripe);
+    }
+
+    /* Accordions */
+    .acc-item {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .acc-item.open {
+      border-color: var(--accent-bright);
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.14);
+    }
+    .acc-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      text-align: right;
+      font-weight: 800;
+      font-size: 0.95rem;
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .acc-btn:hover { background: var(--accent-soft); }
+    .acc-arrow { transition: transform 0.2s ease; flex-shrink: 0; }
+    .acc-item.open .acc-arrow { transform: rotate(180deg); }
+    .acc-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px dashed rgba(16, 185, 129, 0.35);
+      line-height: 1.85;
+      font-size: 0.93rem;
+    }
+    .acc-item.open .acc-body { display: block; padding-top: 14px; }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .badge-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .quiz-opt {
+      border: 1.5px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: right;
+      font-weight: 700;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent-bright);
+      background: var(--accent-soft);
+    }
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #065f46;
+    }
+    body.dark-mode .quiz-opt.correct { color: #6ee7b7; }
+    .quiz-opt.wrong {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+    body.dark-mode .quiz-opt.wrong { color: #fca5a5; }
+
+    .calc-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-weight: 700;
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+    }
+    .calc-input:focus {
+      outline: none;
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.45); border-radius: 999px; }
+
+    svg.diagram {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1023px) {
+      .sidebar-container {
+        position: fixed;
+        top: 0; right: 0; bottom: 0;
+        width: 310px; max-width: 88vw;
+        z-index: 60;
+        transform: translateX(100%);
+        transition: transform 0.25s ease;
+      }
+      .sidebar-container.open { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body class="dark-mode">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-40 flex items-center justify-between gap-2 px-3 py-2.5 bg-[#041b15] text-white border-b-2 border-emerald-500/40">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-emerald-300" aria-label="القائمة">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <span class="font-extrabold text-sm truncate text-emerald-300">مبادئ الاستثمار</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-500/35 text-[11px] font-bold text-emerald-300 whitespace-nowrap">← الرئيسية</a>
+      <button id="mobileThemeBtn" type="button" class="p-1.5 rounded-lg bg-emerald-950 text-amber-300" title="تبديل الوضع">☀️</button>
+    </div>
+  </header>
+
+  <div id="mobileOverlay" class="lg:hidden fixed inset-0 bg-black/60 z-50 hidden"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar-container text-slate-100 w-80 flex-shrink-0 flex flex-col lg:sticky lg:top-0 lg:h-screen">
+      <div class="p-4 border-b border-emerald-900/70">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <a href="index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-500/40 text-xs font-extrabold text-emerald-300 transition">
+            <span>←</span><span>الرئيسية</span>
+          </a>
+          <button id="desktopThemeBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-800 text-xs font-bold text-slate-200 transition">
+            ☀️ فاتح
+          </button>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-500/25 flex-shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/></svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-black text-base leading-tight text-white truncate">مبادئ الاستثمار</h1>
+            <p class="text-[11px] font-bold text-emerald-300/90 truncate">ق311 • E311 • اللون الأخضر</p>
+            <p class="text-[10px] text-slate-400 truncate">Youssef almohamady • الأربعاء 30/12</p>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="mt-3.5 bg-[#082920] border border-emerald-900/80 rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-slate-200">تقدم المذاكرة</span>
+            <span id="progressText" class="text-emerald-300 font-mono-en">0 / 11</span>
+          </div>
+          <div class="w-full h-2.5 bg-emerald-950 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-l from-emerald-400 via-teal-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p class="text-[10px] text-slate-400 mt-1.5">لجنة 6 • Café_B1 • كرسي 11 • 12–2 م</p>
+        </div>
+
+        <!-- Search -->
+        <div class="mt-3 relative">
+          <input id="searchInput" type="text" placeholder="ابحث عن درس، قانون، أو امتحان..." class="w-full px-3 py-2 pr-8 rounded-xl bg-emerald-950/70 border border-emerald-800 focus:border-emerald-400 text-xs font-semibold text-white placeholder-slate-400 outline-none" />
+          <svg class="w-4 h-4 text-slate-400 absolute right-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.3-4.3M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+        </div>
+      </div>
+
+      <!-- Grouped Nav -->
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-1"></nav>
+
+      <!-- Tools -->
+      <div class="p-3 border-t border-emerald-900/70 space-y-1.5 bg-[#020907]">
+        <p class="text-[10px] font-bold text-emerald-400/70 px-1 mb-1">🛠️ أدوات التدريب السريع</p>
+        <button data-view="calc" class="tool-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-extrabold text-slate-100 hover:bg-emerald-500/20 border border-emerald-900 hover:border-emerald-500/50 transition">
+          <span>🧮</span><span>حاسبة القوانين (بالعربي)</span>
+        </button>
+        <button data-view="tf" class="tool-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-extrabold text-slate-100 hover:bg-emerald-500/20 border border-emerald-900 hover:border-emerald-500/50 transition">
+          <span>✅</span><span>بنك صح وغلط (28 سؤال)</span>
+        </button>
+        <button data-view="mcq" class="tool-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-extrabold text-slate-100 hover:bg-emerald-500/20 border border-emerald-900 hover:border-emerald-500/50 transition">
+          <span>🎯</span><span>بنك الاختيار من متعدد (18)</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full">
+      <div id="contentArea"></div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'inv_study_hub_v1';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            done: Array.isArray(parsed.done) ? parsed.done : [],
+            dark: typeof parsed.dark === 'boolean' ? parsed.dark : true,
+            lastView: parsed.lastView || 'lesson-1'
+          };
+        }
+      } catch {}
+      return { done: [], dark: true, lastView: 'lesson-1' };
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+    let state = loadState();
+
+    // ========================
+    // Custom Inline SVG Diagrams
+    // ========================
+    const SVGS = {
+      triangle: `
+        <svg class="diagram" viewBox="0 0 740 265" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="732" height="257" rx="16" fill="#081a15" stroke="#10b981" stroke-width="2"/>
+          <text x="370" y="34" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="16" font-weight="900">دالة الاستثمار: المتغيرات الأساسية الثلاثة (+ توقيت الدخول)</text>
+          <polygon points="370,64 165,214 575,214" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="3"/>
+          <rect x="275" y="48" width="190" height="44" rx="12" fill="#059669"/>
+          <text x="370" y="76" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="14" font-weight="800">1. عائد الاستثمار</text>
+          <rect x="50" y="188" width="200" height="46" rx="12" fill="#d97706"/>
+          <text x="150" y="216" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="14" font-weight="800">2. مستوى المخاطرة</text>
+          <rect x="490" y="188" width="200" height="46" rx="12" fill="#0284c7"/>
+          <text x="590" y="216" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="14" font-weight="800">3. فترة الاستثمار</text>
+          <rect x="295" y="142" width="150" height="42" rx="10" fill="#0c261f" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="370" y="162" text-anchor="middle" fill="#fde68a" font-family="Cairo" font-size="12" font-weight="800">+ توقيت الدخول</text>
+          <text x="370" y="177" text-anchor="middle" fill="#94a3b8" font-family="Cairo" font-size="10">(متى أشتري ومتى أبيع؟)</text>
+        </svg>`,
+
+      riskReturn: `
+        <svg class="diagram" viewBox="0 0 740 300" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="732" height="292" rx="16" fill="#081a15" stroke="#10b981" stroke-width="2"/>
+          <text x="370" y="32" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="15" font-weight="900">العلاقة الطردية بين العائد المتوقع ومستوى المخاطرة</text>
+          <line x1="90" y1="245" x2="670" y2="245" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="90" y1="245" x2="90" y2="55" stroke="#94a3b8" stroke-width="2.5"/>
+          <text x="380" y="278" text-anchor="middle" fill="#e2e8f0" font-family="Cairo" font-size="13" font-weight="800">مستوى المخاطرة →</text>
+          <text x="35" y="150" text-anchor="middle" fill="#e2e8f0" font-family="Cairo" font-size="13" font-weight="800" transform="rotate(-90 35 150)">العائد المتوقع ↑</text>
+          <path d="M120 220 Q 320 185, 625 78" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="8 5"/>
+          <line x1="90" y1="215" x2="660" y2="215" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="655" y="209" text-anchor="end" fill="#fde68a" font-family="Cairo" font-size="10.5" font-weight="700">الحد الأدنى للمخاطر = مخاطر التضخم</text>
+          <circle cx="135" cy="216" r="9" fill="#22c55e" stroke="#fff" stroke-width="2"/>
+          <text x="148" y="196" fill="#86efac" font-family="Cairo" font-size="11" font-weight="800">أذون خزانة / شهادات</text>
+          <circle cx="275" cy="188" r="9" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+          <text x="275" y="170" text-anchor="middle" fill="#7dd3fc" font-family="Cairo" font-size="11" font-weight="800">سندات حكومية</text>
+          <circle cx="405" cy="152" r="9" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+          <text x="405" y="132" text-anchor="middle" fill="#fde68a" font-family="Cairo" font-size="11" font-weight="800">صناديق / ذهب / عقار</text>
+          <circle cx="525" cy="115" r="9" fill="#fb923c" stroke="#fff" stroke-width="2"/>
+          <text x="525" y="96" text-anchor="middle" fill="#fdba74" font-family="Cairo" font-size="11" font-weight="800">أسهم البورصة</text>
+          <circle cx="620" cy="79" r="9" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+          <text x="605" y="63" text-anchor="end" fill="#fca5a5" font-family="Cairo" font-size="11" font-weight="800">مشتقات ومضاربة سريعة</text>
+        </svg>`,
+
+      marketsFlow: `
+        <svg class="diagram" viewBox="0 0 740 270" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="732" height="262" rx="16" fill="#081a15" stroke="#10b981" stroke-width="2"/>
+          <text x="370" y="34" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="16" font-weight="900">رحلة السهم: السوق الأولي (الطرح) ← السوق الثانوي (التداول)</text>
+          <rect x="395" y="62" width="310" height="175" rx="14" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2"/>
+          <text x="550" y="88" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="14" font-weight="900">1️⃣ السوق الأولي (الإصدار / الطرح)</text>
+          <text x="550" y="110" text-anchor="middle" fill="#e2e8f0" font-family="Cairo" font-size="12" font-weight="700">شهادة ميلاد السهم (أول إصدار فقط)</text>
+          <rect x="415" y="126" width="270" height="36" rx="8" fill="#059669"/>
+          <text x="550" y="149" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="12" font-weight="800">الأموال تذهب مباشرة للشركة المُصدِرة</text>
+          <text x="550" y="186" text-anchor="middle" fill="#a7f3d0" font-family="Cairo" font-size="12" font-weight="800">الوظيفة: تحويل الخطر (Transfer of Risk)</text>
+          <text x="550" y="210" text-anchor="middle" fill="#94a3b8" font-family="Cairo" font-size="11">بدعم بنك الاستثمار والمستشار المالي المستقل</text>
+          <polygon points="390,149 352,130 352,142 340,142 340,156 352,156 352,168" fill="#f59e0b"/>
+          <text x="368" y="118" text-anchor="middle" fill="#fbbf24" font-family="Cairo" font-size="11" font-weight="800">القيد</text>
+          <rect x="35" y="62" width="300" height="175" rx="14" fill="rgba(217,119,6,0.12)" stroke="#f59e0b" stroke-width="2"/>
+          <text x="185" y="88" text-anchor="middle" fill="#fde68a" font-family="Cairo" font-size="14" font-weight="900">2️⃣ السوق الثانوي (التداول / البورصة)</text>
+          <text x="185" y="110" text-anchor="middle" fill="#e2e8f0" font-family="Cairo" font-size="12" font-weight="700">إعادة التداول وتوفير السيولة</text>
+          <rect x="55" y="126" width="260" height="36" rx="8" fill="#d97706"/>
+          <text x="185" y="149" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="12" font-weight="800">الأموال تتنقل بين البائع والمشتري</text>
+          <text x="185" y="186" text-anchor="middle" fill="#fde68a" font-family="Cairo" font-size="12" font-weight="800">الوظيفة: تحويل الانتظار (Transfer of Waiting)</text>
+          <text x="185" y="210" text-anchor="middle" fill="#94a3b8" font-family="Cairo" font-size="11">عبر شركات السمسرة ومصر للمقاصة</text>
+        </svg>`,
+
+      settlement: `
+        <svg class="diagram" viewBox="0 0 740 230" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="732" height="222" rx="16" fill="#081a15" stroke="#10b981" stroke-width="2"/>
+          <text x="370" y="34" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="15" font-weight="900">دورة التسوية في البورصة المصرية (نقل الملكية والأموال)</text>
+          <line x1="90" y1="120" x2="650" y2="120" stroke="#334155" stroke-width="4"/>
+          <rect x="515" y="65" width="175" height="118" rx="12" fill="#0c261f" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="602" y="92" text-anchor="middle" fill="#4ade80" font-family="Fira Code" font-size="17" font-weight="700">T + 0</text>
+          <text x="602" y="116" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="13" font-weight="800">نفس الجلسة</text>
+          <text x="602" y="138" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="11">شراء وبيع في نفس اليوم</text>
+          <text x="602" y="158" text-anchor="middle" fill="#86efac" font-family="Cairo" font-size="10">(أسهم محددة نشطة)</text>
+          <rect x="282" y="65" width="175" height="118" rx="12" fill="#0c261f" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="370" y="92" text-anchor="middle" fill="#fbbf24" font-family="Fira Code" font-size="17" font-weight="700">T + 1</text>
+          <text x="370" y="116" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="13" font-weight="800">بعد يوم عمل</text>
+          <text x="370" y="138" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="11">شراء اليوم ← بيع غداً</text>
+          <text x="370" y="158" text-anchor="middle" fill="#fde68a" font-family="Cairo" font-size="10">(تسوية سريعة)</text>
+          <rect x="50" y="65" width="175" height="118" rx="12" fill="#0c261f" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="138" y="92" text-anchor="middle" fill="#38bdf8" font-family="Fira Code" font-size="17" font-weight="700">T + 2</text>
+          <text x="138" y="116" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="13" font-weight="800">الدورة القياسية</text>
+          <text x="138" y="138" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="11">نقل الملكية والأموال</text>
+          <text x="138" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Cairo" font-size="10">(بعد يومي عمل)</text>
+          <text x="370" y="208" text-anchor="middle" fill="#94a3b8" font-family="Cairo" font-size="11">ملاحظة: يوم التنفيذ (T) والعطلات الرسمية وإجازة الجمعة والسبت لا تُحسب ضمن أيام العمل</text>
+        </svg>`,
+
+      topDown: `
+        <svg class="diagram" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="692" height="272" rx="16" fill="#081a15" stroke="#10b981" stroke-width="2"/>
+          <text x="350" y="34" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="16" font-weight="900">مراحل التحليل الأساسي (منهج من أعلى لأسفل / Top-Down)</text>
+          <polygon points="95,60 605,60 540,120 160,120" fill="#059669"/>
+          <text x="350" y="88" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="14" font-weight="900">1️⃣ تحليل الاقتصاد الكلي</text>
+          <text x="350" y="108" text-anchor="middle" fill="#d1fae5" font-family="Cairo" font-size="11" font-weight="700">الناتج المحلي • الفائدة • التضخم • سعر الصرف • السياسة المالية والنقدية</text>
+          <polygon points="168,130 532,130 475,190 225,190" fill="#0d9488"/>
+          <text x="350" y="158" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="14" font-weight="900">2️⃣ تحليل القطاع / الصناعة</text>
+          <text x="350" y="178" text-anchor="middle" fill="#ccfbf1" font-family="Cairo" font-size="11" font-weight="700">نموذج القوة والضعف والفرص والتهديدات (SWOT) + دورة حياة القطاع</text>
+          <polygon points="232,200 468,200 424,256 276,256" fill="#d97706"/>
+          <text x="350" y="226" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="13" font-weight="900">3️⃣ تحليل الشركة</text>
+          <text x="350" y="244" text-anchor="middle" fill="#fef3c7" font-family="Cairo" font-size="10.5" font-weight="700">القوائم والنسب المالية + القيمة العادلة</text>
+        </svg>`,
+
+      trends3: `
+        <svg class="diagram" viewBox="0 0 780 230" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="772" height="222" rx="16" fill="#081a15" stroke="#10b981" stroke-width="2"/>
+          <text x="390" y="30" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="15" font-weight="900">سؤال امتحان متكرر: الاتجاهات السعرية الثلاثة في التحليل الفني</text>
+          <!-- Uptrend -->
+          <rect x="520" y="48" width="235" height="158" rx="12" fill="#0c261f" stroke="#22c55e" stroke-width="2"/>
+          <text x="637" y="72" text-anchor="middle" fill="#4ade80" font-family="Cairo" font-size="13" font-weight="900">1. الاتجاه الصاعد (Uptrend)</text>
+          <polyline points="545,170 580,130 605,152 645,105 670,126 720,82" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linejoin="round"/>
+          <line x1="540" y1="180" x2="725" y2="112" stroke="#86efac" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="637" y="195" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="10.5" font-weight="700">قمم أعلى وقيعان أعلى (شراء)</text>
+          <!-- Downtrend -->
+          <rect x="272" y="48" width="235" height="158" rx="12" fill="#0c261f" stroke="#ef4444" stroke-width="2"/>
+          <text x="389" y="72" text-anchor="middle" fill="#f87171" font-family="Cairo" font-size="13" font-weight="900">2. الاتجاه الهابط (Downtrend)</text>
+          <polyline points="295,88 332,126 358,104 398,148 424,126 472,174" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linejoin="round"/>
+          <line x1="295" y1="80" x2="478" y2="148" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="389" y="195" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="10.5" font-weight="700">قمم أدنى وقيعان أدنى (بيع/حذر)</text>
+          <!-- Sideways -->
+          <rect x="24" y="48" width="235" height="158" rx="12" fill="#0c261f" stroke="#f59e0b" stroke-width="2"/>
+          <text x="141" y="72" text-anchor="middle" fill="#fbbf24" font-family="Cairo" font-size="13" font-weight="900">3. الاتجاه العرضي (Sideways)</text>
+          <line x1="42" y1="102" x2="240" y2="102" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="42" y1="162" x2="240" y2="162" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <polyline points="48,145 78,105 110,158 142,106 174,158 206,108 232,144" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="141" y="195" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="10.5" font-weight="700">تذبذب أفقي بين دعم ومقاومة</text>
+        </svg>`,
+
+      channelResistance: `
+        <svg class="diagram" viewBox="0 0 740 270" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="732" height="262" rx="16" fill="#081a15" stroke="#10b981" stroke-width="2"/>
+          <text x="370" y="32" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="15" font-weight="900">القناة السعرية + خط المقاومة + خط الدعم + الكسر والاختراق</text>
+          <line x1="65" y1="90" x2="675" y2="90" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="8 5"/>
+          <text x="72" y="80" fill="#fca5a5" font-family="Cairo" font-size="12" font-weight="800">خط المقاومة (سقف سعري يرتد منه السعر لأسفل / فرص بيع)</text>
+          <rect x="65" y="90" width="540" height="115" fill="rgba(16,185,129,0.08)"/>
+          <line x1="65" y1="205" x2="675" y2="205" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="8 5"/>
+          <text x="72" y="227" fill="#86efac" font-family="Cairo" font-size="12" font-weight="800">خط الدعم (أرضية سعرية يرتد منها السعر لأعلى / فرص شراء)</text>
+          <polyline points="80,180 140,118 190,198 265,96 340,200 415,95 480,175 555,94 615,120 665,58" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="330" y="152" text-anchor="middle" fill="#a7f3d0" font-family="Cairo" font-size="13" font-weight="800">↔ القناة السعرية ↔</text>
+          <circle cx="628" cy="90" r="8" fill="#22c55e" stroke="#fff" stroke-width="2"/>
+          <text x="628" y="68" text-anchor="middle" fill="#4ade80" font-family="Cairo" font-size="11" font-weight="800">كسر المقاومة (اختراق صاعد)</text>
+          <text x="370" y="250" text-anchor="middle" fill="#fde68a" font-family="Cairo" font-size="10.5" font-weight="700">أمر وقف الخسارة يُوضع أسفل خط الدعم مباشرة لحماية رأس المال</text>
+        </svg>`,
+
+      candlesticks: `
+        <svg class="diagram" viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="752" height="267" rx="16" fill="#081a15" stroke="#10b981" stroke-width="2"/>
+          <text x="380" y="32" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="15" font-weight="900">سؤال امتحان 2025/2026: أشكال الشموع اليابانية المطلوبة بالرسم</text>
+          <!-- Bullish -->
+          <g transform="translate(595,55)">
+            <rect x="-65" y="0" width="150" height="190" rx="12" fill="#0c261f" stroke="#22c55e" stroke-width="1.5"/>
+            <line x1="10" y1="22" x2="10" y2="148" stroke="#22c55e" stroke-width="3"/>
+            <rect x="-12" y="48" width="44" height="72" rx="4" fill="#22c55e"/>
+            <text x="10" y="170" text-anchor="middle" fill="#4ade80" font-family="Cairo" font-size="12" font-weight="900">شمعة صعود (بيضاء)</text>
+            <text x="10" y="184" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="9.5">الإغلاق أعلى من الفتح</text>
+          </g>
+          <!-- Bearish -->
+          <g transform="translate(415,55)">
+            <rect x="-65" y="0" width="150" height="190" rx="12" fill="#0c261f" stroke="#ef4444" stroke-width="1.5"/>
+            <line x1="10" y1="22" x2="10" y2="148" stroke="#ef4444" stroke-width="3"/>
+            <rect x="-12" y="48" width="44" height="72" rx="4" fill="#ef4444"/>
+            <text x="10" y="170" text-anchor="middle" fill="#f87171" font-family="Cairo" font-size="12" font-weight="900">شمعة هبوط (سوداء)</text>
+            <text x="10" y="184" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="9.5">الإغلاق أقل من الفتح</text>
+          </g>
+          <!-- Doji -->
+          <g transform="translate(235,55)">
+            <rect x="-65" y="0" width="150" height="190" rx="12" fill="#0c261f" stroke="#f59e0b" stroke-width="1.5"/>
+            <line x1="10" y1="28" x2="10" y2="142" stroke="#f59e0b" stroke-width="3"/>
+            <line x1="-18" y1="86" x2="38" y2="86" stroke="#fbbf24" stroke-width="5"/>
+            <text x="10" y="170" text-anchor="middle" fill="#fbbf24" font-family="Cairo" font-size="12" font-weight="900">شمعة الدوجي (Doji)</text>
+            <text x="10" y="184" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="9.5">الفتح = الإغلاق (حيرة)</text>
+          </g>
+          <!-- Hammer -->
+          <g transform="translate(55,55)">
+            <rect x="-35" y="0" width="150" height="190" rx="12" fill="#0c261f" stroke="#38bdf8" stroke-width="1.5"/>
+            <line x1="40" y1="30" x2="40" y2="148" stroke="#38bdf8" stroke-width="3"/>
+            <rect x="20" y="34" width="40" height="32" rx="4" fill="#38bdf8"/>
+            <text x="40" y="170" text-anchor="middle" fill="#7dd3fc" font-family="Cairo" font-size="12" font-weight="900">شمعة المطرقة (هامر)</text>
+            <text x="40" y="184" text-anchor="middle" fill="#cbd5e1" font-family="Cairo" font-size="9.5">ذيل سفلي طويل (انعكاس)</text>
+          </g>
+        </svg>`,
+
+      avgReturnChart: `
+        <svg class="diagram" viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="672" height="222" rx="16" fill="#081a15" stroke="#10b981" stroke-width="2"/>
+          <text x="340" y="30" text-anchor="middle" fill="#6ee7b7" font-family="Cairo" font-size="14" font-weight="900">مقارنة متوسط العائد الشهري خلال فترة الاحتفاظ (يونيه – نوفمبر)</text>
+          <line x1="100" y1="180" x2="580" y2="180" stroke="#94a3b8" stroke-width="2"/>
+          <!-- M: 19% -->
+          <rect x="440" y="60" width="90" height="120" rx="8" fill="#10b981"/>
+          <text x="485" y="52" text-anchor="middle" fill="#6ee7b7" font-family="Fira Code" font-size="14" font-weight="700">19%</text>
+          <text x="485" y="202" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="12" font-weight="800">شركة M (الأفضل)</text>
+          <!-- N: 18% -->
+          <rect x="295" y="67" width="90" height="113" rx="8" fill="#0d9488"/>
+          <text x="340" y="59" text-anchor="middle" fill="#5eead4" font-family="Fira Code" font-size="14" font-weight="700">18%</text>
+          <text x="340" y="202" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="12" font-weight="800">شركة N (جيدة)</text>
+          <!-- X: 17% -->
+          <rect x="150" y="74" width="90" height="106" rx="8" fill="#d97706"/>
+          <text x="195" y="66" text-anchor="middle" fill="#fde68a" font-family="Fira Code" font-size="14" font-weight="700">17%</text>
+          <text x="195" y="202" text-anchor="middle" fill="#fff" font-family="Cairo" font-size="12" font-weight="800">شركة X (الأقل)</text>
+        </svg>`
+    };
+
+    // ========================
+    // Grouped Lessons (11 modules)
+    // ========================
+    const GROUPS = [
+      { id: 'theory', label: '📚 شرح المنهج الأساسي' },
+      { id: 'problems', label: '📐 القوانين والمسائل المحلولة' },
+      { id: 'exams', label: '📝 امتحانات السنين السابقة' },
+      { id: 'review', label: '📖 مراجعة ليلة الامتحان' }
+    ];
+
+    const LESSONS = [
+      {
+        id: 'lesson-1', group: 'theory', num: 1,
+        title: 'المفاهيم الأساسية للاستثمار وأنواعه',
+        subtitle: 'الفصل الأول • د. محمد شلبي',
+        tag: 'أساسيات',
+        blocks: [
+          { type: 'callout', style: 'green', title: '🎯 الفكرة الجوهرية في الفصل الأول', text: 'الاستثمار دالة في 3 متغيرات: <strong>عائد الاستثمار + مستوى المخاطرة + فترة الاستثمار</strong> (مع <strong>توقيت الدخول</strong>). الشرط الحقيقي للاستثمار المطلق هو تحقيق <strong>قيمة مضافة (إنتاج/خدمة) + طول الأجل</strong>.' },
+          { type: 'svg', key: 'triangle' },
+          {
+            type: 'accordion', heading: '📌 مفاهيم وأنواع الاستثمار الكاملة',
+            items: [
+              { title: 'تعريف الاستثمار وشرط «القيمة المضافة» وطول الأجل', body: 'شراء الذهب أو شقة والاحتفاظ بهما دون نشاط إنتاجي يُسمى <strong>«مخزن للقيمة»</strong> وليس استثماراً بالمفهوم الاقتصادي المطلق، إلا إذا أُقيم عليه نشاط إنتاجي أو خدمي.' },
+              { title: 'الاستثمار مقابل المضاربة', body: '<strong>الاستثمار:</strong> طويل الأجل (&gt; سنة)، عائد مستمر وتوزيعات.<br/><strong>المضاربة:</strong> شراء أصل وإعادة بيعه خلال فترة <strong>تقل عن سنة</strong> لتحقيق أرباح سريعة من فروق الأسعار، ومخاطرها أعلى.' },
+              { title: 'الأصول الحقيقية مقابل الأصول المالية', body: '<strong>الحقيقية:</strong> ملموسة ولها قدرة إنتاجية (عقارات، مصانع، آلات، أراضي).<br/><strong>المالية:</strong> حقوق ورقية/إلكترونية (أسهم، سندات، أذون خزانة، شهادات).' },
+              { title: 'الاستثمار الأجنبي المباشر مقابل غير المباشر', body: '<strong>المباشر (FDI):</strong> إقامة مشروعات إنتاجية مع المشاركة الفعلية في الإدارة (طويل الأجل ومستقر).<br/><strong>غير المباشر (الأموال الساخنة):</strong> محافظ أوراق مالية بالبورصة (قصير الأجل وسريع الخروج).' },
+              { title: 'النظام المالي المصرفي مقابل غير المصرفي', body: '<strong>المصرفي:</strong> البنوك التجارية والمتخصصة ← رقابة <strong>البنك المركزي المصري</strong>.<br/><strong>غير المصرفي:</strong> البورصة، التأمين، التأجير التمويلي، التمويل العقاري ← رقابة <strong>الهيئة العامة للرقابة المالية</strong>.' }
+            ]
+          },
+          { type: 'miniQuiz', q: 'شراء الذهب ووضعه في الخزنة لمدة سنتين دون نشاط إنتاجي يُعد:', options: ['استثمار إنتاجي كامل', 'مخزن للقيمة', 'استثمار أجنبي مباشر', 'مضاربة'], ans: 1, why: 'لأنه لا يضيف قيمة مضافة أو تشغيل إنتاجي.' }
+        ]
+      },
+      {
+        id: 'lesson-2', group: 'theory', num: 2,
+        title: 'المخاطر، التضخم، العائد الحقيقي والتنويع',
+        subtitle: 'الفصل الأول • إدارة المخاطر والأدوات الحكومية',
+        tag: 'مخاطر وعائد',
+        blocks: [
+          { type: 'callout', style: 'amber', title: '⚠️ القاعدة الذهبية في الاستثمار', text: '<strong>لا يوجد استثمار خالٍ من المخاطر 100%</strong> — حتى أذون الخزانة والسندات الحكومية والشهادات! الحد الأدنى لأي مخاطرة هو <strong>مخاطر التضخم</strong>.' },
+          { type: 'svg', key: 'riskReturn' },
+          {
+            type: 'accordion', heading: '📌 أنواع المخاطر والفرق بين التجنب والإدارة',
+            items: [
+              { title: 'المخاطر المنتظمة مقابل غير المنتظمة', body: '<strong>المنتظمة (مخاطر السوق):</strong> تصيب الاقتصاد ككل (كورونا 2020، أزمة 2008، التضخم، الاضطرابات السياسية). <strong>لا يمكن إلغاؤها بالتنويع.</strong><br/><strong>غير المنتظمة (الخاصة):</strong> تخص شركة/قطاع محدد (سوء إدارة، إضراب). <strong>يمكن تقليلها بالتنويع.</strong>' },
+              { title: 'تجنب المخاطر مقابل إدارة المخاطر', body: '<strong>التجنب:</strong> قبل وقوع الخطر (وقائي بالتنبؤ).<br/><strong>الإدارة:</strong> أثناء وجودك داخل الاستثمار لتقليل الخسائر (بالتنويع أو وقف الخسارة).' },
+              { title: 'العائد الاسمي مقابل العائد الحقيقي', body: '<div class="formula-box"><div class="formula-ar">معدل العائد الحقيقي = العائد الاسمي − معدل التضخم</div><div class="formula-en">Real Return = Nominal Return − Inflation Rate</div></div>لو التضخم أكبر من العائد الاسمي ← العائد الحقيقي <strong>سالب</strong> (تآكل القوة الشرائية).' },
+              { title: 'أذون الخزانة مقابل السندات الحكومية', body: '<strong>أذون الخزانة:</strong> دين حكومي <strong>قصير الأجل (&lt; سنة)</strong>.<br/><strong>السندات الحكومية:</strong> دين حكومي <strong>طويل الأجل (&gt; سنة)</strong>.' },
+              { title: 'السنة المالية في مصر والموازنة مقابل الميزانية', body: '<strong>السنة المالية في مصر:</strong> من <strong>1/7 إلى 30/6</strong>.<br/><strong>الموازنة:</strong> تقديرية تخطيطية للمستقبل.<br/><strong>الميزانية:</strong> فعلية عن فترة مالية منتهية.' }
+            ]
+          },
+          { type: 'miniQuiz', q: 'تقع الاضطرابات التي تسببت فيها الأزمة المالية العالمية 2008 ضمن:', options: ['المخاطر غير المنتظمة', 'المخاطر المنتظمة', 'مخاطر الإدارة فقط', 'مخاطر السيولة الفردية'], ans: 1, why: 'لأنها أزمة عامة أصابت السوق والاقتصاد ككل ولا يمكن إلغاؤها بالتنويع.' }
+        ]
+      },
+      {
+        id: 'lesson-3', group: 'theory', num: 3,
+        title: 'الإطار المؤسسي لأسواق رأس المال المصرية',
+        subtitle: 'الفصل الثاني • القوانين والجهات وأنواع الأسواق',
+        tag: 'أسواق المال',
+        blocks: [
+          { type: 'callout', style: 'green', title: '⚖️ القوانين الأساسية لسوق المال المصري', text: '• <strong>قانون سوق رأس المال رقم 95 لسنة 1992</strong> (انتبه لتركة الامتحان: ليس 1991!).<br/>• <strong>قانون الإيداع والقيد المركزي رقم 93 لسنة 2000</strong>.' },
+          { type: 'svg', key: 'marketsFlow' },
+          {
+            type: 'accordion', heading: '📌 الجهات المنظمة والمقارنات الأساسية',
+            items: [
+              { title: 'الهيئة العامة للرقابة المالية (FRA)', body: 'الجهة الرقابية على <strong>النظام المالي غير المصرفي</strong> بالكامل (البورصة، التأمين، التمويل العقاري، التأجير التمويلي).' },
+              { title: 'مصر للمقاصة والإيداع والقيد المركزي (MCDR)', body: 'تأسست <strong>أكتوبر 1996</strong> لتسجيل الملكية إلكترونياً وإتمام <strong>المقاصة والتسوية</strong> (وليست شركات السمسرة هي التي تتم التسوية!).' },
+              { title: 'بنوك الاستثمار وأمناء الحفظ وشركات السمسرة', body: '<strong>بنك الاستثمار:</strong> يدير الطرح والتسعير والترويج (مثال: هيرميس في طرح فوري).<br/><strong>شركات السمسرة (~140 شركة):</strong> تقوم بدور <strong>الوسيط فقط</strong> لتنفيذ أوامر البيع والشراء.' },
+              { title: 'السوق الأولي مقابل السوق الثانوي', body: '<strong>الأولي:</strong> شهادة ميلاد السهم، الأموال للشركة، <strong>تحويل الخطر</strong>.<br/><strong>الثانوي:</strong> التداول والسيولة، الأموال بين البائع والمشتري، <strong>تحويل الانتظار</strong>.' },
+              { title: 'الطرح العام مقابل الطرح الخاص مقابل المغلق', body: '<strong>الطرح العام:</strong> للجمهور دون شروط.<br/><strong>الطرح الخاص:</strong> لفئة محددة من المؤسسات والمستثمرين بشروط.' },
+              { title: 'الأسواق المنظمة (البورصة) مقابل غير المنظمة (OTC)', body: '<strong>المنظمة:</strong> مكان رسمي ولوائح صارمة ومزايدة.<br/><strong>غير المنظمة:</strong> شبكة اتصالات مرنة وأسعار تفاوضية.' },
+              { title: 'أهم مؤشرات البورصات العالمية (سؤال امتحان متكرر!)', body: '• <strong>EGX30 / EGX70:</strong> البورصة المصرية<br/>• <strong>تاسي (TASI):</strong> السوق السعودية<br/>• <strong>داكس (DAX):</strong> البورصة <strong>الألمانية</strong> (وليس الفرنسية!)<br/>• <strong>فوتسي (FTSE):</strong> البورصة الإنجليزية (لندن).' }
+            ]
+          },
+          { type: 'miniQuiz', q: 'يُعتبر مؤشر داكس (DAX) المؤشر الرئيسي لبورصة:', options: ['فرنسا', 'ألمانيا', 'إنجلترا', 'السعودية'], ans: 1, why: 'داكس = ألمانيا، فوتسي = إنجلترا، تاسي = السعودية، EGX = مصر.' }
+        ]
+      },
+      {
+        id: 'lesson-4', group: 'theory', num: 4,
+        title: 'الطرح، القيد، التسعير، التداول والتسوية',
+        subtitle: 'الفصل الثاني • دراسة حالة فوري والبورصة المصرية',
+        tag: 'طرح وتسوية',
+        blocks: [
+          { type: 'callout', style: 'blue', title: '🏢 دراسة حالة شركة فوري', text: 'بنك الاستثمار: <strong>EFG Hermes</strong> • القيمة الاسمية: <code>0.5 جنيه</code> • القيمة العادلة: <code>6.36 جنيه</code> • مثال قيمة التداول: <code>2,000 × 6 = 12,000 جنيه</code>.' },
+          { type: 'svg', key: 'settlement' },
+          {
+            type: 'accordion', heading: '📌 قواعد القيد والتسعير والتخصيص والتسوية',
+            items: [
+              { title: 'شروط القيد (مثال بنك القاهرة)', body: 'يشترط أن تكون <strong>شركة مساهمة</strong>. يجوز قيد الشركة دون طرح فوري (مثال: <strong>بنك القاهرة</strong>).' },
+              { title: 'تحديد القيمة العادلة (سؤال امتحان!)', body: 'الجهة التي تعد دراسة القيمة العادلة طبقاً لقانون سوق رأس المال المصري هي <strong>المستشار المالي المستقل</strong>.' },
+              { title: 'نسبة التخصيص عند زيادة الاكتتاب', body: '<div class="formula-box"><div class="formula-ar">نسبة التخصيص = (حجم الطرح ÷ حجم الطلبات) × 100</div><div class="formula-en">Allocation Ratio = (Offering Size ÷ Total Demand) × 100</div></div>' },
+              { title: 'ساعات التداول والحدود السعرية', body: 'الأحد–الخميس: <strong>10:00 ص – 2:30 م</strong>.<br/>أول جلسة لسهم جديد: <strong>بدون حدود سعرية</strong>.<br/>الجلسات التالية: <strong>±20%</strong>.' },
+              { title: 'أنظمة التسوية الثلاثة', body: '<strong>نفس الجلسة (T+0)</strong> لأسهم محددة • <strong>بعد يوم عمل (T+1)</strong> • <strong>بعد يومي عمل (T+2)</strong> وهي الدورة القياسية.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lesson-5', group: 'theory', num: 5,
+        title: 'التحليل الأساسي (الجوهري) وكفاءة السوق',
+        subtitle: 'الفصل الرابع • منهج من أعلى لأسفل والنسب المالية',
+        tag: 'تحليل أساسي',
+        blocks: [
+          { type: 'callout', style: 'green', title: '🔍 ما هدف التحليل الأساسي؟', text: 'تقدير <strong>القيمة العادلة</strong> للسهم من البيانات الاقتصادية والقطاعية والمالية الحقيقية، لمعرفة <strong>«أشتري أي سهم؟»</strong>.' },
+          { type: 'svg', key: 'topDown' },
+          {
+            type: 'accordion', heading: '📌 مراحل التحليل الأساسي وتأثير التضخم والفائدة وسعر الصرف',
+            items: [
+              { title: 'تأثير التضخم وأسعار الفائدة على البورصة (سؤال مقالي!)', body: '• <strong>ارتفاع أسعار الفائدة:</strong> يرفع تكلفة الاقتراض على الشركات ويقلل أرباحها + يجعل شهادات البنوك أكثر جاذبية ← <strong>ضغط سلبي وهبوط في سوق الأسهم</strong>.<br/>• <strong>ارتفاع التضخم:</strong> يقلل القوة الشرائية والعائد الحقيقي للمستثمر.<br/>• <strong>ارتفاع سعر الصرف الأجنبي:</strong> قد يؤدي إلى <strong>جذب المستثمرين الأجانب</strong> + <strong>ارتفاع أرباح بعض الشركات المصدّرة</strong> (أثر مزدوج!).' },
+              { title: 'مستويات كفاءة السوق الثلاثة', body: '1. <strong>الضعيفة:</strong> تعكس المعلومات التاريخية فقط.<br/>2. <strong>المتوسطة:</strong> تاريخية + عامة.<br/>3. <strong>القوية:</strong> تاريخية + عامة + خاصة/داخلية.' },
+              { title: 'تحليل القطاع (SWOT + دورة الحياة)', body: 'نقاط القوة (S)، نقاط الضعف (W)، الفرص (O)، التهديدات (T). يفضّل التحليل الأساسي القطاعات في مرحلة <strong>النمو</strong>.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lesson-6', group: 'theory', num: 6,
+        title: 'التحليل الفني والشموع اليابانية وإدارة المخاطر',
+        subtitle: 'الفصل الرابع والخامس • كل رسومات الامتحان!',
+        tag: 'تحليل فني + رسم',
+        blocks: [
+          { type: 'callout', style: 'amber', title: '📈 العلاقة بين التحليل الأساسي والفني', text: 'علاقة <strong>تكاملية</strong>: الأساسي يجيب على <strong>«أشتري إيه؟»</strong> والفني يجيب على <strong>«أشتري إمتى؟»</strong>.' },
+          { type: 'svg', key: 'trends3' },
+          { type: 'svg', key: 'channelResistance' },
+          { type: 'svg', key: 'candlesticks' },
+          {
+            type: 'accordion', heading: '📌 المبادئ الـ 4 للتحليل الفني ومبادئ إدارة المخاطر',
+            items: [
+              { title: 'المبادئ الأربعة للتحليل الفني', body: '1. السوق يعكس كل المعلومات.<br/>2. الأسعار تتحرك في اتجاهات (صاعد / هابط / عرضي).<br/>3. <strong>التاريخ يعيد نفسه</strong> (بسبب سيكولوجية المتعاملين: الخوف والطمع).<br/>4. حركة الأسعار ترتبط بحجم التداول.' },
+              { title: 'المبادئ العامة لإدارة مخاطر الاستثمار (سؤال مقالي!)', body: '1. <strong>التنويع</strong> في المحفظة (عدم وضع كل الأموال في سهم أو قطاع واحد).<br/>2. <strong>مبدأ وقف الخسارة (Stop-Loss)</strong> للخروج الآلي عند مستوى محدد.<br/>3. <strong>تقدير العائد المتوقع مرجحاً بالاحتمالات</strong> ومقارنته بالمخاطرة.<br/>4. الاحتفاظ بسيولة نقدية احتياطية.<br/>5. متابعة متغيرات الاقتصاد الكلي (الفائدة، الصرف، التضخم).' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lesson-7', group: 'problems', num: 7,
+        title: 'القوانين الـ 10 بالعربي + مسائل العائد والنسب المالية',
+        subtitle: 'من ملف «مسائل مبادي الاستثمار.pdf» (صفحات 2–20)',
+        tag: 'قوانين ومسائل 1',
+        blocks: [
+          {
+            type: 'accordion', heading: '📐 القوانين الرسمية الـ 10 (بالعربي أولاً + الرمز الإنجليزي)',
+            items: [
+              { title: '1. معدل العائد الحقيقي', body: '<div class="formula-box"><div class="formula-ar">معدل العائد الحقيقي = العائد الاسمي − معدل التضخم</div><div class="formula-en">Real Return = Nominal Return − Inflation Rate</div></div>' },
+              { title: '2. معدل العائد على الاستثمار (للمشروعات)', body: '<div class="formula-box"><div class="formula-ar">العائد على الاستثمار = (صافي الدخل من الاستثمار ÷ تكلفة الاستثمار) × 100</div><div class="formula-en">ROI = (Net Income ÷ Invested Capital) × 100</div></div>' },
+              { title: '3. معدل العائد على السهم (بدون توزيعات)', body: '<div class="formula-box"><div class="formula-ar">العائد على السهم = ((سعر البيع − سعر الشراء) ÷ سعر الشراء) × 100</div><div class="formula-en">R = ((P2 − P1) ÷ P1) × 100</div></div>' },
+              { title: '4. معدل العائد الكلي على السهم (بالتوزيعات/الكوبون)', body: '<div class="formula-box"><div class="formula-ar">العائد الكلي = ((سعر البيع + التوزيعات − سعر الشراء) ÷ سعر الشراء) × 100</div><div class="formula-en">R = ((P2 + D − P1) ÷ P1) × 100</div></div>' },
+              { title: '5. معدل العائد على الأصول', body: '<div class="formula-box"><div class="formula-ar">معدل العائد على الأصول = (صافي الدخل بعد الضريبة ÷ إجمالي الأصول) × 100</div><div class="formula-en">ROA = (Net Income After Tax ÷ Total Assets) × 100</div></div>' },
+              { title: '6. معدل العائد على حقوق الملكية', body: '<div class="formula-box"><div class="formula-ar">معدل العائد على حقوق الملكية = (صافي الدخل بعد الضريبة ÷ إجمالي حقوق الملكية) × 100</div><div class="formula-en">ROE = (Net Income After Tax ÷ Total Equity) × 100</div></div>' },
+              { title: '7. هامش صافي الربح', body: '<div class="formula-box"><div class="formula-ar">هامش صافي الربح = (صافي الدخل بعد الضريبة ÷ إجمالي الإيرادات) × 100</div><div class="formula-en">Net Profit Margin = (Net Income ÷ Total Revenue) × 100</div></div>' },
+              { title: '8. نسبة السيولة (التداول)', body: '<div class="formula-box"><div class="formula-ar">نسبة التداول = الأصول المتداولة ÷ الالتزامات المتداولة</div><div class="formula-en">Current Ratio = Current Assets ÷ Current Liabilities</div></div>' },
+              { title: '9. نسبة السيولة السريعة', body: '<div class="formula-box"><div class="formula-ar">نسبة السيولة السريعة = (الأصول المتداولة − المخزون) ÷ الالتزامات المتداولة</div><div class="formula-en">Quick Ratio = (Current Assets − Inventory) ÷ Current Liabilities</div></div>' },
+              { title: '10. مضاعف الربحية', body: '<div class="formula-box"><div class="formula-ar">مضاعف الربحية = القيمة السوقية للسهم ÷ ربحية السهم</div><div class="formula-en">P/E Ratio = Market Price per Share ÷ EPS</div></div>' }
+            ]
+          },
+          {
+            type: 'accordion', heading: '✍️ المسائل المحلولة من PDF المراجعة (ص 3–20)',
+            items: [
+              { title: 'مسائل العائد الحقيقي (أمثلة 1 و 2 و 3)', body: '• <strong>مثال 1:</strong> تضخم 30%، عائد شهادة 24% ← الصحيح: <code>24% − 30% = −6%</code> (ملاحظة: في السلايد كُتب 25% سهواً والناتج −6%).<br/>• <strong>مثال 2:</strong> تضخم 25%، عائد 40% ← <code>40% − 25% = +15%</code>.<br/>• <strong>مثال 3:</strong> استثمار 200,000 جنيه، عائد اسمي 24%، تضخم 18% ← <code>24% − 18% = +6%</code>.' },
+              { title: 'مقارنة مصر الجديدة للإسكان vs بالم هيلز (مثال 2 ص 7–10)', body: '• <strong>مصر الجديدة:</strong> العائد على الأصول = <code>2.6 ÷ 15.4 × 100 = 16.88%</code> • حقوق الملكية = <code>2.6 ÷ 8.7 × 100 = 29.89%</code> • هامش صافي الربح = <code>2.6 ÷ 6.1 × 100 = 42.62%</code>.<br/>• <strong>بالم هيلز:</strong> العائد على الأصول = <code>4.3 ÷ 25.2 × 100 = 17.06%</code> • حقوق الملكية = <code>4.3 ÷ 11.5 × 100 = 37.39%</code> • هامش صافي الربح = <code>4.3 ÷ 8.3 × 100 = 51.81%</code>.<br/><strong>النتيجة:</strong> بالم هيلز تتفوق في جميع مؤشرات الربحية.' },
+              { title: 'سهم شركة أموك (5000 سهم، شراء 1.69، بيع 6.15، توزيع 0.7)', body: '• بدون توزيعات: <code>(6.15 − 1.69) ÷ 1.69 × 100 = 263.9%</code>.<br/>• مع التوزيعات (0.7 ج): <code>(6.15 + 0.7 − 1.69) ÷ 1.69 × 100 = 305.3%</code>.' },
+              { title: 'محفظة التداول (التجاري الدولي / جهينة / طلعت مصطفى)', body: '• <strong>التجاري الدولي:</strong> <code>(72.29 − 59.85) ÷ 59.85 × 100 = 20.78%</code>.<br/>• <strong>جهينة (كوبون 0.6 ج):</strong> <code>(17.20 + 0.6 − 16.40) ÷ 16.40 × 100 = 8.54%</code> (ملاحظة: كُتب في الجدول «قرش» والمقصود 0.6 جنيه).<br/>• <strong>طلعت مصطفى:</strong> <code>(23.29 − 25.6) ÷ 25.6 × 100 = −9.02%</code> (خسارة).' },
+              { title: 'مسألة النسب المالية الشاملة (فوري / النساجون / أبو قير — ص 17–20)', body: `<div class="inv-table-wrap"><table class="inv-table"><thead><tr><th>المؤشر</th><th>أبو قير</th><th>النساجون</th><th>فوري</th></tr></thead><tbody>
+                <tr><td>معدل العائد على الأصول</td><td>17%</td><td>13%</td><td><strong>30%</strong></td></tr>
+                <tr><td>معدل العائد على حقوق الملكية</td><td>25%</td><td>21%</td><td><strong>50%</strong></td></tr>
+                <tr><td>هامش صافي الربح</td><td>33%</td><td>43%</td><td><strong>47%</strong></td></tr>
+                <tr><td>نسبة السيولة (التداول)</td><td>1.3</td><td>1.6</td><td><strong>1.8</strong></td></tr>
+                <tr><td>نسبة السيولة السريعة</td><td>0.8</td><td><strong>1.0</strong></td><td>0.9</td></tr>
+                <tr><td>مضاعف الربحية</td><td><strong>2.0</strong></td><td>7.1</td><td>17.7</td></tr>
+              </tbody></table></div>` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lesson-8', group: 'problems', num: 8,
+        title: 'فترة الاحتفاظ (X/N/M) والعائد المتوقع E(r)',
+        subtitle: 'من ملف «مسائل مبادي الاستثمار.pdf» (صفحات 21–29)',
+        tag: 'قوانين ومسائل 2',
+        blocks: [
+          { type: 'svg', key: 'avgReturnChart' },
+          {
+            type: 'accordion', heading: '📌 مسائل متوسط العائد الشهري + العائد المتوقع المرجح بالاحتمالات',
+            items: [
+              { title: 'قانون متوسط العائد الشهري والعائد المتوقع بالعربي', body: '<div class="formula-box"><div class="formula-ar">متوسط العائد الشهري = مجموع عوائد الشهور ÷ عدد الشهور</div><div class="formula-en">Average Monthly Return = ∑ Monthly Returns ÷ N</div></div><div class="formula-box"><div class="formula-ar">العائد المتوقع = مجموع (الاحتمال × العائد المتوقع لكل حالة)</div><div class="formula-en">E(r) = (h₁ × r₁) + (h₂ × r₂) + ... + (hₙ × rₙ)</div></div>' },
+              { title: 'مسألة فترة الاحتفاظ (شركات X, N, M — 6 شهور)', body: '• <strong>شركة X:</strong> مجموع = <code>1.01 ÷ 6 = 0.1683 = 16.83% ≈ 17%</code>.<br/>• <strong>شركة N:</strong> مجموع = <code>1.08 ÷ 6 = 0.18 = 18%</code>.<br/>• <strong>شركة M:</strong> مجموع = <code>1.15 ÷ 6 = 0.1917 = 19.17% ≈ 19%</code>.<br/><strong>التعليق:</strong> الأفضلية لشركة <strong>M (19%)</strong> ثم <strong>N (18%)</strong>، ويمكن استبعاد <strong>X (17%)</strong>.' },
+              { title: 'مثال العائد المتوقع (شركة واحدة — ص 25–26)', body: '<code>(0.3 × −5%) + (0.5 × 15%) + (0.2 × 25%) = −1.5% + 7.5% + 5% = 11%</code>.' },
+              { title: 'مثال العائد المتوقع (أوراسكوم / السويدي / بنك قناة السويس — ص 27–29)', body: '• <strong>أوراسكوم للاستثمار:</strong> <code>(0.35×10) + (0.25×25) + (0.25×−5) + (0.15×−20) = 5.5%</code>.<br/>• <strong>السويدي إلكتريك:</strong> <code>(0.2×−10) + (0.4×20) + (0.3×25) + (0.1×−15) = 12%</code>.<br/>• <strong>بنك قناة السويس:</strong> <code>(0.3×25) + (0.5×15) + (0.1×−5) + (0.1×−15) = 13%</code>.<br/><strong>القرار:</strong> أعلى عائد متوقع هو <strong>بنك قناة السويس (13%)</strong>.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lesson-9', group: 'exams', num: 9,
+        title: 'امتحان 2024 / 2025 كامل ومحلول',
+        subtitle: 'الأكاديمية الحديثة • الفصل الأول • د. أحمد رمزي / د. محمد شلبي',
+        tag: 'امتحان سابق 1',
+        blocks: [
+          { type: 'callout', style: 'blue', title: '📋 هيكل الامتحان الرسمي (60 درجة — ساعتان)', text: 'السؤال الأول عملي (25 درجة) • السؤال الثاني مقالي ورسم (15 درجة) • السؤال الثالث 20 اختيار من متعدد (20 درجة).' },
+          {
+            type: 'accordion', heading: '🧮 السؤال الأول العملي (25 درجة) — محلول خطوة بخطوة',
+            items: [
+              { title: '(أ) بيانات شركتي (X) و (N) بالبورصة السعودية 2024 (بالمليار ريال)', body: `<div class="inv-table-wrap"><table class="inv-table"><thead><tr><th>البيان</th><th>شركة (X)</th><th>شركة (N)</th></tr></thead><tbody>
+                <tr><td>إيرادات العام</td><td>48.4</td><td>50.4</td></tr>
+                <tr><td>إجمالي حقوق الملكية</td><td>87.4</td><td>68.0</td></tr>
+                <tr><td>صافي الدخل بعد الضريبة</td><td>20.9</td><td>16.4</td></tr>
+                <tr><td>القيمة السوقية للسهم</td><td>255.9</td><td>368.2</td></tr>
+                <tr><td>ربحية السهم</td><td>40.7</td><td>77.25</td></tr>
+              </tbody></table></div>
+              <strong>الحل:</strong><br/>
+              • <strong>شركة X:</strong> حقوق الملكية = <code>20.9÷87.4×100 = 23.91%</code> • هامش صافي الربح = <code>20.9÷48.4×100 = 43.18%</code> • مضاعف الربحية = <code>255.9÷40.7 = 6.29 مرة</code>.<br/>
+              • <strong>شركة N:</strong> حقوق الملكية = <code>16.4÷68×100 = 24.12%</code> • هامش صافي الربح = <code>16.4÷50.4×100 = 32.54%</code> • مضاعف الربحية = <code>368.2÷77.25 = 4.77 مرة</code>.` },
+              { title: '(ب) عمليات التداول (فوري و إي فاينانس — مارس إلى سبتمبر 2024)', body: '• <strong>فوري:</strong> شراء 27.86، بيع 33.5، بدون توزيعات ← <code>(33.5 − 27.86) ÷ 27.86 × 100 = +20.24%</code>.<br/>• <strong>إي فاينانس:</strong> شراء 28.22، بيع 25.18، كوبون 0.22 ج ← <code>(25.18 + 0.22 − 28.22) ÷ 28.22 × 100 = −9.99%</code> (خسارة).' },
+              { title: '(ج) العائد المتوقع (أوراسكوم / السويدي / بنك قناة السويس)', body: '• أوراسكوم = <strong>5.5%</strong> • السويدي = <strong>12%</strong> • بنك قناة السويس = <strong>13%</strong> (الأعلى والأفضل للمستثمر).' }
+            ]
+          },
+          {
+            type: 'accordion', heading: '🎯 السؤال الثالث: الـ 20 سؤال اختيار من متعدد (بالإجابات الصحيحة)',
+            items: [
+              { title: 'الأسئلة 1 إلى 10', body: '1. تضخم 25% وعائد 23% ← <strong>−2%</strong> (D).<br/>2. علاقة أسعار الفائدة واتجاهات السوق ← <strong>عكسية</strong> (C).<br/>3. تحرك سعر السهم بقمم وقيعان متصاعدة ← <strong>الاتجاه الصاعد</strong> (A).<br/>4. منهج التحليل الفني يعكس ← <strong>جميع ما سبق</strong> (D).<br/>5. الاضطرابات السياسية ← <strong>المخاطر النظامية</strong> (D).<br/>6. التحليل الأساسي للقطاعات ← <strong>جميع ما سبق</strong> (D).<br/>7. قانون سوق رأس المال ← <strong>95 لسنة 1992</strong> (B).<br/>8. مضاعف الربحية = <strong>القيمة السوقية للسهم</strong> ÷ ربحية السهم (B).<br/>9. ارتفاع سعر الصرف قد يسبب ← <strong>(B &amp; C) جذب الأجانب وزيادة أرباح بعض الشركات</strong> (D).<br/>10. مبدأ (التاريخ يعيد نفسه) ← <strong>التحليل الفني</strong> (C).' },
+              { title: 'الأسئلة 11 إلى 20', body: '11. تخصيص جزء من المطروح لجهة معينة ← <strong>طرح مغلق / خاص</strong> (مكتوب في نموذج الامتحان «طرح مغلق» C).<br/>12. تحرك الخريطة السعرية بين ارتداد شرائي وبيعي ← <strong>القناة السعرية</strong> (B).<br/>13. استثمار يولد طاقات إنتاجية وتوظيف ← <strong>الاستثمار المباشر</strong> (B).<br/>14. تسوية البورصة المصرية ← <strong>جميع ما سبق (T+0, T+1, T+2)</strong> (D).<br/>15. تعادل سعر الفتح مع الإغلاق ← <strong>شمعة الدوجي</strong> (D).<br/>16. المؤشر الرئيسي للسعودية ← <strong>تاسي (TASI)</strong> (C).<br/>17. تخطي سعر السهم لخط الارتداد البيعي ← <strong>كسر المقاومة</strong> (C).<br/>18. شركات يفوضها المستثمر للتنفيذ ← <strong>شركات تداول الأوراق المالية (السمسرة)</strong> (A).<br/>19. الجهة التي تعد دراسة القيمة العادلة ← <strong>المستشار المالي المستقل</strong> (C).<br/>20. إدارة مخاطر الأسهم ← <strong>جميع ما سبق</strong> (D).' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lesson-10', group: 'exams', num: 10,
+        title: 'امتحان 2025 / 2026 كامل ومحلول (الأحدث!)',
+        subtitle: 'الأكاديمية الحديثة • د. محمد شلبي ود. داليا فاروق',
+        tag: 'امتحان سابق 2 ⭐',
+        blocks: [
+          {
+            type: 'accordion', heading: '✅ السؤال الأول: الـ 20 عبارة صح وغلط (مع التصحيح!)',
+            items: [
+              { title: 'العبارات 1 إلى 10', body: '1. مضاعف الربحية طلعت مصطفى (70 ÷ 7.8 = 8.97 ≈ 8.9) ← <strong>صح</strong>.<br/>2. تضخم 18% وعائد أذون 22% = −4% ← <strong>خطأ</strong> (الصحيح: <strong>+4%</strong>).<br/>3. ارتفاع الفائدة يؤدي لارتفاع الأسهم ← <strong>خطأ</strong> (علاقة عكسية!).<br/>4. داكس مؤشر فرنسا ← <strong>خطأ</strong> (داكس = <strong>ألمانيا</strong>، فوتسي = إنجلترا).<br/>5. تخصيص حصة للمؤسسات = طرح مغلق ← <strong>صح</strong>.<br/>6. التخصيص عند زيادة الاكتتاب عن المطروح ← <strong>صح</strong>.<br/>7. قانون سوق رأس المال رقم 95 لسنة 1991 ← <strong>خطأ</strong> (سنة <strong>1992</strong>!).<br/>8. يسهل الاستناد لحقوق الملكية ويصعب الأصول ← <strong>خطأ</strong> (يمكن الاستناد للاثنين ROA و ROE).<br/>9. أزمة 2008 ضمن غير النظامية ← <strong>خطأ</strong> (ضمن <strong>النظامية</strong>!).<br/>10. شراء أصل في سوق وإعادة بيعه في سوق آخر = مضاربة ← <strong>خطأ</strong> (ده <strong>مراجحة / Arbitrage</strong>، أما المضاربة فشراء وإعادة بيع زمنياً).' },
+              { title: 'العبارات 11 إلى 20', body: '11. ارتفاع سعر الصرف يسبب آثاراً سلبية ← <strong>قد يختلف حسب التصدير/الاستيراد</strong> (الأغلب صح كضغط على المستوردين).<br/>12. نظام تسوية الأسهم العام خلال يومين (T+2) ← <strong>صح</strong>.<br/>13. التحليل الأساسي بمنهج رأسي من السوق للشركة ← <strong>صح</strong>.<br/>14. هامش صافي الربح = صافي الربح بعد الضريبة ÷ الإيرادات ← <strong>صح</strong>.<br/>15. شركات السمسرة تتم عمليات التسوية ← <strong>خطأ</strong> (السمسرة وسيط فقط؛ <strong>مصر للمقاصة</strong> هي اللي بتتم التسوية).<br/>16. الاستثمار الأجنبي ينقسم لمباشر وغير مباشر ← <strong>صح</strong>.<br/>17. دالة الاستثمار تتكون من عنصرين أساسيين ← <strong>خطأ</strong> (3 عناصر أساسية: العائد + المخاطرة + الفترة الزمنية).<br/>18. خط المقاومة يرتد عنده السعر لأسفل (فرص بيع) ← <strong>صح</strong>.<br/>19. تعادل الفتح والإغلاق يُعرف بشمعة (هامر) ← <strong>خطأ</strong> (شمعة <strong>الدوجي</strong>!).<br/>20. التحليل الفني يعكس قياس الجوانب السيكولوجية للسوق ← <strong>صح</strong>.' }
+            ]
+          },
+          {
+            type: 'accordion', heading: '🧮 السؤال الثاني العملي (25 درجة) — محلول بالكامل',
+            items: [
+              { title: '(أ) عمليات التداول أغسطس 2025 (CIB / ETEL / ABUK)', body: '• <strong>البنك التجاري الدولي (CIB):</strong> شراء 99.5، بيع 118.5، لا يوجد توزيع ← <code>(118.5 − 99.5) ÷ 99.5 × 100 = +19.10%</code>.<br/>• <strong>المصرية للاتصالات (ETEL):</strong> شراء 62.8، بيع 66، توزيع 1.50 ج ← <code>(66 + 1.50 − 62.8) ÷ 62.8 × 100 = +7.48%</code>.<br/>• <strong>أبو قير للأسمدة (ABUK):</strong> شراء 49.6، بيع 55.3، توزيع 6 ج ← <code>(55.3 + 6 − 49.6) ÷ 49.6 × 100 = +23.59%</code> (الأعلى عائداً).' },
+              { title: '(ب) العوائد الشهرية (يوليو – نوفمبر 2025 — 5 شهور)', body: '• <strong>أذون خزانة حكومية:</strong> (0.12+0.14+0.13+0.11+0.12) ÷ 5 = <strong>12.40%</strong>.<br/>• <strong>مؤشر EGX70:</strong> (0.30+0.26+0.22+0.18+0.28) ÷ 5 = <strong>24.80%</strong> (الأعلى).<br/>• <strong>صندوق استثمار متوازن:</strong> (0.26+0.23+0.24+0.20+0.22) ÷ 5 = <strong>23.00%</strong>.' },
+              { title: '(ج) العائد المتوقع فبراير 2026 (فوري / طلعت مصطفى / هيرميس)', body: '• <strong>فوري لتكنولوجيا البنوك:</strong> <code>(0.30×10) + (0.20×5) + (0.50×−20) = −6.00%</code>.<br/>• <strong>طلعت مصطفى:</strong> <code>(0.10×−10) + (0.20×20) + (0.70×−15) = −7.50%</code>.<br/>• <strong>إي إف جي هيرميس:</strong> <code>(0.25×25) + (0.25×15) + (0.50×25) = +22.50%</code>.<br/><strong>القرار:</strong> سهم <strong>هيرميس</strong> هو الوحيد ذو العائد المتوقع الإيجابي المرتفع (+22.5%).' }
+            ]
+          },
+          { type: 'callout', style: 'green', title: '✏️ السؤال الثالث (15 درجة): مقالي + رسم', text: '1. اشرح: (أ) المبادئ العامة لإدارة المخاطر • (ب) منهج التحليل الأساسي.<br/>2. وضح بالرسم: الاتجاه الصاعد — خط المقاومة — القناة السعرية — شمعة الدوجي — شمعة الهبوط (<strong>موجودين كلهم مرسومين في الدرس 6!</strong>).' }
+        ]
+      },
+      {
+        id: 'lesson-11', group: 'review', num: 11,
+        title: 'المقارنات الـ 15 + قاموس الاختصارات الإنجليزية الـ 19',
+        subtitle: 'مراجعة ليلة الامتحان الشاملة',
+        tag: 'ليلة الامتحان',
+        blocks: [
+          {
+            type: 'accordion', heading: '⚖️ المقارنات الامتحانية الـ 15',
+            items: [
+              { title: '1. الاستثمار vs المضاربة', body: 'الاستثمار طويل الأجل (&gt; سنة) وبقيمة مضافة. المضاربة قصيرة الأجل (&lt; سنة) للربح السريع.' },
+              { title: '2. الاستثمار vs مخزن القيمة', body: 'الاستثمار يولّد إنتاجاً. مخزن القيمة يحفظ القوة الشرائية فقط دون تشغيل.' },
+              { title: '3. الأصول الحقيقية vs المالية', body: 'الحقيقية: مادية ملموسة (عقار، آلات). المالية: حقوق ورقية/إلكترونية (أسهم، سندات).' },
+              { title: '4. الاستثمار الأجنبي المباشر vs غير المباشر', body: 'المباشر: طويل الأجل + إدارة. غير المباشر: أموال ساخنة بالبورصة.' },
+              { title: '5. المخاطر المنتظمة vs غير المنتظمة', body: 'المنتظمة: السوق ككل (لا تُلغى بالتنويع). غير المنتظمة: شركة/قطاع (تُخفّض بالتنويع).' },
+              { title: '6. تجنب المخاطر vs إدارة المخاطر', body: 'التجنب: قبل الوقوع. الإدارة: أثناء التواجد داخل الاستثمار.' },
+              { title: '7. العائد الاسمي vs الحقيقي', body: 'الاسمي: الرقم الظاهر. الحقيقي: الاسمي − التضخم.' },
+              { title: '8. الموازنة vs الميزانية', body: 'الموازنة: تقديرية للمستقبل. الميزانية: فعلية عن فترة منتهية.' },
+              { title: '9. أذون الخزانة vs السندات الحكومية', body: 'الأذون: قصيرة الأجل (&lt; سنة). السندات: طويلة الأجل (&gt; سنة).' },
+              { title: '10. النظام المصرفي vs غير المصرفي', body: 'المصرفي: البنوك (البنك المركزي). غير المصرفي: البورصة والتأمين (FRA).' },
+              { title: '11. السوق الأولي vs الثانوي', body: 'الأولي: أموال للشركة، تحويل الخطر. الثانوي: أموال بين المستثمرين، تحويل الانتظار.' },
+              { title: '12. الطرح العام vs الخاص', body: 'العام: للجمهور بلا شروط. الخاص: لفئة محددة بشروط.' },
+              { title: '13. الأسواق المنظمة vs غير المنظمة', body: 'المنظمة: بورصة رسمية ومزايدة. غير المنظمة: شبكة اتصالات وتفاوض.' },
+              { title: '14. منهج من أعلى لأسفل vs من أسفل لأعلى', body: 'من أعلى لأسفل: اقتصاد ← قطاع ← شركة. من أسفل لأعلى: شركة ← قطاع ← اقتصاد.' },
+              { title: '15. التحليل الأساسي vs الفني', body: 'الأساسي: قوائم مالية (أشتري إيه؟). الفني: حركة السعر والحجم (أشتري إمتى؟).' }
+            ]
+          },
+          {
+            type: 'accordion', heading: '🔤 قاموس الاختصارات الإنجليزية الـ 19 (إنجليزي + عربي)',
+            items: [
+              { title: 'ROI — العائد على الاستثمار', body: 'Return on Investment' },
+              { title: 'ROA — العائد على الأصول', body: 'Return on Assets' },
+              { title: 'ROE — العائد على حقوق الملكية', body: 'Return on Equity' },
+              { title: 'E(r) — العائد المتوقع', body: 'Expected Return' },
+              { title: 'EPS — ربحية السهم الواحد', body: 'Earnings Per Share' },
+              { title: 'P/E — مضاعف الربحية', body: 'Price to Earnings Ratio' },
+              { title: 'EGX30 / EGX70 — مؤشرات البورصة المصرية', body: 'Egyptian Exchange Indices' },
+              { title: 'DAX / FTSE / TASI — مؤشرات عالمية', body: 'ألمانيا (DAX) • إنجلترا (FTSE) • السعودية (TASI)' },
+              { title: 'FDI — الاستثمار الأجنبي المباشر', body: 'Foreign Direct Investment' },
+              { title: 'OTC — السوق غير المنظمة', body: 'Over-The-Counter' },
+              { title: 'IB — بنك الاستثمار', body: 'Investment Bank' },
+              { title: 'FRA — الهيئة العامة للرقابة المالية', body: 'Financial Regulatory Authority' },
+              { title: 'MCDR — مصر للمقاصة والإيداع المركزي', body: 'Misr for Central Clearing (تأسست أكتوبر 1996)' },
+              { title: 'GDP — الناتج المحلي الإجمالي', body: 'Gross Domestic Product' },
+              { title: 'SWOT — تحليل القوة والضعف والفرص والتهديدات', body: 'Strengths, Weaknesses, Opportunities, Threats' },
+              { title: 'T+0 / T+1 / T+2 — مدد التسوية', body: 'Settlement Cycles' },
+              { title: 'Margin — الشراء بالهامش', body: 'الاقتراض الجزئي من السمسرة لتمويل شراء الأسهم' },
+              { title: 'Short Selling — البيع على المكشوف', body: 'البيع بسعر مرتفع وإعادة الشراء بسعر أقل للربح من الهبوط' },
+              { title: 'Stop-Loss — وقف الخسارة', body: 'أمر خروج آلي عند بلوغ مستوى خسارة محدد' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const TF_BANK = [
+      { q: 'الاستثمار الأجنبي المباشر (FDI) قصير الأجل ويُسمى بالأموال الساخنة.', a: false, why: 'خطأ — الأموال الساخنة هي الاستثمار غير المباشر؛ FDI طويل الأجل مع إدارة.' },
+      { q: 'شراء الذهب والاحتفاظ به دون نشاط إنتاجي يُعد استثماراً مطلقاً.', a: false, why: 'خطأ — يُعد «مخزن للقيمة» فقط.' },
+      { q: 'المضاربة هي شراء وإعادة بيع أصل خلال فترة تقل عن سنة للربح السريع.', a: true, why: 'صح.' },
+      { q: 'أذون الخزانة خالية تماماً من كل المخاطر.', a: false, why: 'خطأ — الحد الأدنى للمخاطر هو التضخم.' },
+      { q: 'المخاطر المنتظمة يمكن التخلص منها بالتنويع.', a: false, why: 'خطأ — المنتظمة تصيب السوق ككل ولا تُلغى بالتنويع.' },
+      { q: 'تجنب المخاطر يحدث قبل وقوع الخطر بناءً على التنبؤ.', a: true, why: 'صح.' },
+      { q: 'إذا كان العائد الاسمي 22% والتضخم 18% فإن العائد الحقيقي +4%.', a: true, why: 'صح (سؤال امتحان 2025/2026!).' },
+      { q: 'تبدأ السنة المالية في مصر من 1 يناير.', a: false, why: 'خطأ — من 1 يوليو إلى 30 يونيو.' },
+      { q: 'الموازنة تقديرية للمستقبل والميزانية فعلية عن فترة منتهية.', a: true, why: 'صح.' },
+      { q: 'أذون الخزانة قصيرة الأجل والسندات طويلة الأجل.', a: true, why: 'صح.' },
+      { q: 'تخضع البورصة لرقابة البنك المركزي.', a: false, why: 'خطأ — تخضع لرقابة الهيئة العامة للرقابة المالية.' },
+      { q: 'قانون سوق رأس المال هو رقم 95 لسنة 1991.', a: false, why: 'خطأ — لسنة 1992!' },
+      { q: 'مؤشر داكس (DAX) هو المؤشر الرئيسي لبورصة ألمانيا.', a: true, why: 'صح.' },
+      { q: 'في السوق الثانوي تذهب الأموال مباشرة للشركة المصدرة.', a: false, why: 'خطأ — تنتقل بين البائع والمشتري فقط.' },
+      { q: 'وظيفة السوق الأولي هي تحويل الخطر.', a: true, why: 'صح.' },
+      { q: 'يُسمح بقيد شركات الأشخاص في البورصة المصرية.', a: false, why: 'خطأ — شركات مساهمة فقط.' },
+      { q: 'يجوز قيد الشركة دون طرح فوري مثل بنك القاهرة.', a: true, why: 'صح.' },
+      { q: 'الحدود السعرية في أول جلسة لسهم جديد ±20%.', a: false, why: 'خطأ — بدون حدود سعرية.' },
+      { q: 'الدورة القياسية للتسوية هي T+2.', a: true, why: 'صح.' },
+      { q: 'شركات السمسرة تتم عمليات التسوية في البورصة.', a: false, why: 'خطأ — مصر للمقاصة هي من تتم التسوية.' },
+      { q: 'الأسواق غير المنظمة (OTC) تعتمد على المزايدة الصارمة.', a: false, why: 'خطأ — تعتمد على التفاوض والاتفاق.' },
+      { q: 'منهج من أعلى لأسفل يبدأ بالاقتصاد الكلي ← القطاع ← الشركة.', a: true, why: 'صح.' },
+      { q: 'ارتفاع أسعار الفائدة يؤدي عادة لارتفاع سوق الأسهم.', a: false, why: 'خطأ — علاقة عكسية.' },
+      { q: 'في كفاءة السوق المتوسطة تعكس الأسعار المعلومات الخاصة.', a: false, why: 'خطأ — الخاصة في الكفاءة القوية فقط.' },
+      { q: 'تعادل سعر الفتح والإغلاق يُعرف بشمعة الدوجي.', a: true, why: 'صح (وليس الهامر!).' },
+      { q: 'العلاقة بين التحليل الأساسي والفني تكاملية.', a: true, why: 'صح.' },
+      { q: 'أمر وقف الخسارة يُستخدم للخروج التلقائي وتقليل الخسائر.', a: true, why: 'صح.' },
+      { q: 'نسبة السيولة السريعة = (الأصول المتداولة − المخزون) ÷ الالتزامات المتداولة.', a: true, why: 'صح.' }
+    ];
+
+    const MCQ_BANK = [
+      { q: 'العناصر الثلاثة الأساسية في دالة الاستثمار:', opts: ['الربح والضريبة والفائدة', 'العائد والمخاطرة وفترة الاستثمار', 'التضخم والبطالة', 'رأس المال والعمالة'], ans: 1, why: 'العائد + المخاطرة + الفترة الزمنية.' },
+      { q: 'الحد الأدنى للمخاطر في أي استثمار:', opts: ['مخاطر الإفلاس', 'مخاطر التضخم', 'مخاطر الإدارة', 'لا يوجد مخاطر'], ans: 1, why: 'مخاطر التضخم.' },
+      { q: 'الجهة الرقابية على البورصة المصرية:', opts: ['البنك المركزي', 'الهيئة العامة للرقابة المالية', 'وزارة المالية', 'السمسرة'], ans: 1, why: 'FRA.' },
+      { q: 'قانون سوق رأس المال المصري:', opts: ['95 لسنة 1991', '95 لسنة 1992', '93 لسنة 2000', '159 لسنة 1981'], ans: 1, why: '95 لسنة 1992.' },
+      { q: 'مؤشر تاسي (TASI) يمثل بورصة:', opts: ['مصر', 'السعودية', 'ألمانيا', 'لندن'], ans: 1, why: 'السوق السعودية.' },
+      { q: 'الجهة التي تعد دراسة القيمة العادلة للسهم:', opts: ['بنك الاستثمار', 'المستشار المالي المستقل', 'مصر للمقاصة', 'البنك المركزي'], ans: 1, why: 'المستشار المالي المستقل.' },
+      { q: 'إذا تعادل سعر الفتح مع الإغلاق تتكون شمعة:', opts: ['هامر', 'دوجي', 'بيضاء', 'سوداء'], ans: 1, why: 'شمعة الدوجي.' },
+      { q: 'تخطي سعر السهم لخط الارتداد البيعي يُسمى:', opts: ['كسر الدعم', 'كسر المقاومة', 'الكسر الكاذب', 'القناة'], ans: 1, why: 'كسر المقاومة.' },
+      { q: 'مبدأ (التاريخ يعيد نفسه) ضمن:', opts: ['التحليل الأساسي', 'التحليل الفني', 'المالي', 'المصرفي'], ans: 1, why: 'التحليل الفني.' },
+      { q: 'إذا كان التضخم 25% والعائد 23% فالعائد الحقيقي:', opts: ['+2%', '−2%', '+48%', '−25%'], ans: 1, why: '23% − 25% = −2%.' },
+      { q: 'حجم الطرح 50 مليون والطلبات 200 مليون ← نسبة التخصيص:', opts: ['50%', '25%', '40%', '10%'], ans: 1, why: '50 ÷ 200 = 25%.' },
+      { q: 'سهم شراء 10 وبيع 12 وتوزيع 1 ← العائد الكلي:', opts: ['20%', '30%', '10%', '25%'], ans: 1, why: '(12+1−10)÷10 = 30%.' },
+      { q: 'مضاعف الربحية = القيمة السوقية للسهم ÷:', opts: ['الأصول', 'ربحية السهم', 'التوزيعات', 'الإيرادات'], ans: 1, why: 'ربحية السهم (EPS).' },
+      { q: 'شركة أصولها المتداولة 600,000 والتزاماتها 300,000 ← نسبة التداول:', opts: ['0.5 مرة', '2 مرة', '3 مرات', '1 مرة'], ans: 1, why: '600 ÷ 300 = 2 مرة.' },
+      { q: 'أنظمة التسوية في البورصة المصرية:', opts: ['T+0 فقط', 'T+1 فقط', 'T+2 فقط', 'جميع ما سبق'], ans: 3, why: 'T+0 وT+1 وT+2 كلها مطبقة حسب الورقة.' },
+      { q: 'العلاقة بين أسعار الفائدة وسوق الأسهم:', opts: ['طردية', 'عكسية', 'مستقلة', 'متطابقة'], ans: 1, why: 'علاقة عكسية.' },
+      { q: 'استثمار يولد طاقات إنتاجية وتوظيف:', opts: ['غير مباشر', 'مباشر', 'مضاربة', 'مخزن قيمة'], ans: 1, why: 'الاستثمار المباشر.' },
+      { q: 'الجهة المفوضة بتنفيذ أوامر البيع والشراء:', opts: ['شركات السمسرة', 'بنوك الاستثمار', 'المقاصة', 'الرقابة'], ans: 0, why: 'شركات تداول الأوراق المالية (السمسرة).' }
+    ];
+
+    // ========================
+    // Rendering
+    // ========================
+    let currentView = state.lastView || 'lesson-1';
+
+    function renderSidebar(filterText = '') {
+      const nav = document.getElementById('sidebarNav');
+      const ft = filterText.trim().toLowerCase();
+      nav.innerHTML = '';
+
+      GROUPS.forEach(grp => {
+        const items = LESSONS.filter(l => l.group === grp.id && (!ft || (l.title + ' ' + l.subtitle + ' ' + l.tag).toLowerCase().includes(ft)));
+        if (!items.length) return;
+        const header = document.createElement('p');
+        header.className = 'text-[10px] font-black text-emerald-400/80 px-2 pt-3 pb-1 tracking-wide';
+        header.textContent = grp.label;
+        nav.appendChild(header);
+
+        items.forEach(lesson => {
+          const isDone = state.done.includes(lesson.id);
+          const isActive = currentView === lesson.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-right ${isActive ? 'active' : 'text-slate-200'}`;
+          btn.innerHTML = `
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-black flex-shrink-0 ${isDone ? 'bg-amber-500 text-black' : (isActive ? 'bg-white/25 text-white' : 'bg-emerald-950 text-emerald-300')}">
+              ${isDone ? '✓' : lesson.num}
+            </span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-xs font-extrabold leading-snug truncate">${lesson.title}</span>
+              <span class="block text-[10px] ${isActive ? 'text-emerald-100' : 'text-slate-400'} truncate">${lesson.tag}</span>
+            </span>`;
+          btn.onclick = () => { openView(lesson.id); closeMobileMenu(); };
+          nav.appendChild(btn);
+        });
+      });
+
+      const pct = Math.round((state.done.length / LESSONS.length) * 100);
+      document.getElementById('progressText').textContent = `${state.done.length} / ${LESSONS.length} (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      document.querySelectorAll('.tool-nav-btn').forEach(b => {
+        const active = b.dataset.view === currentView;
+        b.classList.toggle('bg-emerald-600', active);
+        b.classList.toggle('text-white', active);
+      });
+    }
+
+    function openView(viewId) {
+      currentView = viewId;
+      state.lastView = viewId;
+      saveState();
+      renderSidebar(document.getElementById('searchInput').value);
+      const area = document.getElementById('contentArea');
+      if (viewId === 'calc') renderCalculator(area);
+      else if (viewId === 'tf') renderTFBank(area);
+      else if (viewId === 'mcq') renderMCQBank(area);
+      else renderLesson(area, LESSONS.find(l => l.id === viewId) || LESSONS[0]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderLesson(area, lesson) {
+      const isDone = state.done.includes(lesson.id);
+      const idx = LESSONS.findIndex(l => l.id === lesson.id);
+      const prev = idx > 0 ? LESSONS[idx - 1] : null;
+      const next = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
+
+      let html = `
+        <div class="notebook-card p-5 sm:p-7 mb-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-black bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 mb-2">الدرس ${lesson.num} • ${lesson.tag}</span>
+              <h2 class="text-2xl sm:text-3xl font-black leading-tight">${lesson.title}</h2>
+              <p class="text-xs sm:text-sm opacity-70 font-semibold mt-1">${lesson.subtitle}</p>
+            </div>
+            <button id="toggleDoneBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold border-2 transition ${isDone ? 'bg-amber-500 border-amber-400 text-black' : 'bg-transparent border-emerald-500 text-emerald-500 hover:bg-emerald-600 hover:text-white'}">
+              ${isDone ? '✓ مكتمل (اضغط للإلغاء)' : '○ حدد الدرس كمكتمل'}
+            </button>
+          </div>
+          <div class="space-y-5">`;
+
+      lesson.blocks.forEach((b, bIdx) => {
+        if (b.type === 'callout') {
+          const map = { amber: 'callout-amber', green: 'callout-green', blue: 'callout-blue', red: 'callout-red' };
+          html += `<div class="${map[b.style] || 'callout-green'}"><h3 class="font-black text-sm sm:text-base mb-1.5">${b.title}</h3><p class="text-sm leading-relaxed">${b.text}</p></div>`;
+        } else if (b.type === 'svg' && SVGS[b.key]) {
+          html += `<div class="p-3 rounded-2xl bg-[#04120e] border border-emerald-500/35 overflow-x-auto">${SVGS[b.key]}</div>`;
+        } else if (b.type === 'accordion') {
+          html += `<div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="font-black text-base">${b.heading}</h3>
+              <button type="button" class="expand-all-btn text-[11px] font-bold text-emerald-500 hover:underline" data-group="acc-${bIdx}">فتح الكل / إغلاق الكل</button>
+            </div>
+            <div class="space-y-2.5" id="acc-${bIdx}">
+              ${b.items.map((it, i) => `
+                <div class="acc-item ${i === 0 ? 'open' : ''}">
+                  <button type="button" class="acc-btn">
+                    <span class="flex items-center gap-2.5 min-w-0">
+                      <span class="badge-num ${lesson.group === 'exams' ? 'badge-gold' : ''}">${i + 1}</span>
+                      <span class="leading-snug">${it.title}</span>
+                    </span>
+                    <svg class="acc-arrow w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="acc-body">${it.body}</div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+        } else if (b.type === 'miniQuiz') {
+          html += `<div class="p-4 rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/5" data-mini-quiz="${bIdx}">
+            <p class="text-xs font-black text-emerald-500 mb-1">⚡ اختبر فهمك السريع</p>
+            <p class="font-extrabold text-sm sm:text-base mb-3">${b.q}</p>
+            <div class="grid sm:grid-cols-2 gap-2">${b.options.map((opt, oi) => `<button type="button" class="quiz-opt text-xs sm:text-sm" data-oi="${oi}" data-ans="${b.ans}">${opt}</button>`).join('')}</div>
+            <p class="mini-why hidden mt-3 text-xs sm:text-sm font-bold p-3 rounded-xl bg-black/20"></p>
+          </div>`;
+        }
+      });
+
+      html += `</div></div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          ${prev ? `<button type="button" data-go="${prev.id}" class="nav-jump px-4 py-2.5 rounded-xl notebook-card text-xs font-extrabold">→ السابق: ${prev.title}</button>` : '<div></div>'}
+          ${next ? `<button type="button" data-go="${next.id}" class="nav-jump px-5 py-2.5 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-600 text-white border-2 border-emerald-400 text-xs font-extrabold shadow-lg">← التالي: ${next.title}</button>` : `<button type="button" data-go="calc" class="nav-jump px-5 py-2.5 rounded-xl bg-gradient-to-l from-emerald-600 to-amber-500 text-white text-xs font-extrabold">🧮 حاسبة القوانين</button>`}
+        </div>`;
+
+      area.innerHTML = html;
+
+      document.getElementById('toggleDoneBtn').onclick = () => {
+        state.done = state.done.includes(lesson.id) ? state.done.filter(id => id !== lesson.id) : [...state.done, lesson.id];
+        saveState();
+        renderLesson(area, lesson);
+        renderSidebar(document.getElementById('searchInput').value);
+      };
+      area.querySelectorAll('.acc-btn').forEach(btn => btn.onclick = () => btn.closest('.acc-item').classList.toggle('open'));
+      area.querySelectorAll('.expand-all-btn').forEach(btn => {
+        btn.onclick = () => {
+          const items = document.getElementById(btn.dataset.group).querySelectorAll('.acc-item');
+          const allOpen = Array.from(items).every(el => el.classList.contains('open'));
+          items.forEach(el => el.classList.toggle('open', !allOpen));
+        };
+      });
+      area.querySelectorAll('[data-mini-quiz]').forEach(box => {
+        const b = lesson.blocks[parseInt(box.dataset.miniQuiz, 10)];
+        const opts = box.querySelectorAll('.quiz-opt');
+        const why = box.querySelector('.mini-why');
+        opts.forEach(o => o.onclick = () => {
+          const chosen = parseInt(o.dataset.oi, 10);
+          opts.forEach(x => x.disabled = true);
+          opts[b.ans].classList.add('correct');
+          if (chosen !== b.ans) o.classList.add('wrong');
+          why.classList.remove('hidden');
+          why.innerHTML = (chosen === b.ans ? '✅ إجابة صحيحة! ' : '❌ خطأ. ') + b.why;
+        });
+      });
+      area.querySelectorAll('.nav-jump').forEach(btn => btn.onclick = () => openView(btn.dataset.go));
+    }
+
+    function renderCalculator(area) {
+      area.innerHTML = `
+        <div class="notebook-card p-5 sm:p-7 space-y-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black">🧮 حاسبة قوانين الاستثمار التفاعلية (بالعربي)</h2>
+            <p class="text-sm opacity-75 mt-1">غيّر أي رقم وهتشوف الناتج فوراً مع القانون العربي مكتوب قدامك.</p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl border-2 border-emerald-500/35 bg-emerald-500/5 space-y-2.5">
+              <h3 class="font-black text-sm">1. معدل العائد الحقيقي</h3>
+              <p class="text-[11px] opacity-75">القانون: العائد الاسمي − معدل التضخم</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-[11px] font-bold">العائد الاسمي %</label><input id="c_nom" type="number" value="22" class="calc-input"/></div>
+                <div><label class="text-[11px] font-bold">معدل التضخم %</label><input id="c_inf" type="number" value="18" class="calc-input"/></div>
+              </div>
+              <div id="r_real" class="p-2.5 rounded-xl bg-black/20 font-extrabold text-sm text-emerald-400"></div>
+            </div>
+            <div class="p-4 rounded-2xl border-2 border-emerald-500/35 bg-emerald-500/5 space-y-2.5">
+              <h3 class="font-black text-sm">2. العائد على الاستثمار (للمشروع)</h3>
+              <p class="text-[11px] opacity-75">القانون: (صافي الدخل ÷ تكلفة الاستثمار) × 100</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-[11px] font-bold">صافي الدخل</label><input id="c_ni" type="number" value="300000" class="calc-input"/></div>
+                <div><label class="text-[11px] font-bold">تكلفة الاستثمار</label><input id="c_cap" type="number" value="1500000" class="calc-input"/></div>
+              </div>
+              <div id="r_roi" class="p-2.5 rounded-xl bg-black/20 font-extrabold text-sm text-emerald-400"></div>
+            </div>
+            <div class="p-4 rounded-2xl border-2 border-emerald-500/35 bg-emerald-500/5 space-y-2.5">
+              <h3 class="font-black text-sm">3. العائد الكلي للسهم</h3>
+              <p class="text-[11px] opacity-75">القانون: ((سعر البيع + التوزيعات − سعر الشراء) ÷ سعر الشراء) × 100</p>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-[11px] font-bold">شراء</label><input id="c_buy" type="number" value="49.6" class="calc-input"/></div>
+                <div><label class="text-[11px] font-bold">بيع</label><input id="c_sell" type="number" value="55.3" class="calc-input"/></div>
+                <div><label class="text-[11px] font-bold">توزيع</label><input id="c_div" type="number" value="6" class="calc-input"/></div>
+              </div>
+              <div id="r_stk" class="p-2.5 rounded-xl bg-black/20 font-extrabold text-sm text-emerald-400"></div>
+            </div>
+            <div class="p-4 rounded-2xl border-2 border-emerald-500/35 bg-emerald-500/5 space-y-2.5">
+              <h3 class="font-black text-sm">4. مضاعف الربحية</h3>
+              <p class="text-[11px] opacity-75">القانون: القيمة السوقية للسهم ÷ ربحية السهم</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-[11px] font-bold">السعر السوقي</label><input id="c_mp" type="number" value="70" class="calc-input"/></div>
+                <div><label class="text-[11px] font-bold">ربحية السهم</label><input id="c_eps" type="number" value="7.8" class="calc-input"/></div>
+              </div>
+              <div id="r_pe" class="p-2.5 rounded-xl bg-black/20 font-extrabold text-sm text-emerald-400"></div>
+            </div>
+            <div class="p-4 rounded-2xl border-2 border-emerald-500/35 bg-emerald-500/5 space-y-2.5">
+              <h3 class="font-black text-sm">5. نسب الربحية (الأصول / حقوق الملكية / هامش الربح)</h3>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-[11px] font-bold">صافي الدخل</label><input id="c_pni" type="number" value="2.7" class="calc-input"/></div>
+                <div><label class="text-[11px] font-bold">إجمالي الأصول</label><input id="c_ast" type="number" value="8.9" class="calc-input"/></div>
+                <div><label class="text-[11px] font-bold">حقوق الملكية</label><input id="c_eq" type="number" value="5.4" class="calc-input"/></div>
+                <div><label class="text-[11px] font-bold">الإيرادات</label><input id="c_rev" type="number" value="5.8" class="calc-input"/></div>
+              </div>
+              <div id="r_prof" class="p-2.5 rounded-xl bg-black/20 font-extrabold text-xs sm:text-sm text-emerald-400"></div>
+            </div>
+            <div class="p-4 rounded-2xl border-2 border-emerald-500/35 bg-emerald-500/5 space-y-2.5">
+              <h3 class="font-black text-sm">6. السيولة الجارية والسريعة</h3>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-[11px] font-bold">أصول متداولة</label><input id="c_ca" type="number" value="4.4" class="calc-input"/></div>
+                <div><label class="text-[11px] font-bold">المخزون</label><input id="c_inv" type="number" value="2.2" class="calc-input"/></div>
+                <div><label class="text-[11px] font-bold">التزامات متداولة</label><input id="c_cl" type="number" value="2.5" class="calc-input"/></div>
+              </div>
+              <div id="r_liq" class="p-2.5 rounded-xl bg-black/20 font-extrabold text-xs sm:text-sm text-emerald-400"></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-amber-500/40 bg-amber-500/5 space-y-2.5">
+            <h3 class="font-black text-sm">7. العائد المتوقع المرجح بالاحتمالات (مثال: فوري vs هيرميس — امتحان 2026)</h3>
+            <p class="text-[11px] opacity-75">القانون: مجموع (الاحتمال × العائد المتوقع لكل حالة)</p>
+            <div class="grid grid-cols-3 sm:grid-cols-9 gap-2 text-center">
+              <div><label class="text-[10px] font-bold">احتمال 1</label><input id="p1" type="number" step="0.05" value="0.25" class="calc-input"/></div>
+              <div><label class="text-[10px] font-bold">احتمال 2</label><input id="p2" type="number" step="0.05" value="0.25" class="calc-input"/></div>
+              <div><label class="text-[10px] font-bold">احتمال 3</label><input id="p3" type="number" step="0.05" value="0.50" class="calc-input"/></div>
+              <div><label class="text-[10px] font-bold text-emerald-400">هيرميس 1%</label><input id="a1" type="number" value="25" class="calc-input"/></div>
+              <div><label class="text-[10px] font-bold text-emerald-400">هيرميس 2%</label><input id="a2" type="number" value="15" class="calc-input"/></div>
+              <div><label class="text-[10px] font-bold text-emerald-400">هيرميس 3%</label><input id="a3" type="number" value="25" class="calc-input"/></div>
+              <div><label class="text-[10px] font-bold text-amber-400">مقارنة 1%</label><input id="b1" type="number" value="10" class="calc-input"/></div>
+              <div><label class="text-[10px] font-bold text-amber-400">مقارنة 2%</label><input id="b2" type="number" value="5" class="calc-input"/></div>
+              <div><label class="text-[10px] font-bold text-amber-400">مقارنة 3%</label><input id="b3" type="number" value="-20" class="calc-input"/></div>
+            </div>
+            <div id="r_er" class="p-3 rounded-xl bg-black/20 font-extrabold text-sm text-amber-300"></div>
+          </div>
+        </div>`;
+
+      const v = id => parseFloat(document.getElementById(id).value) || 0;
+      const updateAll = () => {
+        const real = v('c_nom') - v('c_inf');
+        document.getElementById('r_real').innerHTML = `العائد الحقيقي = <span class="font-mono-en">${real.toFixed(2)}%</span> ${real < 0 ? '⚠️ سالب' : '✅ موجب'}`;
+        document.getElementById('r_roi').innerHTML = `العائد على الاستثمار = <span class="font-mono-en">${(v('c_cap') ? v('c_ni')/v('c_cap')*100 : 0).toFixed(2)}%</span>`;
+        document.getElementById('r_stk').innerHTML = `العائد الكلي للسهم = <span class="font-mono-en">${(v('c_buy') ? (v('c_sell')+v('c_div')-v('c_buy'))/v('c_buy')*100 : 0).toFixed(2)}%</span>`;
+        document.getElementById('r_pe').innerHTML = `مضاعف الربحية = <span class="font-mono-en">${(v('c_eps') ? v('c_mp')/v('c_eps') : 0).toFixed(2)} مرة</span>`;
+        document.getElementById('r_prof').innerHTML = `الأصول: <span class="font-mono-en">${(v('c_ast') ? v('c_pni')/v('c_ast')*100 : 0).toFixed(1)}%</span> | الملكية: <span class="font-mono-en">${(v('c_eq') ? v('c_pni')/v('c_eq')*100 : 0).toFixed(1)}%</span> | هامش الربح: <span class="font-mono-en">${(v('c_rev') ? v('c_pni')/v('c_rev')*100 : 0).toFixed(1)}%</span>`;
+        document.getElementById('r_liq').innerHTML = `السيولة الجارية: <span class="font-mono-en">${(v('c_cl') ? v('c_ca')/v('c_cl') : 0).toFixed(2)}</span> | السريعة: <span class="font-mono-en">${(v('c_cl') ? (v('c_ca')-v('c_inv'))/v('c_cl') : 0).toFixed(2)}</span>`;
+        const erA = v('p1')*v('a1') + v('p2')*v('a2') + v('p3')*v('a3');
+        const erB = v('p1')*v('b1') + v('p2')*v('b2') + v('p3')*v('b3');
+        document.getElementById('r_er').innerHTML = `العائد المتوقع (السهم 1) = <span class="font-mono-en">${erA.toFixed(2)}%</span> | (السهم 2) = <span class="font-mono-en">${erB.toFixed(2)}%</span> ← الأفضل: <strong>${erA >= erB ? 'السهم 1' : 'السهم 2'}</strong>`;
+      };
+      area.querySelectorAll('.calc-input').forEach(inp => inp.addEventListener('input', updateAll));
+      updateAll();
+    }
+
+    function renderTFBank(area) {
+      let score = 0, answered = 0;
+      area.innerHTML = `<div class="notebook-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><h2 class="text-2xl font-black">✅ بنك صح وغلط (28 سؤال)</h2><p class="text-xs sm:text-sm opacity-75">شامل أسئلة الامتحانات السابقة مع تصحيح فوري.</p></div>
+          <div class="flex items-center gap-2"><span id="tfScore" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 font-black text-xs font-mono-en">0 / ${TF_BANK.length}</span><button id="tfReset" type="button" class="px-3 py-1.5 rounded-xl border border-emerald-500 text-xs font-bold">إعادة</button></div>
+        </div>
+        <div class="space-y-3">${TF_BANK.map((it, i) => `<div class="p-4 rounded-xl border border-emerald-500/25 bg-black/5" data-tfi="${i}">
+          <p class="font-bold text-sm mb-2.5"><span class="badge-num ml-1.5">${i+1}</span> ${it.q}</p>
+          <div class="flex gap-2"><button type="button" class="quiz-opt px-5 py-1.5 text-xs" data-val="true">✅ صح</button><button type="button" class="quiz-opt px-5 py-1.5 text-xs" data-val="false">❌ خطأ</button></div>
+          <p class="tf-why hidden mt-2.5 text-xs font-bold p-2.5 rounded-lg bg-black/20"></p>
+        </div>`).join('')}</div>
+      </div>`;
+      document.getElementById('tfReset').onclick = () => renderTFBank(area);
+      area.querySelectorAll('[data-tfi]').forEach(row => {
+        const it = TF_BANK[parseInt(row.dataset.tfi, 10)];
+        const btns = row.querySelectorAll('.quiz-opt');
+        const why = row.querySelector('.tf-why');
+        btns.forEach(b => b.onclick = () => {
+          const val = b.dataset.val === 'true';
+          btns.forEach(x => x.disabled = true);
+          answered++;
+          if (val === it.a) { score++; b.classList.add('correct'); }
+          else { b.classList.add('wrong'); btns[it.a ? 0 : 1].classList.add('correct'); }
+          why.classList.remove('hidden'); why.innerHTML = it.why;
+          document.getElementById('tfScore').textContent = `${score} / ${answered} (من ${TF_BANK.length})`;
+        });
+      });
+    }
+
+    function renderMCQBank(area) {
+      let score = 0, answered = 0;
+      area.innerHTML = `<div class="notebook-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><h2 class="text-2xl font-black">🎯 بنك الاختيار من متعدد (18 سؤال)</h2><p class="text-xs sm:text-sm opacity-75">شامل أفكار امتحانات 2024/2025 و 2025/2026.</p></div>
+          <div class="flex items-center gap-2"><span id="mcqScore" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 font-black text-xs font-mono-en">0 / ${MCQ_BANK.length}</span><button id="mcqReset" type="button" class="px-3 py-1.5 rounded-xl border border-emerald-500 text-xs font-bold">إعادة</button></div>
+        </div>
+        <div class="space-y-3.5">${MCQ_BANK.map((it, i) => `<div class="p-4 rounded-xl border border-emerald-500/25 bg-black/5" data-mqi="${i}">
+          <p class="font-bold text-sm mb-3"><span class="badge-num ml-1.5">${i+1}</span> ${it.q}</p>
+          <div class="grid sm:grid-cols-2 gap-2">${it.opts.map((opt, oi) => `<button type="button" class="quiz-opt text-xs sm:text-sm" data-oi="${oi}">${opt}</button>`).join('')}</div>
+          <p class="mq-why hidden mt-2.5 text-xs font-bold p-2.5 rounded-lg bg-black/20"></p>
+        </div>`).join('')}</div>
+      </div>`;
+      document.getElementById('mcqReset').onclick = () => renderMCQBank(area);
+      area.querySelectorAll('[data-mqi]').forEach(row => {
+        const it = MCQ_BANK[parseInt(row.dataset.mqi, 10)];
+        const btns = row.querySelectorAll('.quiz-opt');
+        const why = row.querySelector('.mq-why');
+        btns.forEach(b => b.onclick = () => {
+          const oi = parseInt(b.dataset.oi, 10);
+          btns.forEach(x => x.disabled = true);
+          answered++;
+          btns[it.ans].classList.add('correct');
+          if (oi === it.ans) score++; else b.classList.add('wrong');
+          why.classList.remove('hidden'); why.innerHTML = (oi === it.ans ? '✅ صح! ' : '❌ خطأ. ') + it.why;
+          document.getElementById('mcqScore').textContent = `${score} / ${answered} (من ${MCQ_BANK.length})`;
+        });
+      });
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle('dark-mode', state.dark);
+      document.getElementById('desktopThemeBtn').textContent = state.dark ? '☀️ فاتح' : '🌙 داكن';
+      document.getElementById('mobileThemeBtn').textContent = state.dark ? '☀️' : '🌙';
+    }
+    function toggleTheme() { state.dark = !state.dark; saveState(); applyTheme(); }
+    document.getElementById('desktopThemeBtn').onclick = toggleTheme;
+    document.getElementById('mobileThemeBtn').onclick = toggleTheme;
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('mobileOverlay');
+    function openMobileMenu() { sidebar.classList.add('open'); overlay.classList.remove('hidden'); }
+    function closeMobileMenu() { sidebar.classList.remove('open'); overlay.classList.add('hidden'); }
+    document.getElementById('mobileMenuBtn').onclick = openMobileMenu;
+    overlay.onclick = closeMobileMenu;
+
+    document.getElementById('searchInput').addEventListener('input', e => renderSidebar(e.target.value));
+    document.querySelectorAll('.tool-nav-btn').forEach(b => b.onclick = () => { openView(b.dataset.view); closeMobileMenu(); });
+
+    applyTheme();
+    openView(currentView);
+  </script>
+</body>
+</html>
