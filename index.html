@@ -3,606 +3,1235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Youssef almohamady | بوابة المذاكرة</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ef4444'/%3E%3Cstop offset='100%25' stop-color='%23991b1b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M18 18 L32 35 L46 18 M32 35 L32 49' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='49' cy='15' r='4.5' fill='%23fbbf24'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ef4444'/%3E%3Cstop offset='100%25' stop-color='%23991b1b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M18 18 L32 35 L46 18 M32 35 L32 49' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='49' cy='15' r='4.5' fill='%23fbbf24'/%3E%3C/svg%3E" />
-  <meta name="theme-color" content="#dc2626" />
-  <meta name="description" content="ملخصات، رسومات توضيحية، بنوك أسئلة تفاعلية، وجدول الامتحانات في مكان واحد." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Youssef almohamady" />
-  <meta property="og:title" content="Youssef almohamady | بوابة المذاكرة" />
-  <meta property="og:description" content="ملخصات، رسومات توضيحية، بنوك أسئلة تفاعلية، وجدول الامتحانات في مكان واحد." />
-  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/" />
-  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Youssef almohamady | بوابة المذاكرة" />
-  <meta name="twitter:description" content="ملخصات، رسومات توضيحية، بنوك أسئلة تفاعلية، وجدول الامتحانات في مكان واحد." />
-  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <title>Youssef almohamady | بوابة المذاكرة والامتحانات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: { extend: { fontFamily: { sans: ['Cairo', 'system-ui', 'sans-serif'] } } }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta property="og:title" content="Youssef almohamady | بوابة المذاكرة والامتحانات" />
+  <meta property="og:description" content="مواد دراسية منظمة، مراجعات، امتحانات تجريبية، وأدوات مذاكرة في مكان واحد." />
+  <meta property="og:image" content="og-preview.png" />
+  <link rel="icon" href="icon-512.png" />
   <style>
     :root {
-      --bg-page: #f4f4f6;
-      --bg-card: #ffffff;
-      --text-main: #111114;
-      --text-muted: #71717a;
-      --border-subtle: rgba(24, 24, 27, 0.1);
-      --accent: #dc2626;
+      --bg: #08090c;
+      --card: #111318;
+      --card-2: #171a21;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --ink: #f8fafc;
+      --muted: #9ca3af;
+      --red: #ef233c;
+      --red-dark: #dc2626;
+      --red-soft: rgba(239, 35, 60, 0.14);
+      --red-border: rgba(239, 35, 60, 0.38);
+      --red-glow: 0 8px 28px rgba(239, 35, 60, 0.32);
+      --input-bg: #0c0e13;
+      --pill-bg: #181b23;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
     }
-    html.dark {
-      --bg-page: #0a0a0d;
-      --bg-card: #131318;
-      --text-main: #f4f4f5;
-      --text-muted: #9ca3af;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --accent: #dc2626;
+    html:not(.dark) {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --card-2: #f9fafb;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --ink: #0f172a;
+      --muted: #4b5563;
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-soft: rgba(220, 38, 38, 0.1);
+      --red-border: rgba(220, 38, 38, 0.32);
+      --red-glow: 0 8px 24px rgba(220, 38, 38, 0.24);
+      --input-bg: #f3f4f6;
+      --pill-bg: #f1f5f9;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100vh; }
     body {
       font-family: 'Cairo', system-ui, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 32% at 50% 0%, rgba(239, 35, 60, 0.14), transparent 70%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 96px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      border-top: 3px solid var(--red);
     }
-    .surface-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 1.5rem;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    html:not(.dark) body {
+      background-image:
+        radial-gradient(ellipse 65% 32% at 50% 0%, rgba(220, 38, 38, 0.07), transparent 70%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
     }
-    .course-tile:hover {
-      transform: translateY(-4px);
-      border-color: rgba(220, 38, 38, 0.65);
-      box-shadow: 0 14px 30px -12px rgba(220, 38, 38, 0.28);
+
+    /* Header */
+    .topbar {
+      max-width: 1120px; margin: 0 auto;
+      padding: 20px 20px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .clock-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 1.75rem;
-      box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.45);
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 13px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #ff3b4f, #c81e2f);
+      display: grid; place-items: center;
+      box-shadow: var(--red-glow);
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-text .name { font-size: 1.05rem; font-weight: 900; line-height: 1.2; }
+    .brand-text .sub { font-size: 0.78rem; font-weight: 700; color: var(--red); }
+
+    .theme-pill {
+      font-family: inherit; font-weight: 700; font-size: 0.85rem;
+      background: var(--card); color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 18px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .theme-pill:hover { border-color: var(--red-border); background: var(--card-2); }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px; margin: 0 auto;
+      padding: 6px 20px 0;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+
+    /* Glassy Dark Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .card-red-top::before {
+      content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 2px;
+      background: radial-gradient(circle, var(--red) 0%, transparent 72%);
+      opacity: 0.85;
+    }
+
+    /* Top Row: Clock + Focus Timer */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+    }
+
+    /* Clock Card */
+    .clock-card {
+      padding: 28px 24px 24px;
+      text-align: center;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .clock-date { font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+    .clock-time {
+      font-size: clamp(2.4rem, 5.2vw, 3.5rem);
+      font-weight: 900; color: var(--red);
+      line-height: 1.15; margin: 8px 0 6px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      text-shadow: 0 0 28px rgba(239, 35, 60, 0.35);
+    }
+    html:not(.dark) .clock-time { text-shadow: none; }
+    .clock-greet { font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+    .clock-divider {
+      width: 100%; height: 1px; background: var(--border);
+      margin: 18px 0 14px;
+    }
+    .next-exam-line { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+    .next-exam-pill {
+      margin-top: 8px;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 14px; border-radius: 999px;
+      background: var(--red-soft); border: 1px solid var(--red-border);
+      color: var(--red); font-size: 0.8rem; font-weight: 800;
+    }
+
+    /* Pomodoro Card */
+    .pomo-card {
+      padding: 24px 22px;
+      text-align: center;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .pomo-label { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+    .pomo-display {
+      font-size: clamp(2.5rem, 5vw, 3.4rem);
+      font-weight: 900; color: var(--ink);
+      line-height: 1.15; margin: 8px 0 14px;
+      font-variant-numeric: tabular-nums;
+      direction: ltr; letter-spacing: 1.5px;
+    }
+    .pomo-controls {
+      display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pill-btn {
+      font-family: inherit; font-weight: 700; font-size: 0.82rem;
+      background: var(--pill-bg); color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 14px; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill-btn:hover { border-color: var(--red-border); }
+    .pill-btn.active {
+      background: var(--red); color: #fff; border-color: var(--red);
+      box-shadow: 0 4px 16px rgba(239, 35, 60, 0.35);
+    }
+    .pomo-custom {
+      width: 68px; text-align: center;
+      font-family: inherit; font-weight: 700; font-size: 0.8rem;
+      background: var(--input-bg); color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px; padding: 6px 8px;
+      outline: none;
+    }
+    .pomo-custom:focus { border-color: var(--red); }
+    .pomo-actions { display: flex; gap: 10px; justify-content: center; align-items: center; }
+    .btn-red {
+      font-family: inherit; font-weight: 800; font-size: 0.9rem;
+      background: linear-gradient(135deg, #ef233c, #c81e2f);
+      color: #fff; border: none;
+      border-radius: 999px; padding: 9px 24px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(239, 35, 60, 0.35);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn-red:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-red:active { transform: translateY(0); }
+    .btn-ghost {
+      font-family: inherit; font-weight: 700; font-size: 0.86rem;
+      background: var(--pill-bg); color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px; padding: 8px 18px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--red-border); }
+
+    /* Daily Goals Card */
+    .goals-card { padding: 20px 22px; }
+    .goals-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .goals-head h2 { font-size: 1.05rem; font-weight: 900; }
+    .goals-count { font-size: 0.82rem; font-weight: 700; color: var(--muted); direction: ltr; }
+    .goals-form { display: flex; gap: 10px; }
+    .goals-input {
+      flex: 1; font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      background: var(--input-bg); color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 11px 14px; outline: none;
+    }
+    .goals-input:focus { border-color: var(--red); }
+    .goals-add {
+      font-family: inherit; font-weight: 800; font-size: 0.88rem;
+      background: linear-gradient(135deg, #ef233c, #c81e2f);
+      color: #fff; border: none; border-radius: 12px;
+      padding: 0 20px; cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(239, 35, 60, 0.28);
+    }
+    .goals-list {
+      display: flex; flex-direction: column; gap: 8px;
+      margin-top: 12px;
+    }
+    .goals-list:empty { display: none; }
+    .goal-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 12px;
+    }
+    .goal-item label {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      flex: 1; font-size: 0.9rem; font-weight: 600;
+    }
+    .goal-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--red); cursor: pointer; }
+    .goal-item.done label span { text-decoration: line-through; color: var(--muted); }
+    .goal-del {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 0.9rem; cursor: pointer; padding: 2px 6px; border-radius: 6px;
+    }
+    .goal-del:hover { color: var(--red); background: var(--red-soft); }
+
+    /* Tools & Filters Bar (keeps page sleek & uncluttered) */
+    .tools-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .tool-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tool-pill {
+      font-family: inherit; font-weight: 700; font-size: 0.85rem;
+      background: var(--card); color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 16px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: all 0.14s ease;
+    }
+    .tool-pill:hover {
+      border-color: var(--red-border);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .filter-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .seg {
+      display: inline-flex; gap: 2px; padding: 3px;
+      background: var(--card); border: 1px solid var(--border-strong);
+      border-radius: 999px;
+    }
+    .seg button {
+      font-family: inherit; font-weight: 700; font-size: 0.78rem;
+      border: none; background: transparent; color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .seg button.active { background: var(--red); color: #fff; }
+
+    /* Courses Grid (2-col matching screenshot) */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .course-card {
+      background: var(--card);
+      border: 1px solid var(--c-border, var(--border));
+      border-radius: 20px;
+      padding: 20px 22px 18px;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; gap: 14px;
+      position: relative; overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--c-color, var(--red));
+      box-shadow: 0 16px 36px -8px var(--c-soft), 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+    .cc-icon svg { width: 26px; height: 26px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .course-card.disabled { opacity: 0.68; cursor: default; }
+    .course-card.disabled:hover { transform: none; }
+    .cc-main {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .cc-icon {
+      width: 52px; height: 52px; border-radius: 15px;
+      background: var(--c-color, var(--red));
+      color: #fff;
+      display: grid; place-items: center;
+      font-size: 1.5rem; flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+    }
+    .cc-info { flex: 1; min-width: 0; }
+    .cc-title { font-size: 1.15rem; font-weight: 900; line-height: 1.3; }
+    .cc-sub { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-top: 1px; }
+    .cc-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .cc-date-pill {
+      font-size: 0.74rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--c-soft); color: var(--c-color);
+      border: 1px solid var(--c-border);
+    }
+    .cc-time-pill {
+      font-size: 0.73rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--pill-bg); color: var(--muted);
+      border: 1px solid var(--border);
+      direction: ltr;
+    }
+    .cc-soon-pill {
+      font-size: 0.72rem; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14); color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .cc-prog-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .cc-prog {
+      flex: 1; height: 6px; border-radius: 999px;
+      background: var(--pill-bg); overflow: hidden;
+    }
+    .cc-prog i {
+      display: block; height: 100%; width: 0%;
+      background: var(--c-color, var(--red));
+      border-radius: 999px; transition: width 0.35s ease;
+    }
+    .cc-pct { font-size: 0.76rem; font-weight: 800; color: var(--muted); min-width: 34px; text-align: left; direction: ltr; }
+
+    /* Floating AI Button (bottom-left matching screenshot) */
+    .ai-fab {
+      position: fixed; left: 22px; bottom: 22px; z-index: 50;
+      font-family: inherit; font-weight: 900; font-size: 0.92rem;
+      background: linear-gradient(135deg, #ff2e4c, #c81e2f);
+      color: #fff; border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      display: inline-flex; align-items: center; gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(239, 35, 60, 0.48);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ai-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(239, 35, 60, 0.62); }
+
+    /* Modal System */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 660px; max-height: 88vh;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column; overflow: hidden;
+      animation: fadeScale 0.16s ease;
+    }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-head h3 { font-size: 1.05rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--pill-bg); color: var(--ink);
+      border: 1px solid var(--border-strong);
+      font-weight: 900; cursor: pointer;
+    }
+    .modal-close:hover { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .modal-body { padding: 18px 20px; overflow-y: auto; }
+
+    /* Calendar */
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-dow { text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--muted); padding-bottom: 4px; }
+    .cal-day {
+      font-family: inherit; font-weight: 700; font-size: 0.85rem;
+      height: 40px; border-radius: 10px;
+      background: var(--input-bg); color: var(--ink);
+      border: 1px solid var(--border);
+      cursor: pointer; position: relative; display: grid; place-items: center;
+    }
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day.today { border-color: var(--red); color: var(--red); }
+    .cal-day.exam { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); color: #f59e0b; }
+    .cal-day.selected { background: var(--red); color: #fff; border-color: var(--red); }
+    .cal-day .ndot { position: absolute; bottom: 4px; width: 5px; height: 5px; border-radius: 50%; background: #10b981; }
+    .cal-day.selected .ndot { background: #fde047; }
+    .note-area {
+      width: 100%; min-height: 78px; resize: vertical;
+      font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      background: var(--input-bg); color: var(--ink);
+      border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 10px 12px; margin-top: 6px; outline: none;
+    }
+    .note-area:focus { border-color: var(--red); }
+
+    /* GPA */
+    .gpa-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .gpa-stat {
+      background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; text-align: center;
+    }
+    .gpa-stat .n { font-size: 1.35rem; font-weight: 900; color: var(--red); }
+    .gpa-stat .l { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+    .gpa-prev { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .gpa-prev label { font-size: 0.78rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px; }
+    .f-inp {
+      width: 100%; font-family: inherit; font-size: 0.86rem; font-weight: 600;
+      background: var(--input-bg); color: var(--ink);
+      border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 10px; outline: none;
+    }
+    .f-inp:focus { border-color: var(--red); }
+    .gpa-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    .gpa-table th, .gpa-table td { padding: 6px 4px; text-align: right; font-size: 0.84rem; }
+    .gpa-table th { color: var(--muted); font-weight: 800; border-bottom: 1px solid var(--border); }
+
+    /* PDF */
+    .pdf-list { display: flex; flex-direction: column; gap: 9px; }
+    .pdf-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 14px;
+    }
+
+    /* AI Chat */
+    .ai-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .ai-quick button {
+      font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      background: var(--red-soft); color: var(--red);
+      border: 1px solid var(--red-border); border-radius: 999px;
+      padding: 4px 12px; cursor: pointer;
+    }
+    .ai-msgs {
+      height: 270px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 12px; background: var(--input-bg);
+      border: 1px solid var(--border); border-radius: 13px;
+      margin-bottom: 10px;
+    }
+    .ai-msg {
+      max-width: 86%; padding: 9px 13px; border-radius: 12px;
+      font-size: 0.88rem; font-weight: 600; line-height: 1.5;
+    }
+    .ai-msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border-strong); }
+    .ai-msg.user { align-self: flex-end; background: var(--red); color: #fff; }
+    .ai-form { display: flex; gap: 8px; }
+
+    /* Quote modal micro text inside pomo */
+    .pomo-quote {
+      margin-top: 12px; font-size: 0.78rem; color: var(--muted); font-weight: 600;
+      cursor: pointer;
+    }
+    .pomo-quote:hover { color: var(--ink); }
+
+    /* Overall progress strip */
+    .overall-strip {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 13px 18px;
+    }
+    .overall-strip .ov-label { font-size: 0.85rem; font-weight: 800; white-space: nowrap; }
+    .overall-strip .ov-bar {
+      flex: 1; min-width: 140px; height: 8px; border-radius: 999px;
+      background: var(--pill-bg); overflow: hidden; border: 1px solid var(--border);
+    }
+    .overall-strip .ov-bar i {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--red), #f97316, #10b981);
+      border-radius: 999px; transition: width 0.4s ease;
+    }
+    .overall-strip .ov-pct { font-size: 0.84rem; font-weight: 900; color: var(--red); direction: ltr; }
+
+    /* Sleek Motivation Toast */
+    .toast-wrap {
+      position: fixed; right: 20px; bottom: 22px; z-index: 95;
+      display: flex; flex-direction: column; gap: 8px; max-width: 340px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--card); color: var(--ink);
+      border: 1px solid var(--red-border);
+      border-right: 4px solid var(--red);
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 0.86rem; font-weight: 700; line-height: 1.5;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      animation: toastIn 0.22s ease;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Clean Motivation Quote Bar */
+    .quote-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px;
+      background: var(--card);
+      border: 1px solid var(--red-border);
+      border-radius: 16px;
+      font-size: 0.88rem; font-weight: 700;
+    }
+    .quote-strip .q-text { color: var(--ink); }
+    .quote-strip .q-tag {
+      font-size: 0.72rem; font-weight: 800; color: var(--red);
+      background: var(--red-soft); border: 1px solid var(--red-border);
+      border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+    }
+
+    /* Footer */
+    .portal-footer {
+      max-width: 1120px; margin: 28px auto 0;
+      padding: 18px 20px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.8rem; font-weight: 600; color: var(--muted);
+    }
+
+    @media (max-width: 820px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .course-grid { grid-template-columns: 1fr; }
+      .gpa-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .topbar { padding: 14px 14px 10px; }
+      .container { padding: 6px 14px 0; }
+      .goals-form { flex-direction: column; }
+      .goals-add { padding: 10px; }
+      .gpa-prev { grid-template-columns: 1fr; }
+      .ai-fab { left: 14px; bottom: 14px; padding: 10px 18px; font-size: 0.86rem; }
+    }
   </style>
 </head>
-<body class="antialiased">
-  <!-- Minimal Top Bar -->
-  <header class="max-w-5xl w-full mx-auto px-5 pt-6 pb-2 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl shadow-md shadow-red-600/25 flex items-center justify-center overflow-hidden flex-shrink-0">
-        <svg viewBox="0 0 64 64" class="w-10 h-10" aria-hidden="true">
-          <defs><linearGradient id="brandG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient></defs>
-          <rect width="64" height="64" rx="18" fill="url(#brandG)"/>
-          <path d="M18 18 L32 35 L46 18 M32 35 L32 49" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <circle cx="49" cy="15" r="4.5" fill="#fbbf24"/>
-        </svg>
-      </div>
-      <div class="leading-tight">
-        <div class="font-black text-sm sm:text-base tracking-tight">Youssef almohamady</div>
-        <div class="text-[10px] font-bold text-red-500/90">بوابة المذاكرة والامتحانات</div>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo"><img src="icon-512.png" alt="Y" onerror="this.remove();this.parentElement.textContent='Y';" style="font-weight:900;color:#fff;font-size:1.35rem;" /></div>
+      <div class="brand-text">
+        <div class="name">Youssef almohamady</div>
+        <div class="sub">بوابة المذاكرة والامتحانات</div>
       </div>
     </div>
-    <button id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition" style="background: var(--bg-card);">
-      ☀️ نهاري
+    <button type="button" class="theme-pill" id="themeToggle">
+      <span id="themeIcon">☀️</span>
+      <span id="themeLabel">نهاري</span>
     </button>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-5 py-8 sm:py-12 flex flex-col justify-center gap-10">
-    <!-- Top Widgets: Live Clock + Big Focus Timer -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-      <!-- Live Clock Card -->
-      <div class="clock-panel px-6 py-8 text-center flex flex-col justify-center space-y-2 relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-l from-transparent via-red-600 to-transparent opacity-80"></div>
-        <div id="liveDate" class="text-sm font-semibold opacity-70">—</div>
-        <div id="liveTime" dir="ltr" class="tabular-nums text-4xl sm:text-5xl font-black tracking-tight text-red-600 dark:text-red-500">00:00:00</div>
-        <div id="liveGreeting" class="text-xs font-semibold opacity-60 pt-1">—</div>
-        <div class="pt-3 mt-2 border-t border-zinc-500/15 flex flex-wrap items-center justify-center gap-2 text-xs">
-          <span id="nextExamText" class="font-bold opacity-85">—</span>
-          <span id="examCountdown" class="px-3 py-1 rounded-full bg-red-600/15 text-red-500 border border-red-600/35 font-black text-[11px]">—</span>
-        </div>
+  <main class="container">
+    <!-- Top Row: Live Clock + Focus Timer -->
+    <section class="top-grid">
+      <div class="card card-red-top clock-card">
+        <div class="clock-date" id="liveDate">—</div>
+        <div class="clock-time" id="liveTime">00:00:00</div>
+        <div class="clock-greet" id="liveGreet">وقت مناسب للتركيز</div>
+        <div class="clock-divider"></div>
+        <div class="next-exam-line" id="nextExamLine">—</div>
+        <div class="next-exam-pill" id="nextExamBadge">—</div>
       </div>
 
-      <!-- Spacious Focus Timer Card -->
-      <div class="clock-panel px-6 py-7 text-center flex flex-col justify-center gap-4 relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-l from-transparent via-red-600 to-transparent opacity-50"></div>
-        <div class="text-xs font-bold opacity-65 tracking-wide">مؤقت التركيز</div>
-        <div id="pomoDisplay" dir="ltr" class="tabular-nums text-4xl sm:text-5xl font-black tracking-tight">25:00</div>
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <button type="button" data-pomo="15" class="pomo-preset px-3 py-1.5 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition">15 د</button>
-          <button type="button" data-pomo="25" class="pomo-preset px-3 py-1.5 rounded-full text-xs font-bold border border-red-600 bg-red-600 text-white transition">25 د</button>
-          <button type="button" data-pomo="50" class="pomo-preset px-3 py-1.5 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition">50 د</button>
-          <div class="flex items-center gap-1">
-            <input id="pomoCustom" type="number" min="1" max="180" placeholder="دقيقة" class="w-16 px-2.5 py-1.5 rounded-full text-xs font-bold text-center bg-transparent border border-zinc-500/30 focus:border-red-600 outline-none" />
-            <button type="button" id="pomoSetBtn" class="px-2.5 py-1.5 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition">ضبط</button>
-          </div>
+      <div class="card card-red-top pomo-card">
+        <div class="pomo-label">مؤقت التركيز</div>
+        <div class="pomo-display" id="pomoDisplay">25:00</div>
+        <div class="pomo-controls">
+          <button type="button" class="pill-btn" data-min="15">15 د</button>
+          <button type="button" class="pill-btn active" data-min="25">25 د</button>
+          <button type="button" class="pill-btn" data-min="50">50 د</button>
+          <input type="number" class="pomo-custom" id="pomoCustom" min="1" max="180" placeholder="دقائق" />
+          <button type="button" class="pill-btn" id="pomoSet">ضبط</button>
         </div>
-        <div class="flex items-center justify-center gap-2">
-          <button type="button" id="pomoToggle" class="px-6 py-2 rounded-full text-xs font-extrabold bg-red-600 hover:bg-red-500 text-white shadow-md shadow-red-600/20 transition">ابدأ</button>
-          <button type="button" id="pomoReset" title="إعادة ضبط" class="px-3.5 py-2 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition">↺ إعادة</button>
+        <div class="pomo-actions">
+          <button type="button" class="btn-red" id="pomoToggle">ابدأ</button>
+          <button type="button" class="btn-ghost" id="pomoReset">↺ إعادة</button>
+        </div>
+        <div class="pomo-quote" id="pomoQuote" title="اضغط لجملة تانية"></div>
+      </div>
+    </section>
+
+    <!-- Daily Goals -->
+    <section class="card goals-card">
+      <div class="goals-head">
+        <h2>أهداف اليوم</h2>
+        <span class="goals-count" id="goalsCount">0 / 0</span>
+      </div>
+      <form class="goals-form" id="goalsForm">
+        <input type="text" class="goals-input" id="goalInput" placeholder="اكتب هدف واضغط Enter أو إضافة..." />
+        <button type="submit" class="goals-add">+ إضافة</button>
+      </form>
+      <div class="goals-list" id="goalsList"></div>
+    </section>
+
+    <!-- Extra Tools Buttons + Level/Track Filters -->
+    <section class="tools-row">
+      <div class="tool-pills">
+        <button type="button" class="tool-pill" data-open="calModal">📅 التقويم وملاحظاتي</button>
+        <button type="button" class="tool-pill" data-open="gpaModal">🎓 حاسبة الـ GPA</button>
+        <button type="button" class="tool-pill" data-open="pdfModal">📥 ملفات PDF</button>
+      </div>
+      <div class="filter-pills">
+        <div class="seg" id="levelTabs">
+          <button type="button" data-lvl="1">الأولى</button>
+          <button type="button" data-lvl="2">الثانية</button>
+          <button type="button" data-lvl="3" class="active">الثالثة</button>
+          <button type="button" data-lvl="4">الرابعة</button>
+        </div>
+        <div class="seg" id="langTabs">
+          <button type="button" data-lang="ar" class="active">عربي</button>
+          <button type="button" data-lang="en">EN</button>
         </div>
       </div>
     </section>
 
-    <!-- Multi-Goal Checklist Card -->
-    <section class="surface-card p-5 sm:p-6 space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <h2 class="text-sm font-extrabold">أهداف اليوم</h2>
-        <span id="goalsCount" class="text-[11px] font-bold opacity-60">0 / 0</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <input id="goalInput" type="text" placeholder="اكتب هدف واضغط Enter أو إضافة..." class="flex-1 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-transparent border border-zinc-500/30 focus:border-red-600 outline-none transition" />
-        <button id="addGoalBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition flex-shrink-0">+ إضافة</button>
-      </div>
-      <ul id="goalsList" class="space-y-2"></ul>
+    <!-- Overall Progress Strip -->
+    <section class="card overall-strip">
+      <span class="ov-label">📊 التقدم الكلي في المواد الجاهزة</span>
+      <div class="ov-bar"><i id="overallBar"></i></div>
+      <span class="ov-pct" id="overallPct">0%</span>
     </section>
 
-    <!-- Calm 2-Column Courses Grid (Ordered by Exam Date) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-      <a href="databases.html" class="surface-card course-tile p-6 flex items-center gap-4 group border-blue-500/35 hover:border-blue-500">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-800 text-white flex items-center justify-center shadow-lg shadow-blue-600/20 flex-shrink-0 group-hover:scale-105 transition">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
-        </div>
-        <div class="min-w-0 flex-1">
-          <h2 class="font-extrabold text-base sm:text-lg leading-snug">قواعد البيانات</h2>
-          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">Databases</p>
-          <div class="flex flex-wrap items-center gap-1.5 mt-2"><span class="px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-400 text-[11px] font-extrabold">الاثنين • 28 ديسمبر</span><span class="px-2 py-0.5 rounded-lg bg-zinc-500/15 text-[10px] font-bold opacity-85" dir="ltr">9:00 – 11:00 AM</span></div>
-          <div class="mt-2 h-[3px] w-full rounded-full bg-zinc-500/20 overflow-hidden">
-            <div id="dbProgressLine" class="h-full bg-blue-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
-          </div>
-        </div>
-      </a>
+    <!-- Courses Grid -->
+    <section class="course-grid" id="courseGrid"></section>
 
-      <a href="investment.html" class="surface-card course-tile p-6 flex items-center gap-4 text-right group border-emerald-500/35 hover:border-emerald-500 no-underline text-inherit">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-lg shadow-emerald-500/20 flex-shrink-0 group-hover:scale-105 transition">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/></svg>
-        </div>
-        <div class="min-w-0 flex-1">
-          <h2 class="font-extrabold text-base sm:text-lg leading-snug">مبادئ الاستثمار</h2>
-          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">Principles of Investment</p>
-          <div class="flex flex-wrap items-center gap-1.5 mt-2"><span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400 text-[11px] font-extrabold">الأربعاء • 30 ديسمبر</span><span class="px-2 py-0.5 rounded-lg bg-zinc-500/15 text-[10px] font-bold opacity-85" dir="ltr">12:00 – 2:00 PM</span></div>
-          <div class="mt-2 h-[3px] w-full rounded-full bg-zinc-500/20 overflow-hidden">
-            <div id="invProgressLine" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
-          </div>
-        </div>
-      </a>
-
-     <a href="ProgramDesign.html" class="surface-card course-tile p-6 flex items-center gap-4 text-right group border-violet-500/25 hover:border-violet-500 no-underline text-inherit">
-  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-800 text-white flex items-center justify-center shadow-lg shadow-violet-600/20 flex-shrink-0 group-hover:scale-105 transition">
-    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8 9-3 3 3 3m8-6 3 3-3 3m-2-9-4 12"/></svg>
-  </div>
-  <div class="min-w-0 flex-1">
-    <h2 class="font-extrabold text-base sm:text-lg leading-snug">تصميم برامج الحاسب الآلي</h2>
-    <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">Design of Computer Programs</p>
-    <div class="flex flex-wrap items-center gap-1.5 mt-2">
-      <span class="px-2 py-0.5 rounded-lg bg-violet-500/15 text-violet-400 text-[11px] font-extrabold">الأحد • 10 يناير</span>
-      <span class="px-2 py-0.5 rounded-lg bg-zinc-500/15 text-[10px] font-bold opacity-85" dir="ltr">9:00 – 11:00 AM</span>
-    </div>
-  </div>
-</a>
-      <button type="button" data-course="تصميم مواقع إلكترونية" class="surface-card course-tile p-6 flex items-center gap-4 text-right group border-pink-500/25 hover:border-pink-500">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-700 text-white flex items-center justify-center shadow-lg shadow-pink-600/20 flex-shrink-0 group-hover:scale-105 transition">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-        </div>
-        <div class="min-w-0 flex-1">
-          <h2 class="font-extrabold text-base sm:text-lg leading-snug">تصميم مواقع إلكترونية</h2>
-          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">Web Design</p>
-          <div class="flex flex-wrap items-center gap-1.5 mt-2"><span class="px-2 py-0.5 rounded-lg bg-pink-500/15 text-pink-400 text-[11px] font-extrabold">الأربعاء • 13 يناير</span><span class="px-2 py-0.5 rounded-lg bg-zinc-500/15 text-[10px] font-bold opacity-85" dir="ltr">12:00 – 2:00 PM</span></div>
-        </div>
-      </button>
-
-      <button type="button" data-course="البنية التحتية لتكنولوجيا المعلومات" class="surface-card course-tile p-6 flex items-center gap-4 text-right group border-sky-500/25 hover:border-sky-500">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-800 text-white flex items-center justify-center shadow-lg shadow-sky-600/20 flex-shrink-0 group-hover:scale-105 transition">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M12 10v4"/></svg>
-        </div>
-        <div class="min-w-0 flex-1">
-          <h2 class="font-extrabold text-base sm:text-lg leading-snug">البنية التحتية لتكنولوجيا المعلومات</h2>
-          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">IT Infrastructure</p>
-          <div class="flex flex-wrap items-center gap-1.5 mt-2"><span class="px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-400 text-[11px] font-extrabold">السبت • 16 يناير</span><span class="px-2 py-0.5 rounded-lg bg-zinc-500/15 text-[10px] font-bold opacity-85" dir="ltr">9:00 – 11:00 AM</span></div>
-        </div>
-      </button>
-
-      <button type="button" data-course="مبادئ الاقتصاد الكلي" class="surface-card course-tile p-6 flex items-center gap-4 text-right group border-amber-500/30 hover:border-amber-500">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 text-white flex items-center justify-center shadow-lg shadow-amber-500/20 flex-shrink-0 group-hover:scale-105 transition">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V9m4 12V9m6 12V9m4 12V9M2 9l10-6 10 6H2Z"/></svg>
-        </div>
-        <div class="min-w-0 flex-1">
-          <h2 class="font-extrabold text-base sm:text-lg leading-snug">مبادئ الاقتصاد الكلي</h2>
-          <p dir="ltr" class="text-xs font-semibold opacity-65 text-right truncate mt-0.5">Principles of Macroeconomics</p>
-          <div class="flex flex-wrap items-center gap-1.5 mt-2"><span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-400 text-[11px] font-extrabold">السبت • 23 يناير</span><span class="px-2 py-0.5 rounded-lg bg-zinc-500/15 text-[10px] font-bold opacity-85" dir="ltr">12:00 – 2:00 PM</span></div>
-        </div>
-      </button>
+    <!-- Daily Motivational Message -->
+    <section class="quote-strip">
+      <span class="q-tag">رسالة تحفيزية</span>
+      <span class="q-text" id="bannerQuote">—</span>
+      <button type="button" class="pill-btn" id="nextBannerQuote" style="flex-shrink:0;">غيرها ✨</button>
     </section>
   </main>
 
-  <!-- Subtle Footer -->
-  <footer class="max-w-5xl w-full mx-auto px-5 py-5 text-center text-[11px] font-semibold opacity-45">
-    Youssef almohamady
+  <footer class="portal-footer">
+    بوابة المذاكرة والامتحانات — كل تقدمك، أهدافك، وملاحظاتك محفوظة تلقائياً على جهازك 🌟
   </footer>
 
-  <!-- Minimal Toast for Unlinked Courses -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#131318] text-white border border-red-600/60 text-xs font-bold shadow-xl">
-    —
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- Floating AI Assistant Button -->
+  <button type="button" class="ai-fab" data-open="aiModal">✨ مساعد AI</button>
+
+  <!-- MODAL: Calendar & Daily Notes -->
+  <div class="modal-backdrop" id="calModal" aria-hidden="true">
+    <div class="modal-box" role="dialog">
+      <div class="modal-head">
+        <h3>📅 التقويم والملاحظات اليومية</h3>
+        <button type="button" class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cal-head">
+          <button type="button" class="btn-ghost" id="calPrev">→ السابق</button>
+          <strong id="calTitle">—</strong>
+          <button type="button" class="btn-ghost" id="calNext">التالي ←</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.78rem;color:var(--muted);margin-top:10px;">
+          <span>🟡 يوم امتحان</span>
+          <span>🔴 اليوم</span>
+          <span>🟢 يوم فيه ملاحظة</span>
+        </div>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+          <label for="dayNoteInput" id="noteDateLabel" style="font-size:0.86rem;font-weight:800;">ملاحظة اليوم</label>
+          <textarea class="note-area" id="dayNoteInput" placeholder="اكتب خطة اليوم أو الحاجات اللي عايز تخلصها..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn-red" id="saveDayNote" style="padding:8px 18px;font-size:0.84rem;">حفظ الملاحظة</button>
+            <button type="button" class="btn-ghost" id="clearDayNote" style="padding:7px 14px;font-size:0.82rem;">مسح</button>
+            <span id="noteSavedHint" style="font-size:0.8rem;font-weight:700;color:#10b981;"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GPA Calculator -->
+  <div class="modal-backdrop" id="gpaModal" aria-hidden="true">
+    <div class="modal-box" role="dialog">
+      <div class="modal-head">
+        <h3>🎓 حاسبة الـ GPA والمعدل التراكمي</h3>
+        <button type="button" class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="gpa-stats">
+          <div class="gpa-stat"><div class="n" id="semGpaVal">0.00</div><div class="l">فصلي</div></div>
+          <div class="gpa-stat"><div class="n" id="cumGpaVal" style="color:#10b981;">0.00</div><div class="l">تراكمي</div></div>
+          <div class="gpa-stat"><div class="n" id="totHoursVal" style="color:#f59e0b;">0</div><div class="l">ساعات الترم</div></div>
+          <div class="gpa-stat"><div class="n" id="gradeLabelVal" style="font-size:1.1rem;line-height:2;">—</div><div class="l">التقدير</div></div>
+        </div>
+        <div class="gpa-prev">
+          <div>
+            <label for="prevGpa">المعدل التراكمي السابق</label>
+            <input type="number" class="f-inp" id="prevGpa" step="0.01" min="0" max="4" placeholder="مثلاً 3.20" />
+          </div>
+          <div>
+            <label for="prevHours">الساعات المجتازة السابقة</label>
+            <input type="number" class="f-inp" id="prevHours" min="0" max="200" placeholder="مثلاً 60" />
+          </div>
+        </div>
+        <table class="gpa-table">
+          <thead>
+            <tr><th>المادة</th><th style="width:74px;">ساعات</th><th style="width:128px;">التقدير</th><th style="width:36px;"></th></tr>
+          </thead>
+          <tbody id="gpaBody"></tbody>
+        </table>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-red" id="addGpaRow" style="padding:8px 18px;font-size:0.84rem;">+ إضافة مادة</button>
+          <button type="button" class="btn-ghost" id="resetGpa" style="padding:7px 14px;font-size:0.82rem;">↺ إعادة الضبط</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PDF Downloads -->
+  <div class="modal-backdrop" id="pdfModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" style="max-width:540px;">
+      <div class="modal-head">
+        <h3>📥 ملفات PDF المجمّعة</h3>
+        <button type="button" class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">مكان تحميل ملفات المراجعات والشيتات المجمّعة بصيغة PDF فور إضافة الروابط.</p>
+        <div class="pdf-list" id="pdfGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AI Assistant -->
+  <div class="modal-backdrop" id="aiModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" style="max-width:520px;">
+      <div class="modal-head">
+        <h3>✨ مساعد AI للمذاكرة</h3>
+        <button type="button" class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="ai-quick">
+          <button type="button" data-q="إيه مواعيد الامتحانات؟">مواعيد الامتحانات</button>
+          <button type="button" data-q="أحسب الـ GPA إزاي؟">حساب الـ GPA</button>
+          <button type="button" data-q="في إيه في تصميم البرامج؟">تصميم البرامج</button>
+          <button type="button" data-q="في إيه في تصميم المواقع؟">تصميم المواقع</button>
+        </div>
+        <div class="ai-msgs" id="aiMsgs">
+          <div class="ai-msg bot">أهلاً بيك! اسألني عن جدول الامتحانات، محتوى أي مادة، أو الأدوات المساعدة.</div>
+        </div>
+        <form class="ai-form" id="aiForm">
+          <input type="text" class="f-inp" id="aiInput" placeholder="اكتب سؤالك هنا..." style="flex:1;" />
+          <button type="submit" class="btn-red" style="padding:8px 18px;font-size:0.84rem;flex-shrink:0;">إرسال</button>
+        </form>
+      </div>
+    </div>
   </div>
 
   <script>
-    // Live Arabic Clock & Date
-    function updateClock() {
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('ar-EG', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-      const h24 = now.getHours();
-      const period = h24 >= 12 ? 'م' : 'ص';
-      const h12 = h24 % 12 || 12;
-      const hh = String(h12).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(now.getSeconds()).padStart(2, '0');
-      document.getElementById('liveDate').textContent = dateStr;
-      document.getElementById('liveTime').textContent = `${hh}:${mm}:${ss} ${period}`;
-
-      const h = now.getHours();
-      let greet = 'يومك سعيد ومذاكرة موفقة';
-      if (h >= 5 && h < 12) greet = 'صباح الخير — بداية هادية للمذاكرة';
-      else if (h >= 12 && h < 17) greet = 'مساء النور — كمّل على مهلك';
-      else if (h >= 17 && h < 22) greet = 'مساء الخير — وقت مناسب للتركيز';
-      else greet = 'ليلة هادية — خد استراحة لما تخلص';
-      document.getElementById('liveGreeting').textContent = greet;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
-    // Theme Toggle
+  (() => {
     const THEME_KEY = 'bis_portal_theme_v1';
-    const themeBtn = document.getElementById('themeToggle');
-    function applyTheme(mode) {
-      if (mode === 'light') {
-        document.documentElement.classList.remove('dark');
-        themeBtn.textContent = '🌙 ليلي';
-      } else {
-        document.documentElement.classList.add('dark');
-        themeBtn.textContent = '☀️ نهاري';
-      }
-      localStorage.setItem(THEME_KEY, mode);
+    const NOTES_KEY = 'bis_portal_daily_notes_v1';
+    const POMO_KEY = 'bis_portal_pomo_done_v1';
+    const GOALS_KEY = 'bis_portal_daily_goals_v1';
+
+    // Theme (default: dark black & red)
+    function applyTheme(t) {
+      const dark = t !== 'light';
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = dark ? 'نهاري' : 'ليلي';
     }
     applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
-    themeBtn.addEventListener('click', () => {
-      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
     });
 
-    // Subtle Toast for courses not built yet
-    let toastTimer;
-    document.querySelectorAll('[data-course]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const toast = document.getElementById('toast');
-        toast.textContent = `صفحة «${btn.dataset.course}» هتتربط هنا أول ما نجهزها`;
-        toast.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
-      });
-    });
-
-    // Spacious Focus Timer (Presets + Custom Minutes)
-    let pomoMinutes = 25;
-    let pomoRemaining = 25 * 60;
-    let pomoTimer = null;
-    const pomoDisplay = document.getElementById('pomoDisplay');
-    const pomoToggle = document.getElementById('pomoToggle');
-    const pomoCustom = document.getElementById('pomoCustom');
-
-    function renderPomo() {
-      const m = String(Math.floor(pomoRemaining / 60)).padStart(2, '0');
-      const s = String(pomoRemaining % 60).padStart(2, '0');
-      pomoDisplay.textContent = `${m}:${s}`;
+    // Modals
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); }
     }
-    function stopPomo() {
-      if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
-      pomoToggle.textContent = 'ابدأ';
-    }
-    function clearPresetStyles() {
-      document.querySelectorAll('.pomo-preset').forEach(b => {
-        b.className = 'pomo-preset px-3 py-1.5 rounded-full text-xs font-bold border border-zinc-500/30 hover:border-red-600 transition';
+    function closeAllModals() {
+      document.querySelectorAll('.modal-backdrop.open').forEach(el => {
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
       });
+    }
+    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.open)));
+    document.querySelectorAll('.modal-backdrop').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg) closeAllModals(); }));
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeAllModals));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
+
+    // Courses
+    const COURSES_L3_AR = [
+      { id: 'db', title: 'قواعد البيانات', sub: 'Databases', icon: `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>`, date: '2026-12-28', dayLabel: 'الاثنين • 28 ديسمبر', timeLabel: '9:00 – 11:00 AM', href: 'databases_study_hub.html', color: '#3b82f6', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.32)', storeKey: 'db_study_hub_redblack_v1', total: 15, ready: true },
+      { id: 'inv', title: 'مبادئ الاستثمار', sub: 'Principles of Investment', icon: `<svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`, date: '2026-12-30', dayLabel: 'الأربعاء • 30 ديسمبر', timeLabel: '12:00 – 2:00 PM', href: 'Investment.html', color: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.32)', storeKey: 'inv_study_hub_v1', total: 15, ready: true },
+      { id: 'pd', title: 'تصميم برامج الحاسب الآلي', sub: 'Computer Program Design', icon: `<svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`, date: '2027-01-10', dayLabel: 'الأحد • 10 يناير', timeLabel: '9:00 – 11:00 AM', href: 'ProgramDesign.html', color: '#818cf8', soft: 'rgba(129,140,248,0.14)', border: 'rgba(129,140,248,0.32)', storeKey: 'pd_study_hub_v1', total: 15, ready: true },
+      { id: 'wd', title: 'تصميم مواقع إلكترونية', sub: 'Web Design', icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>`, date: '2027-01-13', dayLabel: 'الأربعاء • 13 يناير', timeLabel: '12:00 – 2:00 PM', href: 'WebDesign.html', color: '#38bdf8', soft: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.32)', storeKey: 'wd_study_hub_v1', total: 16, ready: true },
+      { id: 'it', title: 'البنية التحتية لتكنولوجيا المعلومات', sub: 'IT Infrastructure', icon: `<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><line x1="12" y1="9" x2="12" y2="15"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/></svg>`, date: '2027-01-16', dayLabel: 'السبت • 16 يناير', timeLabel: '9:00 – 11:00 AM', href: 'ITInfrastructure.html', color: '#f59e0b', soft: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.3)', storeKey: 'it_study_hub_v1', total: 12, ready: true },
+      { id: 'econ', title: 'مبادئ الاقتصاد الكلي', sub: 'Macroeconomics', icon: `<svg viewBox="0 0 24 24"><line x1="3" y1="21" x2="21" y2="21"/><line x1="4" y1="10" x2="20" y2="10"/><polygon points="12 3 3 8 21 8"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="12" y1="10" x2="12" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg>`, date: '2027-01-23', dayLabel: 'السبت • 23 يناير', timeLabel: '12:00 – 2:00 PM', href: 'Macroeconomics.html', color: '#a78bfa', soft: 'rgba(167,139,250,0.14)', border: 'rgba(167,139,250,0.3)', storeKey: 'econ_study_hub_v1', total: 12, ready: true }
+    ];
+    const EXAM_DATES = Object.fromEntries(COURSES_L3_AR.map(c => [c.date, c.title]));
+
+    function getCourseDone(c) {
+      try {
+        const raw = localStorage.getItem(c.storeKey);
+        if (!raw) return 0;
+        const p = JSON.parse(raw);
+        if (Array.isArray(p)) return Math.min(c.total, p.length);
+        if (p && typeof p === 'object') {
+          if (p.completed && typeof p.completed === 'object') {
+            return Math.min(c.total, Object.values(p.completed).filter(Boolean).length);
+          }
+          if (p.done && typeof p.done === 'object') {
+            return Math.min(c.total, Array.isArray(p.done) ? p.done.length : Object.values(p.done).filter(Boolean).length);
+          }
+          return Math.min(c.total, Object.values(p).filter(v => v === true).length);
+        }
+        return 0;
+      } catch { return 0; }
+    }
+    function getCoursePct(c) {
+      return c.total ? Math.round((getCourseDone(c) / c.total) * 100) : 0;
+    }
+    function updateOverallProgress() {
+      const ready = COURSES_L3_AR.filter(c => c.ready);
+      const done = ready.reduce((s, c) => s + getCourseDone(c), 0);
+      const tot = ready.reduce((s, c) => s + c.total, 0);
+      const pct = tot ? Math.round((done / tot) * 100) : 0;
+      const bar = document.getElementById('overallBar');
+      const txt = document.getElementById('overallPct');
+      if (bar) bar.style.width = pct + '%';
+      if (txt) txt.textContent = `${pct}% (${done}/${tot})`;
+    }
+
+    let selLvl = '3', selLang = 'ar';
+    function renderCourses() {
+      const grid = document.getElementById('courseGrid');
+      grid.innerHTML = '';
+      if (selLvl !== '3' || selLang !== 'ar') {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:34px;">
+          <div style="font-size:2rem;margin-bottom:6px;">🚧</div>
+          <div style="font-weight:900;font-size:1.05rem;">جاري تجهيز مواد المستوى ${selLvl} (${selLang === 'ar' ? 'عربي' : 'إنجليزي'})</div>
+          <div style="color:var(--muted);font-size:0.86rem;margin-top:4px;">الهيكل جاهز — بمجرد رفع الملفات ستظهر المواد هنا بنفس الشكل.</div>
+        </div>`;
+        return;
+      }
+      COURSES_L3_AR.forEach(c => {
+        const pct = c.ready ? getCoursePct(c) : 0;
+        const el = document.createElement(c.ready ? 'a' : 'div');
+        el.className = 'course-card' + (c.ready ? '' : ' disabled');
+        if (c.ready) el.href = c.href;
+        el.style.setProperty('--c-color', c.color);
+        el.style.setProperty('--c-soft', c.soft);
+        el.style.setProperty('--c-border', c.border);
+        el.innerHTML = `
+          <div class="cc-main">
+            <div class="cc-icon">${c.icon}</div>
+            <div class="cc-info">
+              <div class="cc-title">${c.title}</div>
+              <div class="cc-sub">${c.sub}</div>
+              <div class="cc-badges">
+                <span class="cc-date-pill">${c.dayLabel}</span>
+                <span class="cc-time-pill">${c.timeLabel}</span>
+                ${c.ready ? '' : '<span class="cc-soon-pill">قريباً</span>'}
+              </div>
+            </div>
+          </div>
+          <div class="cc-prog-row">
+            <div class="cc-prog"><i style="width:${pct}%"></i></div>
+            <span class="cc-pct">${pct}%</span>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+      updateOverallProgress();
+    }
+    document.querySelectorAll('#levelTabs button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#levelTabs button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); selLvl = b.dataset.lvl; renderCourses();
+    }));
+    document.querySelectorAll('#langTabs button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#langTabs button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); selLang = b.dataset.lang; renderCourses();
+    }));
+    renderCourses();
+
+    // Clock & Next Exam
+    function tickClock() {
+      const now = new Date();
+      let h = now.getHours();
+      const ampm = h >= 12 ? 'م' : 'ص';
+      const h12 = String(h % 12 || 12).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('liveTime').textContent = `${h12}:${m}:${s} ${ampm}`;
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('liveGreet').textContent = h < 12 ? 'صباح الخير — ابدأ بيوم هادي وتركيز' : h < 17 ? 'نهارك سعيد — كمّل بنفس الإيقاع' : 'مساء الخير — وقت مناسب للتركيز';
+
+      const upcoming = COURSES_L3_AR
+        .map(c => ({ ...c, dt: new Date(c.date + 'T09:00:00') }))
+        .filter(c => c.dt > now)
+        .sort((a, b) => a.dt - b.dt)[0];
+      if (upcoming) {
+        const days = Math.ceil((upcoming.dt - now) / 86400000);
+        document.getElementById('nextExamLine').textContent = `الامتحان الجاي: ${upcoming.title} • ${upcoming.dayLabel} (${upcoming.timeLabel})`;
+        document.getElementById('nextExamBadge').textContent = `باقي ${days} يوم`;
+      } else {
+        document.getElementById('nextExamLine').textContent = 'كل الامتحانات انتهت — بالتوفيق!';
+        document.getElementById('nextExamBadge').textContent = 'تم الانتهاء 🎉';
+      }
+    }
+    tickClock(); setInterval(tickClock, 1000);
+
+    // Focus Timer (Pomodoro)
+    const QUOTES = [
+      '«المذاكرة الذكية ساعة بتركيز أحسن من خمس ساعات بتشتّت.»',
+      '«ابدأ بأصغر فصل، الزخم هو اللي بيكمّل الباقي.»',
+      '«الحل بإيدك هو اللي يثبت المعلومة مش القراءة بس.»',
+      '«كل 25 دقيقة تركيز بتقرّبك خطوة حقيقية للـ A+.»',
+      '«الاستمرارية الهادية بتكسب الحماس المؤقت كل مرة.»',
+      '«مفيش امتحان صعب على واحد فاهم وحل بإيده قبل اللجنة.»',
+      '«لو تعبت، خد 5 دقايق راحة وارجع — متوقفش تماماً.»',
+      '«انت مش محتاج تبقى مثالي النهارده، محتاج بس تكمّل.»'
+    ];
+    let qIdx = 0;
+    const qEl = document.getElementById('pomoQuote');
+    let pomoDone = Number(localStorage.getItem(POMO_KEY) || 0);
+    function showToast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      if (!wrap) return;
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 320); }, 4200);
     }
     function playChime() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = 660;
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.8);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.8);
-      } catch {}
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.18 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.45);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.18);
+          osc.stop(ctx.currentTime + i * 0.18 + 0.48);
+        });
+      } catch (e) {}
     }
-    document.querySelectorAll('.pomo-preset').forEach(btn => {
-      btn.addEventListener('click', () => {
-        stopPomo();
-        pomoMinutes = Number(btn.dataset.pomo);
-        pomoRemaining = pomoMinutes * 60;
-        renderPomo();
-        clearPresetStyles();
-        btn.className = 'pomo-preset px-3 py-1.5 rounded-full text-xs font-bold border border-red-600 bg-red-600 text-white transition';
-      });
+    const GOAL_WIN_MSGS = [
+      'عاش يا بطل! هدف خلص وخطوة جديدة اتخطت 🔥',
+      'تمام أوي! كمّل بنفس الإيقاع ده 💪',
+      'إنجاز محترم — قربت تقفل اليوم بنجاح ✅',
+      'برافو عليك! الاستمرارية هي اللي بتفرق 🌟'
+    ];
+    const bannerQ = document.getElementById('bannerQuote');
+    function drawQuote() {
+      qEl.textContent = `جلسات مكتملة: ${pomoDone} • اضغط لتغيير الرسالة`;
+      if (bannerQ) bannerQ.textContent = QUOTES[qIdx];
+    }
+    drawQuote();
+    qEl.addEventListener('click', () => { qIdx = (qIdx + 1) % QUOTES.length; drawQuote(); });
+    const nextBQ = document.getElementById('nextBannerQuote');
+    if (nextBQ) nextBQ.addEventListener('click', () => { qIdx = (qIdx + 1) % QUOTES.length; drawQuote(); });
+
+    let pomoBase = 25 * 60, pomoLeft = pomoBase, pomoInt = null;
+    function drawPomo() {
+      const mm = String(Math.floor(pomoLeft / 60)).padStart(2, '0');
+      const ss = String(pomoLeft % 60).padStart(2, '0');
+      document.getElementById('pomoDisplay').textContent = `${mm}:${ss}`;
+    }
+    function setPomoMinutes(mins) {
+      if (pomoInt) { clearInterval(pomoInt); pomoInt = null; document.getElementById('pomoToggle').textContent = 'ابدأ'; }
+      pomoBase = Math.max(1, Math.min(180, mins)) * 60;
+      pomoLeft = pomoBase;
+      drawPomo();
+    }
+    document.querySelectorAll('.pomo-controls .pill-btn[data-min]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.pomo-controls .pill-btn[data-min]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      setPomoMinutes(Number(b.dataset.min));
+    }));
+    document.getElementById('pomoSet').addEventListener('click', () => {
+      const v = Number(document.getElementById('pomoCustom').value);
+      if (v >= 1 && v <= 180) {
+        document.querySelectorAll('.pomo-controls .pill-btn[data-min]').forEach(x => x.classList.remove('active'));
+        setPomoMinutes(v);
+      }
     });
-    document.getElementById('pomoSetBtn').addEventListener('click', () => {
-      const val = parseInt(pomoCustom.value, 10);
-      if (!val || val < 1 || val > 180) return;
-      stopPomo();
-      clearPresetStyles();
-      pomoMinutes = val;
-      pomoRemaining = val * 60;
-      renderPomo();
-      pomoCustom.value = '';
-    });
-    pomoCustom.addEventListener('keydown', e => {
-      if (e.key === 'Enter') document.getElementById('pomoSetBtn').click();
-    });
-    pomoToggle.addEventListener('click', () => {
-      if (pomoTimer) {
-        stopPomo();
-      } else {
-        if (pomoRemaining <= 0) pomoRemaining = pomoMinutes * 60;
-        pomoToggle.textContent = 'إيقاف';
-        pomoTimer = setInterval(() => {
-          if (pomoRemaining > 0) {
-            pomoRemaining--;
-            renderPomo();
-          } else {
-            stopPomo();
+    document.getElementById('pomoToggle').addEventListener('click', () => {
+      const btn = document.getElementById('pomoToggle');
+      if (pomoInt) { clearInterval(pomoInt); pomoInt = null; btn.textContent = 'استكمال'; }
+      else {
+        btn.textContent = 'إيقاف';
+        pomoInt = setInterval(() => {
+          if (pomoLeft > 0) { pomoLeft--; drawPomo(); }
+          else {
+            clearInterval(pomoInt); pomoInt = null; btn.textContent = 'ابدأ';
+            pomoDone++; localStorage.setItem(POMO_KEY, pomoDone);
             playChime();
-            const toast = document.getElementById('toast');
-            toast.textContent = 'عاشت إيدك! خلّصت جلسة التركيز';
-            toast.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+            showToast('⏰ خلصت جلسة التركيز! ' + QUOTES[qIdx]);
+            qIdx = (qIdx + 1) % QUOTES.length;
+            pomoLeft = pomoBase; drawPomo(); drawQuote();
           }
         }, 1000);
       }
     });
-    document.getElementById('pomoReset').addEventListener('click', () => {
-      stopPomo();
-      pomoRemaining = pomoMinutes * 60;
-      renderPomo();
-    });
+    document.getElementById('pomoReset').addEventListener('click', () => setPomoMinutes(pomoBase / 60));
 
-    // Multi-Goal Checklist (localStorage)
-    const GOALS_KEY = 'bis_portal_goals_v2';
-    const goalInput = document.getElementById('goalInput');
-    const goalsList = document.getElementById('goalsList');
-    const goalsCount = document.getElementById('goalsCount');
+    // Daily Goals
     let goals = [];
-    try {
-      const raw = localStorage.getItem(GOALS_KEY);
-      if (raw) goals = JSON.parse(raw) || [];
-    } catch { goals = []; }
-
-    function saveGoals() {
-      localStorage.setItem(GOALS_KEY, JSON.stringify(goals));
-    }
-    function escapeHtml(s) {
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
+    try { goals = JSON.parse(localStorage.getItem(GOALS_KEY) || '[]'); } catch { goals = []; }
+    function saveGoals() { localStorage.setItem(GOALS_KEY, JSON.stringify(goals)); }
     function renderGoals() {
+      const list = document.getElementById('goalsList');
+      list.innerHTML = '';
+      goals.forEach((g, idx) => {
+        const row = document.createElement('div');
+        row.className = 'goal-item' + (g.done ? ' done' : '');
+        row.innerHTML = `<label><input type="checkbox" ${g.done ? 'checked' : ''} /><span></span></label><button type="button" class="goal-del" title="حذف">✕</button>`;
+        row.querySelector('span').textContent = g.text;
+        row.querySelector('input').addEventListener('change', e => {
+          goals[idx].done = e.target.checked; saveGoals(); renderGoals();
+          if (e.target.checked) showToast(GOAL_WIN_MSGS[Math.floor(Math.random() * GOAL_WIN_MSGS.length)]);
+        });
+        row.querySelector('.goal-del').addEventListener('click', () => {
+          goals.splice(idx, 1); saveGoals(); renderGoals();
+        });
+        list.appendChild(row);
+      });
       const done = goals.filter(g => g.done).length;
-      goalsCount.textContent = `${done} / ${goals.length}`;
-      if (goals.length === 0) {
-        goalsList.innerHTML = '';
-        return;
-      }
-      goalsList.innerHTML = goals.map((g, i) => `
-        <li class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border border-zinc-500/20 bg-zinc-500/5">
-          <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
-            <input type="checkbox" data-goal-toggle="${i}" ${g.done ? 'checked' : ''} class="w-4 h-4 accent-red-600 flex-shrink-0 cursor-pointer" />
-            <span class="text-xs sm:text-sm font-semibold truncate ${g.done ? 'line-through opacity-50' : ''}">${escapeHtml(g.text)}</span>
-          </label>
-          <button type="button" data-goal-del="${i}" class="px-2 py-0.5 rounded-lg text-xs font-black opacity-55 hover:opacity-100 hover:text-red-500 transition" title="حذف">×</button>
-        </li>
-      `).join('');
-      goalsList.querySelectorAll('[data-goal-toggle]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          goals[Number(cb.dataset.goalToggle)].done = cb.checked;
-          saveGoals(); renderGoals();
-        });
-      });
-      goalsList.querySelectorAll('[data-goal-del]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          goals.splice(Number(btn.dataset.goalDel), 1);
-          saveGoals(); renderGoals();
-        });
-      });
+      document.getElementById('goalsCount').textContent = `${done} / ${goals.length}`;
     }
-    function addGoal() {
-      const txt = goalInput.value.trim();
-      if (!txt) return;
-      goals.push({ text: txt, done: false });
-      goalInput.value = '';
+    document.getElementById('goalsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('goalInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      goals.push({ text, done: false });
+      inp.value = '';
       saveGoals(); renderGoals();
-    }
-    document.getElementById('addGoalBtn').addEventListener('click', addGoal);
-    goalInput.addEventListener('keydown', e => { if (e.key === 'Enter') addGoal(); });
+    });
     renderGoals();
 
-    // Thin Progress Line for Databases Card
-    try {
-      const dbRaw = localStorage.getItem('db_study_hub_redblack_v1');
-      if (dbRaw) {
-        const parsed = JSON.parse(dbRaw);
-        const doneArr = Array.isArray(parsed.completed) ? parsed.completed : (Array.isArray(parsed.done) ? parsed.done : []);
-        const pct = Math.min(100, Math.round((doneArr.length / 14) * 100));
-        document.getElementById('dbProgressLine').style.width = pct + '%';
-      }
-    } catch {}
-    try {
-      const invRaw = localStorage.getItem('inv_study_hub_v1');
-      if (invRaw) {
-        const invState = JSON.parse(invRaw);
-        const doneObj = invState.done || {};
-        const doneCount = Array.isArray(doneObj) ? doneObj.length : Object.keys(doneObj).filter(k => doneObj[k]).length;
-        const pct = Math.min(100, Math.round((doneCount / 10) * 100));
-        const el = document.getElementById('invProgressLine');
-        if (el) el.style.width = pct + '%';
-      }
-    } catch {}
+    // Calendar & Daily Notes
+    const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const DOW = ['ح','ن','ث','ر','خ','ج','س'];
+    let calDate = new Date(2026, 11, 1);
+    let selectedIso = new Date().toISOString().slice(0, 10);
+    let notes = {};
+    try { notes = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}'); } catch { notes = {}; }
 
-    // Automatic Official Exam Schedule Countdown
-    const EXAM_SCHEDULE = [
-      { name: 'قواعد البيانات', day: 'الاثنين 28 ديسمبر', date: '2026-12-28', time: '9:00 – 11:00 ص' },
-      { name: 'مبادئ الاستثمار', day: 'الأربعاء 30 ديسمبر', date: '2026-12-30', time: '12:00 – 2:00 م' },
-      { name: 'تصميم برامج الحاسب الآلي', day: 'الأحد 10 يناير', date: '2027-01-10', time: '9:00 – 11:00 ص' },
-      { name: 'تصميم مواقع إلكترونية', day: 'الأربعاء 13 يناير', date: '2027-01-13', time: '12:00 – 2:00 م' },
-      { name: 'البنية التحتية لتكنولوجيا المعلومات', day: 'السبت 16 يناير', date: '2027-01-16', time: '9:00 – 11:00 ص' },
-      { name: 'مبادئ الاقتصاد الكلي', day: 'السبت 23 يناير', date: '2027-01-23', time: '12:00 – 2:00 م' }
-    ];
-    function renderNextExam() {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const next = EXAM_SCHEDULE.find(e => new Date(e.date + 'T00:00:00') >= today);
-      const textEl = document.getElementById('nextExamText');
-      const badgeEl = document.getElementById('examCountdown');
-      if (!next) {
-        textEl.textContent = 'كل الامتحانات خلصت — بالتوفيق في النتيجة!';
-        badgeEl.classList.add('hidden');
-        return;
-      }
-      const target = new Date(next.date + 'T00:00:00');
-      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      textEl.textContent = `الامتحان الجاي: ${next.name} • ${next.day} (${next.time})`;
-      badgeEl.classList.remove('hidden');
-      if (diff > 1) badgeEl.textContent = `باقي ${diff} يوم`;
-      else if (diff === 1) badgeEl.textContent = 'بكرة — بالتوفيق!';
-      else badgeEl.textContent = 'النهارده — بالتوفيق!';
+    function fmtIso(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     }
-    renderNextExam();
-
-    // Easy AI Assistant Configuration (plug in any future backend URL in 1 line!)
-    const AI_CONFIG = {
-      endpoint: '' // e.g. 'https://your-worker.workers.dev/chat' — when empty, uses instant smart local helper
-    };
-
-    const aiFab = document.getElementById('aiFab');
-    const aiDrawer = document.getElementById('aiDrawer');
-    const aiClose = document.getElementById('aiClose');
-    const aiMessages = document.getElementById('aiMessages');
-    const aiForm = document.getElementById('aiForm');
-    const aiInput = document.getElementById('aiInput');
-
-    function addAiMsg(text, isUser) {
-      const div = document.createElement('div');
-      div.className = isUser
-        ? 'p-2.5 rounded-xl bg-red-600 text-white mr-6 font-semibold'
-        : 'p-2.5 rounded-xl bg-zinc-500/12 border border-zinc-500/20 ml-4';
-      div.innerHTML = text;
-      aiMessages.appendChild(div);
-      aiMessages.scrollTop = aiMessages.scrollHeight;
+    function renderCalendar() {
+      const y = calDate.getFullYear(), m = calDate.getMonth();
+      document.getElementById('calTitle').textContent = `${MONTHS_AR[m]} ${y}`;
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = DOW.map(d => `<div class="cal-dow">${d}</div>`).join('');
+      const firstDow = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      for (let i = 0; i < firstDow; i++) grid.innerHTML += '<div class="cal-day empty"></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = fmtIso(y, m, d);
+        const cls = ['cal-day'];
+        if (iso === todayIso) cls.push('today');
+        if (EXAM_DATES[iso]) cls.push('exam');
+        if (iso === selectedIso) cls.push('selected');
+        const hasNote = notes[iso] && notes[iso].trim();
+        const title = EXAM_DATES[iso] ? `امتحان: ${EXAM_DATES[iso]}` : iso;
+        grid.innerHTML += `<button type="button" class="${cls.join(' ')}" data-iso="${iso}" title="${title}">${d}${hasNote ? '<span class="ndot"></span>' : ''}</button>`;
+      }
+      grid.querySelectorAll('.cal-day[data-iso]').forEach(btn => btn.addEventListener('click', () => {
+        selectedIso = btn.dataset.iso;
+        document.getElementById('noteDateLabel').textContent = EXAM_DATES[selectedIso]
+          ? `ملاحظة يوم ${selectedIso} (📅 امتحان: ${EXAM_DATES[selectedIso]})`
+          : `ملاحظة يوم ${selectedIso}`;
+        document.getElementById('dayNoteInput').value = notes[selectedIso] || '';
+        document.getElementById('noteSavedHint').textContent = '';
+        renderCalendar();
+      }));
     }
-
-    function localAiReply(q) {
-      const s = q.toLowerCase();
-      if (s.includes('جاي') || s.includes('امتى') || s.includes('إمتى') || s.includes('قادم')) {
-        const today = new Date(); today.setHours(0,0,0,0);
-        const next = EXAM_SCHEDULE.find(e => new Date(e.date + 'T00:00:00') >= today);
-        if (!next) return 'كل الامتحانات خلصت — بالتوفيق في النتيجة!';
-        const diff = Math.round((new Date(next.date + 'T00:00:00') - today) / 86400000);
-        return `الامتحان الجاي هو <strong>${next.name}</strong> يوم <strong>${next.day}</strong> الساعة <strong>${next.time}</strong> (باقي <strong>${diff}</strong> يوم).`;
-      }
-      if (s.includes('جدول') || s.includes('مواعيد') || s.includes('كل')) {
-        return '<strong>جدول الامتحانات (اليوم والميعاد فقط):</strong><br/>' +
-          EXAM_SCHEDULE.map(e => `• <strong>${e.name}:</strong> ${e.day} (${e.time})`).join('<br/>');
-      }
-      if (s.includes('خطة') || s.includes('مراجعة') || s.includes('ليلة')) {
-        return '<strong>خطة سريعة لليلة الامتحان:</strong><br/>1) افتح ملخص كل فصل واقرأ <strong>تريكاية الامتحان</strong>.<br/>2) حل <strong>بنك الأسئلة الشامل (142 سؤال)</strong>.<br/>3) ادخل على <strong>الامتحان التجريبي</strong> وصحّح لنفسك.<br/>4) اضبط تايمر التركيز فوق على <strong>25 أو 50 دقيقة</strong>.';
-      }
-      if (s.includes('استثمار') || s.includes('invest')) {
-        return 'تقدر تفتح مادة <a href="investment.html" class="text-emerald-400 underline font-bold">مبادئ الاستثمار</a> مباشرة — فيها الشرح والشموع اليابانية + 142 سؤال + امتحان تجريبي + كتاب التطبيقات الشامل كامل.';
-      }
-      if (s.includes('قواعد') || s.includes('بيانات') || s.includes('sql') || s.includes('db')) {
-        return 'تقدر تفتح مادة <a href="databases.html" class="text-blue-400 underline font-bold">قواعد البيانات SQL</a> مباشرة من الصفحة الرئيسية.';
-      }
-      return `سؤال ممتاز! لو محتاج إجابة مفصّلة عليه بالذكاء الاصطناعي الكامل، اضغط هنا: <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="text-blue-400 underline font-bold">اسأل Gemini مباشرة ↗</a>`;
-    }
-
-    async function handleAiAsk(q) {
-      q = (q || '').trim();
-      if (!q) return;
-      addAiMsg(q.replace(/</g, '&lt;'), true);
-      if (AI_CONFIG.endpoint) {
-        try {
-          const r = await fetch(AI_CONFIG.endpoint, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: q })
-          });
-          const d = await r.json();
-          if (d && d.reply) { addAiMsg(d.reply, false); return; }
-        } catch {}
-      }
-      setTimeout(() => addAiMsg(localAiReply(q), false), 150);
-    }
-
-    aiFab.addEventListener('click', () => aiDrawer.classList.toggle('hidden'));
-    aiClose.addEventListener('click', () => aiDrawer.classList.add('hidden'));
-    document.querySelectorAll('.ai-chip').forEach(btn => btn.addEventListener('click', () => handleAiAsk(btn.dataset.q)));
-    aiForm.addEventListener('submit', e => {
-      e.preventDefault();
-      handleAiAsk(aiInput.value);
-      aiInput.value = '';
+    document.getElementById('calPrev').addEventListener('click', () => { calDate.setMonth(calDate.getMonth() - 1); renderCalendar(); });
+    document.getElementById('calNext').addEventListener('click', () => { calDate.setMonth(calDate.getMonth() + 1); renderCalendar(); });
+    document.getElementById('saveDayNote').addEventListener('click', () => {
+      const val = document.getElementById('dayNoteInput').value.trim();
+      if (val) notes[selectedIso] = val; else delete notes[selectedIso];
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+      document.getElementById('noteSavedHint').textContent = '✓ تم الحفظ';
+      renderCalendar();
     });
+    document.getElementById('clearDayNote').addEventListener('click', () => {
+      delete notes[selectedIso];
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+      document.getElementById('dayNoteInput').value = '';
+      document.getElementById('noteSavedHint').textContent = 'تم المسح';
+      renderCalendar();
+    });
+    document.getElementById('noteDateLabel').textContent = `ملاحظة يوم ${selectedIso}`;
+    document.getElementById('dayNoteInput').value = notes[selectedIso] || '';
+    renderCalendar();
 
+    // GPA Calculator
+    const GRADES = [
+      ['A+ (4.0)', 4.0], ['A (3.7)', 3.7], ['B+ (3.3)', 3.3], ['B (3.0)', 3.0],
+      ['C+ (2.7)', 2.7], ['C (2.4)', 2.4], ['D+ (2.0)', 2.0], ['D (1.5)', 1.5], ['F (0.0)', 0.0]
+    ];
+    const gpaBody = document.getElementById('gpaBody');
+    function calcGpa() {
+      let pts = 0, hrs = 0;
+      gpaBody.querySelectorAll('tr').forEach(tr => {
+        const h = Number(tr.querySelector('.gh').value) || 0;
+        const g = Number(tr.querySelector('.gg').value) || 0;
+        hrs += h; pts += h * g;
+      });
+      const sem = hrs ? pts / hrs : 0;
+      const pGpa = Number(document.getElementById('prevGpa').value) || 0;
+      const pHrs = Number(document.getElementById('prevHours').value) || 0;
+      const cum = (hrs + pHrs) ? ((sem * hrs) + (pGpa * pHrs)) / (hrs + pHrs) : 0;
+      document.getElementById('semGpaVal').textContent = sem.toFixed(2);
+      document.getElementById('cumGpaVal').textContent = cum.toFixed(2);
+      document.getElementById('totHoursVal').textContent = hrs;
+      document.getElementById('gradeLabelVal').textContent = sem >= 3.7 ? 'ممتاز' : sem >= 3.0 ? 'جيد جداً' : sem >= 2.4 ? 'جيد' : sem >= 1.5 ? 'مقبول' : hrs ? 'ضعيف' : '—';
+    }
+    function addRow(name = '', hours = 3, grade = 3.7) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input class="f-inp" type="text" value="${name}" placeholder="اسم المادة" /></td>
+        <td><input class="f-inp gh" type="number" min="1" max="6" value="${hours}" /></td>
+        <td><select class="f-inp gg">${GRADES.map(([l, v]) => `<option value="${v}" ${v === grade ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+        <td><button type="button" class="goal-del">✕</button></td>`;
+      tr.querySelector('button').addEventListener('click', () => { tr.remove(); calcGpa(); });
+      tr.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calcGpa));
+      gpaBody.appendChild(tr);
+      calcGpa();
+    }
+    function initGpa() {
+      gpaBody.innerHTML = '';
+      ['قواعد البيانات', 'مبادئ الاستثمار', 'تصميم برامج الحاسب الآلي', 'تصميم مواقع إلكترونية'].forEach(n => addRow(n, 3, 3.7));
+    }
+    document.getElementById('addGpaRow').addEventListener('click', () => addRow('', 3, 3.7));
+    document.getElementById('resetGpa').addEventListener('click', initGpa);
+    document.getElementById('prevGpa').addEventListener('input', calcGpa);
+    document.getElementById('prevHours').addEventListener('input', calcGpa);
+    initGpa();
+
+    // PDF Hub
+    document.getElementById('pdfGrid').innerHTML = COURSES_L3_AR.map(c => `
+      <div class="pdf-row">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="width:30px;height:30px;border-radius:8px;background:${c.color};display:grid;place-items:center;flex-shrink:0;padding:5px;color:#fff;">${c.icon.replace('<svg ', '<svg style="width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;" ')}</span>
+          <strong style="font-size:0.9rem;">${c.title}</strong>
+        </div>
+        <span style="font-size:0.75rem;font-weight:700;color:var(--muted);background:var(--pill-bg);padding:4px 10px;border-radius:999px;border:1px solid var(--border);">قريباً</span>
+      </div>`).join('');
+
+    // AI Assistant
+    const aiMsgs = document.getElementById('aiMsgs');
+    function askAi(q) {
+      if (!q) return;
+      aiMsgs.innerHTML += `<div class="ai-msg user">${q.replace(/</g, '&lt;')}</div>`;
+      let ans = 'تقدر تختار أي مادة من الصفحة الرئيسية، أو تسألني عن جدول الامتحانات أو حاسبة الـ GPA.';
+      if (/امتحان|جدول|موعد/.test(q)) ans = 'الجدول: قواعد البيانات (28 ديسمبر)، الاستثمار (30 ديسمبر)، تصميم البرامج (10 يناير)، تصميم المواقع (13 يناير)، البنية التحتية (16 يناير)، الاقتصاد الكلي (23 يناير).';
+      else if (/gpa|معدل|تقدير/.test(q)) ans = 'اضغط على زر «حاسبة الـ GPA» — ضيف موادك والساعات والمعدل السابق لحساب التراكمي تلقائياً.';
+      else if (/برامج|c\+\+|بحث|خرائط/.test(q)) ans = 'صفحة «تصميم برامج الحاسب الآلي» فيها الشرح + حل شيت كل فصل تحته مباشرة + المعامل (Lab) + السكشن العملي + امتحان تجريبي 80 درجة.';
+      else if (/مواقع|ويب|html|css|js|جافا/.test(q)) ans = 'صفحة «تصميم مواقع إلكترونية» فيها 4 أدلة (الويب، HTML، CSS، JavaScript) + المحاضرات والسكاشن + 7 مسائل عملية + 30 مقالي + بنك 120 سؤال.';
+      else if (/استثمار/.test(q)) ans = 'صفحة «مبادئ الاستثمار» جاهزة وتضم الفصول، 90 صح/خطأ، 52 اختياري، وامتحان تجريبي 80 درجة.';
+      else if (/بيانات|sql|database/.test(q)) ans = 'صفحة «قواعد البيانات» جاهزة وفيها 15 درساً مع امتحان SQL Server المحلول.';
+      aiMsgs.innerHTML += `<div class="ai-msg bot">${ans}</div>`;
+      aiMsgs.scrollTop = aiMsgs.scrollHeight;
+    }
+    document.querySelectorAll('.ai-quick button').forEach(b => b.addEventListener('click', () => askAi(b.dataset.q)));
+    document.getElementById('aiForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('aiInput');
+      const q = inp.value.trim(); inp.value = '';
+      askAi(q);
+    });
+  })();
   </script>
-
-  <!-- Floating AI Study Assistant Widget (Easy to plug in any API later via AI_CONFIG) -->
-  <button id="aiFab" type="button" aria-label="فتح مساعد المذاكرة الذكي"
-    class="fixed bottom-5 left-5 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-l from-red-600 to-rose-700 text-white font-extrabold text-sm shadow-xl shadow-red-600/35 hover:scale-105 active:scale-95 transition">
-    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"/>
-      <path stroke-linecap="round" stroke-linejoin="round" d="M19 16l.7 2 .3.3 2 .7-2 .7-.3.3-.7 2-.7-2-.3-.3-2-.7 2-.7.3-.3.7-2z"/>
-    </svg>
-    <span>مساعد AI</span>
-  </button>
-
-  <div id="aiDrawer" class="hidden fixed bottom-20 left-5 right-5 sm:right-auto sm:w-96 max-h-[72vh] z-50 flex flex-col rounded-2xl border border-red-500/35 shadow-2xl overflow-hidden" style="background: var(--bg-card);">
-    <div class="px-4 py-3 bg-gradient-to-l from-red-600 to-rose-700 text-white flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
-        <span class="font-black text-sm">مساعد المذاكرة الذكي</span>
-      </div>
-      <button id="aiClose" type="button" class="text-white/90 hover:text-white font-black text-lg leading-none px-1">×</button>
-    </div>
-
-    <div id="aiMessages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-xs leading-relaxed" style="max-height: 300px;">
-      <div class="p-3 rounded-xl bg-red-600/10 border border-red-500/20">
-        أهلاً يا يوسف! أنا جاهز أساعدك فورًا في مواعيد الامتحانات، خطط المذاكرة السريعة، أو أفتحلك Gemini لأي سؤال مفتوح.
-      </div>
-    </div>
-
-    <div class="px-3 pb-2 flex flex-wrap gap-1.5">
-      <button type="button" class="ai-chip px-2.5 py-1 rounded-full bg-zinc-500/15 hover:bg-red-600/20 text-[11px] font-bold transition" data-q="الامتحان الجاي إمتى؟">الامتحان الجاي؟</button>
-      <button type="button" class="ai-chip px-2.5 py-1 rounded-full bg-zinc-500/15 hover:bg-red-600/20 text-[11px] font-bold transition" data-q="اعرض جدول الامتحانات">كل المواعيد</button>
-      <button type="button" class="ai-chip px-2.5 py-1 rounded-full bg-zinc-500/15 hover:bg-red-600/20 text-[11px] font-bold transition" data-q="خطة مراجعة ليلة الامتحان">خطة مراجعة</button>
-      <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-full bg-blue-600/20 text-blue-400 text-[11px] font-extrabold hover:bg-blue-600/30 transition">فتح Gemini ↗</a>
-    </div>
-
-    <form id="aiForm" class="p-2.5 border-t border-zinc-500/15 flex gap-2">
-      <input id="aiInput" type="text" placeholder="اكتب سؤالك هنا..." class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold border border-zinc-500/25 outline-none focus:border-red-500" style="background: var(--bg-page); color: var(--text-main);" />
-      <button type="submit" class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-extrabold hover:bg-red-700 transition">إرسال</button>
-    </form>
-  </div>
-
 </body>
 </html>
