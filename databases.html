@@ -514,7 +514,7 @@
           <div id="progressBar" class="h-full bg-gradient-to-l from-red-500 to-red-700 transition-all duration-300" style="width: 0%;"></div>
         </div>
         <div class="flex items-center justify-between mt-1.5 text-[11px] text-zinc-400">
-          <span id="progressCount">0 من 13 درس</span>
+          <span id="progressCount">0 من 15 درس</span>
           <button id="resetProgressBtn" class="text-blue-300 hover:text-red-300 underline font-semibold">تصفير</button>
         </div>
       </div>
@@ -2147,6 +2147,257 @@ CREATE TABLE Hotel_Complaint (
             "html": "<ol class=\"list-decimal pr-5 space-y-1.5\">\n<li>ما المقصود بـ <strong>الاستمرارية</strong> في قواعد البيانات؟</li>\n<li>ما معنى <strong>الأهمية النسبية</strong> للبيانات؟</li>\n<li>اشرح المقصود بـ <strong>تكامل البيانات</strong> و<strong>عزل البيانات</strong> مع ضرب مثال.</li>\n<li>هل يجوز تخزين بيانات «المريض» أو «الطالب» داخل قاعدة بيانات شركة تضم (العميل، المورد، المنتج، الموظف)؟ ولماذا؟ (الإجابة: لا، لأنها لا تخص نطاق/هدف قاعدة بيانات الشركة).</li>\n<li>هل يمكن تغيير أو تكرار المفتاح الأساسي (مثل الرقم القومي)؟ (الإجابة: لا).</li>\n<li>في الاستمارات، لماذا نطلب <strong>تاريخ الميلاد بدلاً من العمر</strong>، و<strong>الـ GPA بدلاً من التقدير</strong>؟ (لأن العمر والتقدير صفات مشتقة تُحسب من البيانات المخزنة ولا تُخزَّن عادةً).</li>\n<li>إذا طُلب حذف بيانات جدول كامل بدون شرط، كيف تميز بين <code>DELETE</code> و<code>TRUNCATE</code>؟</li>\n<li>اكتب أمر حذف بيانات جدول الطالب بالكامل، ثم أمر حذف بيانات طالب محدد (وما الأفضل في الشرط: الاسم أم الـ <code>ID</code>؟ — الأفضل <code>ID</code> لأنه مفتاح أساسي لا يتكرر).</li>\n<li>ماذا يحدث إذا استخدمت <code>INSERT</code> بدون أسماء الأعمدة وتركت عموداً <code>NOT NULL</code> أو خالفت ترتيب الإنشاء؟ (يفشل الأمر أو تدخل بيانات في أعمدة خاطئة).</li>\n</ol>"
           }
         ]
+      },
+      {
+        "id": "lesson-15",
+        "num": 15,
+        "group": "الجزء 4: المراجعة والمسائل",
+        "title": "إجابات الامتحان الكامل (مُراجَع ومُصحَّح 100% لـ SQL Server)",
+        "source": "إجابات امتحان قواعد البيانات (3 صفحات) — مراجَعة كاملة",
+        "summary": "النسخة الكاملة والمُراجَعة من امتحان قواعد البيانات: السؤال الأول (20 صح وغلط موثّق بالمصدر)، السؤال الثاني (15 درجة)، والسؤال الثالث (25 درجة) مع 3 تصحيحات دقيقة خاصة بسلوك SQL Server الفعلي.",
+        "keywords": "امتحان قواعد بيانات محلول صح وغلط delete truncate normalization erd sql server unicode N identity conversion failed tinyint medical_center school parent mental_activity المعادي",
+        "blocks": [
+          {
+            "type": "callout-amber",
+            "title": "ملخص المراجعة والتدقيق (100% مُطابَق لـ SQL Server)",
+            "html": "<ul class=\"list-disc pr-5 space-y-1.5\"><li><strong>السؤال الأول (20 صح وغلط):</strong> جميع الإجابات الـ 20 صحيحة ومطابقة للمنهج بالكامل وتم توثيق مصدر كل نقطة.</li><li><strong>السؤال الثاني (15 درجة):</strong> تمت إضافة ملاحظة الدقة حول إمكانية التراجع (<code>ROLLBACK</code>) عن <code>TRUNCATE</code> داخل <code>TRANSACTION</code> صريحة في SQL Server.</li><li><strong>السؤال الثالث (25 درجة):</strong> تمت إضافة <strong>3 تصحيحات تقنية لازمة</strong> ليعمل الكود فعليًا في SQL Server دون أخطاء: (1) بادئة <code>N'...'</code> للنصوص العربية، (2) توضيح قيد المفتاح الأساسي <code>code</code> / <code>IDENTITY</code> عند الإدخال، (3) السلوك الفعلي عند تحويل <code>varchar(50)</code> إلى <code>tinyint</code> (رسالة خطأ <code>Conversion failed</code> وليس <code>NULL</code> تلقائيًا).</li></ul>"
+          },
+          {
+            "type": "table",
+            "title": "السؤال الأول: ضع علامة (√) أو (×) أمام العبارات التالية (20 عبارة — كلها مُراجَعة 100%)",
+            "headers": [
+              "#",
+              "العبارة",
+              "الإجابة",
+              "المصدر / التصحيح الدقيق"
+            ],
+            "rows": [
+              [
+                "1",
+                "نموذج البيانات المادي يشارك رؤية مشتركة بين الفنيين وغير الفنيين.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "<strong>المفاهيمي</strong> وليس المادي (CH4 ص6)."
+              ],
+              [
+                "2",
+                "البيانات حقائق منظمة لها معنى.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "<strong>غير منظمة</strong>؛ المنظمة هي <strong>المعلومات</strong> (PDF1 ص3)."
+              ],
+              [
+                "3",
+                "تساعد المعلومة الإدارة في التخطيط واتخاذ القرار.",
+                "<span class=\"font-extrabold text-emerald-600\">√</span>",
+                "صحيح (PDF1 ص3)."
+              ],
+              [
+                "4",
+                "المعالجة الميكانيكية ليست الأغلى ولكنها توفر أسرع سرعات وأعلى دقة.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "<strong>المعالجة الإلكترونية</strong> (PDF1 ص7)."
+              ],
+              [
+                "5",
+                "تحديث البيانات يتم باستخدام لغة DDL.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "<strong>DML</strong> وليس DDL (PDF2 ص4 و DML ص1)."
+              ],
+              [
+                "6",
+                "قواعد البيانات العلائقية تمنع زيادة حجم التخزين.",
+                "<span class=\"font-extrabold text-emerald-600\">√</span>",
+                "صحيح وفق المنهج (pdf3 ص3)."
+              ],
+              [
+                "7",
+                "قواعد بيانات الملف الواحد مرنة وقابلة للتطوير.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "<strong>قواعد البيانات العلائقية</strong> (pdf3 ص5)."
+              ],
+              [
+                "8",
+                "لا يُطلب تسجيل الدخول للوصول إلى قاعدة البيانات.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "يلزم تسجيل الدخول لتحقيق الأمان (PDF2 ص4)."
+              ],
+              [
+                "9",
+                "الاشتراك الجزئي يُرمَز له بخط مزدوج.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "<strong>بخط مفرد</strong>؛ الخط المزدوج للاشتراك الكلي (PDF5 ص14)."
+              ],
+              [
+                "10",
+                "تساعد مسؤولي القاعدة على الصيانة والإصلاح والنسخ الاحتياطي.",
+                "<span class=\"font-extrabold text-emerald-600\">√</span>",
+                "صحيح (pdf3 ص12)."
+              ],
+              [
+                "11",
+                "عزل البيانات هو جمع البيانات من مصادر غير متجانسة.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "هذا تعريف <strong>تكامل البيانات</strong>؛ أما العزل فيمنع تداخل المعاملات (PDF2 ص5)."
+              ],
+              [
+                "12",
+                "ذكاء الأعمال هو مجموعة البرامج التي تدير قواعد البيانات.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "هذا تعريف <strong>DBMS</strong>؛ ذكاء الأعمال يحلل البيانات لدعم القرار."
+              ],
+              [
+                "13",
+                "نمذجة البيانات تقلل الأخطاء من خلال رؤية مشتركة ومخطط.",
+                "<span class=\"font-extrabold text-emerald-600\">√</span>",
+                "صحيح (CH4 ص3)."
+              ],
+              [
+                "14",
+                "نموذج البيانات المنطقي يصف دلالات المجال.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "<strong>النموذج المفاهيمي</strong> (CH4 ص6)."
+              ],
+              [
+                "15",
+                "الـ Schema مثال على النمذجة المادية.",
+                "<span class=\"font-extrabold text-emerald-600\">√</span>",
+                "صحيح (CH4 ص5 و10)."
+              ],
+              [
+                "16",
+                "علاقة M:M يقابل فيها السجل الواحد أكثر من سجل وبالعكس سجل واحد.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "هذا تعريف <strong>1:M</strong> (PDF5 ص16 و18)."
+              ],
+              [
+                "17",
+                "الاشتراك الكلي يعني أن كل كيان يجب أن يرتبط بوحدة (Instance).",
+                "<span class=\"font-extrabold text-emerald-600\">√</span>",
+                "صحيح (PDF5 ص14)."
+              ],
+              [
+                "18",
+                "الصفة المركبة يمكن اشتقاقها من صفات أخرى.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "<strong>الصفة المشتقة</strong> وليس المركبة (PDF5 ص7 و9)."
+              ],
+              [
+                "19",
+                "قواعد بيانات الملف الواحد ظهرت لتضخم البيانات.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "<strong>العلائقية / الحديثة</strong> (PDF2 ص4)."
+              ],
+              [
+                "20",
+                "نستخدم أمر <code>Alter Drop</code> لحذف جدول نهائيًا.",
+                "<span class=\"font-extrabold text-red-600\">×</span>",
+                "نستخدم <code>DROP TABLE</code> (ddl ص14)."
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "title": "السؤال الثاني (15 درجة) — أولاً: المقارنة بين DELETE و TRUNCATE",
+            "headers": [
+              "وجه المقارنة",
+              "<code>DELETE</code>",
+              "<code>TRUNCATE TABLE</code>"
+            ],
+            "rows": [
+              [
+                "الفئة",
+                "لغة معالجة البيانات <code>DML</code>",
+                "لغة تعريف البيانات <code>DDL</code>"
+              ],
+              [
+                "شرط <code>WHERE</code>",
+                "يقبل <code>WHERE</code> لحذف صفوف محددة أو الكل.",
+                "لا يقبل <code>WHERE</code>؛ يحذف جميع الصفوف دفعة واحدة."
+              ],
+              [
+                "السرعة وطريقة التنفيذ",
+                "أبطأ (يحذف صفًا بصف ويسجّل كل صف في الـ Log).",
+                "أسرع بكثير (يُفرِّغ صفحات البيانات دفعة واحدة)."
+              ],
+              [
+                "عداد الهوية (<code>IDENTITY</code>)",
+                "لا يُعيد ضبطه.",
+                "يُعيد ضبط عداد <code>IDENTITY</code> لقيمته الابتدائية."
+              ],
+              [
+                "التراجع (<code>ROLLBACK</code>) في SQL Server",
+                "يمكن التراجع عنه داخل <code>TRANSACTION</code>.",
+                "<strong>دقة SQL Server:</strong> يمكن أيضًا التراجع عنه داخل <code>BEGIN TRANSACTION ... ROLLBACK</code> صريحة في SQL Server (بخلاف بعض قواعد البيانات الأخرى)."
+              ]
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "السؤال الثاني — ثانيًا: مراحل تصميم قاعدة البيانات العلائقية (4 مراحل) وثالثًا: عربة التسوق",
+            "items": [
+              {
+                "label": "1. تحديد الغرض وتحليل المتطلبات",
+                "desc": "فهم هدف قاعدة البيانات والمعلومات المطلوب تخزينها واسترجاعها."
+              },
+              {
+                "label": "2. تجميع البيانات وتحديد المفاتيح الأساسية",
+                "desc": "تقسيم البيانات إلى جداول منطقية وتعيين المفتاح الأساسي (Primary Key) لكل جدول."
+              },
+              {
+                "label": "3. إنشاء العلاقات بين الجداول",
+                "desc": "ربط الجداول باستخدام المفاتيح الأجنبية (Foreign Keys) والجداول الوسيطة عند وجود M:N."
+              },
+              {
+                "label": "4. تقوية التصميم والتطبيع (Normalization)",
+                "desc": "تطبيق قواعد التطبيع لمنع التكرار وضمان سلامة واتساق البيانات (Data Integrity)."
+              },
+              {
+                "label": "ثالثًا: تحسين عربة التسوق (E-Commerce — PDF2 ص6)",
+                "desc": "إضافة منتجات وتشكيل مجموعات متكاملة باستخدام تحليل سلوك الزوار وتفضيلاتهم وتصنيف العملاء لاقتراح منتجات مناسبة وزيادة المبيعات."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "title": "السؤال الثالث (25 درجة) — أولاً: الكيانات والعلاقات لمخطط ERD",
+            "headers": [
+              "الكيان (Entity)",
+              "الصفات (Attributes)",
+              "المفتاح الأساسي (PK)",
+              "العلاقات"
+            ],
+            "rows": [
+              [
+                "<code>Parent</code> (ولي الأمر)",
+                "<code>id, name, phone</code>",
+                "<code>id</code>",
+                "يرتبط بـ 3 علاقات <strong>M:N</strong> مع الكيانات الثلاثة الأخرى."
+              ],
+              [
+                "<code>Mental_activity</code> (النشاط الذهني)",
+                "<code>code, type</code>",
+                "<code>code</code>",
+                "<code>Parent — Mental_activity (M:N)</code>"
+              ],
+              [
+                "<code>Medical_center</code> (المركز الطبي)",
+                "<code>code, name, phone, address</code>",
+                "<code>code</code>",
+                "<code>Parent — Medical_center (M:N)</code>"
+              ],
+              [
+                "<code>School</code> (المدرسة)",
+                "<code>code, address, phone</code>",
+                "<code>code</code>",
+                "<code>Parent — School (M:N)</code>"
+              ]
+            ]
+          },
+          {
+            "type": "callout-red",
+            "title": "السؤال الثالث — أوامر SQL المُصحَّحة 100% لـ SQL Server (ثانيًا حتى خامسًا)",
+            "html": "<p class=\"font-bold mb-1\">ثانيًا: إضافة عمود السعر (<code>Price</code>) لجدول المركز الطبي:</p><pre dir=\"ltr\" class=\"sql-block p-3 rounded-lg text-xs sm:text-sm overflow-x-auto mb-3\">ALTER TABLE Medical_center\nADD Price money;</pre><p class=\"font-bold mb-1\">ثالثًا: إدخال سجلَّين جديدَين <span class=\"text-xs font-semibold opacity-90\">(تصحيح SQL Server #1 و #2)</span>:</p><pre dir=\"ltr\" class=\"sql-block p-3 rounded-lg text-xs sm:text-sm overflow-x-auto mb-2\">INSERT INTO Medical_center (name, phone)\nVALUES (N'مركز الأمل', '0100000001');\n\nINSERT INTO Medical_center (name, phone)\nVALUES (N'مركز الحياة', '0100000002');</pre><p class=\"text-xs mb-3\"><strong>ملاحظة دقيقة لـ SQL Server:</strong> استخدمنا البادئة <code>N'...'</code> لتخزين النص العربي بترميز Unicode دون أن يتحول إلى <code>????</code>. كما يجب أن يكون العمود <code>code</code> مُعرَّفًا كـ <code>IDENTITY</code> (ترقيم تلقائي)؛ أما إذا لم يكن كذلك فيلزم تمرير قيم صريحة لـ <code>code</code> لأن SQL Server يرفض قيمة <code>NULL</code> في المفتاح الأساسي (<code>PRIMARY KEY</code>).</p><p class=\"font-bold mb-1\">رابعًا: الاستعلام عن المراكز بالمعادي أو التي يقل سعرها عن 1000 <span class=\"text-xs font-semibold opacity-90\">(تصحيح SQL Server #1)</span>:</p><pre dir=\"ltr\" class=\"sql-block p-3 rounded-lg text-xs sm:text-sm overflow-x-auto mb-3\">SELECT *\nFROM Medical_center\nWHERE address = N'المعادي' OR Price &lt; 1000;</pre><p class=\"font-bold mb-1\">خامسًا: تغيير نوع <code>S_address</code> من <code>varchar(50)</code> إلى <code>tinyint</code> <span class=\"text-xs font-semibold opacity-90\">(تصحيح SQL Server #3)</span>:</p><pre dir=\"ltr\" class=\"sql-block p-3 rounded-lg text-xs sm:text-sm overflow-x-auto mb-2\">ALTER TABLE School\nALTER COLUMN S_address tinyint;</pre><p class=\"text-xs\"><strong>النتيجة الفعلية الصحيحة في SQL Server:</strong> إذا احتوى العمود على أي نصوص سابقة غير رقمية (أو أرقام خارج النطاق <code>0–255</code>)، <strong>يفشل الأمر فورًا برسالة خطأ تحويل:</strong><br><code dir=\"ltr\">Conversion failed when converting the varchar value '...' to data type tinyint.</code><br>ولا يقوم SQL Server بتحويل النصوص السابقة إلى <code>NULL</code> تلقائيًا.</p>"
+          }
+        ]
       }
     ];
 
@@ -2331,6 +2582,24 @@ CREATE TABLE Hotel_Complaint (
           {
             heading: 'توزيع وقتك قبل الامتحان',
             body: '<ol class="list-decimal pr-5 space-y-1.5"><li><strong>اقرأ كل درس في وضع الملخص</strong> الأول عشان تاخد الفكرة العامة وتبني خريطة ذهنية.</li><li><strong>فعّل زرار «الشرح المفصل»</strong> في الدروس اللي تحس إنك محتاج تقرأها بعمق زي ما هي في الـ PDF.</li><li><strong>ارسم بإيدك</strong> مخطط ERD للعيادة والمطعم والفندق وطبّق تحويلهم بـ «محوّل العلاقات» جوه الموقع.</li><li><strong>اقفل بحل اختبار صح وغلط (الأسئلة المصححة) واختبار MCQ</strong> عشان تضمن إنك مش هتقع في أي تركة.</li></ol>'
+          }
+        ]
+      },
+      'lesson-15': {
+        "badge": "شرح مفصل • الامتحان المحلول (مُصحَّح لـ SQL Server)",
+        "title": "شرح التصحيحات الـ 3 الدقيقة التي تضمن لك الدرجة النهائية عمليًا",
+        "sections": [
+          {
+            "heading": "1. ليه بنكتب N قبل أي نص عربي في SQL Server؟",
+            "body": "<p>في SQL Server أي نص داخل علامتي تنصيص <code>'...'</code> بدون حرف <code>N</code> يُعامل كـ <code>varchar</code> غير Unicode، ولو العمود <code>nvarchar</code> (أو الـ Collation غير عربي) بيتخزن أو يتقارن بشكل خاطئ (<code>????</code>). إضافة <code>N'مركز الأمل'</code> و <code>N'المعادي'</code> بتخليه <code>nvarchar</code> سليم 100%.</p>"
+          },
+          {
+            "heading": "2. قيد المفتاح الأساسي code عند الإدخال بـ INSERT",
+            "body": "<p>لما بنعمل <code>INSERT INTO Medical_center (name, phone)</code> من غير عمود <code>code</code>، الأمر بينجح <strong>فقط</strong> لو كان <code>code</code> معمول بـ <code>IDENTITY(1,1)</code>. لو مش <code>IDENTITY</code> هيطلعلك خطأ إنك مش مدخل قيمة للعمود <code>PRIMARY KEY / NOT NULL</code>.</p>"
+          },
+          {
+            "heading": "3. الحقيقة التقنية عند تعديل S_address إلى tinyint",
+            "body": "<p>بعكس الإجابة الشائعة الغلط بأن SQL Server يحوّل النصوص إلى <code>NULL</code> تلقائيًا: في الواقع <strong>يرفض SQL Server التعديل فورًا</strong> برسالة <code>Conversion failed when converting the varchar value ... to data type tinyint</code> ما لم تكن جميع القيم الحالية أرقامًا صحيحة بين <code>0</code> و<code>255</code> (أو <code>NULL</code>). ولو عاوز تعدّل النوع مضطرًا بتفرّغ أو تنظف القيم النصية الأول.</p>"
           }
         ]
       }
