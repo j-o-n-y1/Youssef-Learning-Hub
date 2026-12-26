@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تصميم برامج الحاسب الآلي — بوابة المذاكرة التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --paper-line: rgba(79, 70, 229, 0.085);
+      --surface: #ffffff;
+      --surface-2: #f1f5ff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-2: #6366f1;
+      --accent-soft: rgba(79, 70, 229, 0.11);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --bad: #dc2626;
+      --bad-soft: rgba(220, 38, 38, 0.12);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --sidebar-bg: #0b1020;
+      --sidebar-ink: #e2e8f0;
+      --sidebar-muted: #94a3b8;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    html.dark {
+      --bg: #090d16;
+      --paper-line: rgba(99, 102, 241, 0.12);
+      --surface: #111827;
+      --surface-2: #172036;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #23304a;
+      --accent: #818cf8;
+      --accent-2: #6366f1;
+      --accent-soft: rgba(129, 140, 248, 0.15);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --sidebar-bg: #050811;
+      --code-bg: #050914;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--paper-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.75;
+    }
+    .app { display: flex; min-height: 100vh; }
+    /* Sidebar */
+    .sidebar {
+      width: 295px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-ink);
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 60;
+      border-left: 1px solid rgba(148,163,184,0.14);
+      transition: transform .25s ease;
+    }
+    .sb-head {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid rgba(148,163,184,0.14);
+    }
+    .sb-brand {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .sb-logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+      display: grid; place-items: center;
+      font-weight: 900; color: #fff; font-size: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+    .sb-title { font-size: 15px; font-weight: 900; line-height: 1.25; }
+    .sb-sub { font-size: 11.5px; color: var(--sidebar-muted); }
+    .sb-progress {
+      background: rgba(148,163,184,0.14);
+      height: 8px; border-radius: 99px; overflow: hidden; margin: 10px 0 6px;
+    }
+    .sb-progress > div {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #6366f1, #22d3ee);
+      transition: width .3s ease;
+    }
+    .sb-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--sidebar-muted); }
+    .sb-search {
+      width: 100%; margin-top: 10px; padding: 9px 12px;
+      border-radius: 10px; border: 1px solid rgba(148,163,184,0.22);
+      background: rgba(255,255,255,0.06); color: #fff;
+      font-family: inherit; font-size: 13px; outline: none;
+    }
+    .sb-search::placeholder { color: #94a3b8; }
+    .sb-nav { flex: 1; overflow-y: auto; padding: 10px 10px 24px; }
+    .sb-group {
+      font-size: 11px; font-weight: 800; color: #818cf8;
+      padding: 12px 10px 5px; letter-spacing: .2px;
+    }
+    .sb-link {
+      width: 100%; text-align: right;
+      background: transparent; border: none; color: #cbd5e1;
+      padding: 9px 12px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; margin-bottom: 2px; transition: background .15s;
+    }
+    .sb-link:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .sb-link.active { background: linear-gradient(90deg, rgba(99,102,241,0.32), rgba(79,70,229,0.18)); color: #fff; font-weight: 800; border-right: 3px solid #818cf8; }
+    .sb-check {
+      width: 18px; height: 18px; border-radius: 6px;
+      border: 1.5px solid rgba(148,163,184,0.45);
+      display: grid; place-items: center; font-size: 11px; flex-shrink: 0;
+    }
+    .sb-link.done .sb-check { background: #10b981; border-color: #10b981; color: #fff; }
+    .sb-foot {
+      padding: 10px 14px; border-top: 1px solid rgba(148,163,184,0.14);
+      display: flex; gap: 8px;
+    }
+    .sb-foot a, .sb-foot button {
+      flex: 1; padding: 8px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(148,163,184,0.22); background: rgba(255,255,255,0.06);
+      color: #fff; text-decoration: none; text-align: center; cursor: pointer; font-family: inherit;
+    }
+    /* Mobile topbar */
+    .topbar {
+      display: none; position: sticky; top: 0; z-index: 50;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 14px; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .tb-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      padding: 7px 11px; border-radius: 10px; font-family: inherit; font-weight: 800; font-size: 12.5px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .tb-badge {
+      width: 34px; height: 34px; border-radius: 99px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-size: 11px; font-weight: 900; flex-shrink: 0;
+    }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 55; }
+    /* Main */
+    .main { flex: 1; margin-right: 295px; padding: 26px clamp(16px, 3vw, 40px) 60px; max-width: 1120px; width: 100%; }
+    .section { display: none; animation: fade .2s ease; }
+    .section.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #4f46e5 100%);
+      color: #fff; border-radius: 20px; padding: 24px 26px; margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow { font-size: 12px; font-weight: 700; opacity: .88; margin-bottom: 4px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(20px, 2.7vw, 28px); font-weight: 900; line-height: 1.3; }
+    .hero p { margin: 0 0 14px; opacity: .92; font-size: 14.5px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      border: none; border-radius: 11px; padding: 9px 15px;
+      font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, opacity .15s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: #fff; color: #312e81; }
+    .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); }
+    .btn-done.is-done { background: #10b981; color: #fff; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 18px; font-weight: 900; color: var(--accent); }
+    .card h3 { margin: 14px 0 8px; font-size: 15.5px; font-weight: 800; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .mini-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 13px; padding: 14px;
+    }
+    .mini-box strong { color: var(--accent); display: block; margin-bottom: 4px; font-size: 14.5px; }
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { background: var(--surface-2); color: var(--accent); text-align: right; padding: 10px 12px; font-weight: 800; border-bottom: 1px solid var(--border); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    pre.code {
+      direction: ltr; text-align: left;
+      background: var(--code-bg); color: var(--code-ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 12.8px; line-height: 1.65;
+      padding: 14px 16px; border-radius: 12px; overflow-x: auto; margin: 10px 0;
+      border: 1px solid rgba(148,163,184,0.18);
+    }
+    code.inl {
+      direction: ltr; display: inline-block;
+      background: var(--accent-soft); color: var(--accent);
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      padding: 1px 6px; border-radius: 6px; font-weight: 700;
+    }
+    .callout {
+      border-right: 4px solid var(--accent); background: var(--accent-soft);
+      padding: 12px 15px; border-radius: 12px; margin: 12px 0; font-size: 13.8px;
+    }
+    .callout.warn { border-right-color: var(--warn); background: var(--warn-soft); }
+    .callout.ok { border-right-color: var(--ok); background: var(--ok-soft); }
+    details.acc {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; margin-bottom: 10px; overflow: hidden;
+    }
+    details.acc > summary {
+      padding: 12px 16px; font-weight: 800; cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface-2);
+    }
+    details.acc > summary::-webkit-details-marker { display: none; }
+    details.acc > summary::after { content: '▾'; font-size: 14px; color: var(--accent); }
+    details.acc[open] > summary::after { transform: rotate(180deg); }
+    details.acc > .acc-body { padding: 14px 16px; font-size: 14px; }
+    .svg-wrap { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin: 10px 0; }
+    .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; }
+    .fc-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .fc-title { font-weight: 800; font-size: 13.5px; color: var(--accent); text-align: center; margin-bottom: 8px; }
+    /* Quiz */
+    .q-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .q-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
+    .q-badge {
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+      background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+    }
+    .q-text { font-weight: 800; font-size: 14.5px; }
+    .q-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .q-opt {
+      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--ink);
+      padding: 8px 13px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: all .15s;
+    }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .q-opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+    .q-exp {
+      display: none; margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+      font-size: 13px; background: var(--surface-2); border-right: 3px solid var(--accent);
+    }
+    .q-exp.show { display: block; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 6px 12px; border-radius: 99px; font-family: inherit; font-weight: 700; font-size: 12.5px;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .score-bar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px;
+      padding: 10px 14px; margin-bottom: 14px; font-weight: 800; font-size: 13.5px;
+    }
+    /* Tracer */
+    .trace-box { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .cell {
+      min-width: 44px; padding: 8px 10px; border-radius: 10px; text-align: center;
+      border: 2px solid var(--border); background: var(--surface-2); font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cell .idx { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+    .cell.active { border-color: var(--warn); background: var(--warn-soft); }
+    .cell.found { border-color: var(--ok); background: var(--ok-soft); }
+    .cell.dim { opacity: .35; }
+    .nav-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+    @media (max-width: 960px) {
+      .topbar { display: flex; }
+      .sidebar { transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.show { display: block; }
+      .main { margin-right: 0; padding: 14px 14px 48px; }
+    }
+  
+    /* === Notebook (28 images) styles === */
+    .nb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 14px 0; }
+    .nb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .nb-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border);
+    }
+    .nb-card-head h3 { margin: 0; font-size: 1.02rem; color: var(--ink); }
+    .nb-tag {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+    }
+    .nb-tag.ok { background: var(--ok-soft); color: var(--ok); }
+    .nb-tag.warn { background: var(--warn-soft); color: var(--warn); }
+    .nb-tag.bad { background: var(--bad-soft); color: var(--bad); }
+    .nb-fix {
+      background: var(--warn-soft); border-right: 4px solid var(--warn);
+      border-radius: 8px; padding: 9px 12px; margin: 10px 0; font-size: 0.88rem; color: var(--ink);
+    }
+    .nb-fix.err { background: var(--bad-soft); border-right-color: var(--bad); }
+    .nb-fix.ok { background: var(--ok-soft); border-right-color: var(--ok); }
+    .nb-code {
+      background: var(--code-bg); color: var(--code-ink);
+      border-radius: 10px; padding: 12px 14px; margin: 8px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem; line-height: 1.6; overflow-x: auto; direction: ltr; text-align: left;
+      white-space: pre;
+    }
+    .nb-out {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem; direction: ltr; text-align: left; color: var(--ink);
+    }
+    .nb-svg {
+      display: flex; justify-content: center; align-items: center;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-top: 8px; overflow-x: auto;
+    }
+    .nb-svg svg { max-width: 100%; height: auto; font-family: inherit; }
+    .nb-svg .box { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+    .nb-svg .term { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+    .nb-svg .dec { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 2; }
+    .nb-svg .io { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2; }
+    .nb-svg .ln { stroke: var(--muted); stroke-width: 2; fill: none; }
+    .nb-svg .ln-red { stroke: var(--bad); stroke-width: 2; fill: none; }
+    .nb-svg text { fill: var(--ink); font-size: 12px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+    .nb-svg text.sm { font-size: 11px; fill: var(--muted); font-weight: 600; }
+    .nb-array { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; margin: 8px 0; }
+    .nb-cell {
+      min-width: 44px; padding: 6px 8px; border-radius: 8px; text-align: center;
+      border: 1px solid var(--border); background: var(--surface-2); font-family: ui-monospace, monospace;
+      font-size: 0.85rem; color: var(--ink);
+    }
+    .nb-cell .idx { display: block; font-size: 0.68rem; color: var(--muted); margin-bottom: 2px; }
+    .nb-cell.hit { background: var(--ok-soft); border-color: var(--ok); font-weight: 800; color: var(--ok); }
+    .nb-cell.mid { background: var(--warn-soft); border-color: var(--warn); font-weight: 800; }
+    .nb-cell.hi { background: var(--accent-soft); border-color: var(--accent); }
+    .nb-steps { margin: 8px 0 0; padding-right: 18px; font-size: 0.88rem; line-height: 1.7; }
+    .nb-tree {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px;
+    }
+    .nb-tree-col {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      font-size: 0.86rem; line-height: 1.65;
+    }
+    .nb-tree-col strong { color: var(--accent); display: block; margin-bottom: 4px; }
+
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <button class="tb-btn" id="openMenu">☰ المنهج</button>
+  <strong style="font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">تصميم برامج الحاسب الآلي</strong>
+  <div style="display:flex; align-items:center; gap:6px;">
+    <div class="tb-badge" id="mobileProgressBadge">0%</div>
+    <a class="tb-btn" href="index.html">← الرئيسية</a>
+    <button class="tb-btn" id="themeToggleTop" title="تبديل المظهر">🌙</button>
+  </div>
+</div>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <div class="sb-brand">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="sb-logo">C++</div>
+          <div>
+            <div class="sb-title">تصميم برامج الحاسب الآلي</div>
+            <div class="sb-sub">المحاضرات + السكاشن + الشيتات</div>
+          </div>
+        </div>
+      </div>
+      <div class="sb-progress"><div id="progressFill"></div></div>
+      <div class="sb-meta">
+        <span id="progressText">0 من 12 مكتمل</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <input class="sb-search" id="navSearch" type="search" placeholder="ابحث في الفصول أو الأسئلة..." />
+    </div>
+    <nav class="sb-nav" id="sbNav"></nav>
+    <div class="sb-foot">
+      <a href="index.html">← الرئيسية</a>
+      <button id="themeToggleSide">🌙 الوضع الليلي</button>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+
+        <!-- CH1 -->
+    <section class="section active" id="ch1" data-title="1. حل المشكلات (Problem Solving)" data-group="الفصول والسكاشن">
+      <div class="hero">
+        <div class="hero-eyebrow">الفصل الأول • Problem Solving</div>
+        <h1>حل المشكلات، التحقق (Validation)، والتتبع (Tracing)</h1>
+        <p>ملخص ملف الفصل الأول فقط (بدون الكتاب): تعريف المشكلة البرمجية، الخطوات الست، التحقق vs الاختبار، وجداول التتبع.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-toggle-all" data-scope="ch1">📖 افتح كل الشروحات</button>
+          <button class="btn btn-glass btn-done" data-done="ch1">علّم «خلصت»</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>تعريف المشكلة البرمجية وخطوات حلها (دورة حياة النظام — 6 خطوات)</h2>
+        <p><strong>المشكلة البرمجية:</strong> موقف يتطلب حلًا باستخدام الحاسب (قد يكون بسيطًا كحساب مجموع أعداد أو معقدًا كنظام متكامل لمكتبة أو مستشفى)، وهي سؤال مفتوح يحتاج إجابة منظمة ودقيقة على شكل خوارزمية.</p>
+        <div class="grid-3">
+          <div class="mini-box"><strong>1. توصيف المشكلة</strong>تحديد المطلوب بدقة قبل البدء.</div>
+          <div class="mini-box"><strong>2. تحليل المشكلة</strong>فهم العناصر والمدخلات والمخرجات.</div>
+          <div class="mini-box"><strong>3. تصميم الحل</strong>وضع خطة خطوات منطقية (خوارزمية / خريطة تدفق).</div>
+          <div class="mini-box"><strong>4. تنفيذ الحل</strong>تحويل التصميم إلى كود برمجي.</div>
+          <div class="mini-box"><strong>5. اختبار الحل والتحقق منه</strong>التأكد من صحة النتائج وعدم وجود أخطاء.</div>
+          <div class="mini-box"><strong>6. صيانة الحل وتطويره</strong>تحديث الحل وتحسينه باستمرار.</div>
+        </div>
+      </div>
+
+      <details class="acc">
+        <summary>التحقق من الحل (Validation) والفرق بينه وبين الاختبار (Testing)</summary>
+        <div class="acc-body">
+          <div class="callout ok"><strong>التحقق (Validation):</strong> مراجعة دقيقة للحل للتأكد من أنه يعكس فهمًا صحيحًا للمشكلة ولا يحتوي على أخطاء منطقية — يركّز على <strong>منطق الحل نفسه</strong>.</div>
+          <div class="callout"><strong>الاختبار (Testing):</strong> يركّز على <strong>تشغيل البرنامج عمليًا</strong> لمعرفة ما إذا كان يعمل أم لا.</div>
+          <h3>أساليب التحقق من الحل (3 أساليب)</h3>
+          <ol>
+            <li><strong>مقارنة النتائج المتوقعة بالنتائج الفعلية:</strong> اختبار الخوارزمية بقيم إدخال معروفة ومقارنة المخرجات بالنتيجة الصحيحة المعروفة مسبقًا.</li>
+            <li><strong>اختبار الحل على مجموعة متنوعة من البيانات:</strong> تجربة قيم صغيرة، كبيرة، وحدّية (لا نكتفي بأمثلة سهلة فقط).</li>
+            <li><strong>مراجعة منطق الخوارزمية خطوة بخطوة:</strong> عبر التتبع اليدوي للتأكد أن كل خطوة تؤدي للنتيجة الصحيحة.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>التتبع (Tracing) وجداول التتبع (Tracing Tables)</summary>
+        <div class="acc-body">
+          <p><strong>التتبع (Tracing):</strong> محاكاة عقلية أو كتابية لتنفيذ الخوارزمية سطرًا بسطر أو خطوة بخطوة باستخدام قيم إدخال محددة، وتدوين قيم المتغيرات أثناء التنفيذ حتى الوصول للنتيجة النهائية.</p>
+          <p><strong>جدول التتبع (Tracing Table):</strong> جدول يُخصَّص فيه عمود لكل متغير في الخوارزمية وتُسجَّل قيمته مع كل خطوة أو تكرار، مما يُظهر أي تباين بين القيم المتوقعة والفعلية لتحديد مكان الخطأ المنطقي وتصحيحه قبل كتابة الكود.</p>
+        </div>
+      </details>
+    </section>
+
+        <!-- CH2 -->
+    <section class="section" id="ch2" data-title="2. خوارزميات البحث (Searching)" data-group="الفصول والسكاشن">
+      <div class="hero">
+        <div class="hero-eyebrow">الفصل الثاني • Searching Algorithms</div>
+        <h1>خوارزميات البحث: الخطي (Linear) والثنائي (Binary)</h1>
+        <p>ملخص ملف الفصل الثاني فقط (بدون الكتاب): مقارنة البحث الخطي والثنائي + مختبر تتبع تفاعلي خطوة بخطوة.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-toggle-all" data-scope="ch2">📖 افتح كل الشروحات</button>
+          <button class="btn btn-glass btn-done" data-done="ch2">علّم «خلصت»</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>مقارنة خوارزميتَي البحث الأساسيتَين</h2>
+        <div class="table-wrap"><table>
+          <tr><th>وجه المقارنة</th><th>البحث الخطي (Linear Search)</th><th>البحث الثنائي (Binary Search)</th></tr>
+          <tr><td><strong>الاستخدام / شرط الترتيب</strong></td><td>فعال للمصفوفات <strong>غير المرتبة</strong> والمرتبة (لا يشترط ترتيبًا مسبقًا)</td><td>يُستخدم للمصفوفات <strong>المرتبة</strong> فقط (لا بد من الترتيب قبل البدء)</td></tr>
+          <tr><td><strong>نقطة البداية</strong></td><td>العنصر الأول (Index 0)</td><td><strong>العنصر الأوسط</strong> (Midpoint)</td></tr>
+          <tr><td><strong>آلية العمل</strong></td><td>يفحص كل عنصر واحدًا تلو الآخر بالتتابع ويقارنه بالقيمة المطلوبة</td><td>يقارن بالمفتاح في المنتصف؛ إذا كان أصغر يبحث في النصف الأيسر وإذا كان أكبر يبحث في النصف الأيمن</td></tr>
+          <tr><td><strong>التعامل مع التكرارات</strong></td><td>يمكنه التعامل مع المواقف التي تتكرر فيها القيمة أكثر من مرة</td><td>يتوقف ويعيد النتيجة فور تطابق العنصر الأوسط مع المفتاح</td></tr>
+          <tr><td><strong>أمثلة ملف الشرح</strong></td><td>البحث عن <code class="inl">Key = 7</code> و <code class="inl">Key = 17</code></td><td>البحث عن <code class="inl">Key = 27</code> و <code class="inl">Key = 6</code></td></tr>
+        </table></div>
+
+        <h3>مختبر تتبع البحث التفاعلي (Interactive Search Tracer)</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:4px 0 8px;">جرّب تتبع البحث الخطي أو الثنائي خطوة بخطوة:</p>
+        <div class="filters">
+          <button class="chip active" id="modeLinear">Linear Search</button>
+          <button class="chip" id="modeBinary">Binary Search</button>
+          <label style="font-size:13px;font-weight:700;">ابحث عن:
+            <select id="traceTarget" style="padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:inherit;font-weight:700;">
+              <option value="2">2</option><option value="5">5</option><option value="8">8</option>
+              <option value="11">11</option><option value="14">14</option><option value="17" selected>17</option>
+              <option value="20">20</option><option value="23">23</option><option value="99">99 (غير موجود)</option>
+            </select>
+          </label>
+          <button class="btn btn-accent" id="btnTraceStep">خطوة تالية ←</button>
+          <button class="btn btn-soft" id="btnTraceReset">إعادة</button>
+        </div>
+        <div class="trace-box" id="traceCells"></div>
+        <div class="callout" id="traceLog">اضغط «خطوة تالية» لبدء التتبع.</div>
+      </div>
+    </section>
+
+    <!-- CH3 -->
+    <section class="section" id="ch3" data-title="3. خرائط التدفق (Flowcharts)" data-group="الفصول والسكاشن">
+      <div class="hero">
+        <div class="hero-eyebrow">الفصل الثالث • Flowcharts + السكاشن</div>
+        <h1>خرائط التدفق والـ 6 مسائل العملية من السكشن</h1>
+        <p>الرموز القياسية الخمسة + كل خرائط التدفق المشروحة في السكاشن مرسومة بشكل نقي وتفاعلي.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-toggle-all" data-scope="ch3">📖 افتح كل الشروحات</button>
+          <button class="btn btn-glass btn-done" data-done="ch3">علّم «خلصت»</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>الرموز الأساسية القياسية في خرائط التدفق</h2>
+        
+    <div class="svg-wrap">
+      <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <rect x="0" y="0" width="760" height="155" rx="14" fill="var(--surface-2)"/>
+        <!-- Terminal -->
+        <rect x="24" y="34" width="118" height="54" rx="27" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2.5"/>
+        <text x="83" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Start / End</text>
+        <text x="83" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">بيضاوي</text>
+        <text x="83" y="133" text-anchor="middle" font-size="11" fill="var(--muted)">بداية / نهاية</text>
+        <!-- Parallelogram -->
+        <polygon points="184,34 294,34 274,88 164,88" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="229" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Input / Print</text>
+        <text x="229" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">متوازي أضلاع</text>
+        <text x="229" y="133" text-anchor="middle" font-size="11" fill="var(--muted)">إدخال / إخراج</text>
+        <!-- Process -->
+        <rect x="320" y="34" width="118" height="54" rx="6" fill="#10b981" fill-opacity="0.15" stroke="#059669" stroke-width="2.5"/>
+        <text x="379" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Sum = X + Y</text>
+        <text x="379" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">مستطيل</text>
+        <text x="379" y="133" text-anchor="middle" font-size="11" fill="var(--muted)">عملية / معالجة</text>
+        <!-- Decision -->
+        <polygon points="526,18 594,61 526,104 458,61" fill="#f59e0b" fill-opacity="0.16" stroke="#d97706" stroke-width="2.5"/>
+        <text x="526" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">Condition?</text>
+        <text x="526" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">معين</text>
+        <text x="526" y="140" text-anchor="middle" font-size="11" fill="var(--muted)">قرار / شرط (Yes/No)</text>
+        <!-- Arrow -->
+        <defs>
+          <marker id="arrMain" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#4f46e5"/>
+          </marker>
+        </defs>
+        <line x1="628" y1="61" x2="722" y2="61" stroke="#4f46e5" stroke-width="3.2" marker-end="url(#arrMain)"/>
+        <text x="678" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">سهم</text>
+        <text x="678" y="133" text-anchor="middle" font-size="11" fill="var(--muted)">اتجاه سير التنفيذ</text>
+      </svg>
+    </div>
+        <div class="grid-3">
+          <div class="mini-box"><strong>خطوات الإنشاء (5)</strong>تحديد المشكلة ← ترتيب الخطوات ← اختيار الرموز ← الربط بالأسهم ← المراجعة.</div>
+          <div class="mini-box"><strong>الأهمية</strong>التبسيط، التوثيق، الكشف المبكر للأخطاء المنطقية، التعليم، سهولة التواصل.</div>
+          <div class="mini-box"><strong>برامج الرسم</strong>Lucidchart • Draw.io (diagrams.net) • Microsoft Visio.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>جميع مسائل خرائط التدفق من السكاشن (6 خرائط كاملة)</h2>
+        <div class="fc-grid">
+          
+    <div class="fc-card">
+      <div class="fc-title">1. استقبال رقمين وطباعة مجموعهما</div>
+      <svg viewBox="0 0 300 334" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[260px] mx-auto h-auto">
+        <defs><marker id="fa" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4f46e5"/></marker></defs>
+        <rect x="85" y="16" width="130" height="38" rx="19" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="150" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">Start</text>
+        <line x1="150" y1="54" x2="150" y2="80" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <polygon points="82,82 228,82 214,122 68,122" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="148" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" direction="ltr">Input X, Y</text>
+        <line x1="150" y1="122" x2="150" y2="144" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <rect x="64" y="146" width="172" height="44" rx="6" fill="#10b981" fill-opacity="0.15" stroke="#059669" stroke-width="2"/>
+        <text x="150" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" direction="ltr">Sum = X + Y</text>
+        <line x1="150" y1="190" x2="150" y2="216" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <polygon points="78,218 232,218 218,258 64,258" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="148" y="243" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" direction="ltr">Print Sum</text>
+        <line x1="150" y1="258" x2="150" y2="284" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <rect x="85" y="286" width="130" height="36" rx="18" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="150" y="309" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">End</text>
+      </svg>
+    </div>
+          
+    <div class="fc-card">
+      <div class="fc-title">2. جمع وطرح وضرب رقمين</div>
+      <svg viewBox="0 0 300 366" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[260px] mx-auto h-auto">
+        <defs><marker id="fa" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4f46e5"/></marker></defs>
+        <rect x="85" y="16" width="130" height="38" rx="19" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="150" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">Start</text>
+        <line x1="150" y1="54" x2="150" y2="80" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <polygon points="82,82 228,82 214,122 68,122" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="148" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" direction="ltr">Input X, Y</text>
+        <line x1="150" y1="122" x2="150" y2="144" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <rect x="64" y="146" width="172" height="76" rx="6" fill="#10b981" fill-opacity="0.15" stroke="#059669" stroke-width="2"/>
+        <text x="150" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" direction="ltr">Sum = X + Y</text><text x="150" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" direction="ltr">Z = X - Y</text><text x="150" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" direction="ltr">O = X * Y</text>
+        <line x1="150" y1="222" x2="150" y2="248" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <polygon points="78,250 232,250 218,290 64,290" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="148" y="275" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" direction="ltr">Print Sum, Z, O</text>
+        <line x1="150" y1="290" x2="150" y2="316" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <rect x="85" y="318" width="130" height="36" rx="18" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="150" y="341" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">End</text>
+      </svg>
+    </div>
+          
+    <div class="fc-card">
+      <div class="fc-title">3. قسمة رقمين (مع فحص الصفر)</div>
+      <svg viewBox="0 0 340 418" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[300px] mx-auto h-auto">
+        <defs><marker id="fb" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4f46e5"/></marker></defs>
+        <rect x="112" y="14" width="116" height="36" rx="18" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="170" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Start</text>
+        <line x1="170" y1="50" x2="170" y2="78" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <polygon points="104,80 246,80 232,118 90,118" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="168" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" direction="ltr">Read X, Y</text>
+        <line x1="170" y1="118" x2="170" y2="144" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <polygon points="170,146 240,184 170,222 100,184" fill="#f59e0b" fill-opacity="0.16" stroke="#d97706" stroke-width="2"/>
+        <text x="170" y="188" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)" direction="ltr">Y == 0 ?</text>
+        <!-- Yes (Right) -->
+        <polyline points="240,184 266,184 266,244" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#fb)"/>
+        <text x="256" y="178" font-size="10.5" font-weight="800" fill="#16a34a">Yes</text>
+        <polygon points="208,246 332,246 318,284 194,284" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="263" y="269" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" direction="ltr">Print "Error"</text>
+        <!-- No (Left) -->
+        <polyline points="100,184 77,184 77,244" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#fb)"/>
+        <text x="64" y="178" font-size="10.5" font-weight="800" fill="#dc2626">No</text>
+        
+        <rect x="20" y="246" width="114" height="34" rx="5" fill="#10b981" fill-opacity="0.15" stroke="#059669" stroke-width="2"/>
+        <text x="77" y="267" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" direction="ltr">D = X / Y</text>
+        <line x1="77" y1="280" x2="77" y2="300" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <polygon points="22,302 142,302 130,336 10,336" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="76" y="323" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" direction="ltr">Print D</text>
+        <!-- Join to End -->
+        <polyline points="263,284 263,388 228,388" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <polyline points="76,336 76,388 112,388" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <rect x="114" y="370" width="112" height="36" rx="18" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="170" y="393" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">End</text>
+      </svg>
+    </div>
+          
+    <div class="fc-card">
+      <div class="fc-title">4. مساحة ومحيط الدائرة</div>
+      <svg viewBox="0 0 300 366" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[260px] mx-auto h-auto">
+        <defs><marker id="fa" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4f46e5"/></marker></defs>
+        <rect x="85" y="16" width="130" height="38" rx="19" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="150" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">Start</text>
+        <line x1="150" y1="54" x2="150" y2="80" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <polygon points="82,82 228,82 214,122 68,122" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="148" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" direction="ltr">Input r</text>
+        <line x1="150" y1="122" x2="150" y2="144" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <rect x="64" y="146" width="172" height="76" rx="6" fill="#10b981" fill-opacity="0.15" stroke="#059669" stroke-width="2"/>
+        <text x="150" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" direction="ltr">pi = 3.14</text><text x="150" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" direction="ltr">A = pi * r * r</text><text x="150" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" direction="ltr">C = 2 * pi * r</text>
+        <line x1="150" y1="222" x2="150" y2="248" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <polygon points="78,250 232,250 218,290 64,290" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="148" y="275" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" direction="ltr">Print A, C</text>
+        <line x1="150" y1="290" x2="150" y2="316" stroke="#4f46e5" stroke-width="2" marker-end="url(#fa)"/>
+        <rect x="85" y="318" width="130" height="36" rx="18" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="150" y="341" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">End</text>
+      </svg>
+    </div>
+          
+    <div class="fc-card">
+      <div class="fc-title">5. هل الرقم موجب أم سالب؟</div>
+      <svg viewBox="0 0 340 366" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[300px] mx-auto h-auto">
+        <defs><marker id="fb" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4f46e5"/></marker></defs>
+        <rect x="112" y="14" width="116" height="36" rx="18" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="170" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Start</text>
+        <line x1="170" y1="50" x2="170" y2="78" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <polygon points="104,80 246,80 232,118 90,118" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="168" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" direction="ltr">Read N</text>
+        <line x1="170" y1="118" x2="170" y2="144" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <polygon points="170,146 240,184 170,222 100,184" fill="#f59e0b" fill-opacity="0.16" stroke="#d97706" stroke-width="2"/>
+        <text x="170" y="188" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)" direction="ltr">N > 0 ?</text>
+        <!-- Yes (Right) -->
+        <polyline points="240,184 266,184 266,244" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#fb)"/>
+        <text x="256" y="178" font-size="10.5" font-weight="800" fill="#16a34a">Yes</text>
+        <polygon points="208,246 332,246 318,284 194,284" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="263" y="269" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" direction="ltr">Print "Positive"</text>
+        <!-- No (Left) -->
+        <polyline points="100,184 77,184 77,244" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#fb)"/>
+        <text x="64" y="178" font-size="10.5" font-weight="800" fill="#dc2626">No</text>
+        
+        <polygon points="18,246 144,246 130,284 4,284" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="74" y="269" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" direction="ltr">Print "Negative"</text>
+        <!-- Join to End -->
+        <polyline points="263,284 263,336 228,336" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <polyline points="76,284 76,336 112,336" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <rect x="114" y="318" width="112" height="36" rx="18" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="170" y="341" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">End</text>
+      </svg>
+    </div>
+          
+    <div class="fc-card">
+      <div class="fc-title">6. مساحة المستطيل (> 50؟)</div>
+      <svg viewBox="0 0 340 424" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[300px] mx-auto h-auto">
+        <defs><marker id="fb" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4f46e5"/></marker></defs>
+        <rect x="112" y="14" width="116" height="36" rx="18" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="170" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Start</text>
+        <line x1="170" y1="50" x2="170" y2="78" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <polygon points="104,80 246,80 232,118 90,118" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="168" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" direction="ltr">Input L, W</text>
+        
+        <line x1="170" y1="118" x2="170" y2="138" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <rect x="96" y="140" width="148" height="38" rx="6" fill="#10b981" fill-opacity="0.15" stroke="#059669" stroke-width="2"/>
+        <text x="170" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" direction="ltr">Area = L * W</text>
+        <line x1="170" y1="178" x2="170" y2="202" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <polygon points="170,204 240,242 170,280 100,242" fill="#f59e0b" fill-opacity="0.16" stroke="#d97706" stroke-width="2"/>
+        <text x="170" y="246" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)" direction="ltr">Area > 50 ?</text>
+        <!-- Yes (Right) -->
+        <polyline points="240,242 266,242 266,302" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#fb)"/>
+        <text x="256" y="236" font-size="10.5" font-weight="800" fill="#16a34a">Yes</text>
+        <polygon points="208,304 332,304 318,342 194,342" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="263" y="327" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" direction="ltr">Print Area</text>
+        <!-- No (Left) -->
+        <polyline points="100,242 77,242 77,302" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#fb)"/>
+        <text x="64" y="236" font-size="10.5" font-weight="800" fill="#dc2626">No</text>
+        
+        <polygon points="18,304 144,304 130,342 4,342" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"/>
+        <text x="74" y="327" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" direction="ltr">Print "less than 50"</text>
+        <!-- Join to End -->
+        <polyline points="263,342 263,394 228,394" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <polyline points="76,342 76,394 112,394" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#fb)"/>
+        <rect x="114" y="376" width="112" height="36" rx="18" fill="#6366f1" fill-opacity="0.16" stroke="#4f46e5" stroke-width="2"/>
+        <text x="170" y="399" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">End</text>
+      </svg>
+    </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- CH4 -->
+    <section class="section" id="ch4" data-title="4. السكشن: أساسيات C++ (سطرًا بسطر)" data-group="الفصول والسكاشن">
+      <div class="hero">
+        <div class="hero-eyebrow">سكشن العملي • شرح مفصل لأساسيات C++</div>
+        <h1>برنامج جمع رقمين مشروح سطرًا بسطر (1–12)</h1>
+        <p>ملخص ملف السكشن فقط (بدون الكتاب): كود البرنامج كامل، المتغيرات، أنواع البيانات، أوامر الإدخال والإخراج، والرموز.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-toggle-all" data-scope="ch4">📖 افتح كل الشروحات</button>
+          <button class="btn btn-glass btn-done" data-done="ch4">علّم «خلصت»</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>كود البرنامج كامل (استقبال رقمين وطباعة مجموعهما)</h2>
+<pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int num1, num2, sum;
+    cout &lt;&lt; "please enter first number";
+    cin &gt;&gt; num1;
+    cout &lt;&lt; "please enter second number";
+    cin &gt;&gt; num2;
+    sum = num1 + num2;
+    cout &lt;&lt; "the summation=" &lt;&lt; sum;
+    return 0;
+}</pre>
+        <div class="callout ok"><strong>مثال على التشغيل:</strong> إذا أدخل المستخدم <code class="inl">3</code> للرقم الأول و <code class="inl">4</code> للرقم الثاني، فإن <code class="inl">sum = 3 + 4</code> ويكون الناتج: <code class="inl">the summation=7</code>.</div>
+      </div>
+
+      <details class="acc" open>
+        <summary>شرح الكود سطرًا سطرًا (السطور 1 إلى 12)</summary>
+        <div class="acc-body">
+          <div class="table-wrap"><table>
+            <tr><th>#</th><th>السطر</th><th>الشرح</th></tr>
+            <tr><td>1</td><td><code class="inl">#include &lt;iostream&gt;</code></td><td>يسمح للبرنامج باستخدام أوامر الإدخال والإخراج مثل <code>cin</code> و <code>cout</code>.</td></tr>
+            <tr><td>2</td><td><code class="inl">using namespace std;</code></td><td>يجعلنا نكتب <code>cin</code> و <code>cout</code> مباشرة دون كتابة <code>std::</code> قبل كل أمر.</td></tr>
+            <tr><td>3</td><td><code class="inl">int main(){</code></td><td>نقطة بداية تنفيذ البرنامج، والقوس <code>{</code> يحدد بداية جسم الدالة.</td></tr>
+            <tr><td>4</td><td><code class="inl">int num1, num2, sum;</code></td><td>تعريف 3 متغيرات من نوع أعداد صحيحة (<code>int</code>): الرقم الأول، الثاني، والمجموع.</td></tr>
+            <tr><td>5</td><td><code class="inl">cout &lt;&lt; "please enter first number";</code></td><td>يعرض رسالة تطلب من المستخدم إدخال الرقم الأول.</td></tr>
+            <tr><td>6</td><td><code class="inl">cin &gt;&gt; num1;</code></td><td>ينتظر إدخال المستخدم ويخزّن الرقم الأول في المتغير <code>num1</code>.</td></tr>
+            <tr><td>7</td><td><code class="inl">cout &lt;&lt; "please enter second number";</code></td><td>يعرض رسالة تطلب من المستخدم إدخال الرقم الثاني.</td></tr>
+            <tr><td>8</td><td><code class="inl">cin &gt;&gt; num2;</code></td><td>يقرأ الرقم الثاني ويخزّنه في المتغير <code>num2</code>.</td></tr>
+            <tr><td>9</td><td><code class="inl">sum = num1 + num2;</code></td><td>يجمع <code>num1</code> و <code>num2</code> ويسند الناتج إلى <code>sum</code>.</td></tr>
+            <tr><td>10</td><td><code class="inl">cout &lt;&lt; "the summation=" &lt;&lt; sum;</code></td><td>يعرض النص <code>the summation=</code> متبوعًا بقيمة <code>sum</code>.</td></tr>
+            <tr><td>11</td><td><code class="inl">return 0;</code></td><td>ينهي الدالة <code>main</code> ويشير إلى انتهاء البرنامج بصورة طبيعية.</td></tr>
+            <tr><td>12</td><td><code class="inl">}</code></td><td>يحدد نهاية جسم الدالة <code>main</code>.</td></tr>
+          </table></div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>المتغيرات (Variables)، أنواع البيانات (Data Types)، أوامر الإدخال/الإخراج، والرموز</summary>
+        <div class="acc-body">
+          <p><strong>المتغير (Variable):</strong> مكان في الذاكرة لتخزين قيمة أثناء تشغيل البرنامج، وله اسم ونوع وقيمة. مثال: <code class="inl">int x = 5;</code></p>
+          <div class="table-wrap"><table>
+            <tr><th>النوع</th><th>المعنى</th><th>مثال</th></tr>
+            <tr><td><code class="inl">int</code></td><td>عدد صحيح</td><td><code class="inl">5</code></td></tr>
+            <tr><td><code class="inl">float</code></td><td>عدد عشري</td><td><code class="inl">7.5</code></td></tr>
+            <tr><td><code class="inl">double</code></td><td>عدد عشري بدقة أكبر عادة</td><td><code class="inl">7.541978</code></td></tr>
+            <tr><td><code class="inl">char</code></td><td>حرف واحد</td><td><code class="inl">'A'</code></td></tr>
+            <tr><td><code class="inl">string</code></td><td>كلمة أو نص</td><td><code class="inl">"Ahmed"</code></td></tr>
+            <tr><td><code class="inl">bool</code></td><td>قيمة منطقية</td><td><code class="inl">true</code> أو <code class="inl">false</code></td></tr>
+          </table></div>
+          <div class="grid-3" style="margin-top:12px;">
+            <div class="mini-box"><strong><code>cin &gt;&gt;</code> / <code>cout &lt;&lt;</code></strong>إدخال من المستخدم / عرض على الشاشة (أو <code>std::cin</code> / <code>std::cout</code> عند عدم استخدام <code>using namespace std;</code>).</div>
+            <div class="mini-box"><strong><code>=</code> و <code>+</code></strong>إسناد قيمة إلى متغير / جمع قيمتين.</div>
+            <div class="mini-box"><strong><code>;</code> و <code>{ }</code></strong>نهاية التعليمة / تحديد بداية ونهاية مجموعة تعليمات.</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Q-CH2 -->
+    
+    <!-- ===================== NOTEBOOK 1: CONCEPTS ===================== -->
+    <section class="section" id="nb-concepts" data-title="كشكول 1: المفاهيم واللغات" data-group="كشكول المعمل والمحاضرات (28 صورة)">
+      <div class="hero">
+        <div class="hero-eyebrow">كشكول يوسف • 28 صورة مُراجَعة ومصحَّحة</div>
+        <h1>المفاهيم الأساسية: SDLC، مكونات النظام، اللغات، المتغيرات، المعاملات، وIF</h1>
+        <p>كل خرائط المفاهيم والملخصات اللي كتبتها بإيدك، متنظّمة ومتصحَّح فيها أي غلطة كتابة أو syntax.</p>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head">
+          <h3>1. دورة حياة تطوير النظام (SDLC) ومكونات النظام الأساسية</h3>
+          <span class="nb-tag">Lab — Design of Computer Programs</span>
+        </div>
+        <div class="nb-svg">
+          <svg viewBox="0 0 560 220" width="560" height="220" aria-label="SDLC Diagram">
+            <defs>
+  <marker id="nbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.65"/>
+  </marker>
+  <marker id="nbArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+  </marker>
+</defs>
+            <circle cx="280" cy="110" r="46" class="term"/>
+            <text x="280" y="106" style="font-size:15px;">SDLC</text>
+            <text x="280" y="124" class="sm">دورة التطوير</text>
+            <!-- Right column -->
+            <line x1="322" y1="90" x2="388" y2="48" class="ln" marker-end="url(#nbArr)"/>
+            <rect x="392" y="26" width="148" height="36" rx="9" class="box"/>
+            <text x="466" y="44">Planning • التخطيط</text>
+
+            <line x1="326" y1="110" x2="388" y2="110" class="ln" marker-end="url(#nbArr)"/>
+            <rect x="392" y="92" width="148" height="36" rx="9" class="box"/>
+            <text x="466" y="110">Analysis • التحليل</text>
+
+            <line x1="322" y1="130" x2="388" y2="172" class="ln" marker-end="url(#nbArr)"/>
+            <rect x="392" y="154" width="148" height="36" rx="9" class="box"/>
+            <text x="466" y="172">Design • التصميم</text>
+
+            <!-- Left column -->
+            <line x1="238" y1="90" x2="172" y2="48" class="ln" marker-end="url(#nbArr)"/>
+            <rect x="20" y="26" width="148" height="36" rx="9" class="box"/>
+            <text x="94" y="44">Maintenance • الصيانة</text>
+
+            <line x1="234" y1="110" x2="172" y2="110" class="ln" marker-end="url(#nbArr)"/>
+            <rect x="20" y="92" width="148" height="36" rx="9" class="box"/>
+            <text x="94" y="110">Testing • الاختبار</text>
+
+            <line x1="238" y1="130" x2="172" y2="172" class="ln" marker-end="url(#nbArr)"/>
+            <rect x="20" y="154" width="148" height="36" rx="9" class="box"/>
+            <text x="94" y="172">Implementation • التنفيذ</text>
+          </svg>
+        </div>
+
+        <h4 style="margin:14px 0 6px;">مكونات النظام الأساسية (System Components)</h4>
+        <div class="nb-svg">
+          <svg viewBox="0 0 560 145" width="560" height="145" aria-label="System Components Diagram">
+            <defs>
+  <marker id="nbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.65"/>
+  </marker>
+  <marker id="nbArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+  </marker>
+</defs>
+            <text x="470" y="16" class="sm">Data (بيانات خام)</text>
+            <rect x="395" y="26" width="150" height="44" rx="8" class="io"/>
+            <text x="470" y="48">Inputs • مدخلات</text>
+
+            <line x1="395" y1="48" x2="360" y2="48" class="ln-red" marker-end="url(#nbArrRed)"/>
+
+            <rect x="205" y="26" width="150" height="44" rx="8" class="box"/>
+            <text x="280" y="48">Processing • معالجة</text>
+
+            <line x1="205" y1="48" x2="170" y2="48" class="ln-red" marker-end="url(#nbArrRed)"/>
+
+            <text x="90" y="16" class="sm">Information (معلومات)</text>
+            <rect x="15" y="26" width="150" height="44" rx="8" class="io"/>
+            <text x="90" y="48">Outputs • مخرجات</text>
+
+            <!-- Feedback loop -->
+            <path d="M 90 70 L 90 112 L 200 112" class="ln-red" marker-end="url(#nbArrRed)"/>
+            <rect x="205" y="92" width="150" height="38" rx="8" class="dec"/>
+            <text x="280" y="111">Feedback • تغذية عكسية</text>
+            <path d="M 355 112 L 470 112 L 470 74" class="ln-red" marker-end="url(#nbArrRed)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head">
+          <h3>2. أنواع لغات البرمجة (Programming Languages Types)</h3>
+          <span class="nb-tag">ملخص الكشكول</span>
+        </div>
+        <div class="nb-tree">
+          <div class="nb-tree-col">
+            <strong>مستويات اللغات</strong>
+            1) <b>High Level</b> (قريبة من لغة الإنسان)<br/>
+            2) <b>Low Level</b> (قريبة من لغة الآلة)<br/>
+            الهدف: تحويل <code>Source Code → Machine Code</code>
+          </div>
+          <div class="nb-tree-col">
+            <strong>Compiler (مُترجم)</strong>
+            يترجم البرنامج كامل قبل التشغيل.<br/>
+            أمثلة الكشكول: <code>C++</code>، <code>C</code>، <code>Rust</code>
+          </div>
+          <div class="nb-tree-col">
+            <strong>Interpreter (مُفسِّر)</strong>
+            ينفذ الكود سطر بسطر.<br/>
+            أمثلة الكشكول: <code>Python</code>، <code>PHP</code>، <code>Ruby</code>
+          </div>
+        </div>
+        <div class="nb-code">print("Line 1")
+print("Line 2")
+print("Line 3")</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head">
+          <h3>3. تعريف المتغيرات وأنواع البيانات (Declaring Variables &amp; DataTypes)</h3>
+          <span class="nb-tag warn">مصحَّح</span>
+        </div>
+        <div class="nb-code">DataType variable_name = value;</div>
+        <div class="nb-fix"><strong>تصحيحات إملائية مهمة في الكشكول:</strong> <code>Variabel_Name</code> ← <code>Variable_Name</code> | <code>Boolen</code> ← <code>bool</code> (في C++ بنكتب <code>bool</code> وليس <code>boolean</code>).</div>
+        <div class="nb-tree">
+          <div class="nb-tree-col">
+            <strong>أرقام صحيحة (Integer)</strong>
+            <code>int</code> — مثال: <code>23</code>
+          </div>
+          <div class="nb-tree-col">
+            <strong>أرقام عشرية (Decimal)</strong>
+            <code>float</code> / <code>double</code><br/>
+            مثال: <code>3.5</code> أو <code>3.55555</code>
+          </div>
+          <div class="nb-tree-col">
+            <strong>حروف ونصوص</strong>
+            <code>char</code> حرف واحد: <code>'T'</code> (علامات مفردة)<br/>
+            <code>string</code> نص: <code>"Youssef"</code> (علامات مزدوجة)
+          </div>
+          <div class="nb-tree-col">
+            <strong>منطقي (Boolean)</strong>
+            <code>bool</code><br/>
+            القيمة: <code>true</code> أو <code>false</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head">
+          <h3>4. المعاملات (Operators) وجملة IF</h3>
+          <span class="nb-tag warn">مصحَّح</span>
+        </div>
+        <div class="nb-tree">
+          <div class="nb-tree-col">
+            <strong>Arithmetic (حسابية)</strong>
+            <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code><br/>
+            <code>++</code> Increment (زيادة 1)<br/>
+            <code>--</code> Decrement (نقصان 1)
+          </div>
+          <div class="nb-tree-col">
+            <strong>Assignment (تخصيص)</strong>
+            <code>=</code> <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code>
+          </div>
+          <div class="nb-tree-col">
+            <strong>Relational (علاقية)</strong>
+            <code>==</code> <code>!=</code> <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>
+          </div>
+          <div class="nb-tree-col">
+            <strong>Logical (منطقية)</strong>
+            <code>&amp;&amp;</code> (AND / و)<br/>
+            <code>||</code> (OR / أو)<br/>
+            <code>!</code> (NOT / نفي)
+          </div>
+        </div>
+        <div class="nb-fix"><strong>تنبيه مهم في C++:</strong> في الكشكول كتبت <code>elseif</code> لازقة في بعض في واحدة من الحالات — الصح في C++ لازم تتكتب <strong>كلمتين منفصلتين</strong>: <code>else if</code>!</div>
+        <div class="nb-tree">
+          <div class="nb-tree-col">
+            <strong>1) if (One Way)</strong>
+            <div class="nb-code">if (condition) {
+    // لو true
+}</div>
+          </div>
+          <div class="nb-tree-col">
+            <strong>2) if ... else (Two Ways)</strong>
+            <div class="nb-code">if (condition) {
+    // لو true
+} else {
+    // لو false
+}</div>
+          </div>
+          <div class="nb-tree-col">
+            <strong>3) if ... else if (Multi Ways)</strong>
+            <div class="nb-code">if (c1) {
+} else if (c2) {
+} else {
+}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-foot">
+        <button class="btn btn-glass btn-done" data-done="nb-concepts">علّم «خلصت»</button>
+      </div>
+    </section>
+
+    <!-- ===================== NOTEBOOK 2: FLOWCHARTS ===================== -->
+    <section class="section" id="nb-flowcharts" data-title="كشكول 2: خرائط التدفق (8 SVG)" data-group="كشكول المعمل والمحاضرات (28 صورة)">
+      <div class="hero">
+        <div class="hero-eyebrow">كشكول يوسف • رسومات SVG نظيفة ومصحَّحة</div>
+        <h1>كل خرائط التدفق من الكشكول (قواعد + 8 أمثلة محلولة)</h1>
+        <p>الرموز الأساسية وكل الأمثلة المباشرة والمشروطة (Decision Making) اللي رسمتها بإيدك، مرسومة بـ SVG واضح ومُصحَّح.</p>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head">
+          <h3>قواعد وأشكال خرائط التدفق (Quick Reference)</h3>
+          <span class="nb-tag">ملخص الرموز</span>
+        </div>
+        <div class="nb-tree">
+          <div class="nb-tree-col"><strong>بيضاوي (Oval)</strong>البداية والنهاية: <code>Start / End</code></div>
+          <div class="nb-tree-col"><strong>متوازي أضلاع</strong>إدخال وإخراج: <code>Input / Output</code></div>
+          <div class="nb-tree-col"><strong>مستطيل (Rectangle)</strong>عمليات حسابية: <code>Process</code></div>
+          <div class="nb-tree-col"><strong>معيّن (Diamond)</strong>شرط: <code>IF Condition (Yes / No)</code></div>
+          <div class="nb-tree-col"><strong>الأسهم / الدائرة</strong><code>Flows</code> اتجاه التنفيذ • <code>Connector</code> الموصّل</div>
+          <div class="nb-tree-col"><strong>متغير vs قيمة</strong><code>Variable</code>: اسم مكان بالذاكرة (<code>x, y</code>)<br/><code>Value</code>: القيمة داخله (<code>x = 5, y = 10</code>)</div>
+        </div>
+      </div>
+
+      <div class="nb-grid">
+        <!-- FC 1 -->
+        <div class="nb-card">
+          <div class="nb-card-head"><h3>1. جمع رقمين</h3><span class="nb-tag ok">مباشر</span></div>
+          <div class="nb-svg">
+            <svg viewBox="0 0 240 230" width="230" height="220">
+              <defs>
+  <marker id="nbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.65"/>
+  </marker>
+  <marker id="nbArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+  </marker>
+</defs>
+              <rect x="65" y="10" width="110" height="32" rx="16" class="term"/><text x="120" y="26">Start</text>
+              <line x1="120" y1="42" x2="120" y2="62" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="55,64 195,64 180,96 40,96" class="io"/><text x="118" y="80">Input x, y</text>
+              <line x1="120" y1="96" x2="120" y2="116" class="ln" marker-end="url(#nbArr)"/>
+              <rect x="45" y="118" width="150" height="32" rx="4" class="box"/><text x="120" y="134">Z = x + y</text>
+              <line x1="120" y1="150" x2="120" y2="170" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="55,172 195,172 180,204 40,204" class="io"/><text x="118" y="188">Print Z</text>
+            </svg>
+          </div>
+          <div style="text-align:center;font-size:0.78rem;color:var(--muted);margin-top:4px;">وبعدها سهم مباشر إلى <b>End</b></div>
+        </div>
+
+        <!-- FC 2 -->
+        <div class="nb-card">
+          <div class="nb-card-head"><h3>2. جمع وطرح وضرب رقمين</h3><span class="nb-tag ok">مباشر (+2)</span></div>
+          <div class="nb-svg">
+            <svg viewBox="0 0 260 250" width="250" height="240">
+              <defs>
+  <marker id="nbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.65"/>
+  </marker>
+  <marker id="nbArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+  </marker>
+</defs>
+              <rect x="75" y="8" width="110" height="30" rx="15" class="term"/><text x="130" y="23">Start</text>
+              <line x1="130" y1="38" x2="130" y2="56" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="55,58 215,58 200,88 40,88" class="io"/><text x="128" y="73">Input x, y</text>
+              <line x1="130" y1="88" x2="130" y2="106" class="ln" marker-end="url(#nbArr)"/>
+              <rect x="20" y="108" width="220" height="44" rx="4" class="box"/>
+              <text x="130" y="122" class="sm" style="fill:var(--ink)">A = x + y , S = x - y</text>
+              <text x="130" y="138" class="sm" style="fill:var(--ink)">M = x * y</text>
+              <line x1="130" y1="152" x2="130" y2="170" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="55,172 215,172 200,202 40,202" class="io"/><text x="128" y="187">Print A, S, M</text>
+              <line x1="130" y1="202" x2="130" y2="216" class="ln" marker-end="url(#nbArr)"/>
+              <rect x="75" y="218" width="110" height="28" rx="14" class="term"/><text x="130" y="232">End</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- FC 3 -->
+        <div class="nb-card">
+          <div class="nb-card-head"><h3>3. مساحة ومحيط الدائرة</h3><span class="nb-tag ok">طريقتين</span></div>
+          <div class="nb-svg">
+            <svg viewBox="0 0 260 250" width="250" height="240">
+              <defs>
+  <marker id="nbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.65"/>
+  </marker>
+  <marker id="nbArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+  </marker>
+</defs>
+              <rect x="75" y="8" width="110" height="30" rx="15" class="term"/><text x="130" y="23">Start</text>
+              <line x1="130" y1="38" x2="130" y2="56" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="65,58 205,58 190,88 50,88" class="io"/><text x="128" y="73">Input r</text>
+              <line x1="130" y1="88" x2="130" y2="106" class="ln" marker-end="url(#nbArr)"/>
+              <rect x="30" y="108" width="200" height="50" rx="4" class="box"/>
+              <text x="130" y="121" class="sm" style="fill:var(--ink)">Pi = 3.14</text>
+              <text x="130" y="135" class="sm" style="fill:var(--ink)">A = Pi * r * r</text>
+              <text x="130" y="149" class="sm" style="fill:var(--ink)">C = 2 * Pi * r</text>
+              <line x1="130" y1="158" x2="130" y2="174" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="60,176 210,176 195,204 45,204" class="io"/><text x="128" y="190">Print A, C</text>
+              <line x1="130" y1="204" x2="130" y2="218" class="ln" marker-end="url(#nbArr)"/>
+              <rect x="75" y="220" width="110" height="26" rx="13" class="term"/><text x="130" y="233">End</text>
+            </svg>
+          </div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">الطريقة المباشرة: عوض <code>3.14</code> مباشرة بدل متغير <code>Pi</code>.</div>
+        </div>
+
+        <!-- FC 4 -->
+        <div class="nb-card">
+          <div class="nb-card-head"><h3>4. إشارة الرقم (Positive / Negative)</h3><span class="nb-tag warn">انتبه للصفر</span></div>
+          <div class="nb-svg">
+            <svg viewBox="0 0 290 245" width="280" height="236">
+              <defs>
+  <marker id="nbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.65"/>
+  </marker>
+  <marker id="nbArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+  </marker>
+</defs>
+              <rect x="95" y="8" width="100" height="28" rx="14" class="term"/><text x="145" y="22">Start</text>
+              <line x1="145" y1="36" x2="145" y2="52" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="90,54 210,54 196,82 76,82" class="io"/><text x="144" y="68">Input x</text>
+              <line x1="145" y1="82" x2="145" y2="96" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="145,98 205,126 145,154 85,126" class="dec"/><text x="145" y="126">x &gt; 0 ?</text>
+              <line x1="85" y1="126" x2="55" y2="126" class="ln"/><line x1="55" y1="126" x2="55" y2="162" class="ln" marker-end="url(#nbArr)"/>
+              <text x="68" y="116" class="sm">Yes</text>
+              <polygon points="12,164 108,164 98,192 2,192" class="io"/><text x="55" y="178" class="sm" style="fill:var(--ink)">Print "Pos"</text>
+              <line x1="205" y1="126" x2="235" y2="126" class="ln"/><line x1="235" y1="126" x2="235" y2="162" class="ln" marker-end="url(#nbArr)"/>
+              <text x="220" y="116" class="sm">No</text>
+              <polygon points="190,164 286,164 276,192 180,192" class="io"/><text x="233" y="178" class="sm" style="fill:var(--ink)">Print "Neg"</text>
+              <path d="M 55 192 L 55 224 L 105 224" class="ln" marker-end="url(#nbArr)"/>
+              <path d="M 235 192 L 235 224 L 185 224" class="ln" marker-end="url(#nbArr)"/>
+              <rect x="108" y="210" width="74" height="28" rx="14" class="term"/><text x="145" y="224">End</text>
+            </svg>
+          </div>
+          <div class="nb-fix">لو الرقم <code>x = 0</code>، النسخة دي بتطبعه Negative! التحسين الصح (في كود C++ بالأسفل): أضف شرط ثالث <code>x &lt; 0</code> والباقي <code>Zero</code>.</div>
+        </div>
+
+        <!-- FC 5 -->
+        <div class="nb-card">
+          <div class="nb-card-head"><h3>5. قسمة رقمين وتفادي القسمة على صفر</h3><span class="nb-tag ok">مهم</span></div>
+          <div class="nb-svg">
+            <svg viewBox="0 0 300 265" width="290" height="256">
+              <defs>
+  <marker id="nbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.65"/>
+  </marker>
+  <marker id="nbArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+  </marker>
+</defs>
+              <rect x="100" y="6" width="100" height="28" rx="14" class="term"/><text x="150" y="20">Start</text>
+              <line x1="150" y1="34" x2="150" y2="48" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="88,50 222,50 208,78 74,78" class="io"/><text x="148" y="64">Input x, y</text>
+              <line x1="150" y1="78" x2="150" y2="92" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="150,94 212,122 150,150 88,122" class="dec"/><text x="150" y="122">y == 0 ?</text>
+              <line x1="88" y1="122" x2="55" y2="122" class="ln"/><line x1="55" y1="122" x2="55" y2="158" class="ln" marker-end="url(#nbArr)"/>
+              <text x="70" y="112" class="sm">Yes</text>
+              <polygon points="12,160 110,160 100,188 2,188" class="io"/><text x="56" y="174">Print "Error"</text>
+              <line x1="212" y1="122" x2="240" y2="122" class="ln"/><line x1="240" y1="122" x2="240" y2="144" class="ln" marker-end="url(#nbArr)"/>
+              <text x="225" y="112" class="sm">No</text>
+              <rect x="192" y="146" width="96" height="28" rx="4" class="box"/><text x="240" y="160">N = x / y</text>
+              <line x1="240" y1="174" x2="240" y2="188" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="198,190 290,190 280,218 188,218" class="io"/><text x="239" y="204">Print N</text>
+              <path d="M 55 188 L 55 244 L 110 244" class="ln" marker-end="url(#nbArr)"/>
+              <path d="M 240 218 L 240 244 L 190 244" class="ln" marker-end="url(#nbArr)"/>
+              <rect x="112" y="230" width="76" height="28" rx="14" class="term"/><text x="150" y="244">End</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- FC 6 -->
+        <div class="nb-card">
+          <div class="nb-card-head"><h3>6. المقارنة بين رقمين (A / B / Equal)</h3><span class="nb-tag ok">3 حالات</span></div>
+          <div class="nb-svg">
+            <svg viewBox="0 0 320 270" width="305" height="258">
+              <defs>
+  <marker id="nbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.65"/>
+  </marker>
+  <marker id="nbArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+  </marker>
+</defs>
+              <rect x="110" y="6" width="100" height="26" rx="13" class="term"/><text x="160" y="19">Start</text>
+              <line x1="160" y1="32" x2="160" y2="46" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="98,48 232,48 218,74 84,74" class="io"/><text x="158" y="61">Input A, B</text>
+              <line x1="160" y1="74" x2="160" y2="86" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="160,88 214,114 160,140 106,114" class="dec"/><text x="160" y="114">A &gt; B ?</text>
+              <line x1="106" y1="114" x2="55" y2="114" class="ln"/><line x1="55" y1="114" x2="55" y2="152" class="ln" marker-end="url(#nbArr)"/>
+              <text x="80" y="104" class="sm">Yes</text>
+              <polygon points="18,154 102,154 92,182 8,182" class="io"/><text x="55" y="168">Print A</text>
+              <line x1="214" y1="114" x2="250" y2="114" class="ln"/><line x1="250" y1="114" x2="250" y2="132" class="ln" marker-end="url(#nbArr)"/>
+              <text x="232" y="104" class="sm">No</text>
+              <polygon points="250,134 304,160 250,186 196,160" class="dec"/><text x="250" y="160">B &gt; A ?</text>
+              <line x1="196" y1="160" x2="162" y2="160" class="ln"/><line x1="162" y1="160" x2="162" y2="196" class="ln" marker-end="url(#nbArr)"/>
+              <text x="178" y="150" class="sm">No</text>
+              <polygon points="116,198 216,198 206,224 106,224" class="io"/><text x="161" y="211" class="sm" style="fill:var(--ink)">Print "Equal"</text>
+              <line x1="250" y1="186" x2="275" y2="196" class="ln" marker-end="url(#nbArr)"/>
+              <text x="278" y="184" class="sm">Yes</text>
+              <polygon points="234,198 316,198 306,224 224,224" class="io"/><text x="270" y="211">Print B</text>
+              <path d="M 55 182 L 55 248 L 122 248" class="ln" marker-end="url(#nbArr)"/>
+              <path d="M 162 224 L 162 234" class="ln" marker-end="url(#nbArr)"/>
+              <path d="M 270 224 L 270 248 L 200 248" class="ln" marker-end="url(#nbArr)"/>
+              <rect x="124" y="236" width="74" height="26" rx="13" class="term"/><text x="161" y="249">End</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- FC 7 -->
+        <div class="nb-card">
+          <div class="nb-card-head"><h3>7. فحص الرقم زوجي أم فردي (Even / Odd)</h3><span class="nb-tag ok">19/10 (+2)</span></div>
+          <div class="nb-svg">
+            <svg viewBox="0 0 290 245" width="280" height="236">
+              <defs>
+  <marker id="nbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.65"/>
+  </marker>
+  <marker id="nbArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+  </marker>
+</defs>
+              <rect x="95" y="8" width="100" height="28" rx="14" class="term"/><text x="145" y="22">Start</text>
+              <line x1="145" y1="36" x2="145" y2="52" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="90,54 210,54 196,82 76,82" class="io"/><text x="144" y="68">Input x</text>
+              <line x1="145" y1="82" x2="145" y2="96" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="145,98 212,126 145,154 78,126" class="dec"/><text x="145" y="126" class="sm" style="fill:var(--ink)">x % 2 == 0 ?</text>
+              <line x1="78" y1="126" x2="55" y2="126" class="ln"/><line x1="55" y1="126" x2="55" y2="162" class="ln" marker-end="url(#nbArr)"/>
+              <text x="66" y="116" class="sm">Yes</text>
+              <polygon points="12,164 108,164 98,192 2,192" class="io"/><text x="55" y="178">Print "Even"</text>
+              <line x1="212" y1="126" x2="235" y2="126" class="ln"/><line x1="235" y1="126" x2="235" y2="162" class="ln" marker-end="url(#nbArr)"/>
+              <text x="224" y="116" class="sm">No</text>
+              <polygon points="190,164 286,164 276,192 180,192" class="io"/><text x="233" y="178">Print "Odd"</text>
+              <path d="M 55 192 L 55 224 L 105 224" class="ln" marker-end="url(#nbArr)"/>
+              <path d="M 235 192 L 235 224 L 185 224" class="ln" marker-end="url(#nbArr)"/>
+              <rect x="108" y="210" width="74" height="28" rx="14" class="term"/><text x="145" y="224">End</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- FC 8 -->
+        <div class="nb-card">
+          <div class="nb-card-head"><h3>8. فحص درجة الطالب (Pass / Fail)</h3><span class="nb-tag ok">G &gt;= 50</span></div>
+          <div class="nb-svg">
+            <svg viewBox="0 0 290 245" width="280" height="236">
+              <defs>
+  <marker id="nbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" opacity="0.65"/>
+  </marker>
+  <marker id="nbArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+  </marker>
+</defs>
+              <rect x="95" y="8" width="100" height="28" rx="14" class="term"/><text x="145" y="22">Start</text>
+              <line x1="145" y1="36" x2="145" y2="52" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="90,54 210,54 196,82 76,82" class="io"/><text x="144" y="68">Input G</text>
+              <line x1="145" y1="82" x2="145" y2="96" class="ln" marker-end="url(#nbArr)"/>
+              <polygon points="145,98 208,126 145,154 82,126" class="dec"/><text x="145" y="126">G &gt;= 50 ?</text>
+              <line x1="82" y1="126" x2="55" y2="126" class="ln"/><line x1="55" y1="126" x2="55" y2="162" class="ln" marker-end="url(#nbArr)"/>
+              <text x="68" y="116" class="sm">Yes</text>
+              <polygon points="10,164 114,164 104,192 0,192" class="io"/><text x="57" y="178" class="sm" style="fill:var(--ink)">"Pass", G</text>
+              <line x1="208" y1="126" x2="235" y2="126" class="ln"/><line x1="235" y1="126" x2="235" y2="162" class="ln" marker-end="url(#nbArr)"/>
+              <text x="220" y="116" class="sm">No</text>
+              <polygon points="190,164 286,164 276,192 180,192" class="io"/><text x="233" y="178">Print "Fail"</text>
+              <path d="M 55 192 L 55 224 L 105 224" class="ln" marker-end="url(#nbArr)"/>
+              <path d="M 235 192 L 235 224 L 185 224" class="ln" marker-end="url(#nbArr)"/>
+              <rect x="108" y="210" width="74" height="28" rx="14" class="term"/><text x="145" y="224">End</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-foot">
+        <button class="btn btn-glass btn-done" data-done="nb-flowcharts">علّم «خلصت»</button>
+      </div>
+    </section>
+
+    <!-- ===================== NOTEBOOK 3: C++ PROGRAMS ===================== -->
+    <section class="section" id="nb-cpp" data-title="كشكول 3: أكواد C++ والتتبع (15)" data-group="كشكول المعمل والمحاضرات (28 صورة)">
+      <div class="hero">
+        <div class="hero-eyebrow">كشكول يوسف • كل الأكواد مصحّحة وجاهزة للتشغيل</div>
+        <h1>15 مسألة C++ وتتبع متغيرات من الكشكول (بالتصحيحات)</h1>
+        <p>كل مسألة فيها: <b>الملاحظة/الغلط اللي كان في الكشكول</b> + <b>الكود الصح 100%</b> + <b>الناتج المتوقع</b>.</p>
+      </div>
+
+      <div class="nb-fix err">
+        <strong>أشهر 5 أخطاء اتكررت في الكشكول (احفظهم قبل الامتحان!):</strong><br/>
+        1) <b>حالة الحروف (Case-sensitivity):</b> اكتب <code>using</code>, <code>int</code>, <code>cout</code>, <code>cin</code>, <code>if</code>, <code>else</code> كلها حروف صغيرة (مش <code>Using</code> أو <code>If</code> أو <code>Cout</code>).<br/>
+        2) <b>الفاصلة المنقوطة <code>;</code>:</b> في نهاية كل أمر إدخال أو إخراج أو تعريف متغير.<br/>
+        3) <b><code>'A'</code> vs <code>"A"</code>:</b> الـ <code>char</code> بياخد single quotes (<code>'B'</code>)، الـ <code>string</code> بياخد double quotes (<code>"Zein"</code>).<br/>
+        4) <b><code>else if</code>:</b> كلمتين منفصلتين مش <code>elseif</code>.<br/>
+        5) <b>أسماء المتغيرات:</b> لازم تكتب نفس الاسم اللي عرفته (مثلاً <code>fir_name</code> مش <code>Name</code>).
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>1. استقبال سنة الميلاد وحساب العمر</h3><span class="nb-tag warn">16/11 (+2) • مُكمَّل ومصحَّح</span></div>
+        <div class="nb-fix">كان ناقص في الكشكول: <code>int main()</code>، إغلاق علامة التنصيص والـ <code>;</code>، <code>Using → using</code>، قراءة <code>birthYear</code>، وحساب وطباعة العمر.</div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int birthYear, age;
+    cout &lt;&lt; "Enter your year of birth: ";
+    cin &gt;&gt; birthYear;
+    age = 2026 - birthYear;
+    cout &lt;&lt; "Your age is: " &lt;&lt; age &lt;&lt; endl;
+    return 0;
+}</div>
+        <div class="nb-out">Input: 2005  →  Output: Your age is: 21</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>2. برنامج لا يقبل إلا رقمين ويطبع حاصل ضربهم</h3><span class="nb-tag ok">2/11 (+3)</span></div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double a, b;
+    cout &lt;&lt; "Enter two numbers: ";
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; "Product = " &lt;&lt; (a * b) &lt;&lt; endl;
+    return 0;
+}</div>
+        <div class="nb-out">Input: 6 7  →  Output: Product = 42</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>3. استقبال اسم وطباعة "Good morning" + الاسم</h3><span class="nb-tag ok">10/10 • تصحيح بسيط</span></div>
+        <div class="nb-fix">ملاحظات بسيطة على الكشكول: أضف <code>;</code> بعد <code>string name</code> و<code>cin &gt;&gt; name</code>، وحط مسافة بعد <code>"Good morning "</code> عشان الكلام ميلزقش في الاسم.</div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    string name;
+    cout &lt;&lt; "Enter your name: ";
+    cin &gt;&gt; name;
+    cout &lt;&lt; "Good morning " &lt;&lt; name &lt;&lt; endl;
+    return 0;
+}</div>
+        <div class="nb-out">Input: Youssef  →  Output: Good morning Youssef</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>4. استقبال الاسم الأول والثاني وطباعة "Hello" + الاسمين</h3><span class="nb-tag bad">تصحيح 0/10</span></div>
+        <div class="nb-fix err">الغلطة اللي نزلت الدرجة: في جملة <code>cout</code> كتبت <code>Name</code> بدل <code>fir_name</code>، وكانت المسافة بين الاسم الأول والثاني ناقصة! وممكن تقرأهم في سطر واحد: <code>cin &gt;&gt; fir_name &gt;&gt; sec_name;</code>.</div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    string fir_name, sec_name;
+    cout &lt;&lt; "Enter your first and second name: ";
+    cin &gt;&gt; fir_name &gt;&gt; sec_name;
+    cout &lt;&lt; "Hello " &lt;&lt; fir_name &lt;&lt; " " &lt;&lt; sec_name &lt;&lt; endl;
+    return 0;
+}</div>
+        <div class="nb-out">Input: Youssef Saad  →  Output: Hello Youssef Saad</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>5. برنامج طباعة النجوم *</h3><span class="nb-tag bad">تصحيح خطأ Compilation</span></div>
+        <div class="nb-fix err">في الكشكول: <code>char *</code> (اسم متغير غير صالح ومن غير <code>;</code>) و<code>&lt;&lt; ++ &lt;&lt;</code> (خطأ Syntax، الـ <code>++</code> لا يُستخدم لوحده مع <code>cout</code>!). ده الحل النظيف بطريقتين:</div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // الطريقة البسيطة: طباعة هرم نجوم 6 سطور
+    cout &lt;&lt; "*" &lt;&lt; endl;
+    cout &lt;&lt; "**" &lt;&lt; endl;
+    cout &lt;&lt; "***" &lt;&lt; endl;
+    cout &lt;&lt; "****" &lt;&lt; endl;
+    cout &lt;&lt; "*****" &lt;&lt; endl;
+    cout &lt;&lt; "******" &lt;&lt; endl;
+    return 0;
+}</div>
+        <div class="nb-out">*<br/>**<br/>***<br/>****<br/>*****<br/>******</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>6. تتبّع المتغيرات والتحويل بين int و float</h3><span class="nb-tag ok">+5 • Trace Table</span></div>
+        <div class="nb-fix">تصحيح التعريف: بدل <code>int x , float y</code> بنكتب فاصلة منقوطة: <code>int x; float y;</code>. ولاحظ إن <code>x = 33.9;</code> بتحذف الكسر (Truncation) فبتخزن <b>33</b> مش 34!</div>
+        <div class="nb-code">int x;
+float y;
+x = 25;
+x = 18;
+y = x;      // y = 18.0
+x = 33.9;   // Truncation -> x = 33</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>السطر</th><th>x (int)</th><th>y (float)</th><th>السبب</th></tr></thead>
+            <tbody>
+              <tr><td><code>x = 25;</code></td><td>25</td><td>—</td><td>تخزين قيمة ابتدائية</td></tr>
+              <tr><td><code>x = 18;</code></td><td>18</td><td>—</td><td>استبدال القيمة القديمة</td></tr>
+              <tr><td><code>y = x;</code></td><td>18</td><td><b>18.0</b></td><td>نسخ int داخل float</td></tr>
+              <tr><td><code>x = 33.9;</code></td><td><b>33</b></td><td>18.0</td><td>حذف الكسر العشري (Truncation)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>7. فخ مهم جداً: التحويل بين char و string!</h3><span class="nb-tag bad">+10 • تصحيح مهم</span></div>
+        <div class="nb-fix err">فكرتك إن أول حرف من <code>"Adam"</code> هو <code>'A'</code> ممتازة! لكن في C++ <b>ممنوع</b> تكتب:<br/>
+        • <code>x = y;</code> (خطأ! ما ينفعش تسند <code>string</code> لـ <code>char</code> مباشرة) → الصح: <b><code>x = y[0];</code></b><br/>
+        • <code>x = "B";</code> (خطأ! العلامات المزدوجة للنص فقط) → الصح: <b><code>x = 'B';</code></b></div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char x = 'M';
+    string y = "Adam";
+    x = y[0];     // أول حرف -> x = 'A'
+    y = "Zein";   // y = "Zein"
+    x = 'B';      // علامات مفردة -> x = 'B'
+    cout &lt;&lt; "x = " &lt;&lt; x &lt;&lt; ", y = " &lt;&lt; y &lt;&lt; endl;
+    return 0;
+}</div>
+        <div class="nb-out">Output: x = B, y = Zein</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>8. فحص الرقم زوجي أم فردي (Even / Odd)</h3><span class="nb-tag ok">23/11 (+2) • صح 100%</span></div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int num;
+    cout &lt;&lt; "Enter your number: ";
+    cin &gt;&gt; num;
+    if (num % 2 == 0) {
+        cout &lt;&lt; "even" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "odd" &lt;&lt; endl;
+    }
+    return 0;
+}</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>9. درجة الطالب: ناجح (&gt;= 50) أم راسب</h3><span class="nb-tag ok">كامل ومصحَّح</span></div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    float grade;
+    cout &lt;&lt; "Enter student grade: ";
+    cin &gt;&gt; grade;
+    if (grade &gt;= 50) {
+        cout &lt;&lt; "ناجح (Pass)" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "راسب (Fail)" &lt;&lt; endl;
+    }
+    return 0;
+}</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>10. إشارة الرقم: موجب / سالب / صفر</h3><span class="nb-tag ok">3 حالات</span></div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int num;
+    cout &lt;&lt; "Enter an integer: ";
+    cin &gt;&gt; num;
+    if (num &gt; 0) {
+        cout &lt;&lt; "Positive (موجب)" &lt;&lt; endl;
+    } else if (num &lt; 0) {
+        cout &lt;&lt; "Negative (سالب)" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Zero (صفر)" &lt;&lt; endl;
+    }
+    return 0;
+}</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>11. جمع رقمين فقط إذا كانا موجبين</h3><span class="nb-tag ok">Logical AND (&amp;&amp;)</span></div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    cout &lt;&lt; "Enter two numbers: ";
+    cin &gt;&gt; a &gt;&gt; b;
+    if (a &gt; 0 &amp;&amp; b &gt; 0) {
+        cout &lt;&lt; "Sum = " &lt;&lt; (a + b) &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Error: Both numbers must be positive." &lt;&lt; endl;
+    }
+    return 0;
+}</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>12. هل الرقم يقبل القسمة على 3 و 5 معاً؟</h3><span class="nb-tag warn">مصحَّح</span></div>
+        <div class="nb-fix">المنطق <code>x % 3 == 0 &amp;&amp; x % 5 == 0</code> صح 100%! فقط صلحنا الحروف الكبيرة (<code>If/Else/Int/Cout</code>) وغيرنا <code>"They are"</code> إلى <code>"It is"</code> لأنه رقم واحد.</div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x;
+    cout &lt;&lt; "Enter integer number: ";
+    cin &gt;&gt; x;
+    if (x % 3 == 0 &amp;&amp; x % 5 == 0) {
+        cout &lt;&lt; "It is divisible by 3 and 5" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "It is not divisible by 3 and 5" &lt;&lt; endl;
+    }
+    return 0;
+}</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>13. تصنيف العمر (Child / Teenager / Adult / Senior)</h3><span class="nb-tag warn">تصحيح "Ault" → "Adult"</span></div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age;
+    cout &lt;&lt; "Enter your age: ";
+    cin &gt;&gt; age;
+    if (age &lt; 0) {
+        cout &lt;&lt; "Wrong value" &lt;&lt; endl;
+    } else if (age &gt;= 0 &amp;&amp; age &lt;= 12) {
+        cout &lt;&lt; "Child" &lt;&lt; endl;
+    } else if (age &gt;= 13 &amp;&amp; age &lt;= 19) {
+        cout &lt;&lt; "Teenager" &lt;&lt; endl;
+    } else if (age &gt;= 20 &amp;&amp; age &lt;= 59) {
+        cout &lt;&lt; "Adult" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Senior" &lt;&lt; endl;
+    }
+    return 0;
+}</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>14. تقدير الدرجة بالحروف (A / B / C / D / F)</h3><span class="nb-tag ok">مُكمَّل بالكامل</span></div>
+        <div class="nb-fix">كان واقف عند <code>#include</code> في الكشكول — ده الحل الكامل بالشرط المظبوط: 90→A، 80→B، 65→C، 50→D، أقل من 50→F.</div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    float grade;
+    cout &lt;&lt; "Enter your grade: ";
+    cin &gt;&gt; grade;
+    if (grade &gt;= 90) {
+        cout &lt;&lt; "A" &lt;&lt; endl;
+    } else if (grade &gt;= 80) {
+        cout &lt;&lt; "B" &lt;&lt; endl;
+    } else if (grade &gt;= 65) {
+        cout &lt;&lt; "C" &lt;&lt; endl;
+    } else if (grade &gt;= 50) {
+        cout &lt;&lt; "D" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "F" &lt;&lt; endl;
+    }
+    return 0;
+}</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>15. متوسط 3 مواد وتقديرها (Excellent .. Fail)</h3><span class="nb-tag warn">مصحَّح</span></div>
+        <div class="nb-fix">صلحنا <code>IF → if</code>، <code>Cout → cout</code>، وضفنا مسافة قبل قيمة المتوسط <code>p</code>. القسمة <code>total / 3</code> تطلع عشرية صح لأن <code>total</code> من نوع <code>float</code>.</div>
+        <div class="nb-code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    float s1, s2, s3, total, p;
+    cout &lt;&lt; "Enter your grades in 3 subjects: ";
+    cin &gt;&gt; s1 &gt;&gt; s2 &gt;&gt; s3;
+    total = s1 + s2 + s3;
+    p = total / 3;
+    if (p &gt;= 85) {
+        cout &lt;&lt; "Excellent " &lt;&lt; p &lt;&lt; endl;
+    } else if (p &gt;= 75) {
+        cout &lt;&lt; "V.good " &lt;&lt; p &lt;&lt; endl;
+    } else if (p &gt;= 65) {
+        cout &lt;&lt; "Good " &lt;&lt; p &lt;&lt; endl;
+    } else if (p &gt;= 50) {
+        cout &lt;&lt; "Pass " &lt;&lt; p &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Fail " &lt;&lt; p &lt;&lt; endl;
+    }
+    return 0;
+}</div>
+      </div>
+
+      <div class="sec-foot">
+        <button class="btn btn-glass btn-done" data-done="nb-cpp">علّم «خلصت»</button>
+      </div>
+    </section>
+
+    <!-- ===================== NOTEBOOK 4: SEARCH EXERCISES ===================== -->
+    <section class="section" id="nb-search" data-title="كشكول 4: مسائل البحث المصحّحة (5)" data-group="كشكول المعمل والمحاضرات (28 صورة)">
+      <div class="hero">
+        <div class="hero-eyebrow">كشكول يوسف • Linear &amp; Binary Search</div>
+        <h1>كل مسائل البحث من الكشكول (خطوة بخطوة + تصحيح Binary)</h1>
+        <p>الـ 5 مسائل اللي حليتهم في الكشكول مع تنبيه خطير جداً على خطوة <code>L = M + 1</code> في الـ Binary Search.</p>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>1. المصفوفة [27, 25, 20, 22, 23, 26, 24] — Key = 25</h3><span class="nb-tag bad">تصحيح مهم جداً في Binary!</span></div>
+        <p style="margin:6px 0 4px;"><strong>أولاً: البحث الخطي (Linear Search) على المصفوفة الأصلية:</strong></p>
+        <div class="nb-array">
+          <div class="nb-cell"><span class="idx">1</span>27 ✗</div>
+          <div class="nb-cell hit"><span class="idx">2</span>25 ✓</div>
+          <div class="nb-cell"><span class="idx">3</span>20</div>
+          <div class="nb-cell"><span class="idx">4</span>22</div>
+          <div class="nb-cell"><span class="idx">5</span>23</div>
+          <div class="nb-cell"><span class="idx">6</span>26</div>
+          <div class="nb-cell"><span class="idx">7</span>24</div>
+        </div>
+        <div class="nb-fix ok"><strong>Linear Search = 2 مقارنات</strong> (صح 100% زي الكشكول!).</div>
+
+        <p style="margin:12px 0 4px;"><strong>ثانياً: البحث الثنائي (Binary Search) بعد الترتيب تصاعدياً:</strong></p>
+        <div class="nb-array">
+          <div class="nb-cell"><span class="idx">0</span>20</div>
+          <div class="nb-cell"><span class="idx">1</span>22</div>
+          <div class="nb-cell"><span class="idx">2</span>23</div>
+          <div class="nb-cell mid"><span class="idx">3 (M₁)</span>24</div>
+          <div class="nb-cell hit"><span class="idx">4 (M₃)</span>25 ✓</div>
+          <div class="nb-cell mid"><span class="idx">5 (M₂)</span>26</div>
+          <div class="nb-cell"><span class="idx">6</span>27</div>
+        </div>
+        <ol class="nb-steps">
+          <li><code>L = 0, H = 6 → M = (0 + 6) / 2 = 3</code> → القيمة <code>24</code>. وبما إن <code>25 &gt; 24</code>، نروح يمين: <strong><code>L = M + 1 = 4</code></strong>.</li>
+          <li><code>L = 4, H = 6 → M = (4 + 6) / 2 = 5</code> → القيمة <code>26</code>. وبما إن <code>25 &lt; 26</code>، نروح شمال: <strong><code>H = M - 1 = 4</code></strong>.</li>
+          <li><code>L = 4, H = 4 → M = (4 + 4) / 2 = 4</code> → القيمة <code>25</code> ✓ <strong>تم العثور عليها في 3 مقارنات!</strong></li>
+        </ol>
+        <div class="nb-fix err"><strong>ملاحظة خطيرة على الصورتين في الكشكول:</strong> في إحدى الصفحات كُتب <code>L = 2</code> وفي الأخرى <code>L = 3</code> فطلع <code>M = 4</code> في خطوتين — لكن القاعدة القياسية الصحيحة للـ Binary Search هي <b><code>L = M + 1</code></b> و<b><code>H = M - 1</code></b> (عشان ما نعيدش فحص <code>M</code> تاني)، والعدد الصحيح القياسي = <b>3 مقارنات</b> مش 2!</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>2. المصفوفة [12, 3, 7, 1, 2, 6, 8] — Key = 6</h3><span class="nb-tag ok">Linear = 6 (صح)</span></div>
+        <div class="nb-array">
+          <div class="nb-cell"><span class="idx">1</span>12 ✗</div>
+          <div class="nb-cell"><span class="idx">2</span>3 ✗</div>
+          <div class="nb-cell"><span class="idx">3</span>7 ✗</div>
+          <div class="nb-cell"><span class="idx">4</span>1 ✗</div>
+          <div class="nb-cell"><span class="idx">5</span>2 ✗</div>
+          <div class="nb-cell hit"><span class="idx">6</span>6 ✓</div>
+          <div class="nb-cell"><span class="idx">7</span>8</div>
+        </div>
+        <div class="nb-fix ok">عدد المقارنات حتى إيجاد <code>6</code> = <b>6 مقارنات</b> (مطابق لحل الكشكول ✓).</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>3. البحث عن كل التكرارات: [A, A+, A, B, A, A, B, A+] — Key = A</h3><span class="nb-tag ok">صح 100%</span></div>
+        <div class="nb-array">
+          <div class="nb-cell hit"><span class="idx">1</span>A ✓</div>
+          <div class="nb-cell"><span class="idx">2</span>A+</div>
+          <div class="nb-cell hit"><span class="idx">3</span>A ✓</div>
+          <div class="nb-cell"><span class="idx">4</span>B</div>
+          <div class="nb-cell hit"><span class="idx">5</span>A ✓</div>
+          <div class="nb-cell hit"><span class="idx">6</span>A ✓</div>
+          <div class="nb-cell"><span class="idx">7</span>B</div>
+          <div class="nb-cell"><span class="idx">8</span>A+</div>
+        </div>
+        <div class="nb-fix ok">المواضع (1-based): <b>1, 3, 5, 6</b> (مطابق لحل الكشكول 100% ✓).</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>4. المصفوفة [1, 1, 2, 15, 0, 1, 1, 1] — Key = 1</h3><span class="nb-tag warn">أول ظهور vs كل التكرارات</span></div>
+        <div class="nb-array">
+          <div class="nb-cell hit"><span class="idx">1</span>1 ✓</div>
+          <div class="nb-cell hit"><span class="idx">2</span>1 ✓</div>
+          <div class="nb-cell"><span class="idx">3</span>2</div>
+          <div class="nb-cell"><span class="idx">4</span>15</div>
+          <div class="nb-cell"><span class="idx">5</span>0</div>
+          <div class="nb-cell hit"><span class="idx">6</span>1 ✓</div>
+          <div class="nb-cell hit"><span class="idx">7</span>1 ✓</div>
+          <div class="nb-cell hit"><span class="idx">8</span>1 ✓</div>
+        </div>
+        <div class="nb-fix">لو السؤال طالب <b>أول ظهور فقط:</b> الموضع <b>1</b> (مقارنة واحدة). لو طالب <b>كل التكرارات (Multiple Occurrences):</b> المواضع <b>1, 2, 6, 7, 8</b> (8 مقارنات للمسح الكامل).</div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-head"><h3>5. البحث عن كل التكرارات: Key = 33 (14 عنصر)</h3><span class="nb-tag ok">المواضع: 1, 6, 11</span></div>
+        <div class="nb-array">
+          <div class="nb-cell hit"><span class="idx">1</span>33 ✓</div>
+          <div class="nb-cell"><span class="idx">2</span>15</div>
+          <div class="nb-cell"><span class="idx">3</span>10</div>
+          <div class="nb-cell"><span class="idx">4</span>6</div>
+          <div class="nb-cell"><span class="idx">5</span>14</div>
+          <div class="nb-cell hit"><span class="idx">6</span>33 ✓</div>
+          <div class="nb-cell"><span class="idx">7</span>9</div>
+          <div class="nb-cell"><span class="idx">8</span>0</div>
+          <div class="nb-cell"><span class="idx">9</span>12</div>
+          <div class="nb-cell"><span class="idx">10</span>10</div>
+          <div class="nb-cell hit"><span class="idx">11</span>33 ✓</div>
+          <div class="nb-cell"><span class="idx">12–13</span>…</div>
+          <div class="nb-cell"><span class="idx">14</span>2</div>
+        </div>
+        <div class="nb-fix ok">كل مواضع ظهور <code>33</code> (1-based) = <b>1, 6, 11</b> (مطابق لحل الكشكول ✓).</div>
+      </div>
+
+      <div class="sec-foot">
+        <button class="btn btn-glass btn-done" data-done="nb-search">علّم «خلصت»</button>
+      </div>
+    </section>
+
+        <!-- Q-CH1 -->
+    <section class="section" id="q-ch1" data-title="شيت الفصل 1: حل المشكلات (30)" data-group="الشيتات وبنك الأسئلة">
+      <div class="hero">
+        <div class="hero-eyebrow">شيت الفصل الأول بالإجابات • 15 صح/خطأ + 15 اختياري</div>
+        <h1>شيت الفصل الأول: حل المشكلات (Problem Solving)</h1>
+        <p>الـ 30 سؤال كاملة من ملف الإجابات الرسمي، مع تصحيح فوري وشرح لكل إجابة.</p>
+        <div class="hero-actions">
+          <button class="btn btn-glass btn-done" data-done="q-ch1">علّم «خلصت»</button>
+        </div>
+      </div>
+      <div class="score-bar">
+        <span id="score-q-ch1">النتيجة: 0 من 30</span>
+        <button class="btn btn-soft" data-reset-quiz="q-ch1">تصفير الإجابات</button>
+      </div>
+      <div id="quiz-q-ch1"></div>
+    </section>
+
+<section class="section" id="q-ch2" data-title="أسئلة الفصل 2: البحث (23 سؤال)" data-group="الشيتات وبنك الأسئلة">
+      <div class="hero">
+        <div class="hero-eyebrow">شيت الفصل الثاني • محلول ومُراجَع 100%</div>
+        <h1>أسئلة خوارزميات البحث (13 صح/خطأ + 10 اختياري)</h1>
+        <p>كل أسئلة الشيت بالنص مع التصحيح الفوري وتفسير كل إجابة.</p>
+        <div class="hero-actions">
+          <button class="btn btn-glass btn-done" data-done="q-ch2">علّم «خلصت»</button>
+        </div>
+      </div>
+      <div class="score-bar">
+        <span id="score-q-ch2">الإجابات الصحيحة: 0 من 23</span>
+        <button class="btn btn-soft" data-reset-quiz="q-ch2">إعادة المحاولة</button>
+      </div>
+      <div id="quiz-q-ch2"></div>
+    </section>
+
+    <!-- Q-CH3 -->
+    <section class="section" id="q-ch3" data-title="أسئلة الفصل 3: خرائط التدفق (38 سؤال)" data-group="الشيتات وبنك الأسئلة">
+      <div class="hero">
+        <div class="hero-eyebrow">شيت الفصل الثالث • محلول ومُراجَع 100%</div>
+        <h1>أسئلة خرائط التدفق (20 صح/خطأ + 18 اختياري)</h1>
+        <p>كل أسئلة الشيت بالنص مع التصحيح الفوري وتفسير كل إجابة.</p>
+        <div class="hero-actions">
+          <button class="btn btn-glass btn-done" data-done="q-ch3">علّم «خلصت»</button>
+        </div>
+      </div>
+      <div class="score-bar">
+        <span id="score-q-ch3">الإجابات الصحيحة: 0 من 38</span>
+        <button class="btn btn-soft" data-reset-quiz="q-ch3">إعادة المحاولة</button>
+      </div>
+      <div id="quiz-q-ch3"></div>
+    </section>
+
+    <!-- QBANK -->
+    <section class="section" id="qbank" data-title="بنك الأسئلة الشامل (91 سؤال)" data-group="الشيتات وبنك الأسئلة">
+      <div class="hero">
+        <div class="hero-eyebrow">مراجعة نهائية • 48 صح/خطأ + 43 اختياري</div>
+        <h1>بنك الأسئلة الشامل (91 سؤال)</h1>
+        <p>صفّي حسب الفصل أو نوع السؤال، أو لخبط الأسئلة عشان تختبر نفسك قبل الامتحان.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btnShuffleBank">🔀 لخبط الأسئلة</button>
+          <button class="btn btn-glass btn-done" data-done="qbank">علّم «خلصت»</button>
+        </div>
+      </div>
+      <div class="filters">
+        <button class="chip active" data-bank-filter="all">الكل (91)</button>
+        <button class="chip" data-bank-filter="tf">صح / خطأ (48)</button>
+        <button class="chip" data-bank-filter="mcq">اختياري (43)</button>
+        <button class="chip" data-bank-filter="ch1">الفصل 1 (30)</button>
+        <button class="chip" data-bank-filter="ch2">الفصل 2 (23)</button>
+        <button class="chip" data-bank-filter="ch3">الفصل 3 (38)</button>
+      </div>
+      <div class="score-bar">
+        <span id="score-qbank">النتيجة: 0 من 91</span>
+        <button class="btn btn-soft" id="btnResetBank">تصفير الإجابات</button>
+      </div>
+      <div id="quiz-qbank"></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(() => {
+  const THEME_KEY = 'bis_portal_theme_v1';
+  const PROG_KEY = 'pd_study_hub_v1';
+
+  const CH1_TF = [{"q": "المشكلة البرمجية هي موقف يتطلب حلاً باستخدام الحاسب.", "a": true, "exp": "صح — المشكلة البرمجية موقف أو سؤال مفتوح يتطلب حلاً منظماً باستخدام الحاسب على شكل خوارزمية أو برنامج."}, {"q": "حل المشكلة لا يحتاج إلى تحليل أو تخطيط مسبق.", "a": false, "exp": "خطأ — يجب المرور بمراحل توصيف وتحليل وتصميم الحل قبل كتابة أي سطر برمجي."}, {"q": "من خطوات حل المشكلة باستخدام الحاسب توصيف المشكلة وتحليلها وتصميم الحل.", "a": true, "exp": "صح — هذه هي الخطوات الثلاث الأولى من خطوات حل المشكلة الـ 6."}, {"q": "التحقق (Validation) يعني اختبار البرنامج عملياً فقط.", "a": false, "exp": "خطأ — التحقق يركز على مراجعة منطق الحل نفسه، أما الاختبار (Testing) فهو الذي يركز على تشغيل البرنامج عملياً."}, {"q": "الاختبار (Testing) يركّز على التأكد من منطق الحل وليس التنفيذ العملي.", "a": false, "exp": "خطأ — العكس صحيح: التحقق (Validation) يركز على منطق الحل، والاختبار (Testing) يركز على التنفيذ العملي."}, {"q": "الهدف من التحقق هو التأكد من أن الحل يعكس فهماً صحيحاً للمشكلة.", "a": true, "exp": "صح — والتأكد أيضاً من عدم وجود أخطاء منطقية تؤدي لنتائج غير صحيحة."}, {"q": "التحقق والتتبع (Validation & Tracing) لهما نفس المعنى.", "a": false, "exp": "خطأ — التتبع أسلوب عملي (محاكاة خطوة بخطوة بقيم مدخلة) يُستخدم ضمن التحقق من منطق الحل، لكنهما ليسا نفس المصطلح."}, {"q": "التتبع هو عملية متابعة تنفيذ الخوارزمية خطوة بخطوة باستخدام قيم إدخال محددة.", "a": true, "exp": "صح — لمتابعة انتقال البيانات وتغير قيم المتغيرات حتى الوصول للنتيجة النهائية."}, {"q": "جدول التتبع يُستخدم لتوضيح كيفية تغيّر قيم المتغيرات أثناء تنفيذ الخوارزمية.", "a": true, "exp": "صح — يُخصص عمود لكل متغير وتُسجَّل قيمته مع كل خطوة أو تكرار."}, {"q": "التتبع يتم فقط بعد تشغيل البرنامج فعلياً على الحاسب.", "a": false, "exp": "خطأ — التتبع يتم يدوياً أو ذهنياً قبل كتابة وتشغيل البرنامج على الحاسب لاكتشاف الأخطاء المنطقية مبكراً."}, {"q": "من خطوات حل المشكلة: تنفيذ الحل ثم اختبار الحل والتحقق منه.", "a": true, "exp": "صح — الترتيب: 4) تنفيذ الحل ← 5) اختبار الحل والتحقق منه ← 6) صيانة الحل وتطويره."}, {"q": "صيانة الحل وتطويره تأتي بعد اختبار الحل.", "a": true, "exp": "صح — هي المرحلة السادسة والأخيرة في دورة حل المشكلة."}, {"q": "المقارنة بين النتائج المتوقعة والنتائج الفعلية تعتبر من أساليب التحقق.", "a": true, "exp": "صح — أحد أساليب التحقق الثلاثة (مقارنة النتائج، اختبار بيانات متنوعة وحدّية، والتتبع اليدوي)."}, {"q": "لا حاجة لصيانة البرامج بعد تنفيذها بنجاح.", "a": false, "exp": "خطأ — البرامج تحتاج لصيانة وتطوير مستمر لتصحيح الأخطاء أو إضافة مزايا جديدة."}, {"q": "التتبع يساعد المبرمج على اكتشاف الأخطاء المنطقية قبل كتابة الكود البرمجي.", "a": true, "exp": "صح — التباين بين القيم المتوقعة والفعلية أثناء التتبع يكشف موضع الخطأ المنطقي مبكراً."}];
+  const CH1_MCQ = [{"q": "المشكلة البرمجية تُعرّف بأنها:", "opts": ["موقف يتطلب حلاً باستخدام الحاسب", "أي برنامج معقد", "خطأ في الكود", "نظام إدارة بيانات"], "a": 0, "exp": "قد تكون بسيطة (جمع أعداد) أو معقدة (نظام إدارة مكتبة أو مستشفى)."}, {"q": "أول خطوة في حل المشكلة باستخدام الحاسب هي:", "opts": ["تصميم الحل", "توصيف المشكلة", "تنفيذ الحل", "صيانة البرنامج"], "a": 1, "exp": "الخطوة الأولى هي توصيف المشكلة وتحديدها بدقة."}, {"q": "من مراحل حل المشكلة:", "opts": ["توصيف – تحليل – تصميم – تنفيذ – اختبار – صيانة", "تحليل – توصيف – تنفيذ – تصميم – اختبار – صيانة", "تصميم – توصيف – تحليل – اختبار", "تنفيذ – اختبار – تحليل"], "a": 0, "exp": "هذا هو الترتيب الصحيح للخطوات الـ 6."}, {"q": "التحقق (Validation) يهدف إلى:", "opts": ["اختبار الأداء", "مراجعة منطق الحل", "حذف الأخطاء البرمجية", "إعادة كتابة الكود"], "a": 1, "exp": "يركز على التأكد من فهم المشكلة وسلامة منطق الحل."}, {"q": "الفرق بين التحقق والاختبار هو أن التحقق:", "opts": ["يتم بعد التنفيذ العملي", "يركز على منطق الحل", "لا يستخدم القيم المدخلة", "خاص بالمخرجات فقط"], "a": 1, "exp": "التحقق يركز على المنطق، بينما الاختبار يركز على التشغيل العملي."}, {"q": "أي مما يلي يُعتبر من أساليب التحقق من الحل؟", "opts": ["المقارنة بين النتائج المتوقعة والفعلية", "حذف الكود الزائد", "إعادة تنفيذ البرنامج", "تصميم قاعدة البيانات"], "a": 0, "exp": "بإدخال قيم معروفة ومقارنة المخرجات بالنتائج الصحيحة المتوقعة مسبقاً."}, {"q": "التتبع يعني:", "opts": ["مراجعة الكود فقط", "متابعة تنفيذ الخوارزمية خطوة بخطوة", "اختبار البرنامج على الإنترنت", "تشغيل الحل على خادم"], "a": 1, "exp": "محاكاة عقلية أو كتابية لتنفيذ الخوارزمية سطراً سطراً."}, {"q": "جدول التتبع يُستخدم في:", "opts": ["عرض البيانات للمستخدم", "مراقبة القيم أثناء التنفيذ", "تخزين الملفات", "تحسين الأداء"], "a": 1, "exp": "لتتبع كيف تتغير قيمة كل متغير مع كل خطوة."}, {"q": "أثناء التتبع، اختلاف القيم الناتجة عن القيم المتوقعة يدل على:", "opts": ["الأداء السليم", "وجود خطأ منطقي", "اكتمال التنفيذ", "سرعة البرنامج"], "a": 1, "exp": "يكشف وجود خلل في صياغة إحدى الخطوات."}, {"q": "الهدف من صيانة الحل هو:", "opts": ["التخلص من الحل القديم", "تطوير وتحسين البرنامج بعد التنفيذ", "حذف البيانات", "إعادة تشغيل النظام فقط"], "a": 1, "exp": "تحديث وتحسين البرنامج وإصلاح أي مشاكل تظهر لاحقاً."}, {"q": "أي من الآتي يحدث بعد تنفيذ الحل؟", "opts": ["توصيف المشكلة", "اختبار الحل والتحقق منه", "تصميم الخوارزمية", "تحليل البيانات فقط"], "a": 1, "exp": "الخطوة 5 (اختبار الحل والتحقق منه) تأتي بعد الخطوة 4 (تنفيذ الحل)."}, {"q": "التحقق (Validation) يركّز على:", "opts": ["التأكد من منطق الحل وصحته", "تجربة البرنامج عملياً", "تشغيل الحل النهائي فقط", "صياغة الكود بلغة برمجة"], "a": 0, "exp": "مراجعة دقيقة للمنطق قبل أو أثناء التحقق."}, {"q": "أي خطوة تسبق صيانة الحل في دورة حياة النظام؟", "opts": ["توصيف المشكلة", "تنفيذ الحل", "اختبار الحل والتحقق منه", "تصميم الحل"], "a": 2, "exp": "الاختبار والتحقق (خطوة 5) يسبقان الصيانة (خطوة 6)."}, {"q": "التتبع يتم باستخدام:", "opts": ["القيم الحقيقية فقط", "القيم التجريبية أو الافتراضية", "الكود النهائي فقط", "الأجهزة الفعلية فقط"], "a": 1, "exp": "يتم إدخال قيم تجريبية معروفة النتيجة لتتبع خطوات الخوارزمية."}, {"q": "الهدف من استخدام جدول التتبع هو:", "opts": ["رؤية تغيّر القيم أثناء التنفيذ", "اختبار أداء النظام", "تقليل خطوات الحل", "حفظ النتائج فقط"], "a": 0, "exp": "يعطي رؤية واضحة لتغير قيم المتغيرات خطوة بخطوة."}];
+  const CH2_TF = [{"q": "خوارزمية البحث الخطي تفحص العناصر بشكل متتابع من البداية للنهاية.", "a": true, "exp": "صح — البحث الخطي (Linear / Sequential Search) يمر على العناصر واحدًا تلو الآخر من البداية حتى النهاية."}, {"q": "يمكن للبحث الخطي أن يتنقل بين عناصر القائمة بشكل عشوائي.", "a": false, "exp": "خطأ — يعتمد على الوصول التسلسلي (Sequential Access) وليس العشوائي."}, {"q": "يعمل البحث الخطي على المصفوفات المرتبة وغير المرتبة.", "a": true, "exp": "صح — لا يشترط البحث الخطي ترتيب المصفوفة مسبقًا."}, {"q": "ينتهي البحث الخطي بمجرد العثور على القيمة المطلوبة أول مرة فقط.", "a": false, "exp": "خطأ (وفق نموذج الشيت والكتاب ص36) — يمكن للبحث الخطي الاستمرار للبحث عن جميع التكرارات (Multiple Occurrences) إذا كان المطلوب إيجاد كل مواضع القيمة."}, {"q": "كلما كان حجم البيانات أكبر زاد الوقت المستغرق في البحث الخطي.", "a": true, "exp": "صح — تعقيده الزمني O(n)، أي يزداد الزمن خطيًا مع حجم البيانات n."}, {"q": "في البحث الثنائي يجب أن تكون المصفوفة مرتبة مسبقًا.", "a": true, "exp": "صح — الترتيب شرط أساسي في البحث الثنائي (Binary Search)."}, {"q": "البحث الثنائي أبطأ دائمًا من البحث الخطي.", "a": false, "exp": "خطأ — البحث الثنائي أسرع بكثير في البيانات الكبيرة لأنه يستبعد نصف العناصر في كل خطوة O(log n)."}, {"q": "في البحث الثنائي يبدأ البحث من أول عنصر في القائمة.", "a": false, "exp": "خطأ — يبدأ دائمًا بفحص العنصر الأوسط (Midpoint)."}, {"q": "في البحث الثنائي إذا كانت القيمة أصغر من العنصر الأوسط نبحث في الجزء الأيسر.", "a": true, "exp": "صح — في المصفوفة المرتبة تصاعديًا، القيم الأصغر توجد على اليسار."}, {"q": "قيمة المنتصف يتم حسابها في كل خطوة من البحث الثنائي.", "a": true, "exp": "صح — يُعاد حساب Midpoint مع كل تضييق لنطاق البحث."}, {"q": "البحث الخطي يعتبر من أبسط خوارزميات البحث.", "a": true, "exp": "صح — يحتاج فقط لحلقة تكرار وشرط مقارنة بسيط."}, {"q": "في البحث الثنائي إذا كانت القيمة أكبر من العنصر الأوسط نستبعد النصف الأيمن.", "a": false, "exp": "خطأ — نستبعد النصف الأيسر ونبحث في النصف الأيمن."}, {"q": "البحث الخطي مناسب للبيانات الكبيرة جدًا أكثر من البحث الثنائي.", "a": false, "exp": "خطأ — للبيانات الكبيرة والمرتبة، البحث الثنائي O(log n) هو الأنسب والأسرع."}];
+  const CH2_MCQ = [{"q": "ما اسم الخوارزمية التي تفحص العناصر واحدًا تلو الآخر؟", "opts": ["Binary Search", "Linear Search", "Quick Search", "Hash Search"], "a": 1, "exp": "البحث الخطي (Linear Search) يفحص كل عنصر بالتتابع."}, {"q": "من متطلبات البحث الثنائي؟", "opts": ["أن تكون المصفوفة غير مرتبة", "أن تكون المصفوفة مرتبة", "أن تكون مصفوفة نصية", "لا شرط"], "a": 1, "exp": "يشترط أن تكون البيانات مرتبة مسبقًا."}, {"q": "في البحث الخطي يبدأ البحث من:", "opts": ["العنصر الأخير", "العنصر الأوسط", "العنصر الأول", "أي عنصر"], "a": 2, "exp": "يبدأ من العنصر الأول (الفهرس 0) ويمر حتى النهاية."}, {"q": "الوقت المستغرق في البحث الخطي يزداد مع:", "opts": ["زيادة حجم البيانات", "ترتيب البيانات", "نوع البيانات", "لا شيء"], "a": 0, "exp": "لأن التعقيد الزمني هو O(n)."}, {"q": "البحث الثنائي يقسم البيانات إلى:", "opts": ["أربع أجزاء", "نصفين", "ثلاثة أجزاء", "دون تقسيم"], "a": 1, "exp": "يقسم نطاق البحث إلى نصفين في كل مقارنة."}, {"q": "إذا كانت القيمة المطلوبة أصغر من العنصر الأوسط في البحث الثنائي نبحث في:", "opts": ["اليمين", "اليسار", "كل العناصر", "لا نبحث"], "a": 1, "exp": "نبحث في النصف الأيسر (القيم الأصغر في ترتيب تصاعدي). ⚠️ تنبيه: ملف إجابات الشيت خطّط تحت \"اليمين\" بالخطأ رغم إن سؤال 9 صح/خطأ في نفس الملف يثبت إنها \"اليسار\"!"}, {"q": "من مزايا البحث الخطي:", "opts": ["لا يحتاج ترتيب مسبق", "أسرع غالبًا", "يجد العنصر أكثر من مرة", "كل ما سبق"], "a": 0, "exp": "أبرز ميزة أساسية له أنه لا يحتاج ترتيباً مسبقاً (كما يذكر الشيت إمكانية إيجاد التكرارات عند استمرار البحث). ⚠️ تنبيه: ملف إجابات الشيت اختار \"كل ما سبق\" بالخطأ رغم إن البحث الخطي ليس أسرع غالباً في البيانات الكبيرة."}, {"q": "ما القيمة التي يتم فحصها أولًا في البحث الثنائي؟", "opts": ["أعلى قيمة", "أقل قيمة", "منتصف القائمة", "أي عنصر عشوائي"], "a": 2, "exp": "يفحص العنصر الأوسط (Midpoint) أولًا."}, {"q": "في حالة عدم إيجاد القيمة في البحث الخطي تكون النتيجة:", "opts": ["توقف البرنامج فجأة", "استمرار البحث اللانهائي", "لم يتم العثور على القيمة", "خطأ حسابي"], "a": 2, "exp": "ينتهي البحث بعد فحص كل العناصر ويعيد إشعارًا بعدم العثور عليها."}, {"q": "إذا كانت القيمة مساوية للعنصر الأوسط في البحث الثنائي:", "opts": ["نستمر في البحث", "نتوقف ويتم العثور على العنصر", "نستبعد العنصر الأوسط", "لا شيء"], "a": 1, "exp": "تحقق التطابق، فيتوقف البحث ويتم إرجاع موقع العنصر."}];
+  const CH3_TF = [{"q": "تُستخدم خرائط التدفق لتمثيل خطوات الحل لمشكلة بطريقة منظمة.", "a": true, "exp": "صح — هي تمثيل رسومي منظم للخوارزمية."}, {"q": "الرمز البيضاوي يُستخدم لتمثيل عملية حسابية.", "a": false, "exp": "خطأ — البيضاوي للبداية والنهاية (Terminal)، والمستطيل للعمليات الحسابية."}, {"q": "السهم يُستخدم لتوضيح اتجاه سير العمليات.", "a": true, "exp": "صح — الأسهم تربط الأشكال وتحدد اتجاه التنفيذ."}, {"q": "يمكن استخدام شكل واحد فقط في خريطة التدفق.", "a": false, "exp": "خطأ — لكل نوع خطوة شكله القياسي (بيضاوي، مستطيل، معين، متوازي أضلاع)."}, {"q": "الشكل المعين يُستخدم لتمثيل عملية إدخال البيانات.", "a": false, "exp": "خطأ — المعين لاتخاذ القرار/الشرط، ومتوازي الأضلاع للإدخال والإخراج."}, {"q": "الشكل المستطيل يُستخدم لتمثيل العمليات الحسابية.", "a": true, "exp": "صح — مثل Sum = X + Y."}, {"q": "الأسهم ضرورية لتوضيح ترتيب الخطوات في خريطة التدفق.", "a": true, "exp": "صح — بدون أسهم تصبح الرموز منفصلة بلا تسلسل."}, {"q": "الشكل المعين يُستخدم لكتابة تعليمات عادية فقط.", "a": false, "exp": "خطأ — يُستخدم للشروط والقرارات التي لها تفرع (نعم/لا)."}, {"q": "خرائط التدفق تُساعد في اكتشاف الأخطاء المنطقية.", "a": true, "exp": "صح — تساعد على كشف الخلل المنطقي قبل كتابة الكود."}, {"q": "يمكن رسم خريطة تدفق بدون ترتيب الخطوات.", "a": false, "exp": "خطأ — لا بد من تسلسل منطقي من البداية حتى النهاية."}, {"q": "تُستخدم خرائط التدفق قبل كتابة البرنامج.", "a": true, "exp": "صح — تُعد من أدوات مرحلة تصميم الحل."}, {"q": "الشكل البيضاوي يمكن أن يُستخدم أكثر من مرة في نفس الخريطة.", "a": true, "exp": "صح — يُستخدم على الأقل مرتين (Start و End)."}, {"q": "تُعتبر خريطة التدفق مفيدة للمبرمجين.", "a": true, "exp": "صح — تسهّل الفهم والتوثيق والتواصل مع الفريق."}, {"q": "الشكل المتوازي الأضلاع يُستخدم لعرض النتائج فقط.", "a": false, "exp": "خطأ — يُستخدم لكل من الإدخال (Input) والإخراج (Output)."}, {"q": "يمكن أن تحتوي خريطة التدفق على أكثر من مسار بناءً على شرط.", "a": true, "exp": "صح — من خلال رمز القرار (المعين)."}, {"q": "الأسهم ممكن تكون في أي اتجاه (فوق أو تحت أو يمين أو شمال) طالما الاتجاه واضح.", "a": true, "exp": "صح — المهم وضوح اتجاه السهم وعدم تداخله."}, {"q": "الرمز المستطيل يُستخدم لاتخاذ القرار.", "a": false, "exp": "خطأ — المستطيل للمعالجة، والمعين لاتخاذ القرار."}, {"q": "خريطة التدفق تُوضح تسلسل الأحداث في البرنامج.", "a": true, "exp": "صح — تعرض مسار التنفيذ خطوة بخطوة."}, {"q": "كل خريطة تدفق لازم تبدأ وتنتهي بشكل بيضاوي.", "a": true, "exp": "صح — رمز Terminal للبداية والنهاية."}, {"q": "خرائط التدفق تُستخدم بعد تنفيذ البرنامج وكتابة الكود.", "a": false, "exp": "خطأ — تُستخدم قبل كتابة الكود في مرحلة التصميم."}];
+  const CH3_MCQ = [{"q": "الشكل المستخدم لتمثيل عملية الإدخال أو الإخراج:", "opts": ["مستطيل", "معين", "متوازي الأضلاع", "بيضاوي"], "a": 2, "exp": "متوازي الأضلاع (Parallelogram) هو رمز Input / Output."}, {"q": "ما الشكل المستخدم لتمثيل بداية ونهاية البرنامج؟", "opts": ["دائرة", "بيضاوي", "مستطيل", "معين"], "a": 1, "exp": "الشكل البيضاوي (Oval / Terminal)."}, {"q": "ما الشكل المستخدم لتمثيل عملية حسابية؟", "opts": ["مستطيل", "معين", "متوازي الأضلاع", "دائرة"], "a": 0, "exp": "المستطيل (Process)."}, {"q": "ما الشكل المناسب للخطوة \"هل العدد أكبر من 10؟\"؟", "opts": ["مستطيل", "بيضاوي", "معين", "متوازي الأضلاع"], "a": 2, "exp": "سؤال شرطي ← رمز القرار (المعين / Diamond)."}, {"q": "ما الغرض من الأسهم في خريطة التدفق؟", "opts": ["تزيين الشكل", "توضيح اتجاه سير العمليات", "كتابة العناوين", "توضيح القيم"], "a": 1, "exp": "الأسهم تحدد اتجاه التدفق وتسلسل الخطوات."}, {"q": "ما الميزة الأساسية لخرائط التدفق؟", "opts": ["جعل الكود أسرع", "تسهيل فهم خطوات الحل", "تقليل حجم البرنامج", "حذف الأخطاء"], "a": 1, "exp": "تبسط وتوضح خطوات الحل بصريًا."}, {"q": "عند مقارنة رقمين، أي شكل يُستخدم لاتخاذ القرار؟", "opts": ["متوازي الأضلاع", "بيضاوي", "معين", "مستطيل"], "a": 2, "exp": "المعين (Decision) للمقارنات والشروط."}, {"q": "عند إدخال البيانات من المستخدم، نستخدم أي شكل؟", "opts": ["متوازي الأضلاع", "مستطيل", "معين", "بيضاوي"], "a": 0, "exp": "متوازي الأضلاع للإدخال (Input) والإخراج (Output)."}, {"q": "ما الشكل الذي يوضح بداية البرنامج؟", "opts": ["مستطيل", "بيضاوي", "معين", "متوازي الأضلاع"], "a": 1, "exp": "البيضاوي (Start / End)."}, {"q": "ما الشكل المستخدم لكتابة عملية \"المجموع = س + ص\"؟", "opts": ["مستطيل", "بيضاوي", "متوازي الأضلاع", "معين"], "a": 0, "exp": "عملية حسابية ← مستطيل."}, {"q": "أي من التالي يُستخدم لتمثيل خطوة اتخاذ قرار بشرط؟", "opts": ["معين", "مستطيل", "متوازي الأضلاع", "بيضاوي"], "a": 0, "exp": "المعين (Diamond)."}, {"q": "أي من الأشكال التالية يُستخدم للعمليات المنطقية مثل مقارنة رقمين؟", "opts": ["مستطيل", "بيضاوي", "متوازي الأضلاع", "معين"], "a": 3, "exp": "المعين (Decision) يختبر الشرط المنطقي."}, {"q": "ما الهدف الأساسي من خريطة التدفق؟", "opts": ["تحويل الكود إلى رسومات", "تنظيم وتسلسل خطوات الحل", "اختبار البرنامج", "كتابة أكواد الأوامر"], "a": 1, "exp": "تنظيم وتسلسل خطوات الحل بصريًا قبل البرمجة."}, {"q": "يمكن أن يتفرع من شكل المعين (القرار):", "opts": ["سهمين فقط", "سهم واحد", "عدد لا نهائي من الأسهم", "لا يحتوي على أسهم"], "a": 0, "exp": "في القرار الثنائي الشرطي يخرج سهمان فقط (Yes / No أو True / False)."}, {"q": "الشكل الذي يدل على بداية ونهاية البرنامج هو:", "opts": ["مستطيل", "بيضاوي", "معين", "متوازي الأضلاع"], "a": 1, "exp": "البيضاوي (Terminal)."}, {"q": "في خريطة التدفق، بعد شكل القرار (المعين)، يكون عدد الأسهم الخارجة عادةً:", "opts": ["واحد", "اثنين", "ثلاثة", "أربعة"], "a": 1, "exp": "اثنين (مسار تحقق الشرط Yes ومسار عدم تحققه No)."}, {"q": "الشكل الذي يُستخدم لكتابة \"اطبع الناتج\" هو:", "opts": ["معين", "مستطيل", "متوازي الأضلاع", "بيضاوي"], "a": 2, "exp": "متوازي الأضلاع للإدخال والإخراج."}, {"q": "الشكل الذي يُستخدم لتمثيل العمليات الحسابية والمنطقية هو:", "opts": ["مستطيل", "بيضاوي", "متوازي الأضلاع", "معين"], "a": 0, "exp": "المستطيل (Process) هو الشكل القياسي للعمليات (وفق إجابة الشيت: أ مستطيل)."}];
+
+  // Theme sync with portal
+  function applyTheme(t) {
+    const dark = t === 'dark';
+    document.documentElement.classList.toggle('dark', dark);
+    const icon = dark ? '☀️' : '🌙';
+    const top = document.getElementById('themeToggleTop');
+    const side = document.getElementById('themeToggleSide');
+    if (top) top.textContent = icon;
+    if (side) side.textContent = dark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+  }
+  const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+  applyTheme(savedTheme);
+  function toggleTheme() {
+    const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  }
+  document.getElementById('themeToggleTop')?.addEventListener('click', toggleTheme);
+  document.getElementById('themeToggleSide')?.addEventListener('click', toggleTheme);
+
+  // Progress
+  let doneMap = {};
+  try { doneMap = JSON.parse(localStorage.getItem(PROG_KEY) || '{}') || {}; } catch { doneMap = {}; }
+
+  const sections = Array.from(document.querySelectorAll('section.section'));
+  const sbNav = document.getElementById('sbNav');
+
+  function buildNav() {
+    const groups = {};
+    sections.forEach(s => {
+      const g = s.dataset.group || 'عام';
+      (groups[g] = groups[g] || []).push(s);
+    });
+    sbNav.innerHTML = '';
+    Object.entries(groups).forEach(([g, list]) => {
+      const gl = document.createElement('div');
+      gl.className = 'sb-group';
+      gl.textContent = g;
+      sbNav.appendChild(gl);
+      list.forEach(s => {
+        const b = document.createElement('button');
+        b.className = 'sb-link' + (s.classList.contains('active') ? ' active' : '') + (doneMap[s.id] ? ' done' : '');
+        b.dataset.target = s.id;
+        b.innerHTML = `<span>${s.dataset.title}</span><span class="sb-check">${doneMap[s.id] ? '✓' : ''}</span>`;
+        b.addEventListener('click', () => goTo(s.id));
+        sbNav.appendChild(b);
+      });
+    });
+  }
+
+  function updateProgress() {
+    const total = sections.length;
+    const count = sections.filter(s => doneMap[s.id]).length;
+    const pct = Math.round((count / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `${count} من ${total} مكتمل`;
+    document.getElementById('progressPct').textContent = pct + '%';
+    const mb = document.getElementById('mobileProgressBadge');
+    if (mb) mb.textContent = pct + '%';
+    document.querySelectorAll('.sb-link').forEach(b => {
+      const d = !!doneMap[b.dataset.target];
+      b.classList.toggle('done', d);
+      const ck = b.querySelector('.sb-check');
+      if (ck) ck.textContent = d ? '✓' : '';
+    });
+    document.querySelectorAll('[data-done]').forEach(btn => {
+      const d = !!doneMap[btn.dataset.done];
+      btn.classList.toggle('is-done', d);
+      btn.textContent = d ? '✓ تم الإنجاز' : 'علّم «خلصت»';
+    });
+  }
+
+  function goTo(id) {
+    sections.forEach(s => s.classList.toggle('active', s.id === id));
+    document.querySelectorAll('.sb-link').forEach(b => b.classList.toggle('active', b.dataset.target === id));
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('[data-done]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.done;
+      doneMap[id] = !doneMap[id];
+      localStorage.setItem(PROG_KEY, JSON.stringify(doneMap));
+      updateProgress();
+    });
+  });
+
+  // Top-level accordion toggle button
+  document.querySelectorAll('.btn-toggle-all').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = document.getElementById(btn.dataset.scope);
+      if (!sec) return;
+      const accs = Array.from(sec.querySelectorAll('details.acc'));
+      const openAll = accs.some(a => !a.open);
+      accs.forEach(a => a.open = openAll);
+      btn.textContent = openAll ? '📕 اقفل كل الشروحات' : '📖 افتح كل الشروحات';
+    });
+  });
+
+  // Mobile sidebar
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('backdrop');
+  function closeMenu() { sidebar.classList.remove('open'); backdrop.classList.remove('show'); }
+  document.getElementById('openMenu')?.addEventListener('click', () => { sidebar.classList.add('open'); backdrop.classList.add('show'); });
+  backdrop.addEventListener('click', closeMenu);
+
+  // Sidebar search
+  document.getElementById('navSearch')?.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.sb-link').forEach(b => {
+      b.style.display = !q || b.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+  });
+
+  // Quiz renderer
+  function renderQuiz(containerId, scoreId, items) {
+    const box = document.getElementById(containerId);
+    const scEl = document.getElementById(scoreId);
+    const state = {};
+    function updateScore() {
+      const correct = Object.values(state).filter(Boolean).length;
+      scEl.textContent = `النتيجة: ${correct} من ${items.length}`;
+    }
+    box.innerHTML = '';
+    items.forEach((it, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'q-item';
+      const isTF = it.kind === 'tf';
+      const badge = `${it.chLabel} • ${isTF ? 'صح/خطأ' : 'اختياري'}`;
+      wrap.innerHTML = `
+        <div class="q-head">
+          <div class="q-text">${idx + 1}. ${it.q}</div>
+          <span class="q-badge">${badge}</span>
+        </div>
+        <div class="q-opts"></div>
+        <div class="q-exp"></div>`;
+      const optsDiv = wrap.querySelector('.q-opts');
+      const expDiv = wrap.querySelector('.q-exp');
+      const opts = isTF ? ['صح ✓', 'خطأ ✗'] : it.opts;
+      const correctIdx = isTF ? (it.a ? 0 : 1) : it.a;
+      opts.forEach((label, oi) => {
+        const b = document.createElement('button');
+        b.className = 'q-opt';
+        b.textContent = label;
+        b.addEventListener('click', () => {
+          Array.from(optsDiv.children).forEach(x => x.classList.remove('correct', 'wrong'));
+          const ok = oi === correctIdx;
+          b.classList.add(ok ? 'correct' : 'wrong');
+          if (!ok) optsDiv.children[correctIdx].classList.add('correct');
+          state[idx] = ok;
+          expDiv.innerHTML = `<strong>${ok ? 'إجابة صحيحة ✓' : 'إجابة غير صحيحة ✗'}:</strong> ${it.exp}`;
+          expDiv.classList.add('show');
+          updateScore();
+        });
+        optsDiv.appendChild(b);
+      });
+      box.appendChild(wrap);
+    });
+    updateScore();
+  }
+
+  const ch1Items = [
+    ...CH1_TF.map(x => ({ ...x, kind: 'tf', ch: 'ch1', chLabel: 'فصل 1' })),
+    ...CH1_MCQ.map(x => ({ ...x, kind: 'mcq', ch: 'ch1', chLabel: 'فصل 1' }))
+  ];
+  const ch2Items = [
+    ...CH2_TF.map(x => ({ ...x, kind: 'tf', ch: 'ch2', chLabel: 'فصل 2' })),
+    ...CH2_MCQ.map(x => ({ ...x, kind: 'mcq', ch: 'ch2', chLabel: 'فصل 2' }))
+  ];
+  const ch3Items = [
+    ...CH3_TF.map(x => ({ ...x, kind: 'tf', ch: 'ch3', chLabel: 'فصل 3' })),
+    ...CH3_MCQ.map(x => ({ ...x, kind: 'mcq', ch: 'ch3', chLabel: 'فصل 3' }))
+  ];
+  renderQuiz('quiz-q-ch1', 'score-q-ch1', ch1Items);
+  renderQuiz('quiz-q-ch2', 'score-q-ch2', ch2Items);
+  renderQuiz('quiz-q-ch3', 'score-q-ch3', ch3Items);
+
+  document.querySelectorAll('[data-reset-quiz]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.resetQuiz;
+      if (k === 'q-ch1') renderQuiz('quiz-q-ch1', 'score-q-ch1', ch1Items);
+      if (k === 'q-ch2') renderQuiz('quiz-q-ch2', 'score-q-ch2', ch2Items);
+      if (k === 'q-ch3') renderQuiz('quiz-q-ch3', 'score-q-ch3', ch3Items);
+    });
+  });
+
+  // Question Bank
+  let bankBase = [...ch1Items, ...ch2Items, ...ch3Items];
+  let bankFilter = 'all';
+  function getFilteredBank() {
+    if (bankFilter === 'tf') return bankBase.filter(x => x.kind === 'tf');
+    if (bankFilter === 'mcq') return bankBase.filter(x => x.kind === 'mcq');
+    if (bankFilter === 'ch1') return bankBase.filter(x => x.ch === 'ch1');
+    if (bankFilter === 'ch2') return bankBase.filter(x => x.ch === 'ch2');
+    if (bankFilter === 'ch3') return bankBase.filter(x => x.ch === 'ch3');
+    return bankBase;
+  }
+  function drawBank() { renderQuiz('quiz-qbank', 'score-qbank', getFilteredBank()); }
+  drawBank();
+  document.querySelectorAll('[data-bank-filter]').forEach(ch => {
+    ch.addEventListener('click', () => {
+      document.querySelectorAll('[data-bank-filter]').forEach(x => x.classList.remove('active'));
+      ch.classList.add('active');
+      bankFilter = ch.dataset.bankFilter;
+      drawBank();
+    });
+  });
+  document.getElementById('btnShuffleBank')?.addEventListener('click', () => {
+    bankBase = [...bankBase].sort(() => Math.random() - 0.5);
+    drawBank();
+  });
+  document.getElementById('btnResetBank')?.addEventListener('click', drawBank);
+
+  // Interactive Search Tracer
+  const ARR = [2, 5, 8, 11, 14, 17, 20, 23];
+  let tMode = 'linear';
+  let tIdx = -1, tLow = 0, tHigh = ARR.length - 1, tSteps = 0, tDone = false;
+  const cellsEl = document.getElementById('traceCells');
+  const logEl = document.getElementById('traceLog');
+  const targetEl = document.getElementById('traceTarget');
+
+  function drawCells(activeIdx = -1, foundIdx = -1, dimOut = false) {
+    cellsEl.innerHTML = '';
+    ARR.forEach((v, i) => {
+      const d = document.createElement('div');
+      d.className = 'cell';
+      if (i === foundIdx) d.classList.add('found');
+      else if (i === activeIdx) d.classList.add('active');
+      else if (dimOut && (i < tLow || i > tHigh)) d.classList.add('dim');
+      d.innerHTML = `<span class="idx">[${i}]</span>${v}`;
+      cellsEl.appendChild(d);
+    });
+  }
+  function resetTrace() {
+    tIdx = -1; tLow = 0; tHigh = ARR.length - 1; tSteps = 0; tDone = false;
+    drawCells();
+    logEl.textContent = 'اضغط «خطوة تالية» لبدء التتبع.';
+  }
+  document.getElementById('modeLinear')?.addEventListener('click', () => {
+    tMode = 'linear';
+    document.getElementById('modeLinear').classList.add('active');
+    document.getElementById('modeBinary').classList.remove('active');
+    resetTrace();
+  });
+  document.getElementById('modeBinary')?.addEventListener('click', () => {
+    tMode = 'binary';
+    document.getElementById('modeBinary').classList.add('active');
+    document.getElementById('modeLinear').classList.remove('active');
+    resetTrace();
+  });
+  targetEl?.addEventListener('change', resetTrace);
+  document.getElementById('btnTraceReset')?.addEventListener('click', resetTrace);
+  document.getElementById('btnTraceStep')?.addEventListener('click', () => {
+    if (tDone) return;
+    const key = Number(targetEl.value);
+    tSteps++;
+    if (tMode === 'linear') {
+      tIdx++;
+      if (tIdx >= ARR.length) {
+        tDone = true;
+        drawCells();
+        logEl.innerHTML = `انتهت القائمة بعد ${tSteps - 1} مقارنة — <strong>العنصر ${key} غير موجود.</strong>`;
+        return;
+      }
+      if (ARR[tIdx] === key) {
+        tDone = true;
+        drawCells(-1, tIdx);
+        logEl.innerHTML = `الخطوة ${tSteps}: مقارنة <code>ARR[${tIdx}]=${ARR[tIdx]}</code> مع ${key} ← <strong>تم العثور عليه!</strong>`;
+      } else {
+        drawCells(tIdx);
+        logEl.innerHTML = `الخطوة ${tSteps}: مقارنة <code>ARR[${tIdx}]=${ARR[tIdx]}</code> مع ${key} ← غير متساويين، ننتقل للتالي.`;
+      }
+    } else {
+      if (tLow > tHigh) {
+        tDone = true;
+        drawCells(-1, -1, true);
+        logEl.innerHTML = `النطاق انتهى — <strong>العنصر ${key} غير موجود.</strong>`;
+        return;
+      }
+      const mid = Math.floor((tLow + tHigh) / 2);
+      if (ARR[mid] === key) {
+        tDone = true;
+        drawCells(-1, mid, true);
+        logEl.innerHTML = `الخطوة ${tSteps}: <code>low=${tLow}, high=${tHigh}, mid=${mid}</code> ← <code>ARR[${mid}]=${ARR[mid]}</code> <strong>تم العثور عليه في ${tSteps} خطوة!</strong>`;
+      } else if (key < ARR[mid]) {
+        drawCells(mid, -1, true);
+        logEl.innerHTML = `الخطوة ${tSteps}: <code>mid=${mid}</code> (${ARR[mid]}) — ${key} أصغر ← نستبعد اليمين ونبحث في اليسار.`;
+        tHigh = mid - 1;
+      } else {
+        drawCells(mid, -1, true);
+        logEl.innerHTML = `الخطوة ${tSteps}: <code>mid=${mid}</code> (${ARR[mid]}) — ${key} أكبر ← نستبعد اليسار ونبحث في اليمين.`;
+        tLow = mid + 1;
+      }
+    }
+  });
+  resetTrace();
+
+  buildNav();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
