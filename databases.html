@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قواعد البيانات — شرح مبسط من الصفر (SQL Server)</title>
+  <title>قواعد البيانات — Youssef almohamady</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2835,8 +2835,14 @@ CREATE TABLE Hotel_Complaint (
     }
 
     // ===================== THEME =====================
+    const PORTAL_THEME_KEY = 'bis_portal_theme_v1';
+    const savedPortalTheme = localStorage.getItem(PORTAL_THEME_KEY);
+    if (savedPortalTheme === 'dark' || savedPortalTheme === 'light') {
+      appState.darkMode = (savedPortalTheme === 'dark');
+    }
     function applyTheme() {
       document.body.classList.toggle('dark-mode', !!appState.darkMode);
+      try { localStorage.setItem(PORTAL_THEME_KEY, appState.darkMode ? 'dark' : 'light'); } catch (e) {}
       const icon = appState.darkMode ? '☀️' : '🌙';
       const d = document.getElementById('themeToggleDesktop');
       const m = document.getElementById('themeToggleMobile');

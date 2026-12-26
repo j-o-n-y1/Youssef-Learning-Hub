@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تصميم مواقع إلكترونية — Youssef almohamady</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #f6f7fb;
+      --paper-line: rgba(2, 132, 199, 0.085);
+      --surface: #ffffff;
+      --surface-2: #f1f5ff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-2: #0ea5e9;
+      --accent-soft: rgba(2, 132, 199, 0.11);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --bad: #dc2626;
+      --bad-soft: rgba(220, 38, 38, 0.12);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --sidebar-bg: #0b1020;
+      --sidebar-ink: #e2e8f0;
+      --sidebar-muted: #94a3b8;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    html.dark {
+      --bg: #090d16;
+      --paper-line: rgba(14, 165, 233, 0.12);
+      --surface: #111827;
+      --surface-2: #172036;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #23304a;
+      --accent: #818cf8;
+      --accent-2: #0ea5e9;
+      --accent-soft: rgba(129, 140, 248, 0.15);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --sidebar-bg: #050811;
+      --code-bg: #050914;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--paper-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.75;
+    }
+    .app { display: flex; min-height: 100vh; }
+    /* Sidebar */
+    .sidebar {
+      width: 295px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-ink);
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 60;
+      border-left: 1px solid rgba(148,163,184,0.14);
+      transition: transform .25s ease;
+    }
+    .sb-head {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid rgba(148,163,184,0.14);
+    }
+    .sb-brand {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .sb-logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+      display: grid; place-items: center;
+      font-weight: 900; color: #fff; font-size: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+    .sb-title { font-size: 15px; font-weight: 900; line-height: 1.25; }
+    .sb-sub { font-size: 11.5px; color: var(--sidebar-muted); }
+    .sb-progress {
+      background: rgba(148,163,184,0.14);
+      height: 8px; border-radius: 99px; overflow: hidden; margin: 10px 0 6px;
+    }
+    .sb-progress > div {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #6366f1, #22d3ee);
+      transition: width .3s ease;
+    }
+    .sb-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--sidebar-muted); }
+    .sb-search {
+      width: 100%; margin-top: 10px; padding: 9px 12px;
+      border-radius: 10px; border: 1px solid rgba(148,163,184,0.22);
+      background: rgba(255,255,255,0.06); color: #fff;
+      font-family: inherit; font-size: 13px; outline: none;
+    }
+    .sb-search::placeholder { color: #94a3b8; }
+    .sb-nav { flex: 1; overflow-y: auto; padding: 10px 10px 24px; }
+    .sb-group {
+      font-size: 11px; font-weight: 800; color: #818cf8;
+      padding: 12px 10px 5px; letter-spacing: .2px;
+    }
+    .sb-link {
+      width: 100%; text-align: right;
+      background: transparent; border: none; color: #cbd5e1;
+      padding: 9px 12px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; margin-bottom: 2px; transition: background .15s;
+    }
+    .sb-link:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .sb-link.active { background: linear-gradient(90deg, rgba(99,102,241,0.32), rgba(79,70,229,0.18)); color: #fff; font-weight: 800; border-right: 3px solid #818cf8; }
+    .sb-check {
+      width: 18px; height: 18px; border-radius: 6px;
+      border: 1.5px solid rgba(148,163,184,0.45);
+      display: grid; place-items: center; font-size: 11px; flex-shrink: 0;
+    }
+    .sb-link.done .sb-check { background: #10b981; border-color: #10b981; color: #fff; }
+    .sb-foot {
+      padding: 10px 14px; border-top: 1px solid rgba(148,163,184,0.14);
+      display: flex; gap: 8px;
+    }
+    .sb-foot a, .sb-foot button {
+      flex: 1; padding: 8px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(148,163,184,0.22); background: rgba(255,255,255,0.06);
+      color: #fff; text-decoration: none; text-align: center; cursor: pointer; font-family: inherit;
+    }
+    /* Mobile topbar */
+    .topbar {
+      display: none; position: sticky; top: 0; z-index: 50;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 14px; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .tb-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      padding: 7px 11px; border-radius: 10px; font-family: inherit; font-weight: 800; font-size: 12.5px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .tb-badge {
+      width: 34px; height: 34px; border-radius: 99px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-size: 11px; font-weight: 900; flex-shrink: 0;
+    }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 55; }
+    /* Main */
+    .main { flex: 1; margin-right: 295px; padding: 26px clamp(16px, 3vw, 40px) 60px; max-width: 1120px; width: 100%; }
+    .section { display: none; animation: fade .2s ease; }
+    .section.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #4f46e5 100%);
+      color: #fff; border-radius: 20px; padding: 24px 26px; margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow { font-size: 12px; font-weight: 700; opacity: .88; margin-bottom: 4px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(20px, 2.7vw, 28px); font-weight: 900; line-height: 1.3; }
+    .hero p { margin: 0 0 14px; opacity: .92; font-size: 14.5px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      border: none; border-radius: 11px; padding: 9px 15px;
+      font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, opacity .15s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: #fff; color: #312e81; }
+    .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); }
+    .btn-done.is-done { background: #10b981; color: #fff; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 18px; font-weight: 900; color: var(--accent); }
+    .card h3 { margin: 14px 0 8px; font-size: 15.5px; font-weight: 800; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .mini-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 13px; padding: 14px;
+    }
+    .mini-box strong { color: var(--accent); display: block; margin-bottom: 4px; font-size: 14.5px; }
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { background: var(--surface-2); color: var(--accent); text-align: right; padding: 10px 12px; font-weight: 800; border-bottom: 1px solid var(--border); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    pre.code {
+      direction: ltr; text-align: left;
+      background: var(--code-bg); color: var(--code-ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 12.8px; line-height: 1.65;
+      padding: 14px 16px; border-radius: 12px; overflow-x: auto; margin: 10px 0;
+      border: 1px solid rgba(148,163,184,0.18);
+    }
+    code.inl {
+      direction: ltr; display: inline-block;
+      background: var(--accent-soft); color: var(--accent);
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      padding: 1px 6px; border-radius: 6px; font-weight: 700;
+    }
+    .callout {
+      border-right: 4px solid var(--accent); background: var(--accent-soft);
+      padding: 12px 15px; border-radius: 12px; margin: 12px 0; font-size: 13.8px;
+    }
+    .callout.warn { border-right-color: var(--warn); background: var(--warn-soft); }
+    .callout.ok { border-right-color: var(--ok); background: var(--ok-soft); }
+    details.acc {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; margin-bottom: 10px; overflow: hidden;
+    }
+    details.acc > summary {
+      padding: 12px 16px; font-weight: 800; cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface-2);
+    }
+    details.acc > summary::-webkit-details-marker { display: none; }
+    details.acc > summary::after { content: '▾'; font-size: 14px; color: var(--accent); }
+    details.acc[open] > summary::after { transform: rotate(180deg); }
+    details.acc > .acc-body { padding: 14px 16px; font-size: 14px; }
+    .svg-wrap { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin: 10px 0; }
+    .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; }
+    .fc-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .fc-title { font-weight: 800; font-size: 13.5px; color: var(--accent); text-align: center; margin-bottom: 8px; }
+    /* Quiz */
+    .q-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .q-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
+    .q-badge {
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+      background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+    }
+    .q-text { font-weight: 800; font-size: 14.5px; }
+    .q-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .q-opt {
+      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--ink);
+      padding: 8px 13px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: all .15s;
+    }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .q-opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+    .q-exp {
+      display: none; margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+      font-size: 13px; background: var(--surface-2); border-right: 3px solid var(--accent);
+    }
+    .q-exp.show { display: block; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 6px 12px; border-radius: 99px; font-family: inherit; font-weight: 700; font-size: 12.5px;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .score-bar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px;
+      padding: 10px 14px; margin-bottom: 14px; font-weight: 800; font-size: 13.5px;
+    }
+    /* Tracer */
+    .trace-box { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .cell {
+      min-width: 44px; padding: 8px 10px; border-radius: 10px; text-align: center;
+      border: 2px solid var(--border); background: var(--surface-2); font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cell .idx { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+    .cell.active { border-color: var(--warn); background: var(--warn-soft); }
+    .cell.found { border-color: var(--ok); background: var(--ok-soft); }
+    .cell.dim { opacity: .35; }
+    .nav-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+    @media (max-width: 960px) {
+      .topbar { display: flex; }
+      .sidebar { transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.show { display: block; }
+      .main { margin-right: 0; padding: 14px 14px 48px; }
+    }
+  
+    /* === Notebook (28 images) styles === */
+    .nb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 14px 0; }
+    .nb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .nb-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border);
+    }
+    .nb-card-head h3 { margin: 0; font-size: 1.02rem; color: var(--ink); }
+    .nb-tag {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+    }
+    .nb-tag.ok { background: var(--ok-soft); color: var(--ok); }
+    .nb-tag.warn { background: var(--warn-soft); color: var(--warn); }
+    .nb-tag.bad { background: var(--bad-soft); color: var(--bad); }
+    .nb-fix {
+      background: var(--warn-soft); border-right: 4px solid var(--warn);
+      border-radius: 8px; padding: 9px 12px; margin: 10px 0; font-size: 0.88rem; color: var(--ink);
+    }
+    .nb-fix.err { background: var(--bad-soft); border-right-color: var(--bad); }
+    .nb-fix.ok { background: var(--ok-soft); border-right-color: var(--ok); }
+    .nb-code {
+      background: var(--code-bg); color: var(--code-ink);
+      border-radius: 10px; padding: 12px 14px; margin: 8px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem; line-height: 1.6; overflow-x: auto; direction: ltr; text-align: left;
+      white-space: pre;
+    }
+    .nb-out {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem; direction: ltr; text-align: left; color: var(--ink);
+    }
+    .nb-svg {
+      display: flex; justify-content: center; align-items: center;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-top: 8px; overflow-x: auto;
+    }
+    .nb-svg svg { max-width: 100%; height: auto; font-family: inherit; }
+    .nb-svg .box { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+    .nb-svg .term { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+    .nb-svg .dec { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 2; }
+    .nb-svg .io { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2; }
+    .nb-svg .ln { stroke: var(--muted); stroke-width: 2; fill: none; }
+    .nb-svg .ln-red { stroke: var(--bad); stroke-width: 2; fill: none; }
+    .nb-svg text { fill: var(--ink); font-size: 12px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+    .nb-svg text.sm { font-size: 11px; fill: var(--muted); font-weight: 600; }
+    .nb-array { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; margin: 8px 0; }
+    .nb-cell {
+      min-width: 44px; padding: 6px 8px; border-radius: 8px; text-align: center;
+      border: 1px solid var(--border); background: var(--surface-2); font-family: ui-monospace, monospace;
+      font-size: 0.85rem; color: var(--ink);
+    }
+    .nb-cell .idx { display: block; font-size: 0.68rem; color: var(--muted); margin-bottom: 2px; }
+    .nb-cell.hit { background: var(--ok-soft); border-color: var(--ok); font-weight: 800; color: var(--ok); }
+    .nb-cell.mid { background: var(--warn-soft); border-color: var(--warn); font-weight: 800; }
+    .nb-cell.hi { background: var(--accent-soft); border-color: var(--accent); }
+    .nb-steps { margin: 8px 0 0; padding-right: 18px; font-size: 0.88rem; line-height: 1.7; }
+    .nb-tree {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px;
+    }
+    .nb-tree-col {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      font-size: 0.86rem; line-height: 1.65;
+    }
+    .nb-tree-col strong { color: var(--accent); display: block; margin-bottom: 4px; }
+
+  
+
+    /* Web Design specific components */
+    .swatch-bar {
+      display: flex;
+      height: 52px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 12px 0;
+      direction: ltr;
+    }
+    .swatch-bar > div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .harmony-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .harmony-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dots-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .cdot {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .preview-box {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-family: system-ui, sans-serif;
+    }
+    .preview-box.yellow-bg { background: yellow; }
+    .preview-box.powderblue-bg { background: powderblue; }
+    .preview-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: inline-block;
+      background: var(--surface-2);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .playground-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 760px) {
+      .playground-wrap { grid-template-columns: 1fr; }
+    }
+    .playground-wrap textarea {
+      width: 100%;
+      min-height: 220px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      direction: ltr;
+      text-align: left;
+      resize: vertical;
+    }
+    .playground-frame {
+      width: 100%;
+      min-height: 220px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    details.essay-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      transition: border-color .2s;
+    }
+    details.essay-item[open] {
+      border-color: var(--accent);
+    }
+    details.essay-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.essay-item summary::-webkit-details-marker { display: none; }
+    details.essay-item .e-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    details.essay-item .e-ans {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      color: var(--ink);
+      line-height: 1.85;
+    }
+    .svg-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-bad { background: var(--bad-soft); color: var(--bad); padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .code-caption { font-size: 0.82rem; color: var(--muted); margin: 4px 0 8px; }
+
+  
+/* === UNIFIED PORTAL LAYOUT FIX === */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+.mobile-bar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(9, 13, 22, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+html:not(.dark) .mobile-bar { background: rgba(246, 247, 251, 0.92); }
+.m-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.badge-pct {
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  border: 1px solid rgba(14,165,233,0.35);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid rgba(148,163,184,0.14);
+}
+.sidebar .logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(129,140,248,0.22));
+  border: 1px solid rgba(14,165,233,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+.sidebar .brand h1 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--sidebar-ink);
+  line-height: 1.35;
+}
+.sidebar .brand p {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
+  color: var(--sidebar-muted);
+}
+.prog-card {
+  margin: 12px 14px 8px;
+  padding: 11px 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(148,163,184,0.16);
+  border-radius: 12px;
+}
+.prog-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--sidebar-muted);
+  margin-bottom: 6px;
+}
+.prog-row strong { color: var(--accent-2); font-weight: 800; }
+.prog-bar {
+  height: 7px;
+  background: rgba(148,163,184,0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.prog-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0ea5e9, #818cf8);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.prog-sub {
+  margin-top: 6px;
+  font-size: 0.73rem;
+  color: var(--sidebar-muted);
+}
+.sb-actions {
+  display: flex;
+  gap: 6px;
+  padding: 0 14px 12px;
+  border-bottom: 1px solid rgba(148,163,184,0.14);
+}
+.sb-actions .btn {
+  flex: 1;
+  padding: 7px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--sidebar-ink);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(148,163,184,0.2);
+  cursor: pointer;
+}
+.sb-actions .btn:hover {
+  background: rgba(14,165,233,0.18);
+  border-color: rgba(14,165,233,0.45);
+}
+.sb-actions .btn.reset-btn:hover {
+  background: rgba(239,68,68,0.18);
+  border-color: rgba(239,68,68,0.45);
+  color: #f87171;
+}
+.main {
+  flex: 1;
+  margin-right: 295px;
+  padding: 24px 26px 80px;
+  min-width: 0;
+  max-width: calc(100% - 295px);
+}
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(84px, 1fr));
+  gap: 10px;
+  min-width: 190px;
+}
+.hero-stats .stat {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.hero-stats .stat strong {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--accent-2);
+  line-height: 1.2;
+}
+.hero-stats .stat span {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.pill {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  border: 1px solid rgba(14,165,233,0.3);
+  font-size: 0.76rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.btn-glass {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-glass:hover {
+  border-color: var(--accent-2);
+  background: var(--accent-soft);
+}
+@media (max-width: 960px) {
+  .mobile-bar { display: flex; }
+  .sidebar { transform: translateX(100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-right: 0; max-width: 100%; padding: 16px 14px 70px; }
+}
+/* === END UNIFIED PORTAL LAYOUT FIX === */
+
+  
+/* === SIDEBAR NAV POLISH === */
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav::-webkit-scrollbar { width: 5px; }
+.nav::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.22); border-radius: 99px; }
+.nav-group {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--sidebar-muted);
+  padding: 10px 8px 4px;
+  letter-spacing: 0.25px;
+  margin-top: 4px;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+.nav a:hover {
+  background: rgba(255,255,255,0.06);
+  color: #ffffff;
+}
+.nav a.active {
+  background: rgba(14,165,233,0.16);
+  color: #38bdf8;
+  border-color: rgba(14,165,233,0.34);
+  font-weight: 800;
+}
+.nav a .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1.8px solid rgba(148,163,184,0.55);
+  background: transparent;
+  flex-shrink: 0;
+  transition: 0.16s;
+}
+.nav a.active .dot {
+  border-color: #38bdf8;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56,189,248,0.55);
+}
+.nav a.done .dot {
+  border-color: #34d399;
+  background: #34d399;
+}
+.nav a.done {
+  color: #a7f3d0;
+}
+.sb-actions {
+  flex-wrap: nowrap;
+}
+.sb-actions .btn {
+  white-space: nowrap;
+  font-size: 0.75rem;
+  padding: 7px 6px;
+}
+/* === END SIDEBAR NAV POLISH === */
+
+  
+/* === SECTION HEADER & INVESTMENT-STYLE POLISH === */
+.sec-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent-2);
+  background: var(--accent-soft);
+  border: 1px solid rgba(14,165,233,0.32);
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: 5px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.section {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 rgba(14,165,233,0.28);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+.hero {
+  border: 2px solid rgba(14,165,233,0.38);
+  box-shadow: 4px 4px 0 rgba(14,165,233,0.25);
+}
+/* === END SECTION HEADER POLISH === */
+
+  </style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="btn btn-glass" id="btnMenu">☰ المنهج</button>
+  <div class="m-title">تصميم مواقع إلكترونية</div>
+  <div class="m-actions">
+    <span class="badge-pct" id="mobPct">0%</span>
+    <a class="btn btn-glass" href="index.html">← الرئيسية</a>
+    <button class="btn btn-glass" id="btnThemeMob" title="تبديل المظهر">🌓</button>
+  </div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">🌐</div>
+      <div>
+        <h1>تصميم مواقع إلكترونية</h1>
+        <p>الامتحان: الأربعاء 13 يناير · 12:00 – 2:00 م</p>
+      </div>
+    </div>
+
+    <div class="prog-card">
+      <div class="prog-row">
+        <span>تقدمك في المادة</span>
+        <strong id="progPct">0%</strong>
+      </div>
+      <div class="prog-bar"><i id="progFill"></i></div>
+      <div class="prog-sub" id="progText">أنهيت 0 من 16 أقسام</div>
+    </div>
+
+    <div class="sb-actions">
+      <a class="btn btn-glass" href="index.html">← الرئيسية</a>
+      <button class="btn btn-glass" id="btnTheme">🌓 المظهر</button>
+      <button class="btn btn-glass reset-btn" id="btnResetTop" title="تصفير التقدم">↺ تصفير</button>
+    </div>
+
+    <nav class="nav" id="sideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="pill">الامتحان: الأربعاء 13 يناير · 12:00 – 2:00 م</span>
+          <h2>ملخص تصميم مواقع إلكترونية</h2>
+          <p>4 أدلة كاملة (الويب والإنترنت، HTML، CSS، JavaScript) + المحاضرات والسكاشن + 7 مسائل عملية + 30 سؤال مقالي + بنك 120 سؤال تفاعلي.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>16</strong><span>أقسام</span></div>
+          <div class="stat"><strong>7</strong><span>مسائل كود</span></div>
+          <div class="stat"><strong>30</strong><span>مقالي</span></div>
+          <div class="stat"><strong>120</strong><span>بنك أسئلة</span></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============ NEW SECTION A: WEB & INTERNET BASICS ============ -->
+    <section class="section active" id="web-basics" data-title="أساسيات الويب والإنترنت" data-group="الأدلة الأساسية">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">الدليل 1 · 15 درس</span>
+          <h3>أساسيات الويب والإنترنت (من الصفر حتى تشغيل الصفحة)</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="web-basics">علّم «خلصت»</button>
+      </div>
+
+      <div class="card">
+        <h4>1. الإنترنت (The Internet) vs الويب (WWW)</h4>
+        <p><strong>Internet</strong> = <em>Interconnected Networks</em> (شبكة عالمية من الكابلات والأقمار الصناعية — أكثر من <strong>95%</strong> من بيانات الإنترنت تنتقل عبر كابلات ألياف ضوئية بحرية في قاع البحار والمحيطات، ثم إلى <strong>ISP</strong> مثل WE / Vodafone / STC، ثم <strong>Router</strong> منزلك).</p>
+        <p><strong>WWW (World Wide Web):</strong> اخترعه العالم الإنجليزي <strong>تيم بيرنرز لي (Tim Berners-Lee) عام 1989</strong> — مجموعة ضخمة من الصفحات والمواقع المترابطة بالروابط (Links) وندخلها حصراً عبر المتصفح (Web Browser).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>نقطة المقارنة</th><th>الإنترنت (Internet)</th><th>الويب (WWW)</th></tr></thead>
+            <tbody>
+              <tr><td>ما هو بالضبط؟</td><td>الأجهزة والكابلات والراوترات حول العالم</td><td>المواقع والصفحات والصور والفيديوهات عبر المتصفح</td></tr>
+              <tr><td>التشبيه اليومي</td><td><strong>شبكة الطرق والكباري</strong> (البنية التحتية)</td><td><strong>السيارات والحافلات</strong> التي تسير فوق الطرق</td></tr>
+              <tr><td>أمثلة أخرى</td><td>الويب، البريد Email، مكالمات واتساب، الألعاب أونلاين</td><td>يوتيوب، أمازون، أي موقع يبدأ بـ <code>http</code></td></tr>
+              <tr><td>الاعتماد</td><td>يعمل لنقل الملفات حتى بدون صفحات ويب</td><td>مستحيل أن يعمل بدون شبكة الإنترنت</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>2. العميل (Client) والخادم (Server) ودورة الطلب والاستجابة</h4>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>العميل (Client)</h5>
+            <p>جهازك/هاتفك ومتصفحك (Chrome). يشبه <strong>الزبون في المطعم</strong> — يرسل طلباً (Request) لفتح الموقع ثم يستقبل الملفات ويعرضها.</p>
+          </div>
+          <div class="mini-card">
+            <h5>الخادم (Server)</h5>
+            <p>كمبيوتر قوي متصل 24 ساعة داخل <strong>Data Center</strong> مخزّن عليه ملفات الموقع. يشبه <strong>مطبخ المطعم</strong> — يجهّز الملفات ويرد بـ Response.</p>
+          </div>
+        </div>
+        <ol>
+          <li><strong>كتابة العنوان:</strong> تكتب <code>youtube.com</code> وتضغط Enter.</li>
+          <li><strong>الطلب (Request):</strong> يرسل المتصفح رسالة للخادم يطلب فيها الصفحة.</li>
+          <li><strong>المعالجة في الخادم:</strong> يتأكد الخادم من صحة الرابط ويجهّز الملفات.</li>
+          <li><strong>الاستجابة (Response):</strong> يرسل الخادم الملفات على هيئة حزم بيانات سريعة.</li>
+          <li><strong>عرض الصفحة:</strong> يستلم المتصفح الملفات ويرسم الصفحة بالألوان والصور.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h4>3. أشهر رموز استجابة الخادم (HTTP Status Codes)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الرمز</th><th>المعنى التقني</th><th>الشرح المبسط</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge-ok">200 OK</span></td><td>تم بنجاح</td><td>كل شيء سليم والخادم أرسل الصفحة بنجاح.</td></tr>
+              <tr><td><span class="badge-warn">404</span></td><td>Not Found</td><td>الصفحة غير موجودة (رابط خاطئ أو صفحة محذوفة).</td></tr>
+              <tr><td><span class="badge-warn">403</span></td><td>Forbidden</td><td>ممنوع الدخول — الصفحة موجودة لكن بدون صلاحية.</td></tr>
+              <tr><td><span class="badge-bad">500</span></td><td>Server Error</td><td>خطأ داخلي في الخادم نفسه أو في برمجة الموقع.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="code-caption">💡 قاعدة سريعة: الأرقام التي تبدأ بـ <strong>2</strong> = نجاح | <strong>4</strong> = خطأ في طلب الزائر | <strong>5</strong> = عطل في الخادم نفسه.</p>
+      </div>
+
+      <div class="card">
+        <h4>4. IP Address، DNS، Domain Name، والاستضافة (Hosting)</h4>
+        <ul>
+          <li><strong>IP Address:</strong> بطاقة هوية رقمية فريدة لكل جهاز متصل بالإنترنت:
+            <ul>
+              <li><code>IPv4</code>: أربع مجموعات أرقام بينها نقاط مثل <code>142.250.185.78</code></li>
+              <li><code>IPv6</code>: أحدث وأطول بأرقام وحروف مثل <code>2001:0db8:85a3::8a2e</code></li>
+            </ul>
+          </li>
+          <li><strong>DNS (Domain Name System):</strong> دليل الهاتف الذكي للإنترنت — يترجم اسم الموقع السهل (<code>google.com</code>) إلى رقم IP الحقيقي تلقائياً.</li>
+          <li><strong>Domain Name:</strong> يتكون من اسم الموقع + الامتداد (<code>TLD</code>): <code>.com</code> تجاري | <code>.org</code> منظمة غير ربحية | <code>.edu / .gov</code> تعليمي وحكومي | <code>.eg / .sa</code> نطاقات دول.</li>
+          <li><strong>أنواع الاستضافة (Web Hosting):</strong>
+            <ul>
+              <li><strong>Shared Hosting:</strong> أرخص خيار للمبتدئين (شقة داخل عمارة مشتركة).</li>
+              <li><strong>VPS Hosting:</strong> جزء معزول برمجياً (شقة مستقلة بمدخل خاص).</li>
+              <li><strong>Dedicated Server:</strong> خادم كامل لك وحدك للبنوك والمتاجر الضخمة (فيلا/قصر).</li>
+              <li><strong>الاستضافة المجانية:</strong> مثل <code>GitHub Pages</code> لمشاريع الطلاب والتدريب.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>5. مكونات الرابط (URL) والفرق بين HTTP و HTTPS</h4>
+        <pre><code>https://www.example.com/courses/web?lesson=1</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الجزء</th><th>الاسم التقني</th><th>الوظيفة</th></tr></thead>
+            <tbody>
+              <tr><td><code>https://</code></td><td>Protocol</td><td>طريقة نقل البيانات (الآمن المشفر)</td></tr>
+              <tr><td><code>www.example.com</code></td><td>Domain</td><td>اسم الموقع الرئيسي للوصول للخادم</td></tr>
+              <tr><td><code>/courses/web</code></td><td>Path</td><td>المجلد والصفحة الداخلية داخل الموقع</td></tr>
+              <tr><td><code>?lesson=1</code></td><td>Parameters</td><td>معلومات إضافية مرسلة للصفحة</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>HTTP vs HTTPS:</strong> حرف <strong>S</strong> = <em>Secure</em> بفضل شهادة <strong>SSL</strong> التي تشفّر كلمة المرور والبيانات وتعرض علامة القفل الآمن. <code>HTTP</code> ينقل البيانات كنص مكشوف ويظهر تحذير <em>Not Secure</em>.</p>
+      </div>
+
+      <div class="card">
+        <h4>6. عمل المتصفح، Static vs Dynamic، Frontend vs Backend</h4>
+        <ul>
+          <li><strong>خطوات عمل المتصفح (Web Browser):</strong> (1) استلام <code>HTML</code> ← (2) قراءة <code>CSS</code> ← (3) تشغيل <code>JavaScript</code> ← (4) الرسم على الشاشة (<strong>Rendering</strong>). اضغط <code>Ctrl + U</code> لرؤية كود أي صفحة.</li>
+          <li><strong>الموقع الثابت (Static):</strong> محتوى ثابت لا يتغير إلا بتعديل الكود يدوياً (<code>HTML + CSS + JS</code> فقط — مثل Portfolio). <strong>الديناميكي (Dynamic):</strong> يتغير تلقائياً حسب المستخدم وقاعدة البيانات (مثل Facebook / Amazon).</li>
+          <li><strong>Frontend (الواجهة الأمامية):</strong> ما يراه الزائر ويضغط عليه (ديكور المطعم). <strong>Backend (الواجهة الخلفية):</strong> الخادم وقواعد البيانات (المطبخ). <strong>Full Stack:</strong> يتقن الاثنين معاً.</li>
+          <li><strong>تشبيه اللغات الثلاث:</strong> <code>HTML</code> = الهيكل العظمي (الطوب والخرسانة) | <code>CSS</code> = الملابس والمظهر (الدهان والديكور) | <code>JavaScript</code> = العقل والحركة (الكهرباء والمصاعد).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ NEW SECTION B: HTML COMPLETE GUIDE ============ -->
+    <section class="section" id="html-guide" data-title="أساسيات لغة HTML" data-group="الأدلة الأساسية">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">الدليل 2 · 16 درس</span>
+          <h3>أساسيات لغة HTML (التوصيف، الوسوم، النماذج، ووسوم SEO)</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="html-guide">علّم «خلصت»</button>
+      </div>
+
+      <div class="card">
+        <h4>1. لماذا HTML ليست لغة برمجة؟ + VS Code + Emmet</h4>
+        <p><strong>HTML = HyperText Markup Language</strong> (لغة توصيف النص التشعبي). ليست لغة برمجة لأنها لا تحتوي على عمليات حسابية أو شروط منطقية؛ وظيفتها بناء وتوصيف هيكل الصفحة فقط.</p>
+        <ul>
+          <li><strong>تجهيز المشروع:</strong> أنشئ مجلداً بدون مسافات (مثل <code>my-first-website</code>) وملفاً رئيسياً باسم <code>index.html</code>.</li>
+          <li><strong>VS Code + Live Server:</strong> تحديث تلقائي في المتصفح مع كل حفظ (<code>Ctrl + S</code>).</li>
+          <li><strong>اختصار البداية:</strong> اكتب <code>!</code> ثم اضغط <code>Tab</code> أو <code>Enter</code> لتوليد الهيكل الأساسي فوراً.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>2. الفرق بين Tag و Element و Attribute</h4>
+        <pre><code>&lt;a href="https://google.com" target="_blank"&gt;اضغط هنا&lt;/a&gt;</code></pre>
+        <ul>
+          <li><strong>Tag (الوسم):</strong> وسم البداية <code>&lt;a&gt;</code> ووسم النهاية <code>&lt;/a&gt;</code> (الشرطة المائلة <code>/</code> للإغلاق).</li>
+          <li><strong>Element (العنصر):</strong> الكتلة الكاملة (وسم البداية + المحتوى + وسم النهاية).</li>
+          <li><strong>Attributes (السمات):</strong> معلومات إضافية داخل وسم البداية فقط مثل <code>href</code> و<code>target</code>.</li>
+          <li><strong>Self-closing (ذاتية الإغلاق):</strong> لا تحتاج وسم إغلاق مثل <code>&lt;img&gt;</code> و<code>&lt;br&gt;</code> و<code>&lt;hr&gt;</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>3. العناوين، تنسيق النصوص، الروابط، الصور، والوسائط</h4>
+        <ul>
+          <li><strong>العناوين:</strong> استخدم <code>&lt;h1&gt;</code> مرة واحدة فقط في الصفحة للـ SEO، ثم <code>&lt;h2&gt;–&lt;h6&gt;</code>.</li>
+          <li><strong>تنسيق النصوص:</strong> <code>&lt;strong&gt;/&lt;b&gt;</code> عريض | <code>&lt;em&gt;/&lt;i&gt;</code> مائل | <code>&lt;mark&gt;</code> تظليل أصفر | <code>&lt;del&gt;</code> مشطوب | <code>&lt;ins&gt;</code> تحته خط | <code>&lt;sub&gt;</code> منخفض (H<sub>2</sub>O) | <code>&lt;sup&gt;</code> مرتفع (X<sup>2</sup>).</li>
+          <li><strong>أنواع الروابط:</strong> خارجي (<code>https://...</code> مع <code>target="_blank"</code>) | صفحة داخلية (<code>about.html</code>) | قسم بنفس الصفحة (<code>#contact-section</code>) | بريد (<code>mailto:info@site.com</code>) | هاتف (<code>tel:+201000000000</code>).</li>
+          <li><strong>مسارات الصور:</strong> داخل مجلد <code>images/pic.jpg</code> — للخروج خطوة لمجلد أعلى <code>../pic.jpg</code>.</li>
+          <li><strong>الصوت والفيديو في HTML5:</strong> <code>&lt;video src="v.mp4" controls poster="cover.jpg"&gt;</code> و<code>&lt;audio src="a.mp3" controls&gt;</code> — سمة <code>controls</code> ضرورية لإظهار أزرار التشغيل، و<code>loop</code> للتكرار، و<code>muted</code> لكتم الصوت.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>4. الجداول (colspan/rowspan)، Block vs Inline، والنماذج (Forms)</h4>
+        <ul>
+          <li><strong>دمج خلايا الجدول:</strong> <code>colspan="2"</code> لدمج عمودين أفقياً | <code>rowspan="2"</code> لدمج صفين عمودياً.</li>
+          <li><strong>Block vs Inline:</strong> الكتلية (<code>div, p, h1..h6, ul</code>) تأخذ عرض السطر كاملاً وتبدأ بسطر جديد. السطرية (<code>span, a, img, strong</code>) تأخذ مساحة محتواها فقط.</li>
+          <li><strong>النماذج (Forms):</strong> ربط <code>&lt;label for="x"&gt;</code> مع <code>&lt;input id="x"&gt;</code> يفعّل الحقل عند الضغط على النص.
+            <ul>
+              <li><code>type="radio"</code> اختيار واحد فقط (بنفس قيمة <code>name</code>).</li>
+              <li><code>type="checkbox"</code> اختيار أكثر من إجابة.</li>
+              <li><code>&lt;select&gt; + &lt;option&gt;</code> قائمة منسدلة | <code>&lt;textarea&gt;</code> نص متعدد الأسطر | <code>file / date</code> رفع ملف / تقويم.</li>
+            </ul>
+          </li>
+          <li><strong>أسرار <code>&lt;head&gt;</code>:</strong> <code>charset="UTF-8"</code> (دعم العربية) | <code>name="viewport"</code> (التجاوب مع الموبايل) | <code>name="description"</code> (الوصف في جوجل) | <code>rel="icon"</code> (أيقونة التبويب) | <code>rel="stylesheet"</code> (ربط CSS).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>5. تطبيق عملي شامل: هيكل صفحة شخصية متكاملة بـ HTML</h4>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;ملف أعمالي الشخصي&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;مرحباً، أنا مطور واجهات ويب&lt;/h1&gt;
+    &lt;nav&gt;&lt;a href="#skills"&gt;مهاراتي&lt;/a&gt; | &lt;a href="#contact"&gt;تواصل معي&lt;/a&gt;&lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section id="skills"&gt;
+      &lt;h2&gt;المهارات التقنية&lt;/h2&gt;
+      &lt;ul&gt;&lt;li&gt;بناء الهياكل بلغة HTML5&lt;/li&gt;&lt;li&gt;تصميم الواجهات بلغة CSS3&lt;/li&gt;&lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;جميع الحقوق محفوظة 2026&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <!-- ============ NEW SECTION C: CSS COMPLETE GUIDE ============ -->
+    <section class="section" id="css-guide" data-title="أساسيات لغة CSS" data-group="الأدلة الأساسية">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">الدليل 3 · 17 درس</span>
+          <h3>أساسيات لغة CSS (الربط، الأولوية، الصندوق، Flexbox، والتجاوب)</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="css-guide">علّم «خلصت»</button>
+      </div>
+
+      <div class="card">
+        <h4>1. طرق ربط CSS الثلاث + المحددات والأولوية (Specificity)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الطريقة</th><th>كيف تُكتب</th><th>متى نستخدمها</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. ملف خارجي (External)</strong></td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code> داخل <code>&lt;head&gt;</code></td><td>الأفضل والاحترافية لكل المشاريع</td></tr>
+              <tr><td><strong>2. داخلي (Internal)</strong></td><td>داخل وسم <code>&lt;style&gt;</code> في <code>&lt;head&gt;</code></td><td>للتجارب السريعة أو صفحة واحدة صغيرة</td></tr>
+              <tr><td><strong>3. سطري (Inline)</strong></td><td>سمة <code>style="..."</code> داخل وسم العنصر</td><td>نادراً وللحالات الخاصة جداً</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>ترتيب الأولوية (من الأقوى للأضعف):</strong> <code>Inline style</code> ← <code>#id</code> ← <code>.class</code> ← <code>Element / *</code>. وإذا تساوت القوة فالقاعدة المكتوبة في الأسفل هي التي تكسب.</p>
+      </div>
+
+      <div class="card">
+        <h4>2. وحدات القياس، الألوان، والخلفيات</h4>
+        <ul>
+          <li><strong>الوحدات:</strong> <code>px</code> (ثابتة للحدود الدقيقة) | <code>%</code> (نسبة من الأب) | <code>rem</code> (نسبة لخط الجذر <code>&lt;html&gt;</code> — مفضلة للخطوط) | <code>vw / vh</code> (نسبة من شاشة المتصفح مثل <code>min-height: 100vh</code>).</li>
+          <li><strong>كتابة الألوان:</strong> أسماء جاهزة (<code>red</code>) | نظام <code>HEX</code> (<code>#dc2626</code>) | نظام <code>RGB / RGBA</code> (<code>rgba(220,38,38,0.5)</code> مع شفافية 0–1).</li>
+          <li><strong>خلفيات الصور:</strong> <code>background-image: url(...)</code> + <code>background-size: cover</code> (تغطية بدون مط) + <code>background-position: center</code> + <code>background-repeat: no-repeat</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>3. نموذج الصندوق (Box Model) والقاعدة الذهبية <code>border-box</code></h4>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 560 220" width="100%" style="max-width:560px;height:auto;" xmlns="http://www.w3.org/2000/svg" font-family="Cairo, sans-serif">
+            <rect x="10" y="10" width="540" height="200" rx="12" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
+            <text x="280" y="34" text-anchor="middle" fill="#9a3412" font-size="13" font-weight="800">4. Margin (الهامش الخارجي — يفصل العنصر عن غيره)</text>
+            <rect x="46" y="44" width="468" height="142" rx="10" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+            <text x="280" y="66" text-anchor="middle" fill="#713f12" font-size="13" font-weight="800">3. Border (الإطار / الحدود)</text>
+            <rect x="82" y="76" width="396" height="90" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+            <text x="280" y="98" text-anchor="middle" fill="#14532d" font-size="13" font-weight="800">2. Padding (الحشوة الداخلية — مسافة بين المحتوى والإطار)</text>
+            <rect x="128" y="108" width="304" height="44" rx="6" fill="#0284c7"/>
+            <text x="280" y="136" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">1. Content (المحتوى: width × height)</text>
+          </svg>
+        </div>
+        <p>بدون <code>box-sizing: border-box;</code>: صندوق عرضه <code>300px</code> مع <code>padding: 20px</code> و<code>border: 5px</code> يصبح عرضه الفعلي <strong><code>350px</code></strong>! الحل الثابت في بداية كل ملف CSS:</p>
+        <pre><code>* { box-sizing: border-box; margin: 0; padding: 0; }</code></pre>
+      </div>
+
+      <div class="card">
+        <h4>4. <code>display</code>، <code>position</code>، <code>:hover</code>، Flexbox، و <code>@media</code></h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الخاصية</th><th>القيم المهمة</th></tr></thead>
+            <tbody>
+              <tr><td><code>display</code></td><td><code>block</code> (سطر كامل) | <code>inline</code> (نفس السطر ولا يقبل width/height) | <code>inline-block</code> (نفس السطر ويقبل width/height) | <code>none</code> (إخفاء تام بدون مساحة)</td></tr>
+              <tr><td><code>position</code></td><td><code>static</code> (افتراضي) | <code>relative</code> (مرجع لـ absolute) | <code>absolute</code> (يتحرك داخل أقرب أب relative) | <code>fixed</code> (ثابت على الشاشة أثناء التمرير)</td></tr>
+              <tr><td><code>Flexbox</code></td><td><code>display: flex;</code> + <code>justify-content: space-between / center;</code> + <code>align-items: center;</code> + <code>flex-wrap: wrap;</code> + <code>gap: 16px;</code></td></tr>
+              <tr><td><code>:hover + transition</code></td><td><code>transition: 0.3s ease;</code> مع <code>transform: translateY(-2px);</code> لنعومة الحركة عند مرور الفأرة</td></tr>
+              <tr><td><code>@media</code></td><td><code>@media (max-width: 768px) { .cards-row { flex-direction: column; } }</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEW SECTION D: JAVASCRIPT COMPLETE GUIDE ============ -->
+    <section class="section" id="js-guide" data-title="أساسيات لغة JavaScript" data-group="الأدلة الأساسية">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">الدليل 4 · 17 درس</span>
+          <h3>أساسيات لغة JavaScript (المنطق، DOM، الأحداث، و LocalStorage)</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="js-guide">علّم «خلصت»</button>
+      </div>
+
+      <div class="card">
+        <h4>1. ربط JavaScript + <code>Console</code> + المتغيرات (<code>const / let / var</code>)</h4>
+        <ul>
+          <li><strong>أين نضع <code>&lt;script src="js/script.js"&gt;&lt;/script&gt;</code>؟</strong> في نهاية وسم <code>&lt;body&gt;</code> حتى يتم تحميل عناصر HTML أولاً قبل أن يتحكم فيها الكود.</li>
+          <li><strong>أداة <code>console.log()</code>:</strong> لطباعة القيم داخل تبويب Console في أدوات المطور (<code>F12</code>).</li>
+          <li><strong>تعريف المتغيرات:</strong> <code>const</code> (ثابت — الأكثر استخداماً) | <code>let</code> (يتغير لاحقاً مثل العدّاد) | <code>var</code> (الطريقة القديمة).</li>
+          <li><strong>تسمية سليمة:</strong> ابدأ بحرف أو <code>_</code> أو <code>$</code> (لا تبدأ برقم)، واستخدم أسلوب <code>camelCase</code> مثل <code>totalPrice</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>2. أنواع البيانات، Template Literals، والمقارنة الصارمة</h4>
+        <ul>
+          <li><strong>الأنواع الأساسية:</strong> <code>String</code> (نص) | <code>Number</code> (رقم) | <code>Boolean</code> (<code>true/false</code>) | <code>undefined</code> (متغير لم يُعطَ قيمة) | <code>null</code> (فراغ مقصود).</li>
+          <li><strong>فخ مشهور:</strong> <code>"10" + 5</code> يدمجهما كنص ويعطي <strong><code>"105"</code></strong>!</li>
+          <li><strong>Template Literals:</strong> `` `أهلاً يا ${userName}` `` — و<code>typeof</code> لمعرفة نوع أي قيمة.</li>
+          <li><strong>المعاملات:</strong> حسابية (<code>+ - * / % **</code>) | مقارنة صارمة (<code>===</code> تقارن القيمة والنوع معاً، عكس <code>==</code>) | منطقية (<code>&&</code> و | <code>||</code> أو | <code>!</code> نفي).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>3. الشروط، الحلقات، المصفوفات، الكائنات، والدوال</h4>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>المصفوفات (Arrays)</h5>
+            <p>مرتبة بأرقام تبدأ من <strong><code>0</code></strong>: <code>arr[0]</code> الأول | <code>arr.length</code> الطول | <code>arr.push("item")</code> إضافة في النهاية.</p>
+          </div>
+          <div class="mini-card">
+            <h5>الكائنات (Objects)</h5>
+            <p>بيانات بشكل <code>key: value</code> داخل <code>{ }</code>، والوصول عبر النقطة مثل <code>student.fullName</code>.</p>
+          </div>
+        </div>
+        <pre><code>function calculateFinalPrice(price, discount) {
+  return price - discount;
+}
+console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
+      </div>
+
+      <div class="card">
+        <h4>4. DOM، الأحداث (Events)، LocalStorage، وتجربة العدّاد التفاعلي</h4>
+        <ul>
+          <li><strong>الوصول للعناصر (DOM):</strong> <code>getElementById("id")</code> | <code>querySelector(".class")</code> (أول عنصر) | <code>querySelectorAll(".card")</code> (كل العناصر).</li>
+          <li><strong>التعديل:</strong> <code>el.textContent</code> (تغيير النص بأمان) | <code>el.style.color</code> | <code>el.classList.add / remove / toggle("active")</code>.</li>
+          <li><strong>الأحداث (Events):</strong> <code>addEventListener("click" / "input" / "submit", fn)</code> — وفي النماذج نستخدم <code>event.preventDefault()</code> لمنع الإرسال الفارغ وإعادة تحميل الصفحة.</li>
+          <li><strong>التخزين المحلي (<code>localStorage</code>):</strong> <code>setItem(k, v)</code>، <code>getItem(k)</code>، <code>removeItem(k)</code> — <strong>تنبيه أمني:</strong> للتفضيلات غير الحساسة فقط (لا تخزّن كلمات مرور أو بيانات بنكية!).</li>
+        </ul>
+        <div class="preview-box" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <span class="preview-label">تطبيق عملي حيّ (HTML + CSS + JS)</span>
+            <div style="font-size:1.5rem;font-weight:900;">العدّاد: <span id="demoCounterVal" style="color:#0284c7;">0</span></div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn" id="demoCounterInc" style="background:#dc2626;color:#fff;border:none;cursor:pointer;">زيادة (+1)</button>
+            <button class="btn btn-glass" id="demoCounterReset" style="color:#0f172a;border-color:#cbd5e1;">تصفير</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 1: LECTURE 1 ============ -->
+    <section class="section" id="lec1" data-title="المحاضرة 1: مقدمة التصميم" data-group="الشرح والسكاشن">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">المحاضرة الأولى</span>
+          <h3>مقدمة تصميم صفحات الويب، الألوان، الخطوط، ورفع الموقع</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="lec1">علّم «خلصت»</button>
+      </div>
+
+      <div class="card">
+        <h4>1. تعريف صفحة الويب ومكوناتها وأنواعها</h4>
+        <p><strong>صفحة الويب (Web Page):</strong> هي مستند أو مورد معلومات يُعرض في متصفح الإنترنت ويمكن الوصول إليه عبر الشبكة.</p>
+        <ul>
+          <li><strong>عنوان الإنترنت (URL):</strong> تمتلك كل صفحة عنواناً فريداً يتيح الوصول إليها.</li>
+          <li><strong>المحتوى:</strong> نصوص، صور، فيديوهات، وروابط تشعبية للانتقال لصفحات أخرى.</li>
+          <li><strong>لغات البناء:</strong> تُكتب عادةً بلغات <code>HTML</code> و <code>CSS</code> و <code>JavaScript</code>.</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المقارنة</th><th>صفحة ثابتة (Static)</th><th>صفحة ديناميكية (Dynamic)</th></tr></thead>
+            <tbody>
+              <tr><td>طبيعة المحتوى</td><td>دائم وثابت لجميع المستخدمين</td><td>يتغير بناءً على تفاعل المستخدم أو وقت الزيارة</td></tr>
+              <tr><td>الفرق بين صفحة وموقع</td><td colspan="2"><strong>صفحة الويب:</strong> مستند مفرد له URL خاص (مثل صفحة داخل كتاب). <strong>موقع الويب:</strong> مجموعة صفحات مترابطة تتبع نفس الجهة وتعمل تحت عنوان رئيسي مشترك (مثل الكتاب كله).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>2. التصميم vs التطوير، وعناصر UX / UI</h4>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>التصميم (Web Design)</h5>
+            <p>يركز على المظهر الخارجي وتجربة استخدام الواجهة الأمامية (الألوان، الخطوط، الترتيب).</p>
+          </div>
+          <div class="mini-card">
+            <h5>التطوير (Web Development)</h5>
+            <p>يركز على كتابة الأكواد والبرمجة لجعل الصفحة تعمل بشكل صحيح.</p>
+          </div>
+        </div>
+        <ul>
+          <li><strong>الشكل المرئي:</strong> اختيار الألوان والخطوط والرسومات التي تمثّل هوية الصفحة.</li>
+          <li><strong>الهيكل والتخطيط:</strong> ترتيب النصوص والصور والقوائم بطريقة منظمة وسهلة القراءة.</li>
+          <li><strong>تجربة المستخدم (UX):</strong> ضمان سهولة التنقل وبساطة الاستخدام للزوار.</li>
+          <li><strong>واجهة المستخدم (UI):</strong> تصميم الأزرار والروابط والعناصر التي يضغط عليها المستخدم.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>3. القواعد الأساسية الـ 6 لتصميم صفحة ويب ناجحة</h4>
+        <ol>
+          <li><strong>البساطة وسهولة التصفح:</strong> واجهة غير معقدة وخالية من العناصر غير الضرورية.</li>
+          <li><strong>التصميم المتجاوب (Responsive Design):</strong> توافق العرض على الهواتف الذكية وأجهزة الكمبيوتر.</li>
+          <li><strong>التناسق البصري والألوان:</strong> ألوان مريحة ومتناسقة (يُفضل ألا تزيد عن 4 ألوان رئيسية).</li>
+          <li><strong>وضوح الخطوط (Typography):</strong> خطوط سهلة القراءة بأحجام مناسبة تدعم المتصفحات.</li>
+          <li><strong>التنقل الرئيسي والشعار:</strong> شعار بارز وقوائم تنقل واضحة ومكررة.</li>
+          <li><strong>سرعة التحميل:</strong> تقليل حجم الصور والملفات البرمجية لفتح الصفحة بسرعة.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h4>4. أشهر برامج تصميم الويب</h4>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>بدون كود (للمبتدئين / CMS)</h5>
+            <ul>
+              <li><strong>WordPress:</strong> الأشهر عالمياً، آلاف الإضافات والقوالب للمدونات والمتاجر.</li>
+              <li><strong>Wix:</strong> سحب وإفلات مع مساعد ذكاء اصطناعي.</li>
+              <li><strong>Canva:</strong> تصميم ونشر مواقع تعريفية أو صفحة واحدة (Landing Page) مجاناً.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h5>مع تحكم كامل بالكود (للمحترفين)</h5>
+            <ul>
+              <li><strong>Webflow:</strong> تصميم مرئي مرن مع تحكم كامل في HTML و CSS.</li>
+              <li><strong>Adobe Dreamweaver:</strong> كتابة وتعديل الأكواد مع معاينة مباشرة.</li>
+              <li><strong>Visual Studio Code:</strong> محرر أكواد خفيف وسريع — الخيار الأول للمطورين.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>5. الخطوط المناسبة (Typography) وقواعد تقسيم الصفحة الـ 5</h4>
+        <ul>
+          <li><strong>عائلات الخطوط للشاشات:</strong> <code>Sans-Serif</code> (بدون زوائد) مثل <em>Tajawal / Cairo / Inter</em> هي الأريح للقراءة على الشاشات. أما <code>Serif</code> (بذيل/زوائد) فغالباً للعناوين الكبيرة الكلاسيكية.</li>
+          <li><strong>اكتفِ بخطين فقط (Font Pairing):</strong> الأول قوي/Bold للعناوين، والثاني بسيط ومريح للنصوص الطويلة.</li>
+          <li><strong>التسلسل الهرمي (Hierarchy):</strong> <code>H1</code> الأكبر ← <code>H2, H3</code> ← فقرات <code>Body</code> لا تقل عن <strong>16px</strong> على الهواتف.</li>
+          <li><strong>المسافة بين السطور (Line Height):</strong> يُفضل أن تتراوح بين <strong>1.5 إلى 1.8</strong>.</li>
+          <li><strong>مكتبة خطوط مجانية:</strong> <strong>Google Fonts</strong> (تدعم العربية والعالمية).</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>القاعدة</th><th>الفكرة الأساسية</th></tr></thead>
+            <tbody>
+              <tr><td>1. الهيكل الأساسي (Wireframe)</td><td>5 أجزاء رئيسية: Header، Hero Section، Main Content، Sidebar (اختياري)، Footer.</td></tr>
+              <tr><td>2. أنظمة الشبكات (Grid Systems)</td><td>نظام الـ <strong>12 عموداً (12-Column Grid)</strong> + المحاذاة الرأسية والأفقية الدقيقة (Alignment).</td></tr>
+              <tr><td>3. التسلسل البصري (F / Z)</td><td><strong>نمط Z:</strong> للصفحات المقصودة قليلة النصوص (Landing Pages). <strong>نمط F:</strong> للمدونات والصفحات المليئة بالنصوص.</td></tr>
+              <tr><td>4. المساحات البيضاء (White Space)</td><td>اترك فراغاً حول النصوص والأزرار لراحة العين وإبراز العناصر المهمة.</td></tr>
+              <tr><td>5. التصميم التكيفي (Responsive Layout)</td><td>تحوّل 3–4 أعمدة أفقية على الكمبيوتر إلى عمود رأسي واحد على الهاتف.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>أدوات التقسيم البرمجي:</strong> <strong>Figma</strong> (لرسم الهيكل) — <strong>CSS Flexbox</strong> (اتجاه واحد: صف أو عمود) — <strong>CSS Grid</strong> (ثنائي الأبعاد: صفوف وأعمدة معاً).</p>
+      </div>
+
+      <div class="card">
+        <h4>6. رفع الموقع على الإنترنت مجاناً (Netlify & GitHub Pages)</h4>
+        <p>تحتاج لـ <strong>Domain Name</strong> (عنوان مثل <code>yourname.com</code>) و<strong>Web Hosting</strong> (مساحة لتخزين <code>index.html</code>).</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>الطريقة 1: Netlify (الأسهل والأسرع)</h5>
+            <ol>
+              <li>ضع <code>index.html</code> داخل مجلد (مثل <code>my-website</code>).</li>
+              <li>أنشئ حساباً مجانياً على Netlify.</li>
+              <li>في قسم <strong>Sites</strong> اسحب وأفلت المجلد داخل المربع.</li>
+              <li>خلال ثوانٍ تحصل على رابط <code>*.netlify.app</code>.</li>
+            </ol>
+          </div>
+          <div class="mini-card">
+            <h5>الطريقة 2: GitHub Pages (للمطورين)</h5>
+            <ol>
+              <li>أنشئ حساباً ومستودعاً (Repository) <strong>Public</strong> وفعّل README.</li>
+              <li>اضغط <strong>Add file ← Upload files</strong> وارفع <code>index.html</code> ثم <strong>Commit changes</strong>.</li>
+              <li>من <strong>Settings ← Pages</strong> اختر الفرع <code>main</code> ثم <strong>Save</strong>.</li>
+              <li>بعد 1–2 دقيقة يظهر رابطك: <code>username.github.io/repo-name</code>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: S8 COLORS ============ -->
+    <section class="section" id="s8-colors" data-title="S8: اختيار وتنسيق الألوان" data-group="الشرح والسكاشن">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">سكشن S8</span>
+          <h3>خطوات اختيار وتنسيق الألوان لصفحة الويب</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="s8-colors">علّم «خلصت»</button>
+      </div>
+
+      <div class="card">
+        <h4>1. سيكولوجية الألوان (Brand Psychology)</h4>
+        <div class="harmony-grid">
+          <div class="harmony-card" style="border-right:4px solid #0284c7;">
+            <strong>الأزرق</strong>
+            <p>يعكس الثقة والأمان — ممتاز للمواقع الطبية والمالية والبنوك.</p>
+          </div>
+          <div class="harmony-card" style="border-right:4px solid #16a34a;">
+            <strong>الأخضر</strong>
+            <p>يرمز للطبيعة والصحة والنمو والبيئة.</p>
+          </div>
+          <div class="harmony-card" style="border-right:4px solid #ea580c;">
+            <strong>الأصفر / البرتقالي / الأحمر</strong>
+            <p>يعبّر عن الحيوية والتفاؤل والحماس — مناسب للمطاعم والتجارة الإلكترونية.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>2. قاعدة التوازن العالمية (60 - 30 - 10)</h4>
+        <div class="swatch-bar">
+          <div style="width:60%;background:#f8fafc;color:#0f172a;">60% مهيمن</div>
+          <div style="width:30%;background:#0f172a;color:#ffffff;">30% ثانوي</div>
+          <div style="width:10%;background:#0ea5e9;color:#ffffff;">10%</div>
+        </div>
+        <ul>
+          <li><strong>60% اللون المهيمن (Dominant):</strong> الخلفية والمساحات الكبيرة (مريح كالأبيض أو الرمادي الفاتح، أو الأسود للمواقع المظلمة).</li>
+          <li><strong>30% اللون الثانوي (Secondary):</strong> الهياكل الأساسية، القوائم، والنصوص لبناء شخصية الموقع.</li>
+          <li><strong>10% لون التمييز / الأكشن (Accent / CTA):</strong> لون بارز مخصص فقط لأزرار الدعوة لاتخاذ إجراء مثل «اشترِ الآن» أو «سجل معنا».</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>3. تناغم عجلة الألوان (Color Harmony)</h4>
+        <div class="harmony-grid">
+          <div class="harmony-card">
+            <strong>أحادية اللون (Monochromatic)</strong>
+            <p>تدرجات مختلفة من لون واحد ← تصميم هادئ ونظيف.</p>
+            <div class="dots-row">
+              <span class="cdot" style="background:#e0f2fe;"></span>
+              <span class="cdot" style="background:#38bdf8;"></span>
+              <span class="cdot" style="background:#0284c7;"></span>
+              <span class="cdot" style="background:#0c4a6e;"></span>
+            </div>
+          </div>
+          <div class="harmony-card">
+            <strong>الألوان المتماثلة (Analogous)</strong>
+            <p>ألوان متجاورة على العجلة (مثل الأزرق والأخضر) ← انسجام بصري.</p>
+            <div class="dots-row">
+              <span class="cdot" style="background:#0284c7;"></span>
+              <span class="cdot" style="background:#06b6d4;"></span>
+              <span class="cdot" style="background:#10b981;"></span>
+            </div>
+          </div>
+          <div class="harmony-card">
+            <strong>الألوان المتكاملة (Complementary)</strong>
+            <p>لونان متقابلان تماماً (مثل الأزرق والبرتقالي) ← تباين حاد وجذب للانتباه.</p>
+            <div class="dots-row">
+              <span class="cdot" style="background:#0284c7;"></span>
+              <span class="cdot" style="background:#f97316;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>4. التباين وسهولة الوصول (WCAG) وأدوات توليد الألوان</h4>
+        <ul>
+          <li><strong>معايير WCAG:</strong> يجب أن يكون النص مقروءاً بوضوح فوق الخلفية (مثلاً نص أسود على خلفية بيضاء) لمساعدة أصحاب ضعف النظر وعمى الألوان ومنع إجهاد العين.</li>
+          <li><strong>أدوات مجانية مساعدة:</strong> <code>Coolors.co</code> (توليد آلاف اللوحات تلقائياً) — <code>Adobe Color</code> (قواعد عجلة الألوان) — <code>Muzli Colors</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: S16 ARCHITECTURE ============ -->
+    <section class="section" id="s16-arch" data-title="S16: مكونات صفحة الويب" data-group="الشرح والسكاشن">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">سكشن S16</span>
+          <h3>هيكل ومكونات صفحة الويب (Wireframe + Semantic HTML/CSS)</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="s16-arch">علّم «خلصت»</button>
+      </div>
+
+      <div class="card">
+        <h4>المخطط التخطيطي البصري القياسي (Wireframe)</h4>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 640 340" width="100%" style="max-width:640px;height:auto;" xmlns="http://www.w3.org/2000/svg" font-family="Cairo, sans-serif">
+            <rect x="8" y="8" width="624" height="324" rx="14" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+            <!-- Header -->
+            <rect x="24" y="24" width="592" height="58" rx="10" fill="#0284c7"/>
+            <text x="580" y="59" text-anchor="end" fill="#fff" font-size="16" font-weight="800">&lt;header&gt; رأس الصفحة — الشعار + القائمة (Nav) + البحث</text>
+            <!-- Main Content -->
+            <rect x="24" y="98" width="400" height="156" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="224" y="138" text-anchor="middle" fill="#0c4a6e" font-size="16" font-weight="800">&lt;main&gt; المحتوى الأساسي</text>
+            <text x="224" y="166" text-anchor="middle" fill="#0369a1" font-size="13">العنوان الرئيسي + الفقرات النصية + الصور والفيديوهات</text>
+            <!-- CTA inside main -->
+            <rect x="134" y="192" width="180" height="40" rx="8" fill="#f97316"/>
+            <text x="224" y="218" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">زر CTA — اشترك الآن</text>
+            <!-- Sidebar -->
+            <rect x="440" y="98" width="176" height="156" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+            <text x="528" y="148" text-anchor="middle" fill="#334155" font-size="15" font-weight="800">&lt;aside&gt;</text>
+            <text x="528" y="174" text-anchor="middle" fill="#475569" font-size="12">الشريط الجانبي</text>
+            <text x="528" y="196" text-anchor="middle" fill="#64748b" font-size="11">روابط سريعة / إعلانات</text>
+            <text x="528" y="214" text-anchor="middle" fill="#64748b" font-size="11">مقالات مقترحة</text>
+            <!-- Footer -->
+            <rect x="24" y="270" width="592" height="48" rx="10" fill="#0f172a"/>
+            <text x="320" y="300" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">&lt;footer&gt; تذييل الصفحة — الاتصال + حقوق الملكية + سياسة الخصوصية + السوشيال</text>
+          </svg>
+        </div>
+        <ul>
+          <li><strong>Header (رأس الصفحة):</strong> أعلى الصفحة دائماً — الشعار، قائمة التنقل، ومحرك البحث الداخلي.</li>
+          <li><strong>Sidebar (الشريط الجانبي):</strong> يميناً أو يساراً — روابط سريعة، إعلانات، أو مقالات مقترحة.</li>
+          <li><strong>Main Content (المحتوى الأساسي):</strong> الجزء الأكبر والأهم في المنتصف — عنوان الصفحة، فقرات، صور وفيديوهات.</li>
+          <li><strong>Call to Action (CTA):</strong> أزرار أو عبارات تحفيزية مثل «اشترك الآن» أو «اشترِ اليوم».</li>
+          <li><strong>Footer (تذييل الصفحة):</strong> أسفل الصفحة — معلومات الاتصال، حقوق الملكية الفكرية، سياسة الخصوصية، وروابط التواصل.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>كود Semantic HTML + CSS المتجاوب</h4>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;هيكل صفحة الويب&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; line-height: 1.6; }
+    header, footer { background: #0f172a; color: #fff; padding: 16px; text-align: center; }
+    nav a { color: #38bdf8; margin: 0 10px; text-decoration: none; }
+    .container { display: flex; gap: 16px; padding: 16px; max-width: 1100px; margin: auto; }
+    main { flex: 3; background: #f8fafc; padding: 20px; border-radius: 10px; }
+    aside { flex: 1; background: #e2e8f0; padding: 16px; border-radius: 10px; }
+    .cta { display: inline-block; margin-top: 12px; padding: 10px 18px; background: #f97316; color: #fff; border-radius: 8px; text-decoration: none; }
+    @media (max-width: 768px) {
+      .container { flex-direction: column; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;شعار الموقع&lt;/h1&gt;
+    &lt;nav&gt;&lt;a href="#"&gt;الرئيسية&lt;/a&gt;&lt;a href="#"&gt;الخدمات&lt;/a&gt;&lt;a href="#"&gt;تواصل معنا&lt;/a&gt;&lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;div class="container"&gt;
+    &lt;main&gt;
+      &lt;h2&gt;المحتوى الأساسي&lt;/h2&gt;
+      &lt;p&gt;هنا يوضع المقال أو المحتوى الرئيسي للصفحة.&lt;/p&gt;
+      &lt;a class="cta" href="#"&gt;اشترك الآن&lt;/a&gt;
+    &lt;/main&gt;
+    &lt;aside&gt;
+      &lt;h3&gt;روابط سريعة&lt;/h3&gt;
+      &lt;ul&gt;&lt;li&gt;الأكثر قراءة&lt;/li&gt;&lt;li&gt;مقالات مقترحة&lt;/li&gt;&lt;/ul&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+  &lt;footer&gt;جميع الحقوق محفوظة © 2027&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4: HTML BASICS ============ -->
+    <section class="section" id="lec4-html" data-title="أساسيات وسوم HTML" data-group="الشرح والسكاشن">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">ملخص الوسوم</span>
+          <h3>أساسيات أكواد HTML (الـ 8 مجموعات + مُعاين حيّ)</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="lec4-html">علّم «خلصت»</button>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المجموعة</th><th>الوسوم الأساسية</th><th>الوظيفة</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. الهيكل الأساسي</strong></td><td><code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;body&gt;</code></td><td>تحديد إصدار HTML5، الوسم الجذري، بيانات غير مرئية، عنوان التبويب، والمحتوى المرئي.</td></tr>
+              <tr><td><strong>2. العناوين والفقرات</strong></td><td><code>&lt;h1&gt;..&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code></td><td>ترتيب هرمي للعناوين، فقرة نصية، سطر جديد، خط أفقي فاصل.</td></tr>
+              <tr><td><strong>3. تنسيق النصوص</strong></td><td><code>&lt;strong&gt;/&lt;b&gt;</code>, <code>&lt;em&gt;/&lt;i&gt;</code>, <code>&lt;u&gt;</code>, <code>&lt;del&gt;</code></td><td>خط عريض، مائل، خط سفلي، خط يتوسط النص.</td></tr>
+              <tr><td><strong>4. الروابط والوسائط</strong></td><td><code>&lt;a href="URL"&gt;</code>, <code>&lt;img src="..." alt="..."&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code></td><td>روابط تشعبية، صور بنص بديل، ملفات صوت وفيديو.</td></tr>
+              <tr><td><strong>5. القوائم</strong></td><td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></td><td>قائمة غير مرتبة (نقاط)، مرتبة (أرقام)، وعنصر داخل القائمة.</td></tr>
+              <tr><td><strong>6. الجداول</strong></td><td><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td><td>جدول، صف، خلية رأسية، خلية بيانات عادية.</td></tr>
+              <tr><td><strong>7. النماذج والإدخال</strong></td><td><code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code></td><td>نموذج إدخال، حقول إدخال، مربع نص متعدد الأسطر، زر.</td></tr>
+              <tr><td><strong>8. الوسوم الدلالية</strong></td><td><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code></td><td>ترويسة، قائمة تنقل، قسم، مقال مستقل، شريط جانبي، تذييل.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>جرّب كود HTML / CSS مباشرة (Live Playground)</h4>
+        <p class="code-caption">عدّل الكود على اليسار واضغط «تشغيل الكود» وشوف النتيجة فوراً.</p>
+        <div class="playground-wrap">
+          <div>
+            <textarea id="pgCode" spellcheck="false"><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <style>
+    body { background: powderblue; font-family: sans-serif; padding: 14px; }
+    h1 { color: #0c4a6e; }
+    p { background: yellow; padding: 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>this is heading</h1>
+  <p>this is paragraph<br>سطر جديد في نفس الفقرة</p>
+</body>
+</html></textarea>
+            <button class="btn btn-glass" id="pgRun" style="margin-top:8px;">▶ تشغيل الكود</button>
+          </div>
+          <iframe id="pgOut" class="playground-frame" title="Live Preview"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 5: 7 PRACTICAL PROBLEMS ============ -->
+    <section class="section" id="practical" data-title="العملي: 7 مسائل كود" data-group="مراجعة الفاينال">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">عملي الفاينال</span>
+          <h3>الـ 7 مسائل العملية والكودية مع الحل الصحيح</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="practical">علّم «خلصت»</button>
+      </div>
+
+      <div class="card">
+        <h4>مسألة 1: الشكل العام لكود صفحة HTML (وHTML / CSS / JS)</h4>
+        <p>اكتب وارسم الشكل العام لكود لغة الترميز HTML الذي يوضح الهيكل العام للصفحة.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;عنوان الصفحة&lt;/title&gt;
+  &lt;!-- CSS داخل &lt;style&gt; أو عبر &lt;link rel="stylesheet" href="style.css"&gt; --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- المحتوى المرئي للمستخدم --&gt;
+  &lt;h1&gt;عنوان رئيسي&lt;/h1&gt;
+  &lt;p&gt;فقرة نصية&lt;/p&gt;
+  &lt;!-- JavaScript داخل &lt;script&gt; في نهاية body --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <div class="card">
+        <h4>مسألة 2: عنوان «عنواني» + h1 + فقرة بسطرين باستخدام &lt;br&gt;</h4>
+        <p>اكتب كود HTML يحتوي على عنوان تبويب باسم <strong>«عنواني»</strong>، ثم رأس موضوع بحجم <code>h1</code> به جملة <strong>«راس موضوع»</strong>، ثم فقرة واحدة بها سطران: الأول <strong>«اول سطر اول مقطع برجراف»</strong> والثاني <strong>«سطر جديد في نفس اول مقطع برجراف»</strong>.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;عنواني&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;راس موضوع&lt;/h1&gt;
+  &lt;p&gt;اول سطر اول مقطع برجراف&lt;br&gt;سطر جديد في نفس اول مقطع برجراف&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div class="preview-box">
+          <span class="preview-label">شكل الناتج</span>
+          <h1 style="margin:4px 0;font-size:1.4rem;">راس موضوع</h1>
+          <p style="margin:0;">اول سطر اول مقطع برجراف<br>سطر جديد في نفس اول مقطع برجراف</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>مسألة 3: إظهار صورة <code>img_girl.jpg</code> بمقاس 100×100</h4>
+        <p>اكتب كود HTML يحتوي على عنوان <code>h1</code> به <strong>«إظهار صوره»</strong>، وفقرة بها <strong>«صورة بنت تلبس جاكت»</strong>، وصورة في المسار <code>img_girl.jpg</code> بارتفاع <code>100</code> وعرض <code>100</code>.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;إظهار صوره&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;إظهار صوره&lt;/h1&gt;
+  &lt;p&gt;صورة بنت تلبس جاكت&lt;/p&gt;
+  &lt;img src="img_girl.jpg" width="100" height="100"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <div class="card">
+        <h4>مسألة 4: إظهار صورة <code>img_boy.jpg</code> مع النص البديل <code>alt</code></h4>
+        <p>نفس الفكرة لكن الصورة في المسار <code>img_boy.jpg</code> مع إضافة نص بديل <strong>«بديل عن الصوره لو لم تكن موجوده»</strong> في حال لم تظهر الصورة.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;إظهار صوره&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;إظهار صوره&lt;/h1&gt;
+  &lt;p&gt;صورة بنت تلبس جاكت&lt;/p&gt;
+  &lt;img src="img_boy.jpg" width="100" height="100" alt="بديل عن الصوره لو لم تكن موجوده"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <p class="code-caption">💡 ملاحظة: نص السؤال الأصلي في ملف المراجعة فيه خطأ نسخ («صورة بنت» مع ملف <code>img_boy.jpg</code>) — المهم في الامتحان هو كتابة <code>src="img_boy.jpg"</code> و<code>alt="..."</code> بشكل صحيح.</p>
+      </div>
+
+      <div class="card">
+        <h4>مسألة 5: Internal CSS — خلفية الصفحة صفراء (<code>yellow</code>)</h4>
+        <p>اكتب كود HTML/CSS يحتوي على <code>h1</code> به <strong>«this is heading»</strong> و<code>p</code> به <strong>«this is paragraph»</strong>، بخلفية صفحة صفراء باستخدام ستايل داخلي.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    body { background-color: yellow; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;this is heading&lt;/h1&gt;
+  &lt;p&gt;this is paragraph&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div class="preview-box yellow-bg" dir="ltr">
+          <span class="preview-label" dir="rtl">شكل الناتج</span>
+          <h1 style="margin:4px 0;font-size:1.35rem;">this is heading</h1>
+          <p style="margin:0;">this is paragraph</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>مسألة 6: Internal CSS — خلفية جسم الصفحة <code>powderblue</code></h4>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    body { background-color: powderblue; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;this is heading&lt;/h1&gt;
+  &lt;p&gt;this is paragraph&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div class="preview-box powderblue-bg" dir="ltr">
+          <span class="preview-label" dir="rtl">شكل الناتج</span>
+          <h1 style="margin:4px 0;font-size:1.35rem;">this is heading</h1>
+          <p style="margin:0;">this is paragraph</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>مسألة 7: خلفية <code>h1</code> بلون <code>powderblue</code> و<code>p</code> بلون <code>yellow</code></h4>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    h1 { background-color: powderblue; }
+    p  { background-color: yellow; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;this is heading&lt;/h1&gt;
+  &lt;p&gt;this is paragraph&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div class="preview-box" dir="ltr">
+          <span class="preview-label" dir="rtl">شكل الناتج</span>
+          <h1 style="background:powderblue;padding:4px 8px;margin:4px 0;font-size:1.35rem;">this is heading</h1>
+          <p style="background:yellow;padding:4px 8px;margin:0;">this is paragraph</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 6: 30 ESSAY ============ -->
+    <section class="section" id="essay" data-title="المقالي: 30 سؤال وإجابة" data-group="مراجعة الفاينال">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">أسئلة مقالية</span>
+          <h3>الـ 30 سؤال مقالي بإجاباتها النموذجية</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="essay">علّم «خلصت»</button>
+      </div>
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-glass" id="btnOpenAllEssay">فتح كل الإجابات</button>
+          <button class="btn btn-glass" id="btnCloseAllEssay">إغلاق الكل</button>
+        </div>
+      </div>
+      <details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">1</span>
+      <span>ما هو الفرق الجوهري بين HTML و CSS و JavaScript؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans"><strong>HTML</strong> هي لغة بناء هيكل الصفحة ومحتواها (مثل العناوين والصور)، <strong>CSS</strong> مسؤولة عن تنسيق وتجميل هذا الهيكل (الألوان، الخطوط، التخطيط)، بينما <strong>JavaScript</strong> تضيف التفاعل والمنطق البرمجي للصفحة (مثل الاستجابة للنقرات وتحديث المحتوى ديناميكياً).</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">2</span>
+      <span>ما هو وسم <code>&lt;!DOCTYPE html&gt;</code> ولماذا يُكتب في بداية الملف؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">هو إعلان يُخبر المتصفح بأن المستند مكتوب بإصدار <strong>HTML5</strong> الحديث، مما يضمن عرض الصفحة بالوضع القياسي الصحيح (Standards Mode) وتجنب أخطاء العرض القديمة.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">3</span>
+      <span>ما الفرق بين العناصر الكتلية (Block Elements) والعناصر السطرية (Inline Elements) في HTML؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">العناصر الكتلية (مثل <code>&lt;div&gt;</code> و<code>&lt;p&gt;</code>) تبدأ في سطر جديد وتأخذ العرض الكامل المتاح، بينما العناصر السطرية (مثل <code>&lt;span&gt;</code> و<code>&lt;a&gt;</code>) تأخذ مساحة محتواها فقط وتظهر بجانب بعضها في نفس السطر.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">4</span>
+      <span>ما وظيفة السمة <code>alt</code> في وسم الصورة <code>&lt;img&gt;</code>؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">توفر نصاً بديلاً يصف الصورة في حال فشل تحميلها، وتُستخدم بواسطة قارئات الشاشة لمساعدة المكفوفين (Accessibility)، كما تساعد محركات البحث (SEO) على فهم محتوى الصورة.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">5</span>
+      <span>ما الفرق بين <code>id</code> و <code>class</code> في HTML و CSS؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">الـ <code>id</code> معرّف فريد يُستخدم لعنصر واحد فقط في الصفحة ويُستدعى في CSS بالرمز <code>#</code>، أما الـ <code>class</code> فيمكن تطبيقه على عدة عناصر لتشترك في نفس التنسيق ويُستدعى بالنقطة <code>.</code>.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">6</span>
+      <span>اشرح مفهوم نموذج الصندوق (CSS Box Model).</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">يصف كل عنصر HTML كصندوق يتكون من 4 أجزاء من الداخل للخارج: المحتوى (<strong>Content</strong>)، الحشوة الداخلية (<strong>Padding</strong>)، الإطار (<strong>Border</strong>)، والهامش الخارجي (<strong>Margin</strong>).</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">7</span>
+      <span>ما الفرق بين <code>padding</code> و <code>margin</code>؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans"><code>padding</code> هي المسافة الداخلية بين محتوى العنصر وإطاره، بينما <code>margin</code> هي المسافة الخارجية التي تفصل العنصر عن العناصر المجاورة له.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">8</span>
+      <span>كيف يتم ربط ملف CSS خارجي بملف HTML؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">باستخدام وسم <code>&lt;link&gt;</code> داخل قسم <code>&lt;head&gt;</code> بهذا الشكل: <code>&lt;link rel="stylesheet" href="style.css"&gt;</code>.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">9</span>
+      <span>ما الفرق بين <code>display: none</code> و <code>visibility: hidden</code>؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans"><code>display: none</code> تخفي العنصر تماماً وتزيل المساحة التي كان يشغلها من تخطيط الصفحة، بينما <code>visibility: hidden</code> تجعل العنصر غير مرئي لكنه يظل محتفظاً بمساحته الفارغة في الصفحة.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">10</span>
+      <span>ما هي أنواع القوائم في HTML؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">القوائم غير المرتبة <code>&lt;ul&gt;</code> (بنقاط)، القوائم المرتبة <code>&lt;ol&gt;</code> (بأرقام أو حروف)، وقوائم الوصف <code>&lt;dl&gt;</code>.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">11</span>
+      <span>كيف نعرّف المتغيرات في JavaScript الحديثة، وما الفرق بينها؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">نستخدم <code>let</code> للمتغيرات القابلة لإعادة التعيين، و<code>const</code> للثوابت التي لا تتغير قيمتها بعد التعريف (كلاهما بنطاق كتلي Block Scope)، بينما <code>var</code> هي الطريقة القديمة ذات النطاق الوظيفي (Function Scope).</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">12</span>
+      <span>ما هي أنواع البيانات الأساسية (Primitive Data Types) في JavaScript؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">النصوص (String)، الأرقام (Number)، القيم المنطقية (Boolean)، غير المعرّف (Undefined)، القيمة الفارغة (Null)، الرموز (Symbol)، والأرقام الكبيرة جداً (BigInt).</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">13</span>
+      <span>ما الفرق بين المعامل <code>==</code> والمعامل <code>===</code> في JavaScript؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans"><code>==</code> يقارن القيمة فقط مع تحويل النوع تلقائياً (Type Coercion)، بينما <code>===</code> (المساواة الصارمة) يقارن القيمة ونوع البيانات معاً دون تحويل.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">14</span>
+      <span>ما هو وسم <code>&lt;meta name="viewport"&gt;</code> وما أهميته؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">يتحكم في أبعاد الصفحة ومقياس التكبير على شاشات الهواتف والأجهزة اللوحية، وهو أساسي لجعل التصميم متجاوباً (Responsive Design).</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">15</span>
+      <span>ما الفرق بين <code>GET</code> و <code>POST</code> في نماذج <code>&lt;form&gt;</code>؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans"><code>GET</code> ترسل البيانات مكشوفة ضمن رابط الصفحة (URL) وتُستخدم لجلب البيانات، بينما <code>POST</code> ترسل البيانات مخفية داخل جسم الطلب (Request Body) وتُستخدم للبيانات الحساسة أو الكبيرة.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">16</span>
+      <span>كيف نكتب تعليقاً (Comment) في كل من HTML و CSS و JavaScript؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">في HTML: <code>&lt;!-- تعليق --&gt;</code> — في CSS: <code>/* تعليق */</code> — في JavaScript: <code>//</code> لسطر واحد أو <code>/* */</code> لعدة أسطر.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">17</span>
+      <span>ما دور الكلمة المفتاحية <code>this</code> داخل حدث (Event) في HTML؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">تشير إلى عنصر HTML الذي وقع عليه الحدث مباشرة.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">18</span>
+      <span>ما الفرق بين <code>alert()</code> و <code>console.log()</code>؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans"><code>alert()</code> تعرض نافذة منبثقة توقف تفاعل المستخدم مع الصفحة حتى يغلقها، بينما <code>console.log()</code> تطبع الرسائل في وحدة تحكم المطور (Console) لأغراض الفحص وتصحيح الأخطاء دون إزعاج المستخدم.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">19</span>
+      <span>كيف نغيّر لون خلفية عنصر ولون نصه باستخدام CSS؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">نستخدم الخاصية <code>background-color</code> لتغيير لون الخلفية، والخاصية <code>color</code> لتغيير لون النص.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">20</span>
+      <span>ما هو الفهرس (Index) في مصفوفات JavaScript، وبأي رقم يبدأ؟</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">هو الموقع الرقمي لكل عنصر داخل المصفوفة، ويبدأ العد دائماً من الرقم <strong>0</strong> للعنصر الأول.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">21</span>
+      <span>اشرح باختصار الفرق بين صفحة الويب وموقع الويب.</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans"><strong>صفحة الويب:</strong> مستند مفرد يعرض محتوى محدداً ويمتلك عنوان URL خاصاً به فقط. <strong>موقع الويب:</strong> مجموعة من صفحات الويب المترابطة تتبع لنفس الجهة وتعمل تحت عنوان رئيسي مشترك.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">22</span>
+      <span>اشرح باختصار مكونات وخصائص صفحة الويب.</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">1) <strong>عنوان الإنترنت (URL):</strong> عنوان فريد يتيح الوصول للصفحة. 2) <strong>المحتوى:</strong> نصوص، صور، فيديوهات، وروابط تشعبية. 3) <strong>لغة البرمجة:</strong> تُكتب عادةً بـ HTML و CSS و JavaScript.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">23</span>
+      <span>اذكر الفرق بين التصميم والتطوير لصفحات الويب.</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans"><strong>التصميم (Web Design):</strong> يركز على المظهر الخارجي وتجربة استخدام الواجهة الأمامية. <strong>التطوير (Web Development):</strong> يركز على كتابة الأكواد والبرمجة لجعل الصفحة تعمل بشكل صحيح.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">24</span>
+      <span>اشرح باختصار العناصر الأساسية لتصميم صفحة الويب.</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">1) <strong>الشكل المرئي:</strong> الألوان والخطوط والرسومات. 2) <strong>الهيكل والتخطيط:</strong> ترتيب النصوص والصور والقوائم. 3) <strong>تجربة المستخدم (UX):</strong> سهولة التنقل وبساطة الاستخدام. 4) <strong>واجهة المستخدم (UI):</strong> تصميم الأزرار والروابط والعناصر التفاعلية.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">25</span>
+      <span>اشرح باختصار القواعد الأساسية لتصميم صفحة ويب.</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">1) البساطة وسهولة التصفح. 2) التصميم المتجاوب (Responsive Design). 3) التناسق البصري والألوان (لا تزيد غالباً عن 4 ألوان رئيسية). 4) وضوح الخطوط (Typography). 5) التنقل الرئيسي والشعار. 6) سرعة التحميل بتقليل حجم الصور والملفات.</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">26</span>
+      <span>اشرح باختصار قاعدة اختيار الألوان المناسبة عند تصميم صفحات الويب.</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">اتباع قاعدة <strong>60-30-10</strong> (60% لون مسيطر للخلفية، 30% ثانوي للهياكل والقوائم والنصوص، 10% تأكيدي للأزرار المهمة CTA)، والاعتماد على سيكولوجية الألوان (الأزرق ثقة، الأخضر صحة، البرتقالي/الأحمر حماس)، والحرص على التباين العالي، وتقليل عدد الألوان (2–3 ألوان رئيسية).</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">27</span>
+      <span>اذكر القواعد العامة لتقسيم صفحة الويب.</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">1) الهيكل الأساسي القياسي (Wireframe). 2) أنظمة الشبكات البنائية (Grid Systems). 3) التسلسل البصري (Visual Hierarchy). 4) استغلال المساحات البيضاء (White Space). 5) التصميم التكيفي (Responsive Layout).</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">28</span>
+      <span>اذكر أمثلة للبرامج والتقنيات المستخدمة في تقسيم صفحة الويب.</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">أدوات رسم الهيكل الجاهزة مثل <strong>Figma</strong>، وفي التكويد نستخدم أدوات CSS الحديثة: <strong>CSS Flexbox</strong> (لترتيب العناصر في اتجاه واحد: صف أو عمود)، و<strong>CSS Grid</strong> (لبناء الهيكل ثنائي الأبعاد: صفوف وأعمدة معاً).</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">29</span>
+      <span>اذكر خطوات كيفية رفع الموقع الذي تم تصميمه على الإنترنت.</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans">1) حجز اسم النطاق (<strong>Domain Name</strong>) مثل <code>yourname.com</code>. 2) اختيار الاستضافة (<strong>Web Hosting</strong>) لتخزين الملفات مثل <code>index.html</code>. 3) الرفع المجاني للمبتدئين عبر <strong>GitHub Pages</strong> أو <strong>Netlify / Vercel</strong> (سحب وإفلات المجلد).</div>
+</details>
+<details class="essay-item">
+  <summary>
+    <span style="display:flex;gap:10px;align-items:flex-start;">
+      <span class="e-num">30</span>
+      <span>اذكر مجموعة برامج مشهورة لتصميم الويب (بدون كود / بكود).</span>
+    </span>
+    <span style="color:var(--accent);font-size:.82rem;white-space:nowrap;">الإجابة ▾</span>
+  </summary>
+  <div class="e-ans"><strong>بدون كود (CMS/Builders):</strong> WordPress، Wix، Canva. <strong>مع تحكم كامل بالكود للمحترفين:</strong> Webflow، Adobe Dreamweaver، Visual Studio Code.</div>
+</details>
+    </section>
+
+    <!-- ============ SECTION 7: 60 T/F ============ -->
+    <section class="section" id="q-tf" data-title="صح / خطأ (60)" data-group="بنك الأسئلة">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">تدريب صح / خطأ</span>
+          <h3>60 عبارة صح / خطأ (30 صحيحة + 30 خاطئة مع التصحيح)</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="q-tf">علّم «خلصت»</button>
+      </div>
+      <div class="quiz-bar">
+        <span class="score-pill" id="score-q-tf">النتيجة: 0 / 60</span>
+        <button class="btn btn-glass" data-reset-quiz="q-tf">↺ إعادة التصفير</button>
+      </div>
+      <div id="quiz-q-tf"></div>
+    </section>
+
+    <!-- ============ SECTION 8: 60 MCQ ============ -->
+    <section class="section" id="q-mcq" data-title="اختياري HTML/CSS (60)" data-group="بنك الأسئلة">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">تدريب اختياري</span>
+          <h3>60 سؤال اختيار من متعدد (30 HTML + 30 CSS)</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="q-mcq">علّم «خلصت»</button>
+      </div>
+      <div class="quiz-bar">
+        <span class="score-pill" id="score-q-mcq">النتيجة: 0 / 60</span>
+        <button class="btn btn-glass" data-reset-quiz="q-mcq">↺ إعادة التصفير</button>
+      </div>
+      <div id="quiz-q-mcq"></div>
+    </section>
+
+    <!-- ============ SECTION 9: FULL QUESTION BANK (120) ============ -->
+    <section class="section" id="qbank" data-title="بنك الأسئلة الشامل (120)" data-group="بنك الأسئلة">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">اختبار شامل</span>
+          <h3>بنك الأسئلة المجمّع (120 سؤال تفاعلي)</h3>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="qbank">علّم «خلصت»</button>
+      </div>
+      <div class="filter-bar">
+        <button class="chip active" data-bank-filter="all">الكل (120)</button>
+        <button class="chip" data-bank-filter="tf">صح / خطأ (60)</button>
+        <button class="chip" data-bank-filter="mcq">اختياري (60)</button>
+        <button class="chip" data-bank-filter="html">HTML (30)</button>
+        <button class="chip" data-bank-filter="css">CSS (30)</button>
+        <button class="btn btn-glass" id="btnShuffleBank">🔀 لخبطة الأسئلة</button>
+        <button class="btn btn-glass" id="btnResetBank">↺ تصفير</button>
+      </div>
+      <div class="quiz-bar">
+        <span class="score-pill" id="score-qbank">النتيجة: 0 / 120</span>
+      </div>
+      <div id="quiz-qbank"></div>
+    </section>
+
+    
+
+    <!-- SECTION: JavaScript DOM & jQuery Complete Guide -->
+    <section class="section" id="jquery-guide" data-group="الأدلة الأساسية" data-title="JavaScript DOM و jQuery">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">مرجع شامل • JS DOM + jQuery + AJAX</div>
+          <h2>⚡ JavaScript DOM ومكتبة jQuery</h2>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="jquery-guide">علّم «خلصت»</button>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>1) Client-Side مقابل Server-Side في JavaScript</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الجانب</th><th>Client-Side (المتصفح)</th><th>Server-Side (Node.js)</th></tr></thead>
+            <tbody>
+              <tr><td>مكان التنفيذ</td><td>داخل متصفح المستخدم</td><td>على الخادم (Server)</td></tr>
+              <tr><td>الاستخدام</td><td>التفاعل مع الصفحة</td><td>قواعد البيانات و APIs</td></tr>
+              <tr><td>البيئة</td><td>Chrome, Firefox, Safari</td><td>Node.js</td></tr>
+              <tr><td>الأمان</td><td>مرئي في المتصفح</td><td>غير مرئي للمستخدم</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>2) DOM واختيار وتعديل العناصر + الأحداث</h3>
+        <p><strong>DOM (Document Object Model):</strong> واجهة برمجية (API) تمثّل صفحة HTML كشجرة هرمية من الكائنات يمكن تعديلها وإضافتها وحذفها ديناميكياً.</p>
+        <pre><code>// اختيار العناصر
+let e1 = document.getElementById("header");
+let e2 = document.querySelector(".main-title");
+let allP = document.querySelectorAll("p");
+// التعديل والإضافة والحذف
+e1.innerHTML = "&lt;h1&gt;عنوان جديد&lt;/h1&gt;";   // أو textContent للنص فقط
+e1.style.color = "blue";
+e1.setAttribute("class", "highlight");
+const np = document.createElement("p");
+np.textContent = "فقرة جديدة";
+document.body.appendChild(np);
+e1.remove();</code></pre>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>المعيار</th><th>Inline Events</th><th>addEventListener()</th></tr></thead>
+            <tbody>
+              <tr><td>عدد الدوال</td><td>دالة واحدة فقط</td><td>عدة دوال لنفس الحدث</td></tr>
+              <tr><td>فصل الكود</td><td>مختلط مع HTML</td><td>منفصل ومنظم</td></tr>
+              <tr><td>المرونة والأفضلية</td><td>صعب الإزالة (طريقة قديمة)</td><td>يمكن إزالة الحدث (الموصى بها)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>3) أساسيات مكتبة jQuery</h3>
+        <p>مكتبة JavaScript سريعة وخفيفة أطلقها <strong>John Resig عام 2006</strong> بشعارها <em>"Write Less, Do More"</em> (اكتب أقل، أنجز أكثر). تُضاف عبر <strong>CDN</strong> أو ملف محلي <strong>قبل أي كود يستخدمها</strong>، ويُفضَّل كتابة الكود داخل <code>$(document).ready(function() { ... });</code>.</p>
+        <pre><code>// Selectors + Events + Effects + DOM
+$("#header").hide();
+$(".box").fadeOut(1000).fadeIn(500);     // Chaining (ربط العمليات)
+$("#menu").slideDown("slow");
+$("#toggleBtn").click(() =&gt; $("#content").toggle(500));
+$("#title").html("&lt;h1&gt;جديد&lt;/h1&gt;");
+$(".box").css({ color: "red", "font-size": "20px" }).addClass("active");
+$("#list").on("click", ".delete", function() { $(this).parent().remove(); }); // Event Delegation</code></pre>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>المهمة</th><th>JavaScript الخام</th><th>jQuery</th></tr></thead>
+            <tbody>
+              <tr><td>اختيار بـ ID</td><td><code>document.getElementById("el")</code></td><td><code>$("#el")</code></td></tr>
+              <tr><td>إخفاء عنصر</td><td><code>el.style.display = "none"</code></td><td><code>$("#el").hide()</code></td></tr>
+              <tr><td>إضافة Class</td><td><code>el.classList.add("active")</code></td><td><code>$(".item").addClass("active")</code></td></tr>
+              <tr><td>حدث نقر</td><td><code>el.addEventListener("click", fn)</code></td><td><code>$("#btn").click(fn)</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>4) jQuery المتقدم: AJAX + Traversing + Filtering + Validation</h3>
+        <ul>
+          <li><strong>AJAX (Asynchronous JavaScript And XML):</strong> تحميل البيانات من الخادم بدون إعادة تحميل الصفحة. الطرق المختصرة: <code>$.get()</code>، <code>$.post()</code>، <code>$.getJSON()</code>، و<code>.load()</code>.</li>
+          <li><strong>Traversing (التنقل في الشجرة):</strong> <code>parent()</code> (الأب)، <code>children()</code> (الأبناء)، <code>siblings()</code> (الأشقاء)، <code>find()</code> (البحث داخله).</li>
+          <li><strong>Filtering (التصفية):</strong> <code>first()</code>، <code>last()</code>، <code>eq(index)</code> (عد صفري)، <code>filter()</code>، <code>not()</code>.</li>
+          <li><strong>التحقق من البريد الإلكتروني بالـ Regex:</strong> <code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)</code> مع <code>e.preventDefault()</code>.</li>
+          <li><strong>مقارنة الأداء:</strong> JavaScript الخام أسرع (بلا حجم إضافي) وهو الأفضل للمشاريع الحديثة وأطر العمل (React, Vue, Angular)، بينما jQuery (~30 KB مضغوطة) مفيدة للمشاريع القديمة.</li>
+        </ul>
+        <p style="margin-top:8px;"><strong>أخطاء شائعة يجب تجنبها:</strong> نسيان تحميل jQuery قبل استخدامها • عدم استخدام <code>$(document).ready()</code> • الخلط بين <code>==</code> و<code>===</code> • استخدام <code>var</code> بدل <code>let/const</code> • إهمال معالجة الأخطاء في AJAX.</p>
+      </div>
+
+      <div class="card">
+        <h3>5) اختبار سريع (5 أسئلة من العرض)</h3>
+        <div id="jqQuiz"></div>
+      </div>
+    </section>
+
+    <!-- SECTION: Networks, Protocols, HTML Rules & CSS Layout Extras -->
+    <section class="section" id="lect-extras" data-group="الأدلة الأساسية" data-title="الشبكات والبروتوكولات وتخطيط CSS">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">ملخص المحاضرات • الشبكات + URL + HTML + CSS</div>
+          <h2>🌐 الشبكات والبروتوكولات وتفاصيل HTML و CSS</h2>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="lect-extras">علّم «خلصت»</button>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>1) أنواع الشبكات والإنترنت مقابل الإكسترانت</h3>
+        <p><strong>أنواع الشبكات حسب النطاق:</strong> <code>PAN</code> (شخصية) • <code>LAN</code> (محلية — مكتب/مدرسة، بضع مئات من الأمتار) • <code>CAN</code> (شركات/جامعة — عدة LANs) • <code>MAN</code> (إقليمية — داخل مدينة حتى 50 كم) • <code>WAN</code> (واسعة النطاق — دول وقارات مثل الإنترنت).</p>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>المعيار</th><th>الإنترنت (Internet)</th><th>الإكسترانت (Extranet)</th></tr></thead>
+            <tbody>
+              <tr><td>الوصول</td><td>مفتوح للجميع</td><td>محدود للمستخدمين المصرح لهم فقط</td></tr>
+              <tr><td>الهدف</td><td>التواصل والبحث العالمي</td><td>تبادل البيانات مع العملاء والموردين</td></tr>
+              <tr><td>الأمان</td><td>غير محمي بشكل كامل</td><td>محمي ببروتوكولات أمان متقدمة</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>2) بنية الـ URL وبروتوكولات الإنترنت وخادم الويب</h3>
+        <p><strong>أجزاء الـ URL الخمسة:</strong> <code>https://</code> (المخطط <strong>Scheme</strong>) + <code>www.example.com</code> (النطاق <strong>Domain</strong>) + <code>/products/item1</code> (المسار <strong>Path</strong>) + <code>?id=123&amp;category=books</code> (الاستعلام <strong>Query</strong>) + <code>#reviews</code> (الجزء <strong>Fragment</strong>).</p>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>البروتوكول</th><th>الاستخدام الرئيسي</th><th>ملاحظات الأمان والسرعة</th></tr></thead>
+            <tbody>
+              <tr><td><code>IP</code></td><td>تحديد العناوين وتوجيه البيانات</td><td>سريع، موثوقية عالية (IPv4 و IPv6)</td></tr>
+              <tr><td><code>TCP</code></td><td>نقل بيانات موثوق بدون فقد</td><td>سرعة متوسطة، يتحقق من الوصول</td></tr>
+              <tr><td><code>UDP</code></td><td>نقل سريع بدون تأكيد</td><td>مناسب للبث المباشر والألعاب</td></tr>
+              <tr><td><code>HTTP</code></td><td>تصفح صفحات الويب</td><td>غير مشفّر (أمان منخفض)</td></tr>
+              <tr><td><code>HTTPS</code></td><td>تصفح آمن للمواقع</td><td>مشفّر بـ <strong>SSL/TLS</strong> (أمان عالٍ)</td></tr>
+              <tr><td><code>FTP</code></td><td>رفع وتحميل الملفات عبر الشبكة</td><td>بين الخوادم والأجهزة</td></tr>
+              <tr><td><code>SMTP</code></td><td>إرسال البريد الإلكتروني</td><td>مع <code>IMAP/POP</code> للاستقبال</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px;"><strong>خادم الويب (Web Server):</strong> برمجيات مثل <code>Apache</code>، <code>Nginx</code>، <code>IIS</code> (من مايكروسوفت)، و<code>LiteSpeed</code>. ينقسم إلى <strong>Static</strong> (ثابت: HTML/CSS/صور — أسرع) و<strong>Dynamic</strong> (ديناميكي: يولّد المحتوى بقاعدة بيانات عند الطلب). ومن عناصر أمانه: HTTPS، جدران الحماية (Firewalls) ضد هجمات DDoS، وتحديثات الأمان الدورية.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>3) نقاط مهمة في HTML: DOCTYPE، التعليقات، السمات، والمحررات</h3>
+        <ul>
+          <li><strong>DOCTYPE:</strong> ليس وسماً بل تعليمة تُحدد وضع العرض: <strong>Standards Mode</strong> (الوضع القياسي الحديث) مقابل <strong>Quirks Mode</strong> (التوافق القديم). يُفحَص الكود عبر <code>validator.w3.org</code>.</li>
+          <li><strong>تعليقات HTML:</strong> <code>&lt;!-- تعليق --&gt;</code> — لا تظهر بالصفحة لكنها تبقى في كود المصدر (<strong>ممنوع حفظ كلمات مرور أو أسرار بداخلها</strong>).</li>
+          <li><strong>السمات المنطقية (Boolean Attributes):</strong> مثل <code>checked</code>، <code>disabled</code>، <code>readonly</code> تُكتب بدون قيمة.</li>
+          <li><strong>السمات القديمة (Deprecated):</strong> تجنّب <code>align</code>، <code>bgcolor</code>، <code>border</code> واستبدلها بـ CSS.</li>
+          <li><strong>أشهر محررات HTML:</strong> محررات نصية بسيطة (<code>Notepad</code>)، محررات متقدمة (<code>VS Code</code>، <code>Sublime Text</code>، <code>Atom</code>)، بيئات متكاملة IDEs (<code>WebStorm</code>، <code>Adobe Dreamweaver</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4) تفاصيل CSS: الوحدات، Display، Transforms، و Grid</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الخاصية</th><th><code>block</code></th><th><code>inline</code></th><th><code>inline-block</code></th></tr></thead>
+            <tbody>
+              <tr><td>يبدأ بسطر جديد؟</td><td>نعم ✓</td><td>لا ✗</td><td>لا ✗</td></tr>
+              <tr><td>يأخذ كامل العرض؟</td><td>نعم ✓</td><td>لا ✗</td><td>لا ✗</td></tr>
+              <tr><td>يقبل <code>width / height</code>؟</td><td>نعم ✓</td><td>لا ✗</td><td>نعم ✓</td></tr>
+              <tr><td><code>margin / padding</code> كاملة؟</td><td>نعم ✓</td><td>أفقياً فقط (جزئياً)</td><td>نعم ✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul style="margin-top:10px;">
+          <li><strong>وحدات القياس:</strong> <code>px</code> (ثابتة بالبكسل) • <code>%</code> (نسبية للحاوية الأب) • <code>em</code> (نسبية لخط العنصر الأب/الحالي) • <code>rem</code> (نسبية لخط الجذر <code>&lt;html&gt;</code> — الأفضل للتجاوب).</li>
+          <li><strong>التحويلات (CSS Transforms):</strong> <code>translate(x,y)</code> (تحريك) • <code>rotate(45deg)</code> أو <code>turn</code> (تدوير) • <code>scale(1.5)</code> (تكبير/تصغير) • <code>skew(x,y)</code> (إمالة). <strong>الترتيب مهم جداً</strong> عند دمج أكثر من تحويل!</li>
+          <li><strong>خصائص CSS Grid الأساسية:</strong> <code>display: grid</code> • <code>grid-template-columns</code> • <code>grid-template-rows</code> • <code>grid-template-areas</code> • <code>gap</code> • <code>grid-column</code> • <code>grid-row</code> • <code>grid-area</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION: 80-Mark Mock Exam -->
+    <section class="section" id="mock-exam" data-group="الامتحان التجريبي" data-title="امتحان تجريبي (80 درجة)">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">محاكاة الفاينال • 80 درجة • ساعتان</div>
+          <h2>📝 امتحان تجريبي شامل (80 درجة)</h2>
+        </div>
+        <button class="btn btn-glass btn-done" data-done="mock-exam">علّم «خلصت»</button>
+      </div>
+
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;border-right:4px solid var(--accent);">
+        <div>
+          <strong>توزيع الدرجات:</strong> صح/خطأ (10) + اختياري (10) + مقالي (15) + تتبع كود (15) + عملي (30) = <strong>80 درجة</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="wdMockTimer" style="font-weight:900;font-variant-numeric:tabular-nums;padding:6px 14px;border-radius:10px;background:var(--accent-soft);color:var(--accent);direction:ltr;">02:00:00</span>
+          <button type="button" class="btn" id="wdMockStart">▶ بدء الوقت</button>
+          <button type="button" class="btn" id="wdMockReset">↺ تصفير</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>أولاً: صح أم خطأ مع تصحيح الخطأ (10 درجات)</h3>
+        <div class="quiz-bar" style="margin:8px 0 12px;"><span class="score-pill" id="wdMockTfScore">النتيجة: 0 / 10</span></div>
+        <div id="wdMockTf"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>ثانياً: اختر الإجابة الصحيحة (10 درجات)</h3>
+        <div class="quiz-bar" style="margin:8px 0 12px;"><span class="score-pill" id="wdMockMcqScore">النتيجة: 0 / 10</span></div>
+        <div id="wdMockMcq"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>ثالثاً: أسئلة مقالية قصيرة (15 درجة — 3 درجات لكل سؤال)</h3>
+        <details style="margin:10px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;"><summary style="font-weight:800;cursor:pointer;">1. وضّح الفرق بين CSS Flexbox و CSS Grid ومتى نستخدم كلاً منهما.</summary><p style="margin-top:8px;"><strong>Flexbox:</strong> تخطيط أحادي البُعد (صف أو عمود واحد) مناسب لقوائم التنقل والأشرطة. <strong>CSS Grid:</strong> تخطيط ثنائي البُعد (صفوف وأعمدة معاً) مناسب لبناء الهيكل الكامل للصفحة.</p></details>
+        <details style="margin:10px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;"><summary style="font-weight:800;cursor:pointer;">2. ما معنى &lt;!DOCTYPE html&gt; وما أهميته في بداية المستند؟</summary><p style="margin-top:8px;">إعلان يخبر المتصفح أن الصفحة مكتوبة بإصدار <strong>HTML5</strong>، فيعمل بالوضع القياسي الحديث (Standards Mode) ويمنع أخطاء التوافق القديمة.</p></details>
+        <details style="margin:10px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;"><summary style="font-weight:800;cursor:pointer;">3. فرّق بين let و const و var في JavaScript من حيث النطاق وإعادة الإسناد.</summary><p style="margin-top:8px;"><code>let</code> و<code>const</code> لهما نطاق كتلي (Block Scope)؛ <code>let</code> تقبل إعادة الإسناد و<code>const</code> ثابتة. أما <code>var</code> فقديمة ولها نطاق دالي (Function Scope).</p></details>
+        <details style="margin:10px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;"><summary style="font-weight:800;cursor:pointer;">4. اشرح قاعدة 60-30-10 في ألوان الويب وعلاقتها بمعيار WCAG.</summary><p style="margin-top:8px;">60% للون المسيطر/الخلفية، 30% للون الثانوي (القوائم والهياكل)، 10% للون التأكيد (أزرار CTA والروابط المهمة). ويكملها معيار <strong>WCAG</strong> بضمان تباين كافٍ بين النص والخلفية لسهولة القراءة.</p></details>
+        <details style="margin:10px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;"><summary style="font-weight:800;cursor:pointer;">5. ما الفرق بين alert() و console.log() في JavaScript؟</summary><p style="margin-top:8px;"><code>alert()</code> تعرض نافذة منبثقة للمستخدم توقف التفاعل حتى يغلقها، بينما <code>console.log()</code> تطبع في وحدة تحكم المطور لفحص الكود وتصحيح الأخطاء بدون إزعاج المستخدم.</p></details>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>رابعاً: قراءة كود وتتبع مخرجات (15 درجة — 7.5 لكل سؤال)</h3>
+        <div style="margin-bottom:14px;">
+          <p><strong>س1 (CSS Box Model):</strong> احسب العرض المرئي الكلي (دون margin) لكل من <code>.box</code> و <code>.box-alt</code>:</p>
+          <pre><code>.box     { width: 200px; padding: 20px; border: 5px solid #1e293b; margin: 10px; box-sizing: content-box; }
+.box-alt { width: 200px; padding: 20px; border: 5px solid #1e293b; margin: 10px; box-sizing: border-box; }</code></pre>
+          <details style="margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:10px;"><summary style="font-weight:800;cursor:pointer;">عرض الإجابة والشرح</summary><p style="margin-top:6px;"><strong>.box (content-box):</strong> العرض المرئي = 200 + (20×2) + (5×2) = <strong>250px</strong> (ومع margin يشغل 270px).<br><strong>.box-alt (border-box):</strong> العرض المرئي الكلي = <strong>200px</strong> لأن padding و border داخل width (المحتوى الفعلي 150px).</p></details>
+        </div>
+        <div>
+          <p><strong>س2 (تتبع JavaScript):</strong> ما هو المخرج الدقيق في الـ Console؟</p>
+          <pre><code>const nums = [10, 20, 30, 40];
+let total = 0;
+for (let i = 0; i &lt; nums.length; i++) {
+  if (i === 2) continue;
+  total += nums[i];
+}
+console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
+          <details style="margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:10px;"><summary style="font-weight:800;cursor:pointer;">عرض الإجابة والشرح</summary><p style="margin-top:6px;">المخرج: <code>true false 20 70</code> — لأن <code>==</code> يقارن القيمة فقط، و<code>===</code> يقارن القيمة والنوع، و<code>nums[1] = 20</code>، والحساب يجمع <code>10 + 20 + 40 = 70</code> بعد تخطي <code>i === 2</code> بـ <code>continue</code>.</p></details>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>خامساً: مسائل عملية في كتابة الكود (30 درجة — 15 لكل مسألة)</h3>
+        <div style="margin-bottom:14px;">
+          <p><strong>المسألة (1):</strong> اكتب كود <code>HTML5 + Internal CSS</code> لصفحة عربية (<code>dir="rtl"</code>) بعنوان تبويب «موقعي الأول»، فيها <code>&lt;header&gt;</code> به <code>&lt;h1&gt;</code> و<code>&lt;nav&gt;</code> به رابطان (أحدهما يفتح في تبويب جديد بدون خط سفلي)، و<code>&lt;main&gt;</code> به صورة <code>img_girl.jpg</code> أبعادها <code>100px×100px</code> مع نص بديل وفقرة من سطرين يفصل بينهما <code>&lt;br&gt;</code> بخلفية صفراء، و<code>&lt;footer&gt;</code>، مع <code>@media (max-width: 768px)</code> لتحويل <code>.container</code> إلى <code>column</code>.</p>
+          <details style="margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:10px;"><summary style="font-weight:800;cursor:pointer;">عرض الحل النموذجي</summary>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;موقعي الأول&lt;/title&gt;
+  &lt;style&gt;
+    nav a { text-decoration: none; margin-left: 14px; }
+    .container { display: flex; gap: 16px; }
+    p { background: yellow; padding: 8px; }
+    @media (max-width: 768px) {
+      .container { flex-direction: column; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;أهلاً بك&lt;/h1&gt;
+    &lt;nav&gt;
+      &lt;a href="#home"&gt;الرئيسية&lt;/a&gt;
+      &lt;a href="#contact" target="_blank"&gt;اتصل بنا&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;div class="container"&gt;
+    &lt;main&gt;
+      &lt;img src="img_girl.jpg" alt="صورة توضيحية" width="100" height="100"&gt;
+      &lt;p&gt;السطر الأول&lt;br&gt;السطر الثاني&lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+  &lt;footer&gt;جميع الحقوق محفوظة © 2026&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+        </div>
+        <div>
+          <p><strong>المسألة (2):</strong> اكتب نموذج تسجيل (<code>&lt;form method="POST"&gt;</code>) يحتوي على حقل اسم، بريد إلكتروني إجباري (<code>required</code>)، كلمة مرور، وزر إرسال، مع كود <code>JavaScript</code> يمنع الإرسال لو الاسم فارغ أو كلمة المرور أقل من 6 أحرف ويعرض رسالة تنبيه في عنصر <code>&lt;p id="msg"&gt;</code>.</p>
+          <details style="margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:10px;"><summary style="font-weight:800;cursor:pointer;">عرض الحل النموذجي</summary>
+<pre><code>&lt;form id="regForm" method="POST"&gt;
+  &lt;input type="text" id="uname" placeholder="الاسم"&gt;
+  &lt;input type="email" id="uemail" placeholder="البريد الإلكتروني" required&gt;
+  &lt;input type="password" id="upass" placeholder="كلمة المرور"&gt;
+  &lt;button type="submit"&gt;تسجيل&lt;/button&gt;
+  &lt;p id="msg"&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;script&gt;
+  document.getElementById('regForm').addEventListener('submit', e =&gt; {
+    const name = document.getElementById('uname').value.trim();
+    const pass = document.getElementById('upass').value;
+    const msg = document.getElementById('msg');
+    if (!name || pass.length &lt; 6) {
+      e.preventDefault();
+      msg.textContent = 'تأكد من إدخال الاسم وكلمة مرور 6 أحرف على الأقل.';
+      msg.style.color = 'red';
+    } else {
+      msg.textContent = 'البيانات صحيحة وجاهزة للإرسال!';
+      msg.style.color = 'green';
+    }
+  });
+&lt;/script&gt;</code></pre></details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      بالتوفيق في امتحان تصميم مواقع إلكترونية — الأربعاء 13 يناير 2027 (12:00 – 2:00 م)
+    </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  const THEME_KEY = 'bis_portal_theme_v1';
+  const PROG_KEY = 'wd_study_hub_v1';
+
+  // Theme sync
+  function applyTheme(t) {
+    if (t === 'dark') document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  }
+  let savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+  applyTheme(savedTheme);
+  function toggleTheme() {
+    savedTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, savedTheme);
+    applyTheme(savedTheme);
+  }
+  document.getElementById('btnTheme')?.addEventListener('click', toggleTheme);
+  document.getElementById('btnThemeMob')?.addEventListener('click', toggleTheme);
+
+  // Mobile sidebar
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('backdrop');
+  function closeMenu() { sidebar.classList.remove('open'); backdrop.classList.remove('show'); }
+  document.getElementById('btnMenu')?.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    backdrop.classList.toggle('show');
+  });
+  backdrop?.addEventListener('click', closeMenu);
+
+  // Progress state
+  const sections = [...document.querySelectorAll('section.section')];
+  let doneSet = new Set(JSON.parse(localStorage.getItem(PROG_KEY) || '[]'));
+
+  function saveProg() {
+    localStorage.setItem(PROG_KEY, JSON.stringify([...doneSet]));
+    updateProgress();
+  }
+
+  function showSection(id) {
+    const target = sections.find(s => s.id === id) || sections[0];
+    if (!target) return;
+    sections.forEach(s => s.classList.toggle('active', s.id === target.id));
+    document.querySelectorAll('#sideNav a[data-nav]').forEach(a => {
+      a.classList.toggle('active', a.dataset.nav === target.id);
+    });
+    if (history.replaceState) {
+      history.replaceState(null, '', '#' + target.id);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeMenu();
+  }
+
+  function buildNav() {
+    const nav = document.getElementById('sideNav');
+    nav.innerHTML = '';
+    const groupOrder = [];
+    const groups = {};
+    sections.forEach(sec => {
+      const g = sec.dataset.group || 'أقسام المادة';
+      if (!groups[g]) { groups[g] = []; groupOrder.push(g); }
+      groups[g].push(sec);
+    });
+    groupOrder.forEach(g => {
+      const gl = document.createElement('div');
+      gl.className = 'nav-group';
+      gl.textContent = g;
+      nav.appendChild(gl);
+      groups[g].forEach(sec => {
+        const a = document.createElement('a');
+        a.href = '#' + sec.id;
+        a.dataset.nav = sec.id;
+        a.innerHTML = `<span class="dot"></span><span>${sec.dataset.title}</span>`;
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          showSection(sec.id);
+        });
+        nav.appendChild(a);
+      });
+    });
+  }
+
+  function updateProgress() {
+    const total = sections.length;
+    const done = sections.filter(s => doneSet.has(s.id)).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progPct').textContent = pct + '%';
+    document.getElementById('mobPct').textContent = pct + '%';
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `أنهيت ${done} من ${total} أقسام`;
+
+    document.querySelectorAll('.btn-done').forEach(btn => {
+      const id = btn.dataset.done;
+      const isDone = doneSet.has(id);
+      btn.classList.toggle('done', isDone);
+      btn.textContent = isDone ? '✓ خلصت' : 'علّم «خلصت»';
+    });
+    document.querySelectorAll('#sideNav a[data-nav]').forEach(a => {
+      a.classList.toggle('done', doneSet.has(a.dataset.nav));
+    });
+  }
+
+  document.querySelectorAll('.btn-done').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.done;
+      if (doneSet.has(id)) doneSet.delete(id);
+      else doneSet.add(id);
+      saveProg();
+    });
+  });
+
+
+
+  // HTML escape helper
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // Live Playground
+  const pgCode = document.getElementById('pgCode');
+  const pgOut = document.getElementById('pgOut');
+  function runPlayground() {
+    if (pgOut && pgCode) pgOut.srcdoc = pgCode.value;
+  }
+  document.getElementById('pgRun')?.addEventListener('click', runPlayground);
+  runPlayground();
+
+  // Essay expand/collapse all
+  document.getElementById('btnOpenAllEssay')?.addEventListener('click', () => {
+    document.querySelectorAll('details.essay-item').forEach(d => d.open = true);
+  });
+  document.getElementById('btnCloseAllEssay')?.addEventListener('click', () => {
+    document.querySelectorAll('details.essay-item').forEach(d => d.open = false);
+  });
+
+  // Quiz Data
+  const TF_DATA = [{"q": "تُستخدم لغة HTML لبناء الهيكل الأساسي ومحتوى صفحة الويب.", "a": true, "exp": "صحيح — HTML لغة ترميز/توصيف لبناء الهيكل والمحتوى."}, {"q": "تُستخدم لغة CSS للتحكم في تنسيق وتصميم ومظهر عناصر صفحة الويب.", "a": true, "exp": "صحيح — CSS مسؤولة عن الألوان والخطوط والتخطيط."}, {"q": "الوسم <h1> يُستخدم لكتابة العنوان الرئيسي الأهم والأكبر في الصفحة.", "a": true, "exp": "صحيح — العناوين تتدرج من <h1> (الأكبر) إلى <h6> (الأصغر)."}, {"q": "الخاصية color في CSS تُستخدم لتغيير لون النص داخل العنصر.", "a": true, "exp": "صحيح — بينما background-color تغيّر لون الخلفية."}, {"q": "الوسم <a> يُستخدم لإنشاء الروابط التشعبية للانتقال بين الصفحات.", "a": true, "exp": "صحيح — مع السمة href لتحديد الوجهة."}, {"q": "الخاصية background-color تحدّد لون الخلفية لأي عنصر HTML.", "a": true, "exp": "صحيح."}, {"q": "يُكتب كود CSS الداخلي (Internal CSS) داخل وسم <style> في قسم <head>.", "a": true, "exp": "صحيح."}, {"q": "الوسم <img> يُعد من الوسوم الفارغة (Self-closing) التي لا تحتاج إلى وسم إغلاق.", "a": true, "exp": "صحيح — مثل <br> و<hr> أيضاً."}, {"q": "تُستخدم الخاصية margin لإنشاء مسافة خارجية حول حدود العنصر.", "a": true, "exp": "صحيح — أما المسافة الداخلية فهي padding."}, {"q": "المعرّف id في HTML يجب أن يكون فريداً ولا يتكرر لأكثر من عنصر في نفس الصفحة.", "a": true, "exp": "صحيح — التكرار مسموح مع class فقط."}, {"q": "السمة alt داخل وسم الصورة <img> تعرض نصاً بديلاً في حال فشل تحميل الصورة.", "a": true, "exp": "صحيح — ومهمة أيضاً لإتاحة الوصول (Accessibility) وSEO."}, {"q": "يُستخدم نظام Flexbox لتسهيل توزيع ومحاذاة العناصر في بُعد واحد (صف أو عمود).", "a": true, "exp": "صحيح — بينما CSS Grid ثنائي الأبعاد."}, {"q": "الخاصية border-radius تُستخدم لجعل زوايا العناصر دائرية أو منحنية.", "a": true, "exp": "صحيح."}, {"q": "الوسم <div> هو عنصر حاوية (Container) يُستخدم لتجميع العناصر وتقسيم الصفحة.", "a": true, "exp": "صحيح — وهو عنصر كتلي (Block-level)."}, {"q": "يُستخدم المحدد الشامل * في CSS لتطبيق التنسيق على جميع عناصر الصفحة دفعة واحدة.", "a": true, "exp": "صحيح."}, {"q": "السمة target=\"_blank\" في الرابط تجعل الصفحة تُفتح في تبويب جديد.", "a": true, "exp": "صحيح."}, {"q": "تُستخدم استعلامات الوسائط (@media) لجعل تصميم الموقع متجاوباً مع مختلف أحجام الشاشات.", "a": true, "exp": "صحيح."}, {"q": "الخاصية text-align: center تُستخدم لتوسيط النص أفقياً داخل العنصر.", "a": true, "exp": "صحيح."}, {"q": "يُكتب التعليق في لغة CSS بين الرمزين /* و */.", "a": true, "exp": "صحيح."}, {"q": "الوسم <table> يُستخدم لإنشاء الجداول، ويُستخدم <tr> لتعريف كل صف بداخلها.", "a": true, "exp": "صحيح."}, {"q": "تُستخدم الخاصية box-sizing: border-box لحساب padding و border ضمن العرض والطول الكلي للعنصر.", "a": true, "exp": "صحيح."}, {"q": "الوسم <input type=\"password\"> يُخفي الأحرف المكتوبة داخله على شكل نقاط أو نجوم.", "a": true, "exp": "صحيح."}, {"q": "المحدد :hover يُستخدم لتغيير تنسيق العنصر عند مرور مؤشر الفأرة فوقه.", "a": true, "exp": "صحيح."}, {"q": "التعريف <!DOCTYPE html> في بداية الملف يُخبر المتصفح أن الصفحة مكتوبة بإصدار HTML5.", "a": true, "exp": "صحيح."}, {"q": "الخاصية text-decoration: none تُستخدم غالباً لإزالة الخط السفلي الافتراضي من الروابط التشعبية.", "a": true, "exp": "صحيح."}, {"q": "الوسم <nav> هو وسم دلالي (Semantic) يُستخدم لتعريف قائمة الروابط الرئيسية للتنقل.", "a": true, "exp": "صحيح."}, {"q": "الوحدة rem في CSS تعتمد في قياسها على حجم الخط الخاص بالعنصر الجذري (<html>).", "a": true, "exp": "صحيح."}, {"q": "الخاصية overflow: hidden تُخفي أي محتوى يخرج عن حدود أبعاد العنصر المحددة.", "a": true, "exp": "صحيح."}, {"q": "السمة required في حقول الإدخال تمنع إرسال النموذج إذا تُرك الحقل فارغاً.", "a": true, "exp": "صحيح."}, {"q": "الخاصية cursor: pointer تحوّل شكل مؤشر الفأرة إلى علامة اليد عند الوقوف على العنصر.", "a": true, "exp": "صحيح."}, {"q": "لغة HTML تُعتبر لغة برمجة متكاملة تدعم الحلقات التكرارية والشروط المنطقية.", "a": false, "exp": "خطأ — هي لغة توصيف/ترميز (Markup Language) وليست لغة برمجة."}, {"q": "الخاصية padding تُستخدم لإنشاء مسافة خارجية بين العنصر والعناصر المجاورة له.", "a": false, "exp": "خطأ — padding تُنشئ مسافة داخلية، والخارجية هي margin."}, {"q": "الوسم <p> يُستخدم لإدراج صورة داخل صفحة الويب.", "a": false, "exp": "خطأ — <p> يُستخدم للفقرات النصية، والصورة هي <img>."}, {"q": "يمكن ربط ملف CSS خارجي بصفحة HTML باستخدام الوسم <script>.", "a": false, "exp": "خطأ — يُربط باستخدام الوسم <link> داخل <head>."}, {"q": "في CSS، يُستخدم الرمز # لاستدعاء وتنسيق العناصر التي تحمل سمة class.", "a": false, "exp": "خطأ — تُستخدم النقطة (.) للـ class، والرمز (#) للـ id."}, {"q": "الوسم <br> يُستخدم لإنشاء خط أفقي فاصل بعرض الصفحة.", "a": false, "exp": "خطأ — <br> للنزول سطر جديد، والخط الأفقي الفاصل هو <hr>."}, {"q": "القيمة display: none تجعل العنصر غير مرئي ولكنها تحتفظ بمساحته فارغة في الصفحة.", "a": false, "exp": "خطأ — display: none تخفي العنصر وتلغي مساحته تماماً (الاحتفاظ بالمساحة هو visibility: hidden)."}, {"q": "الخاصية font-size تتحكم في نوع الخط المستخدم وليس حجمه.", "a": false, "exp": "خطأ — تتحكم في حجم الخط، ونوع الخط هو font-family."}, {"q": "الوسم <ul> يُستخدم لإنشاء قائمة مرتبة بالأرقام (1، 2، 3).", "a": false, "exp": "خطأ — <ul> ينشئ قائمة غير مرتبة بنقاط، والمرتبة هي <ol>."}, {"q": "يظهر المحتوى المكتوب داخل وسم <title> كعنوان رئيسي في منتصف جسم الصفحة.", "a": false, "exp": "خطأ — يظهر في شريط عنوان المتصفح أو التبويب."}, {"q": "يُكتب التعليق في لغة HTML بنفس طريقة لغة CSS باستخدام /* التعليق */.", "a": false, "exp": "خطأ — في HTML يُكتب هكذا: <!-- التعليق -->."}, {"q": "الخاصية font-weight: bold تجعل النص مائلاً.", "a": false, "exp": "خطأ — تجعله عريضاً، والمائل هو font-style: italic."}, {"q": "العنصر <span> هو عنصر كتلي (Block-level) يأخذ عرض الصفحة بالكامل ويبدأ بسطر جديد.", "a": false, "exp": "خطأ — هو عنصر سطري (Inline)."}, {"q": "الخاصية z-index تعمل مع أي عنصر حتى لو كانت قيمة position له هي static.", "a": false, "exp": "خطأ — تتطلب أن يكون للعنصر position غير static (مثل relative أو absolute أو fixed)."}, {"q": "يُستخدم الوسم <form> لتشغيل مقاطع الفيديو داخل صفحة الويب.", "a": false, "exp": "خطأ — يُستخدم لإنشاء نماذج إدخال البيانات (والفيديو هو <video>)."}, {"q": "في CSS، الأولوية الأعلى للتنسيق تكون للملف الخارجي (External) مقارنة بالتنسيق السطري (Inline).", "a": false, "exp": "خطأ — التنسيق السطري (Inline) له الأولوية الأعلى."}, {"q": "الخاصية opacity: 1 تجعل العنصر شفافاً ومخفياً بالكامل.", "a": false, "exp": "خطأ — 1 تجعله واضحاً بالكامل، والشفاف تماماً هو 0."}, {"q": "تُستخدم السمة href داخل وسم <img> لتحديد مسار الصورة.", "a": false, "exp": "خطأ — تُستخدم السمة src مع <img>."}, {"q": "نظام CSS Grid مخصص لتوزيع العناصر في بُعد واحد فقط ولا يدعم الصفوف والأعمدة معاً.", "a": false, "exp": "خطأ — هو نظام ثنائي الأبعاد للصفوف والأعمدة معاً."}, {"q": "الوسم <head> يحتوي على جميع المحتويات المرئية للمستخدم مثل النصوص والصور والأزرار.", "a": false, "exp": "خطأ — الوسم <body> هو الذي يحتوي على المحتوى المرئي."}, {"q": "الوسم <footer> يجب وضعه دائماً في أعلى صفحة الويب قبل المحتوى.", "a": false, "exp": "خطأ — يُوضع في أسفل الصفحة أو القسم."}, {"q": "الخاصية letter-spacing تتحكم في المسافة الرأسية بين السطور.", "a": false, "exp": "خطأ — تتحكم في المسافة بين الحروف، وبين السطور هي line-height."}, {"q": "يمكن تكرار نفس قيمة id لعشرة عناصر مختلفة في نفس الصفحة دون أي مخالفة لمعايير HTML.", "a": false, "exp": "خطأ — لا يجوز تكرار id؛ التكرار مسموح للـ class فقط."}, {"q": "الخاصية position: fixed تجعل العنصر يتحرك ويختفي عند تمرير الصفحة (Scroll) للأسفل.", "a": false, "exp": "خطأ — تثبّت العنصر في مكانه على الشاشة أثناء التمرير."}, {"q": "الوسم <strong> يُستخدم لتصغير حجم الخط وجعله باهتاً.", "a": false, "exp": "خطأ — يُستخدم لإبراز النص كخط عريض ومهم دلالياً."}, {"q": "في CSS، القيمة flex-direction: column تقوم بترتيب العناصر أفقياً بجانب بعضها.", "a": false, "exp": "خطأ — ترتبها عمودياً فوق بعضها."}, {"q": "السمة placeholder تُستخدم لتحديد القيمة النهائية الثابتة لحقل الإدخال ولا تختفي عند الكتابة.", "a": false, "exp": "خطأ — هي نص إرشادي مؤقت يختفي بمجرد البدء بالكتابة."}, {"q": "الخاصية list-style: none تُستخدم لإضافة أرقام تلقائية بجانب عناصر القائمة.", "a": false, "exp": "خطأ — تُستخدم لإزالة النقاط أو الأرقام من القائمة."}, {"q": "لغة CSS حساسة لحالة الأحرف (Case-sensitive) في أسماء الخصائص مثل COLOR و color.", "a": false, "exp": "خطأ — أسماء خصائص CSS غير حساسة لحالة الأحرف."}, {"q": "الوسم <button> لا يمكن تنسيقه باستخدام لغة CSS ويحتفظ دائماً بشكله الافتراضي.", "a": false, "exp": "خطأ — يمكن تنسيقه بالكامل مثل أي عنصر آخر."}];
+  const MCQ_DATA = [{"ch": "html", "q": "ما هو الوسم الأساسي الذي يحيط بجميع محتويات صفحة الويب؟", "opts": ["<html>", "<head>", "<body>", "<web>"], "ans": 0}, {"ch": "html", "q": "أين يتم وضع عنوان الصفحة الذي يظهر في شريط المتصفح العلوي؟", "opts": ["داخل وسم <body>", "داخل وسم <head>", "داخل وسم <footer>", "داخل وسم <header>"], "ans": 1}, {"ch": "html", "q": "ما هو الوسم المستخدم لإنشاء أكبر عنوان رئيسي في الصفحة؟", "opts": ["<h6>", "<head>", "<h1>", "<heading>"], "ans": 2}, {"ch": "html", "q": "أي من الوسوم التالية يُستخدم لإضافة فاصل سطري (Line Break)؟", "opts": ["<lb>", "<break>", "<hr>", "<br>"], "ans": 3}, {"ch": "html", "q": "ما هو الوسم الصحيح لإنشاء رابط تشعبي (Hyperlink)؟", "opts": ["<a>", "<link>", "<href>", "<url>"], "ans": 0}, {"ch": "html", "q": "ما هي الخاصية (Attribute) التي تحدد مسار الصورة في وسم <img>؟", "opts": ["href", "src", "alt", "link"], "ans": 1}, {"ch": "html", "q": "أي وسم يُستخدم لإنشاء قائمة غير مرتبة (نقطية)؟", "opts": ["<ol>", "<li>", "<ul>", "<dl>"], "ans": 2}, {"ch": "html", "q": "ما هو الوسم المسؤول عن تعريف صف داخل جدول HTML؟", "opts": ["<td>", "<th>", "<table>", "<tr>"], "ans": 3}, {"ch": "html", "q": "أي نوع من حقول الإدخال <input> يُستخدم لإنشاء زر اختيار واحد من مجموعة؟", "opts": ["type=\"radio\"", "type=\"checkbox\"", "type=\"select\"", "type=\"button\""], "ans": 0}, {"ch": "html", "q": "ما هي الخاصية المستخدمة لتوفير نص بديل للصورة في حال فشل تحميلها؟", "opts": ["title", "alt", "text", "caption"], "ans": 1}, {"ch": "html", "q": "أي وسم من وسوم HTML5 الدلالية يُستخدم لتحديد شريط التنقل؟", "opts": ["<menu>", "<links>", "<nav>", "<bar>"], "ans": 2}, {"ch": "html", "q": "كيف يتم فتح الرابط التشعبي في نافذة أو تبويب جديد؟", "opts": ["target=\"_self\"", "target=\"_new\"", "open=\"tab\"", "target=\"_blank\""], "ans": 3}, {"ch": "html", "q": "ما هو الوسم المستخدم لجعل النص عريضاً (Bold) مع إعطائه أهمية دلالية؟", "opts": ["<strong>", "<i>", "<bold>", "<big>"], "ans": 0}, {"ch": "html", "q": "ما هو الوسم الصحيح لإدراج خط أفقي فاصل في الصفحة؟", "opts": ["<line>", "<hr>", "<br>", "<border>"], "ans": 1}, {"ch": "html", "q": "أي وسم يُستخدم لتجميع عناصر النموذج (Form) ذات الصلة معاً؟", "opts": ["<group>", "<formgroup>", "<fieldset>", "<section>"], "ans": 2}, {"ch": "html", "q": "ما هو الوسم المستخدم لتضمين ملف صوتي في HTML5؟", "opts": ["<sound>", "<mp3>", "<music>", "<audio>"], "ans": 3}, {"ch": "html", "q": "ما هي الخاصية التي تجعل حقل الإدخال إلزامياً قبل إرسال النموذج؟", "opts": ["required", "validate", "important", "must"], "ans": 0}, {"ch": "html", "q": "أي وسم يُستخدم لإنشاء قائمة منسدلة (Dropdown List)؟", "opts": ["<dropdown>", "<select>", "<list>", "<option>"], "ans": 1}, {"ch": "html", "q": "ما هو الاختصار الصحيح لمصطلح HTML؟", "opts": ["Hyperlinks and Text Markup Language", "Home Tool Markup Language", "HyperText Markup Language", "HyperText Machine Language"], "ans": 2}, {"ch": "html", "q": "كيف يتم كتابة تعليق (Comment) في لغة HTML؟", "opts": ["// تعليق", "/* تعليق */", "# تعليق", "<!-- تعليق -->"], "ans": 3}, {"ch": "html", "q": "أي وسم يُستخدم لتعريف خلية رأسية (عنوان عمود) في الجدول؟", "opts": ["<th>", "<td>", "<thead>", "<tr>"], "ans": 0}, {"ch": "html", "q": "ما هو الوسم المناسب لاحتواء التذييل السفلي للصفحة أو القسم؟", "opts": ["<bottom>", "<footer>", "<end>", "<section>"], "ans": 1}, {"ch": "html", "q": "أي عنصر يُستخدم لإنشاء مربع نص متعدد الأسطر في النماذج؟", "opts": ["<input type=\"text\">", "<textbox>", "<textarea>", "<multiline>"], "ans": 2}, {"ch": "html", "q": "ما هي الخاصية التي تحدد الترميز العالمي للحروف مثل UTF-8؟", "opts": ["encoding", "lang", "type", "charset"], "ans": 3}, {"ch": "html", "q": "أي وسم يُستخدم لتمييز نص باللون الأصفر وكأنه محدد بقلم تمييز؟", "opts": ["<mark>", "<highlight>", "<em>", "<yellow>"], "ans": 0}, {"ch": "html", "q": "ما هو العنصر الحاوي العام (Block-level) الذي ليس له معنى دلالي محدد؟", "opts": ["<span>", "<div>", "<section>", "<article>"], "ans": 1}, {"ch": "html", "q": "ما هو العنصر الحاوي السطري (Inline) المستخدم لتنسيق جزء صغير من النص؟", "opts": ["<div>", "<p>", "<span>", "<inline>"], "ans": 2}, {"ch": "html", "q": "أي خاصية تُستخدم لدمج خليتين أفقياً في جدول HTML؟", "opts": ["rowspan", "merge", "span", "colspan"], "ans": 3}, {"ch": "html", "q": "ما هو السطر الأول الذي يجب كتابته في مستند HTML5 لتعريف نوع المستند؟", "opts": ["<!DOCTYPE html>", "<!HTML5>", "<DOCTYPE html>", "<html>"], "ans": 0}, {"ch": "html", "q": "أي وسم يُستخدم لتضمين صفحة ويب أخرى داخل الصفحة الحالية؟", "opts": ["<embed>", "<iframe>", "<frame>", "<window>"], "ans": 1}, {"ch": "css", "q": "ما هو الاختصار الصحيح لمصطلح CSS؟", "opts": ["Creative Style Sheets", "Computer Style Sheets", "Cascading Style Sheets", "Colorful Style Sheets"], "ans": 2}, {"ch": "css", "q": "أين يُفضل وضع رابط استدعاء ملف CSS الخارجي داخل صفحة HTML؟", "opts": ["داخل وسم <body>", "في نهاية المستند", "داخل وسم <footer>", "داخل وسم <head>"], "ans": 3}, {"ch": "css", "q": "ما هي الخاصية المستخدمة لتغيير لون خلفية العنصر؟", "opts": ["background-color", "bgcolor", "color", "background-style"], "ans": 0}, {"ch": "css", "q": "أي خاصية تُستخدم لتغيير لون النص؟", "opts": ["text-color", "color", "font-color", "fgcolor"], "ans": 1}, {"ch": "css", "q": "ما هي الخاصية المسؤولة عن التحكم في حجم الخط؟", "opts": ["text-size", "font-style", "font-size", "text-style"], "ans": 2}, {"ch": "css", "q": "كيف يتم تحديد عنصر يمتلك المعرّف id=\"header\" في CSS؟", "opts": [".header", "*header", "header", "#header"], "ans": 3}, {"ch": "css", "q": "كيف يتم تحديد جميع العناصر التي تمتلك الفئة class=\"box\" في CSS؟", "opts": [".box", "#box", "box", "@box"], "ans": 0}, {"ch": "css", "q": "ما هي الخاصية المستخدمة لإزالة الخط السفلي من الروابط التشعبية؟", "opts": ["text-style: none;", "text-decoration: none;", "underline: none;", "font-decoration: none;"], "ans": 1}, {"ch": "css", "q": "أي خاصية تُستخدم لجعل الخط عريضاً (Bold) في CSS؟", "opts": ["font-style: bold;", "text-weight: bold;", "font-weight: bold;", "font: bold;"], "ans": 2}, {"ch": "css", "q": "ما هي الخاصية التي تتحكم في المسافة الداخلية بين محتوى العنصر وحدوده؟", "opts": ["margin", "spacing", "border-space", "padding"], "ans": 3}, {"ch": "css", "q": "ما هي الخاصية التي تتحكم في المسافة الخارجية حول حدود العنصر؟", "opts": ["margin", "padding", "outer-space", "gap"], "ans": 0}, {"ch": "css", "q": "كيف يتم جعل القائمة تعرض عناصرها بشكل أفقي باستخدام Flexbox؟", "opts": ["flex: row;", "display: flex;", "position: flex;", "align: flex;"], "ans": 1}, {"ch": "css", "q": "ما هي الخاصية المستخدمة لتغيير نوع الخط (Font Family)؟", "opts": ["font-type", "text-font", "font-family", "font-name"], "ans": 2}, {"ch": "css", "q": "كيف يتم كتابة تعليق (Comment) داخل ملف CSS؟", "opts": ["// تعليق", "<!-- تعليق -->", "# تعليق", "/* تعليق */"], "ans": 3}, {"ch": "css", "q": "أي قيمة لخاصية position تجعل العنصر ثابتاً في مكانه حتى عند التمرير؟", "opts": ["fixed", "relative", "static", "absolute"], "ans": 0}, {"ch": "css", "q": "ما هي الخاصية المسؤولة عن استدارة زوايا العنصر؟", "opts": ["corner-radius", "border-radius", "round-border", "box-radius"], "ans": 1}, {"ch": "css", "q": "أي خاصية تُستخدم لمحاذاة النص إلى المنتصف أفقياً؟", "opts": ["align: center;", "font-align: center;", "text-align: center;", "horizontal-align: center;"], "ans": 2}, {"ch": "css", "q": "ما هي الخاصية التي تتحكم في ترتيب العناصر فوق بعضها البعض (العمق)؟", "opts": ["layer", "depth", "order", "z-index"], "ans": 3}, {"ch": "css", "q": "أي محدد (Selector) يُستخدم لتطبيق التنسيق عند مرور مؤشر الفأرة فوق العنصر؟", "opts": [":hover", ":focus", ":active", ":mouse"], "ans": 0}, {"ch": "css", "q": "ما هي الخاصية التي تحدد طريقة حساب العرض والارتفاع لتشمل الحواف والهوامش الداخلية؟", "opts": ["box-model: border-box;", "box-sizing: border-box;", "size-mode: border-box;", "width-mode: border-box;"], "ans": 1}, {"ch": "css", "q": "في نظام Flexbox، أي خاصية تقوم بمحاذاة العناصر على المحور الرئيسي (أفقياً افتراضياً)؟", "opts": ["align-items", "align-content", "justify-content", "flex-align"], "ans": 2}, {"ch": "css", "q": "ما هي وحدة القياس النسبية التي تعتمد على حجم خط العنصر الجذري <html>؟", "opts": ["em", "px", "%", "rem"], "ans": 3}, {"ch": "css", "q": "أي خاصية تُستخدم لإخفاء العنصر تماماً من الصفحة دون ترك مساحة فارغة مكانه؟", "opts": ["display: none;", "visibility: hidden;", "opacity: 0;", "hidden: true;"], "ans": 0}, {"ch": "css", "q": "ما هو الرمز المستخدم لتحديد جميع العناصر في الصفحة (Universal Selector)؟", "opts": ["#", "*", ".", "&"], "ans": 1}, {"ch": "css", "q": "أي خاصية تُستخدم لإضافة ظل للنص؟", "opts": ["box-shadow", "font-shadow", "text-shadow", "shadow"], "ans": 2}, {"ch": "css", "q": "في نظام CSS Grid، ما هي الخاصية التي تحدد عدد وعرض الأعمدة؟", "opts": ["grid-columns", "column-template", "grid-rows", "grid-template-columns"], "ans": 3}, {"ch": "css", "q": "أي قاعدة تُستخدم لجعل تصميم الموقع متجاوباً مع أحجام الشاشات المختلفة؟", "opts": ["@media", "@responsive", "@screen", "@viewport"], "ans": 0}, {"ch": "css", "q": "ما هي الخاصية التي تتحكم في شفافية العنصر بالكامل؟", "opts": ["transparency", "opacity", "alpha", "visibility"], "ans": 1}, {"ch": "css", "q": "أي قيمة لخاصية overflow تضيف أشرطة تمرير فقط عند تجاوز المحتوى لحجم الصندوق؟", "opts": ["hidden", "visible", "auto", "clip"], "ans": 2}, {"ch": "css", "q": "ما هي الخاصية المستخدمة لإنشاء انتقال ناعم عند تغيّر خصائص العنصر؟", "opts": ["animation", "transform", "smooth", "transition"], "ans": 3}];
+
+  function renderQuiz(containerId, scoreId, items) {
+    const box = document.getElementById(containerId);
+    const sc = document.getElementById(scoreId);
+    if (!box) return;
+    box.innerHTML = '';
+    let correct = 0;
+    let answered = 0;
+    const total = items.length;
+    function updScore() {
+      if (sc) sc.textContent = `النتيجة: ${correct} / ${total} (تم حل ${answered})`;
+    }
+    updScore();
+
+    items.forEach((it, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const head = document.createElement('div');
+      head.className = 'q-head';
+      const kindBadge = it.kind === 'tf' ? 'صح / خطأ' : (it.ch === 'css' ? 'اختياري CSS' : 'اختياري HTML');
+      head.innerHTML = `<span class="q-num">${idx + 1}</span><span class="q-text">${escHtml(it.q)}</span><span class="q-badge">${kindBadge}</span>`;
+      card.appendChild(head);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'q-opts';
+      const fb = document.createElement('div');
+      fb.className = 'q-fb';
+
+      let locked = false;
+      const choices = it.kind === 'tf'
+        ? [{ label: '✓ صح', val: true }, { label: '✗ خطأ', val: false }]
+        : it.opts.map((o, i) => ({ label: o, val: i }));
+
+      choices.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'q-opt';
+        btn.textContent = ch.label;
+        btn.addEventListener('click', () => {
+          if (locked) return;
+          locked = true;
+          answered++;
+          const rightVal = it.kind === 'tf' ? it.a : it.ans;
+          const isOk = ch.val === rightVal;
+          if (isOk) {
+            correct++;
+            btn.classList.add('ok');
+          } else {
+            btn.classList.add('bad');
+            [...optsWrap.children].forEach((b, bi) => {
+              if (choices[bi].val === rightVal) b.classList.add('ok');
+            });
+          }
+          if (it.exp) {
+            fb.textContent = it.exp;
+            fb.classList.add('show');
+          } else {
+            fb.textContent = isOk ? 'إجابة صحيحة!' : `الإجابة الصحيحة: ${choices.find(x => x.val === rightVal).label}`;
+            fb.classList.add('show');
+          }
+          updScore();
+        });
+        optsWrap.appendChild(btn);
+      });
+
+      card.appendChild(optsWrap);
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+  }
+
+  const tfItems = TF_DATA.map(x => ({ ...x, kind: 'tf', ch: 'tf' }));
+  const mcqItems = MCQ_DATA.map(x => ({ ...x, kind: 'mcq' }));
+
+  renderQuiz('quiz-q-tf', 'score-q-tf', tfItems);
+  renderQuiz('quiz-q-mcq', 'score-q-mcq', mcqItems);
+
+  document.querySelectorAll('[data-reset-quiz]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.resetQuiz;
+      if (k === 'q-tf') renderQuiz('quiz-q-tf', 'score-q-tf', tfItems);
+      if (k === 'q-mcq') renderQuiz('quiz-q-mcq', 'score-q-mcq', mcqItems);
+    });
+  });
+
+  // Full Question Bank (120)
+  let bankBase = [...tfItems, ...mcqItems];
+  let bankFilter = 'all';
+  function getFilteredBank() {
+    if (bankFilter === 'tf') return bankBase.filter(x => x.kind === 'tf');
+    if (bankFilter === 'mcq') return bankBase.filter(x => x.kind === 'mcq');
+    if (bankFilter === 'html') return bankBase.filter(x => x.ch === 'html');
+    if (bankFilter === 'css') return bankBase.filter(x => x.ch === 'css');
+    return bankBase;
+  }
+  function drawBank() {
+    renderQuiz('quiz-qbank', 'score-qbank', getFilteredBank());
+  }
+  drawBank();
+
+  document.querySelectorAll('[data-bank-filter]').forEach(ch => {
+    ch.addEventListener('click', () => {
+      document.querySelectorAll('[data-bank-filter]').forEach(x => x.classList.remove('active'));
+      ch.classList.add('active');
+      bankFilter = ch.dataset.bankFilter;
+      drawBank();
+    });
+  });
+  document.getElementById('btnShuffleBank')?.addEventListener('click', () => {
+    bankBase = [...bankBase].sort(() => Math.random() - 0.5);
+    drawBank();
+  });
+  document.getElementById('btnResetBank')?.addEventListener('click', drawBank);
+
+  // Live Counter Demo (from JS Guide)
+  let demoCount = 0;
+  const demoValEl = document.getElementById('demoCounterVal');
+  document.getElementById('demoCounterInc')?.addEventListener('click', () => {
+    demoCount++;
+    if (demoValEl) demoValEl.textContent = demoCount;
+  });
+  document.getElementById('demoCounterReset')?.addEventListener('click', () => {
+    demoCount = 0;
+    if (demoValEl) demoValEl.textContent = demoCount;
+  });
+
+  buildNav();
+  updateProgress();
+  const initHash = (location.hash || '').replace('#', '');
+  showSection(initHash && sections.some(x => x.id === initHash) ? initHash : sections[0]?.id);
+
+  // === 80-Mark Mock Exam Logic ===
+  const WD_MOCK_TF = [
+    { q: 'يُستخدم الوسم <link> داخل <head> لربط ملف CSS خارجي بصفحة HTML.', a: true, exp: 'صح — بالصيغة <link rel="stylesheet" href="style.css">.' },
+    { q: 'الخاصية padding تُنشئ مسافة خارجية تفصل العنصر عن العناصر المجاورة له.', a: false, exp: 'خطأ — padding مسافة داخلية، بينما margin هي المسافة الخارجية.' },
+    { q: 'الوسم <span> عنصر كتلي (Block-level) يأخذ عرض الصفحة بالكامل.', a: false, exp: 'خطأ — <span> عنصر سطري (Inline)، بينما <div> و<p> عناصر كتلية.' },
+    { q: 'الخاصية z-index لا تعمل على عنصر قيمته الافتراضية position: static.', a: true, exp: 'صح — تحتاج relative أو absolute أو fixed أو sticky.' },
+    { q: 'القيمة display: none تخفي العنصر مع الاحتفاظ بمساحته فارغة في الصفحة.', a: false, exp: 'خطأ — تزيل المساحة تماماً، بينما visibility: hidden تحتفظ بها.' },
+    { q: 'تُستخدم @media في CSS لجعل التصميم متجاوباً مع مختلف أحجام الشاشات.', a: true, exp: 'صح.' },
+    { q: 'في JavaScript، المعامل == يقارن القيمة ونوع البيانات معاً دون تحويل تلقائي.', a: false, exp: 'خطأ — === هو الذي يقارن القيمة والنوع معاً.' },
+    { q: 'في قاعدة 60-30-10، يُخصَّص 10% للون التأكيد (Accent) لأزرار CTA.', a: true, exp: 'صح.' },
+    { q: 'نمط القراءة Z هو الأنسب للمدونات والصفحات المليئة بالنصوص الطويلة.', a: false, exp: 'خطأ — نمط F هو الأنسب للصفحات النصية والمدونات.' },
+    { q: 'المعرّف id في HTML يجب أن يكون فريداً ولا يتكرر في نفس الصفحة.', a: true, exp: 'صح — وللتكرار نستخدم class.' }
+  ];
+  const WD_MOCK_MCQ = [
+    { q: 'أي سمة تُستخدم لدمج خليتين أفقياً في جدول HTML؟', opts: ['rowspan', 'colspan', 'merge', 'span'], a: 1, exp: 'colspan للدمج الأفقي و rowspan للرأسي.' },
+    { q: 'لاستدعاء عنصر يحمل class="card" في CSS نكتب:', opts: ['#card', '*card', '.card', '@card'], a: 2, exp: 'النقطة . للمحدد class.' },
+    { q: 'وحدة القياس المعتمدة على حجم خط العنصر الجذري <html> هي:', opts: ['em', 'px', '%', 'rem'], a: 3, exp: 'rem نسبة للجذر root.' },
+    { q: 'في Flexbox، الخاصية التي تحاذي العناصر على المحور الرئيسي هي:', opts: ['align-items', 'justify-content', 'flex-direction', 'order'], a: 1, exp: 'justify-content للمحور الرئيسي.' },
+    { q: 'أي سمة في <img> تعرض نصاً بديلاً عند فشل تحميل الصورة؟', opts: ['src', 'title', 'alt', 'href'], a: 2, exp: 'alt للنص البديل ودعم SEO.' },
+    { q: 'طريقة إرسال بيانات النموذج التي تُخفي البيانات داخل الطلب هي:', opts: ['GET', 'POST', 'SEND', 'SUBMIT'], a: 1, exp: 'POST مناسبة للبيانات الحساسة.' },
+    { q: 'التناغم اللوني بين لونين متقابلين تماماً على عجلة الألوان هو:', opts: ['Monochromatic', 'Analogous', 'Complementary', 'Neutral'], a: 2, exp: 'Complementary (متكامل).' },
+    { q: 'لرفع موقع بسيط مجاناً عبر السحب والإفلات نستخدم:', opts: ['Netlify', 'Git', 'SQL', 'Apache'], a: 0, exp: 'Netlify.' },
+    { q: 'الخاصية التي تجعل width و height يشملان padding و border هي:', opts: ['box-model: border-box', 'box-sizing: border-box', 'size-mode: border-box', 'overflow: hidden'], a: 1, exp: 'box-sizing: border-box.' },
+    { q: 'أول فهرس (Index) في مصفوفات JavaScript هو:', opts: ['1', '-1', '0', 'غير ثابت'], a: 2, exp: 'العد يبدأ من 0.' }
+  ];
+
+  function mountMockQuiz(boxId, scoreId, data, isTf) {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    const ansMap = {};
+    function upd() {
+      const ok = Object.keys(ansMap).filter(k => ansMap[k]).length;
+      const pill = document.getElementById(scoreId);
+      if (pill) pill.textContent = `النتيجة: ${ok} / ${data.length}`;
+    }
+    data.forEach((item, idx) => {
+      const qEl = document.createElement('div');
+      qEl.style.cssText = 'padding:10px 12px;margin-bottom:10px;border:1px solid var(--border);border-radius:10px;';
+      const title = document.createElement('div');
+      title.style.cssText = 'font-weight:700;margin-bottom:8px;';
+      title.textContent = `${idx + 1}. ${item.q}`;
+      qEl.appendChild(title);
+      const btns = document.createElement('div');
+      btns.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+      const exp = document.createElement('div');
+      exp.style.cssText = 'margin-top:6px;font-size:0.84rem;display:none;';
+      const choices = isTf ? ['صح ✓', 'خطأ ✗'] : item.opts;
+      choices.forEach((label, cIdx) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn'; b.textContent = label;
+        b.addEventListener('click', () => {
+          const correct = isTf ? ((cIdx === 0) === item.a) : (cIdx === item.a);
+          ansMap[idx] = correct;
+          btns.querySelectorAll('button').forEach(x => { x.style.opacity = '0.65'; x.style.borderColor = ''; });
+          b.style.opacity = '1';
+          b.style.borderColor = correct ? 'var(--ok)' : 'var(--bad)';
+          exp.style.display = 'block';
+          exp.style.color = correct ? 'var(--ok)' : 'var(--bad)';
+          exp.textContent = item.exp;
+          upd();
+        });
+        btns.appendChild(b);
+      });
+      qEl.appendChild(btns);
+      qEl.appendChild(exp);
+      box.appendChild(qEl);
+    });
+  }
+  mountMockQuiz('wdMockTf', 'wdMockTfScore', WD_MOCK_TF, true);
+  mountMockQuiz('wdMockMcq', 'wdMockMcqScore', WD_MOCK_MCQ, false);
+
+  // Mock Exam 2-Hour Timer
+  let mockLeft = 7200, mockInt = null;
+  function drawMockTimer() {
+    const h = String(Math.floor(mockLeft / 3600)).padStart(2, '0');
+    const m = String(Math.floor((mockLeft % 3600) / 60)).padStart(2, '0');
+    const s = String(mockLeft % 60).padStart(2, '0');
+    const el = document.getElementById('wdMockTimer');
+    if (el) el.textContent = `${h}:${m}:${s}`;
+  }
+  const msBtn = document.getElementById('wdMockStart');
+  const mrBtn = document.getElementById('wdMockReset');
+  if (msBtn) msBtn.addEventListener('click', () => {
+    if (mockInt) { clearInterval(mockInt); mockInt = null; msBtn.textContent = '▶ استكمال'; }
+    else {
+      msBtn.textContent = '⏸ إيقاف';
+      mockInt = setInterval(() => { if (mockLeft > 0) { mockLeft--; drawMockTimer(); } else { clearInterval(mockInt); mockInt = null; msBtn.textContent = 'انتهى الوقت'; } }, 1000);
+    }
+  });
+  if (mrBtn) mrBtn.addEventListener('click', () => {
+    if (mockInt) { clearInterval(mockInt); mockInt = null; }
+    mockLeft = 7200; drawMockTimer(); if (msBtn) msBtn.textContent = '▶ بدء الوقت';
+  });
+
+
+  // === jQuery & DOM Mini-Quiz (5 Qs) ===
+  const JQ_QUIZ = [
+    { q: 'ما هي JavaScript؟', opts: ['لتطبيقات سطح المكتب فقط', 'لغة برمجة نصية لإضافة التفاعل لصفحات الويب', 'للخوادم فقط', 'لغة تصميم مثل CSS'], a: 1 },
+    { q: 'ما هو DOM؟', opts: ['لغة برمجة جديدة', 'Document Object Model — نموذج يمثل صفحة HTML كشجرة', 'إطار عمل JS', 'نوع قواعد بيانات'], a: 1 },
+    { q: 'ما الفرق الرئيسي بين jQuery و JavaScript؟', opts: ['jQuery لغة مستقلة', 'jQuery مكتبة تبسط كتابة كود JavaScript', 'jQuery أسرع دائماً', 'لا يوجد فرق'], a: 1 },
+    { q: 'الطريقة الصحيحة لاختيار عنصر بـ ID في jQuery هي:', opts: ['jQuery.select("#myId")', '$("#myId")', '$(".myId")', 'document.getElementById("myId")'], a: 1 },
+    { q: 'ما هو AJAX؟', opts: ['لغة برمجة جديدة', 'تقنية لتحميل البيانات بدون إعادة تحميل الصفحة', 'إطار عمل CSS', 'نوع قواعد بيانات'], a: 1 }
+  ];
+  mountMockQuiz('jqQuiz', 'jqQuizScore', JQ_QUIZ.map(x => ({ ...x, exp: 'الإجابة الصحيحة: ' + x.opts[x.a] })), false);
+
+
+  document.getElementById('btnResetTop')?.addEventListener('click', () => {
+    if (confirm('هل أنت متأكد من تصفير تقدمك في مادة تصميم مواقع إلكترونية؟')) {
+      localStorage.removeItem('wd_study_hub_v1');
+      location.reload();
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
