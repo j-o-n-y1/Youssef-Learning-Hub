@@ -601,6 +601,11 @@
       padding: 2px 10px;
       font-size: 0.72rem;
     }
+    /* [AR] جعل اللوجو قابل للضغط لتحديث الصفحة بتأثير خفيف | [EN] Clickable Brand Logo Hover Feedback */
+    #brandRefresh { cursor: pointer; transition: opacity 0.2s ease, transform 0.15s ease; }
+    #brandRefresh:hover { opacity: 0.9; }
+    #brandRefresh:active { transform: scale(0.97); }
+    #brandRefresh.spin .brand-logo { transition: transform 0.45s ease; transform: rotate(360deg); }
     /* [AR] شارة شعبة نظم معلومات الأعمال (BIS) بنفس روح التصميم القديم | [EN] BIS Track Badge */
     .bis-badge {
       display: inline-flex; align-items: center;
@@ -624,7 +629,8 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
+    <!-- [AR] الضغط على اللوجو يحدّث الصفحة مع البقاء على نفس المستوى والترم | [EN] Clickable Logo to Refresh -->
+    <div class="brand" id="brandRefresh" role="button" tabindex="0" title="تحديث الصفحة" aria-label="تحديث الصفحة">
       <div class="brand-logo"><img src="icon-512.png" alt="Y" onerror="this.remove();this.parentElement.textContent='Y';" style="font-weight:900;color:#fff;font-size:1.35rem;" /></div>
       <div class="brand-text">
         <div class="name">Youssef almohamady</div>
@@ -710,7 +716,8 @@
     </section>
 
     <!-- Overall Progress Strip -->
-    <section class="card overall-strip">
+    <!-- [AR] شريط التقدم الكلي — يختفي تلقائياً عند 0% أو عدم وجود مواد جاهزة | [EN] Smart Overall Progress Strip (hidden at 0%) -->
+    <section class="card overall-strip" id="overallStrip" style="display:none;">
       <span class="ov-label">📊 التقدم الكلي في المواد الجاهزة</span>
       <div class="ov-bar"><i id="overallBar"></i></div>
       <span class="ov-pct" id="overallPct">0%</span>
@@ -829,6 +836,7 @@
       </div>
       <div class="modal-body">
         <div class="ai-quick">
+          <button type="button" id="aiClearBtn" style="margin-right:auto;background:var(--pill-bg);color:var(--muted);border-color:var(--border-strong);">🗑️ مسح</button>
           <button type="button" data-q="إيه مواعيد الامتحانات؟">مواعيد الامتحانات</button>
           <button type="button" data-q="أحسب الـ GPA إزاي؟">حساب الـ GPA</button>
           <button type="button" data-q="في إيه في تصميم البرامج؟">تصميم البرامج</button>
@@ -926,12 +934,12 @@
     // [AR] مواد المستوى الثاني — الترم الأول (عربي • نظم): 6 مواد أساسية بدون مواد اختيارية
     // [EN] Level 2 Term 1 Courses (Arabic BIS): 6 core courses (no electives, ready: false until pages are built)
     const COURSES_L2_T1_AR = [
-      { id: 'l2_cost', title: 'محاسبة تكاليف', sub: 'Cost Accounting', icon: `<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.32)', storeKey: 'l2t1_cost_v1', total: 0, ready: false },
-      { id: 'l2_ops', title: 'إدارة الإنتاج والعمليات', sub: 'Production & Operations Management', icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#3b82f6', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.32)', storeKey: 'l2t1_ops_v1', total: 0, ready: false },
+      { id: 'l2_cost', title: 'مبادئ محاسبة التكاليف', sub: 'Principles of Cost Accounting', icon: `<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.32)', storeKey: 'l2t1_cost_v1', total: 0, ready: false },
       { id: 'l2_mkt', title: 'مبادئ التسويق', sub: 'Principles of Marketing', icon: `<svg viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#f59e0b', soft: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.32)', storeKey: 'l2t1_mkt_v1', total: 0, ready: false },
+      { id: 'l2_lscm', title: 'إدارة اللوجستيات وسلاسل الإمداد', sub: 'Logistics & Supply Chain Management', icon: `<svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#0ea5e9', soft: 'rgba(14,165,233,0.14)', border: 'rgba(14,165,233,0.32)', storeKey: 'l2t1_lscm_v1', total: 0, ready: false },
       { id: 'l2_commlaw', title: 'القانون التجاري', sub: 'Commercial Law', icon: `<svg viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#e11d48', soft: 'rgba(225,29,72,0.14)', border: 'rgba(225,29,72,0.32)', storeKey: 'l2t1_commlaw_v1', total: 0, ready: false },
-      { id: 'l2_ba', title: 'تحليلات الأعمال', sub: 'Business Analytics', icon: `<svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#8b5cf6', soft: 'rgba(139,92,246,0.14)', border: 'rgba(139,92,246,0.32)', storeKey: 'l2t1_ba_v1', total: 0, ready: false },
-      { id: 'l2_lscm', title: 'إدارة اللوجستيات وسلاسل الإمداد', sub: 'Logistics & Supply Chain Management', icon: `<svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#0ea5e9', soft: 'rgba(14,165,233,0.14)', border: 'rgba(14,165,233,0.32)', storeKey: 'l2t1_lscm_v1', total: 0, ready: false }
+      { id: 'l2_baen', title: 'إدارة أعمال إنجليزي', sub: 'Business Administration (English)', icon: `<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#8b5cf6', soft: 'rgba(139,92,246,0.14)', border: 'rgba(139,92,246,0.32)', storeKey: 'l2t1_baen_v1', total: 0, ready: false },
+      { id: 'l2_ops', title: 'إدارة الإنتاج والعمليات', sub: 'Production & Operations Management', icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#3b82f6', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.32)', storeKey: 'l2t1_ops_v1', total: 0, ready: false }
     ];
     // [AR] مواد المستوى الأول — الترم الأول (عربي • نظم): 5 مواد أساسية
     // [EN] Level 1 Term 1 Courses (Arabic BIS): 5 core courses (ready: false until pages are built)
@@ -942,14 +950,15 @@
       { id: 'l1t1_ba', title: 'مبادئ إدارة الأعمال', sub: 'Principles of Business Administration', icon: `<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#3b82f6', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.32)', storeKey: 'l1t1_ba_v1', total: 0, ready: false },
       { id: 'l1t1_fa', title: 'مبادئ المحاسبة المالية', sub: 'Principles of Financial Accounting', icon: `<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.32)', storeKey: 'l1t1_fa_v1', total: 0, ready: false }
     ];
-    // [AR] مواد المستوى الثاني — الترم التاني (عربي • نظم): 5 مواد أساسية بدون اختياري
-    // [EN] Level 2 Term 2 Courses (Arabic BIS): 5 core courses (ready: false until pages are built)
+    // [AR] مواد المستوى الثاني — الترم التاني (عربي • نظم): 6 مواد أساسية بدون اختياري
+    // [EN] Level 2 Term 2 Courses (Arabic BIS): 6 core courses (ready: false until pages are built)
     const COURSES_L2_T2_AR = [
-      { id: 'l2t2_micro', title: 'مبادئ اقتصاد جزئي', sub: 'Principles of Microeconomics', icon: `<svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#a78bfa', soft: 'rgba(167,139,250,0.14)', border: 'rgba(167,139,250,0.32)', storeKey: 'l2t2_micro_v1', total: 0, ready: false },
-      { id: 'l2t2_fm', title: 'مبادئ الإدارة المالية', sub: 'Principles of Financial Management', icon: `<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.32)', storeKey: 'l2t2_fm_v1', total: 0, ready: false },
+      { id: 'l2t2_micro', title: 'مبادئ الاقتصاد الجزئي', sub: 'Principles of Microeconomics', icon: `<svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#a78bfa', soft: 'rgba(167,139,250,0.14)', border: 'rgba(167,139,250,0.32)', storeKey: 'l2t2_micro_v1', total: 0, ready: false },
+      { id: 'l2t2_ft1', title: 'تدريب ميداني 1', sub: 'Field Training 1', icon: `<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#0ea5e9', soft: 'rgba(14,165,233,0.14)', border: 'rgba(14,165,233,0.32)', storeKey: 'l2t2_ft1_v1', total: 0, ready: false },
       { id: 'l2t2_ma', title: 'مبادئ المحاسبة الإدارية', sub: 'Principles of Managerial Accounting', icon: `<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#f59e0b', soft: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.32)', storeKey: 'l2t2_ma_v1', total: 0, ready: false },
-      { id: 'l2t2_mis', title: 'نظم المعلومات الإدارية', sub: 'Management Information Systems', icon: `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#3b82f6', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.32)', storeKey: 'l2t2_mis_v1', total: 0, ready: false },
-      { id: 'l2t2_ft', title: 'تدريب ميداني', sub: 'Field Training', icon: `<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#0ea5e9', soft: 'rgba(14,165,233,0.14)', border: 'rgba(14,165,233,0.32)', storeKey: 'l2t2_ft_v1', total: 0, ready: false }
+      { id: 'l2t2_fm', title: 'مبادئ الإدارة المالية', sub: 'Principles of Financial Management', icon: `<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.32)', storeKey: 'l2t2_fm_v1', total: 0, ready: false },
+      { id: 'l2t2_ba', title: 'تحليل الأعمال', sub: 'Business Analytics', icon: `<svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#6366f1', soft: 'rgba(99,102,241,0.14)', border: 'rgba(99,102,241,0.32)', storeKey: 'l2t2_ba_v1', total: 0, ready: false },
+      { id: 'l2t2_mis', title: 'نظم المعلومات الإدارية', sub: 'Management Information Systems', icon: `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#3b82f6', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.32)', storeKey: 'l2t2_mis_v1', total: 0, ready: false }
     ];
     // [AR] مواد المستوى الثالث — الترم التاني (عربي • نظم): 3 مواد أساسية + 4 اختيارية (يختار الطالب 2)
     // [EN] Level 3 Term 2 Courses (Arabic BIS): 3 core + 4 electives (ready: false until pages are built)
@@ -1004,13 +1013,43 @@
       const done = ready.reduce((s, c) => s + getCourseDone(c), 0);
       const tot = ready.reduce((s, c) => s + c.total, 0);
       const pct = tot ? Math.round((done / tot) * 100) : 0;
+      const strip = document.getElementById('overallStrip');
       const bar = document.getElementById('overallBar');
       const txt = document.getElementById('overallPct');
+      if (strip) strip.style.display = (tot > 0 && done > 0) ? 'flex' : 'none';
       if (bar) bar.style.width = pct + '%';
       if (txt) txt.textContent = `${pct}% (${done}/${tot})`;
     }
 
+    // [AR] استرجاع آخر اختيار (المستوى/الترم/اللغة) تلقائياً — الافتراضي: الثالثة • ترم أول • عربي
+    // [EN] Restore last selected Level/Term/Language from safe localStorage (default: 3 / 1 / ar)
+    // [AR] حفظ واسترجاع اختيار الطالب عبر localStorage ورابط الصفحة (URL Hash) حتى لا يرجع للثالثة عند Refresh
+    // [EN] Persist Level/Term/Language via both URL hash and localStorage so Refresh never resets selection
+    const FILTER_KEY = 'bis_portal_filter_v1';
     let selLvl = '3', selTerm = '1', selLang = 'ar';
+    try {
+      const savedFilter = JSON.parse(safeGet(FILTER_KEY, 'null'));
+      if (savedFilter && ['1','2','3','4'].includes(savedFilter.lvl)) selLvl = savedFilter.lvl;
+      if (savedFilter && ['1','2'].includes(savedFilter.term)) selTerm = savedFilter.term;
+      if (savedFilter && ['ar','en'].includes(savedFilter.lang)) selLang = savedFilter.lang;
+    } catch (_) {}
+    try {
+      const hp = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+      if (['1','2','3','4'].includes(hp.get('l'))) selLvl = hp.get('l');
+      if (['1','2'].includes(hp.get('t'))) selTerm = hp.get('t');
+      if (['ar','en'].includes(hp.get('lang'))) selLang = hp.get('lang');
+    } catch (_) {}
+    function saveFilterState() {
+      safeSet(FILTER_KEY, JSON.stringify({ lvl: selLvl, term: selTerm, lang: selLang }));
+      try {
+        history.replaceState(null, '', `#l=${selLvl}&t=${selTerm}&lang=${selLang}`);
+      } catch (_) {}
+    }
+    function syncFilterButtons() {
+      document.querySelectorAll('#levelTabs button').forEach(x => x.classList.toggle('active', x.dataset.lvl === selLvl));
+      document.querySelectorAll('#termTabs button').forEach(x => x.classList.toggle('active', x.dataset.term === selTerm));
+      document.querySelectorAll('#langTabs button').forEach(x => x.classList.toggle('active', x.dataset.lang === selLang));
+    }
     // [AR] رسم بطاقات المواد داخل الشبكة بنفس التصميم الأصلي | [EN] Render course cards in original style
     function renderCourses() {
       const grid = document.getElementById('courseGrid');
@@ -1082,17 +1121,31 @@
     }
     document.querySelectorAll('#levelTabs button').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#levelTabs button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); selLvl = b.dataset.lvl; renderCourses();
+      b.classList.add('active'); selLvl = b.dataset.lvl; saveFilterState(); renderCourses();
     }));
     // [AR] مستمع تبديل الترم الأول / الثاني | [EN] Term selector click listener
     document.querySelectorAll('#termTabs button').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#termTabs button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); selTerm = b.dataset.term; renderCourses();
+      b.classList.add('active'); selTerm = b.dataset.term; saveFilterState(); renderCourses();
     }));
     document.querySelectorAll('#langTabs button').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#langTabs button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); selLang = b.dataset.lang; renderCourses();
+      b.classList.add('active'); selLang = b.dataset.lang; saveFilterState(); renderCourses();
     }));
+    // [AR] تفعيل الضغط على اللوجو لتحديث الصفحة مع الحفاظ على آخر اختيار | [EN] Brand Logo Click-to-Refresh
+    const brandBtn = document.getElementById('brandRefresh');
+    if (brandBtn) {
+      const doRefresh = () => {
+        saveFilterState();
+        brandBtn.classList.add('spin');
+        setTimeout(() => { window.location.reload(); }, 180);
+      };
+      brandBtn.addEventListener('click', doRefresh);
+      brandBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doRefresh(); }
+      });
+    }
+    syncFilterButtons();
     renderCourses();
 
     // Clock & Next Exam
@@ -1372,22 +1425,118 @@
         <span style="font-size:0.75rem;font-weight:700;color:var(--muted);background:var(--pill-bg);padding:4px 10px;border-radius:999px;border:1px solid var(--border);">قريباً</span>
       </div>`).join('');
 
-    // AI Assistant
+    // [AR] مساعد AI الذكي المربوط بـ Cloudflare Worker (Gemini API) مع حفظ المحادثة وفهم حالة الطالب
+    // [EN] Smart AI Assistant wired to Cloudflare Worker (Gemini API) with history, context & safe fallback
+    const AI_WORKER_URL = 'https://youssef-ai-proxy.jony-mohamed00000.workers.dev';
+    const AI_HIST_KEY = 'bis_portal_ai_history_v1';
     const aiMsgs = document.getElementById('aiMsgs');
-    function askAi(q) {
-      if (!q) return;
-      aiMsgs.innerHTML += `<div class="ai-msg user">${q.replace(/</g, '&lt;')}</div>`;
-      let ans = 'تقدر تختار أي مادة من الصفحة الرئيسية، أو تسألني عن جدول الامتحانات أو حاسبة الـ GPA.';
-      if (/امتحان|جدول|موعد/.test(q)) ans = 'الجدول: قواعد البيانات (28 ديسمبر)، الاستثمار (30 ديسمبر)، تصميم البرامج (10 يناير)، تصميم المواقع (13 يناير)، البنية التحتية (16 يناير)، الاقتصاد الكلي (23 يناير).';
-      else if (/gpa|معدل|تقدير/.test(q)) ans = 'اضغط على زر «حاسبة الـ GPA» — ضيف موادك والساعات والمعدل السابق لحساب التراكمي تلقائياً.';
-      else if (/برامج|c\+\+|بحث|خرائط/.test(q)) ans = 'صفحة «تصميم برامج الحاسب الآلي» فيها الشرح + حل شيت كل فصل تحته مباشرة + المعامل (Lab) + السكشن العملي + امتحان تجريبي 80 درجة.';
-      else if (/مواقع|ويب|html|css|js|جافا/.test(q)) ans = 'صفحة «تصميم مواقع إلكترونية» فيها 4 أدلة (الويب، HTML، CSS، JavaScript) + المحاضرات والسكاشن + 7 مسائل عملية + 30 مقالي + بنك 120 سؤال.';
-      else if (/استثمار/.test(q)) ans = 'صفحة «مبادئ الاستثمار» جاهزة وتضم الفصول، 90 صح/خطأ، 52 اختياري، وامتحان تجريبي 80 درجة.';
-      else if (/بيانات|sql|database/.test(q)) ans = 'صفحة «قواعد البيانات» جاهزة وفيها 15 درساً مع امتحان SQL Server المحلول.';
-      aiMsgs.innerHTML += `<div class="ai-msg bot">${ans}</div>`;
-      aiMsgs.scrollTop = aiMsgs.scrollHeight;
+    const aiClearBtn = document.getElementById('aiClearBtn');
+    const aiWelcome = 'أهلاً بيك! أنا مساعد Youssef Learning Hub — اسألني في أي مادة أو كود SQL أو مسألة أو جدول الامتحانات.';
+    let aiHistory = [];
+    try { aiHistory = JSON.parse(safeGet(AI_HIST_KEY, '[]')) || []; } catch (_) { aiHistory = []; }
+
+    function escAi(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
-    document.querySelectorAll('.ai-quick button').forEach(b => b.addEventListener('click', () => askAi(b.dataset.q)));
+    function formatAiText(s) {
+      return escAi(s).replace(/\n/g, '<br>');
+    }
+    function saveAiHistory() {
+      safeSet(AI_HIST_KEY, JSON.stringify(aiHistory.slice(-20)));
+    }
+    function appendAiBubble(role, text, isTemp) {
+      const div = document.createElement('div');
+      div.className = 'ai-msg ' + (role === 'user' ? 'user' : 'bot');
+      div.innerHTML = role === 'user' ? escAi(text) : formatAiText(text);
+      if (isTemp) div.dataset.temp = '1';
+      aiMsgs.appendChild(div);
+      aiMsgs.scrollTop = aiMsgs.scrollHeight;
+      return div;
+    }
+    function renderAiHistory() {
+      aiMsgs.innerHTML = '';
+      appendAiBubble('bot', aiWelcome);
+      aiHistory.forEach(m => appendAiBubble(m.role === 'user' ? 'user' : 'bot', m.text));
+    }
+    renderAiHistory();
+
+    function buildAiContext() {
+      const active = getActiveCourses() || [];
+      const names = active.map(c => `${c.title} (${c.ready ? getCoursePct(c) + '%' : 'قريباً'})`).join('، ');
+      const nextExamEl = document.getElementById('nextExamLine');
+      const nextBadgeEl = document.getElementById('nextExamBadge');
+      return [
+        `المستوى الحالي: ${selLvl} | الترم: ${selTerm} | اللغة: ${selLang === 'ar' ? 'عربي' : 'إنجليزي'}`,
+        names ? `المواد الظاهرة للطالب: ${names}` : 'لا توجد مواد ظاهرة حالياً.',
+        nextExamEl ? `${nextExamEl.textContent} (${nextBadgeEl ? nextBadgeEl.textContent : ''})` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function localAiFallback(q) {
+      if (/امتحان|جدول|موعد/.test(q)) return 'الجدول: قواعد البيانات (28 ديسمبر)، الاستثمار (30 ديسمبر)، تصميم البرامج (10 يناير)، تصميم المواقع (13 يناير)، البنية التحتية (16 يناير)، الاقتصاد الكلي (23 يناير).';
+      if (/gpa|معدل|تقدير/.test(q)) return 'اضغط على زر «حاسبة الـ GPA» — ضيف موادك والساعات والمعدل السابق لحساب التراكمي تلقائياً.';
+      if (/برامج|c\+\+|بحث|خرائط/.test(q)) return 'صفحة «تصميم برامج الحاسب الآلي» جاهزة وفيها الشرح والحلول والامتحان التجريبي.';
+      if (/مواقع|ويب|html|css|js|جافا/.test(q)) return 'صفحة «تصميم مواقع إلكترونية» جاهزة وتضم أدلة HTML وCSS وJavaScript وبنك الأسئلة.';
+      if (/استثمار/.test(q)) return 'صفحة «مبادئ الاستثمار» جاهزة وتضم الفصول وبنك الأسئلة والامتحان التجريبي.';
+      if (/بيانات|sql|database/.test(q)) return 'صفحة «قواعد البيانات» جاهزة وفيها 15 درساً مع امتحان SQL Server المحلول.';
+      return 'تعذّر الاتصال بخادم AI حالياً. تأكد من رفع كود الـ Worker وإضافة مفتاح GEMINI_API_KEY في إعدادات Cloudflare.';
+    }
+
+    async function askAi(q) {
+      if (!q) return;
+      appendAiBubble('user', q);
+      const prevHist = aiHistory.slice(-8);
+      aiHistory.push({ role: 'user', text: q });
+      saveAiHistory();
+
+      // [AR] أوامر محلية فورية لإضافة هدف أو تشغيل المؤقت بدون انتظار الشبكة
+      // [EN] Instant local action commands (add goal / start timer)
+      const goalMatch = q.match(/^(?:ضيف|أضف|اضف)(?:لي)?\s+هدف\s+(.+)/);
+      if (goalMatch) {
+        const gTxt = goalMatch[1].trim();
+        const gInp = document.getElementById('goalInput');
+        const gForm = document.getElementById('goalsForm');
+        if (gInp && gForm) {
+          gInp.value = gTxt;
+          gForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+          const reply = `تمت إضافة هدفك بنجاح: «${gTxt}» ✅`;
+          appendAiBubble('bot', reply);
+          aiHistory.push({ role: 'assistant', text: reply });
+          saveAiHistory();
+          return;
+        }
+      }
+
+      const loadingEl = appendAiBubble('bot', 'جاري التفكير... ⏳', true);
+      try {
+        const res = await fetch(AI_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: q, context: buildAiContext(), history: prevHist })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.reply) throw new Error(data.error || 'Worker error');
+        loadingEl.remove();
+        appendAiBubble('bot', data.reply);
+        aiHistory.push({ role: 'assistant', text: data.reply });
+        saveAiHistory();
+      } catch (_) {
+        loadingEl.remove();
+        const fb = localAiFallback(q);
+        appendAiBubble('bot', fb);
+        aiHistory.push({ role: 'assistant', text: fb });
+        saveAiHistory();
+      }
+    }
+    if (aiClearBtn) {
+      aiClearBtn.addEventListener('click', () => {
+        aiHistory = [];
+        saveAiHistory();
+        renderAiHistory();
+      });
+    }
+    document.querySelectorAll('.ai-quick button[data-q]').forEach(b => b.addEventListener('click', () => askAi(b.dataset.q)));
     document.getElementById('aiForm').addEventListener('submit', e => {
       e.preventDefault();
       const inp = document.getElementById('aiInput');
