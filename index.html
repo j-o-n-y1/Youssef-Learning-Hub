@@ -601,6 +601,142 @@
       padding: 2px 10px;
       font-size: 0.72rem;
     }
+    /* [AR] وضع التركيز الكامل: يخفي كل العناصر عدا المؤقت والأهداف والجملة التحفيزية | [EN] Focus Mode */
+    body.focus-mode .clock-card,
+    body.focus-mode .tools-row,
+    body.focus-mode #overallStrip,
+    body.focus-mode #courseGrid,
+    body.focus-mode .portal-footer,
+    body.focus-mode .ai-fab { display: none !important; }
+    body.focus-mode .top-grid { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
+    body.focus-mode .goals-card,
+    body.focus-mode .quote-strip { max-width: 620px; margin: 0 auto; }
+    #focusModeBtn.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+    /* [AR] زر تشغيل المؤقت جنب كل هدف | [EN] Goal Play-Timer Button */
+    .goal-play {
+      background: var(--red-soft); color: var(--red);
+      border: 1px solid var(--red-border);
+      width: 28px; height: 28px; border-radius: 9px;
+      display: grid; place-items: center; cursor: pointer;
+      font-size: 0.72rem; flex-shrink: 0; transition: transform 0.15s ease;
+    }
+    .goal-play:hover { transform: scale(1.08); background: var(--red); color: #fff; }
+    .goal-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* [AR] شبكة دليل التقديرات داخل حاسبة الـ GPA | [EN] GPA Grade Scale Reference Grid */
+    .gpa-scale-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+      margin-top: 10px; font-size: 0.78rem;
+    }
+    .gpa-scale-grid > div {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px 9px;
+    }
+    .gpa-scale-grid > div b { min-width: 30px; font-size: 0.84rem; direction: ltr; text-align: center; }
+    .gpa-scale-grid > div span { font-weight: 800; color: var(--ink); direction: ltr; min-width: 26px; }
+    .gpa-scale-grid > div em { font-style: normal; color: var(--muted); font-weight: 600; }
+    .gpa-scale-grid > div.pass-note { grid-column: 1 / -1; }
+    .course-card.exam-done { opacity: 0.72; }
+    @media (max-width: 520px) {
+      .gpa-scale-grid { grid-template-columns: 1fr; }
+    }
+    /* [AR] تنسيق الهيدر المتجاوب (موبايل ولابتوب) مع إظهار نص كل الأيقونات بوضوح
+       [EN] Responsive Header Layout (Mobile & Desktop) with Always-Visible Button Labels */
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .brand-logo { position: relative; }
+    .brand-fallback {
+      display: none; position: absolute; inset: 0; place-items: center;
+      font-weight: 900; font-size: 1.45rem; color: #fff;
+    }
+    .hdr-txt { display: inline !important; }
+    @media (max-width: 640px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px 14px 10px;
+      }
+      .brand {
+        justify-content: flex-start;
+        gap: 12px;
+      }
+      .brand-text .name { font-size: 1.05rem; white-space: nowrap; }
+      .brand-text .sub { font-size: 0.78rem; white-space: nowrap; }
+      .header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .header-actions .theme-pill {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 6px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+    }
+    /* [AR] تحسين توزيع أزرار الاختصارات ومساحة الرسائل داخل مساعد AI على الموبايل | [EN] AI Quick Row & Scroll Polish */
+    .ai-quick { justify-content: flex-start; gap: 6px; }
+    .ai-quick #aiClearBtn { margin-right: 0 !important; }
+    .ai-modal-box { max-height: 88vh; }
+    .ai-modal-box .ai-msgs { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    /* [AR] تنسيق نافذة مساعد AI المكبرة والأزرار الصوتية والأكواد | [EN] Pro AI Modal, Mic & Markdown Styles */
+    .ai-modal-box { max-width: 720px; width: 95vw; display: flex; flex-direction: column; transition: max-width 0.2s ease, height 0.2s ease; }
+    .ai-modal-box .modal-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    .ai-modal-box .ai-msgs { height: 390px; flex: 1; }
+    .ai-modal-box.ai-expanded {
+      max-width: 96vw !important;
+      width: 96vw !important;
+      height: 92vh !important;
+      max-height: 92vh !important;
+    }
+    .ai-modal-box.ai-expanded .ai-msgs { height: auto !important; min-height: 260px; }
+    .ai-mic-btn {
+      padding: 8px 12px !important; font-size: 1rem !important; flex-shrink: 0;
+      border-radius: 10px !important;
+    }
+    .ai-mic-btn.listening {
+      background: var(--red) !important; color: #fff !important;
+      border-color: var(--red) !important;
+      animation: micPulse 1.1s infinite;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 35, 60, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 35, 60, 0); }
+    }
+    .ai-msg pre {
+      background: #0b0d12; color: #e2e8f0;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 10px 12px;
+      margin: 8px 0; overflow-x: auto;
+      direction: ltr; text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem; line-height: 1.5;
+    }
+    .ai-msg code.ai-inline-code {
+      background: var(--pill-bg); color: var(--red);
+      padding: 1px 6px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82em; direction: ltr; display: inline-block;
+    }
+    .ai-msg-tools {
+      display: flex; gap: 6px; margin-top: 6px; padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .ai-msg-tools button {
+      font-family: inherit; font-size: 0.72rem; font-weight: 700;
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 2px 8px; cursor: pointer;
+    }
+    .ai-msg-tools button:hover { color: var(--ink); border-color: var(--red-border); }
+    @media (max-width: 600px) {
+      .ai-modal-box { width: 100vw; max-width: 100vw; border-radius: 16px 16px 0 0; }
+      .ai-modal-box.ai-expanded { width: 100vw !important; max-width: 100vw !important; height: 96vh !important; }
+    }
     /* [AR] جعل اللوجو قابل للضغط لتحديث الصفحة بتأثير خفيف | [EN] Clickable Brand Logo Hover Feedback */
     #brandRefresh { cursor: pointer; transition: opacity 0.2s ease, transform 0.15s ease; }
     #brandRefresh:hover { opacity: 0.9; }
@@ -631,17 +767,22 @@
   <header class="topbar">
     <!-- [AR] الضغط على اللوجو يحدّث الصفحة مع البقاء على نفس المستوى والترم | [EN] Clickable Logo to Refresh -->
     <div class="brand" id="brandRefresh" role="button" tabindex="0" title="تحديث الصفحة" aria-label="تحديث الصفحة">
-      <div class="brand-logo"><img src="icon-512.png" alt="Y" onerror="this.remove();this.parentElement.textContent='Y';" style="font-weight:900;color:#fff;font-size:1.35rem;" /></div>
+      <div class="brand-logo"><img src="icon-512.png" alt="Y" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><span class="brand-fallback" aria-hidden="true">Y</span></div>
       <div class="brand-text">
         <div class="name">Youssef almohamady</div>
-        <!-- [AR] توضيح تخصص نظم معلومات الأعمال (BIS) | [EN] Clear BIS Track Subtitle -->
-        <div class="sub">نظم معلومات الأعمال • BIS</div>
+        <!-- [AR] عنوان فرعي هادي تحت اللوجو بدون حشو | [EN] Clean minimal logo subtitle -->
+        <div class="sub">بوابة المذاكرة والامتحانات</div>
       </div>
     </div>
-    <button type="button" class="theme-pill" id="themeToggle">
+    <!-- [AR] أزرار الهيدر السريعة: البحث الشامل، وضع التركيز، وتبديل المظهر | [EN] Header Quick Actions -->
+    <div class="header-actions">
+      <button type="button" class="theme-pill" id="openSearchBtn" title="بحث سريع في كل المواد (Ctrl+K)" aria-label="بحث سريع">🔍 <span class="hdr-txt">بحث</span></button>
+      <button type="button" class="theme-pill" id="focusModeBtn" title="وضع التركيز الكامل" aria-label="وضع التركيز">🎯 <span class="hdr-txt">تركيز</span></button>
+      <button type="button" class="theme-pill" id="themeToggle">
       <span id="themeIcon">☀️</span>
       <span id="themeLabel">نهاري</span>
-    </button>
+      </button>
+    </div>
   </header>
 
   <main class="container">
@@ -658,6 +799,7 @@
 
       <div class="card card-red-top pomo-card">
         <div class="pomo-label">مؤقت التركيز</div>
+        <div id="pomoGoalBadge" style="display:none;margin-bottom:6px;font-size:0.8rem;font-weight:800;color:var(--red);background:var(--red-soft);border:1px solid var(--red-border);border-radius:999px;padding:3px 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
         <div class="pomo-display" id="pomoDisplay">25:00</div>
         <div class="pomo-controls">
           <button type="button" class="pill-btn" data-min="15">15 د</button>
@@ -735,7 +877,13 @@
   </main>
 
   <footer class="portal-footer">
-    بوابة المذاكرة والامتحانات — كل تقدمك، أهدافك، وملاحظاتك محفوظة تلقائياً على جهازك 🌟
+    <div>بوابة المذاكرة والامتحانات — كل تقدمك، أهدافك، وملاحظاتك محفوظة تلقائياً على جهازك 🌟</div>
+    <!-- [AR] أزرار خفيفة في الفوتر لحفظ واسترجاع نسخة احتياطية JSON | [EN] Discreet Footer Backup/Restore Links -->
+    <div style="margin-top:8px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:0.76rem;">
+      <button type="button" id="backupExportBtn" style="background:none;border:none;color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer;text-decoration:underline;">💾 حفظ بياناتي (نسخة احتياطية)</button>
+      <button type="button" id="backupImportBtn" style="background:none;border:none;color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer;text-decoration:underline;">📂 استرجاع نسخة</button>
+      <input type="file" id="backupImportFile" accept=".json,application/json" style="display:none;" />
+    </div>
   </footer>
 
   <div class="toast-wrap" id="toastWrap"></div>
@@ -819,6 +967,44 @@
           <button type="button" class="btn-ghost" id="clearGpaManual" style="padding:7px 14px;font-size:0.82rem;">🧹 تصفير وكتابة يدوياً</button>
           <button type="button" class="btn-ghost" id="resetGpa" style="padding:7px 14px;font-size:0.82rem;">↺ تحميل مواد الترم</button>
         </div>
+
+        <!-- [AR] حاسبة المعدل المستهدف (اختيارية) | [EN] Optional Target GPA Calculator -->
+        <div id="targetGpaBox" style="margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--input-bg);border:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label for="targetGpaInp" style="font-size:0.82rem;font-weight:800;color:var(--muted);">🎯 عاوز أوصل لتراكمي:</label>
+          <input type="number" class="f-inp" id="targetGpaInp" step="0.01" min="0" max="4" placeholder="مثلاً 3.50" style="width:110px;" />
+          <span id="targetGpaResult" style="font-size:0.82rem;font-weight:800;color:var(--ink);"></span>
+        </div>
+
+        <!-- [AR] دليل التقديرات والرموز المتعارف عليها بالعربي (A+ حتى F + P ناجح) | [EN] GPA Grade Scale Reference -->
+        <details class="gpa-scale-details" style="margin-top:12px;border:1px solid var(--border);border-radius:12px;background:var(--input-bg);padding:8px 12px;">
+          <summary style="cursor:pointer;font-size:0.84rem;font-weight:800;color:var(--ink);list-style:none;">📘 دليل التقديرات والنقاط (اضغط للعرض)</summary>
+          <div class="gpa-scale-grid">
+            <div><b style="color:#10b981;">A+</b> <span>4.0</span> <em>ممتاز مرتفع</em></div>
+            <div><b style="color:#10b981;">A</b> <span>3.7</span> <em>ممتاز</em></div>
+            <div><b style="color:#38bdf8;">B+</b> <span>3.3</span> <em>جيد جداً مرتفع</em></div>
+            <div><b style="color:#38bdf8;">B</b> <span>3.0</span> <em>جيد جداً</em></div>
+            <div><b style="color:#818cf8;">C+</b> <span>2.7</span> <em>جيد مرتفع</em></div>
+            <div><b style="color:#818cf8;">C</b> <span>2.4</span> <em>جيد</em></div>
+            <div><b style="color:#f59e0b;">D+</b> <span>2.0</span> <em>مقبول مرتفع</em></div>
+            <div><b style="color:#f59e0b;">D</b> <span>1.5</span> <em>مقبول (نجاح)</em></div>
+            <div><b style="color:#ef233c;">F</b> <span>0.0</span> <em>راسب</em></div>
+            <div class="pass-note"><b style="color:#14b8a6;">P (Pass)</b> <span>—</span> <em>ناجح في مقرر أو تدريب ميداني (لا يُحسب في المعدل)</em></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- [AR] نافذة البحث السريع في كل المواد عبر الـ 4 سنوات (Ctrl+K أو /) | [EN] Quick Search Modal -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" style="max-width:560px;">
+      <div class="modal-head">
+        <h3>🔍 بحث سريع في كل المواد</h3>
+        <button type="button" class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="f-inp" id="globalSearchInp" placeholder="اكتب اسم المادة بالعربي أو الإنجليزي (مثلاً: قواعد، SQL، تسويق)..." style="margin-bottom:12px;" autocomplete="off" />
+        <div id="globalSearchResults" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;"></div>
       </div>
     </div>
   </div>
@@ -839,14 +1025,18 @@
 
   <!-- MODAL: AI Assistant -->
   <div class="modal-backdrop" id="aiModal" aria-hidden="true">
-    <div class="modal-box" role="dialog" style="max-width:520px;">
+    <!-- [AR] نافذة مساعد AI قابلة للتكبير بمساحة قراءة أوسع | [EN] Expandable Pro AI Chat Modal -->
+    <div class="modal-box ai-modal-box" id="aiModalBox" role="dialog">
       <div class="modal-head">
         <h3>✨ مساعد AI للمذاكرة</h3>
-        <button type="button" class="modal-close" data-close>✕</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="modal-close" id="aiExpandBtn" title="تكبير / تصغير النافذة" aria-label="تكبير النافذة">⛶</button>
+          <button type="button" class="modal-close" data-close>✕</button>
+        </div>
       </div>
       <div class="modal-body">
         <div class="ai-quick">
-          <button type="button" id="aiClearBtn" style="margin-right:auto;background:var(--pill-bg);color:var(--muted);border-color:var(--border-strong);">🗑️ مسح</button>
+          <button type="button" id="aiClearBtn" style="background:var(--pill-bg);color:var(--muted);border-color:var(--border-strong);">🗑️ مسح</button>
           <button type="button" data-q="إيه مواعيد الامتحانات؟">مواعيد الامتحانات</button>
           <button type="button" data-q="أحسب الـ GPA إزاي؟">حساب الـ GPA</button>
           <button type="button" data-q="في إيه في تصميم البرامج؟">تصميم البرامج</button>
@@ -856,7 +1046,8 @@
           <div class="ai-msg bot">أهلاً بيك! اسألني عن جدول الامتحانات، محتوى أي مادة، أو الأدوات المساعدة.</div>
         </div>
         <form class="ai-form" id="aiForm">
-          <input type="text" class="f-inp" id="aiInput" placeholder="اكتب سؤالك هنا..." style="flex:1;" />
+          <input type="text" class="f-inp" id="aiInput" placeholder="اكتب سؤالك أو اضغط الميكروفون..." style="flex:1;" />
+          <button type="button" class="btn-ghost ai-mic-btn" id="aiMicBtn" title="تحدّث بالصوت (مصري)" aria-label="إدخال صوتي">🎤</button>
           <button type="submit" class="btn-red" style="padding:8px 18px;font-size:0.84rem;flex-shrink:0;">إرسال</button>
         </form>
       </div>
@@ -1064,6 +1255,12 @@
       document.querySelectorAll('#langTabs button').forEach(x => x.classList.toggle('active', x.dataset.lang === selLang));
     }
     // [AR] رسم بطاقات المواد داخل الشبكة بنفس التصميم الأصلي | [EN] Render course cards in original style
+    // [AR] التحقق مما إذا كان موعد امتحان المادة قد انتهى تلقائياً | [EN] Auto-detect passed exam date
+    function isExamPassed(c) {
+      if (!c || !c.date) return false;
+      const dt = new Date(c.date + 'T23:59:59');
+      return !Number.isNaN(dt.getTime()) && dt < new Date();
+    }
     function renderCourses() {
       const grid = document.getElementById('courseGrid');
       grid.innerHTML = '';
@@ -1082,7 +1279,7 @@
       const appendCard = (c) => {
         const pct = c.ready ? getCoursePct(c) : 0;
         const el = document.createElement(c.ready ? 'a' : 'div');
-        el.className = 'course-card' + (c.ready ? '' : ' disabled');
+        el.className = 'course-card' + (c.ready ? '' : ' disabled') + (isExamPassed(c) ? ' exam-done' : '');
         if (c.ready) el.href = c.href;
         el.style.setProperty('--c-color', c.color);
         el.style.setProperty('--c-soft', c.soft);
@@ -1094,7 +1291,7 @@
               <div class="cc-title">${c.title}</div>
               <div class="cc-sub">${c.sub}</div>
               ${(c.dayLabel || c.timeLabel || c.elective || !c.ready) ? `<div class="cc-badges">
-                ${c.dayLabel ? `<span class="cc-date-pill">${c.dayLabel}</span>` : ''}
+                ${c.dayLabel ? `<span class="cc-date-pill">${isExamPassed(c) ? 'تم الامتحان ✓' : c.dayLabel}</span>` : ''}
                 ${c.timeLabel ? `<span class="cc-time-pill">${c.timeLabel}</span>` : ''}
                 ${c.elective ? '<span class="cc-time-pill">اختياري</span>' : ''}
                 ${c.ready ? '' : '<span class="cc-soon-pill">قريباً</span>'}
@@ -1390,6 +1587,48 @@
       ['C+ (2.7)', 2.7], ['C (2.4)', 2.4], ['D+ (2.0)', 2.0], ['D (1.5)', 1.5], ['F (0.0)', 0.0]
     ];
     const gpaBody = document.getElementById('gpaBody');
+    // [AR] حفظ واسترجاع بيانات حاسبة الـ GPA تلقائياً في localStorage | [EN] Auto-save/restore GPA state
+    const GPA_STORE_KEY = 'bis_portal_gpa_saved_v1';
+    let gpaMode = 'cum';
+    let gpaManualMode = false;
+    function saveGpaState() {
+      const rows = [];
+      gpaBody.querySelectorAll('tr').forEach(tr => {
+        rows.push({
+          n: tr.querySelector('input[type="text"]')?.value || '',
+          h: Number(tr.querySelector('.gh')?.value) || 3,
+          g: Number(tr.querySelector('.gg')?.value)
+        });
+      });
+      safeSet(GPA_STORE_KEY, JSON.stringify({
+        ctx: gpaManualMode ? 'manual' : getGpaContextKey(),
+        mode: gpaMode,
+        prevGpa: document.getElementById('prevGpa')?.value || '',
+        prevHours: document.getElementById('prevHours')?.value || '',
+        targetGpa: document.getElementById('targetGpaInp')?.value || '',
+        rows
+      }));
+    }
+    function loadGpaStateForContext(expectedCtx) {
+      try {
+        const raw = safeGet(GPA_STORE_KEY, 'null');
+        if (!raw) return null;
+        const d = JSON.parse(raw);
+        if (d && d.ctx === expectedCtx && Array.isArray(d.rows) && d.rows.length) return d;
+        return null;
+      } catch (_) { return null; }
+    }
+    function applyGpaModeUI(mode) {
+      gpaMode = mode === 'sem' ? 'sem' : 'cum';
+      document.querySelectorAll('#gpaModeTabs button').forEach(x => x.classList.toggle('active', x.dataset.mode === gpaMode));
+      const semOnly = gpaMode === 'sem';
+      const prevWrap = document.getElementById('gpaPrevWrap');
+      const cumCard = document.getElementById('cumGpaCard');
+      const statsGrid = document.getElementById('gpaStatsGrid');
+      if (prevWrap) prevWrap.style.display = semOnly ? 'none' : 'grid';
+      if (cumCard) cumCard.style.display = semOnly ? 'none' : '';
+      if (statsGrid) statsGrid.style.gridTemplateColumns = semOnly ? 'repeat(3, 1fr)' : 'repeat(4, 1fr)';
+    }
     function calcGpa() {
       let pts = 0, hrs = 0;
       gpaBody.querySelectorAll('tr').forEach(tr => {
@@ -1401,10 +1640,27 @@
       const pGpa = Number(document.getElementById('prevGpa').value) || 0;
       const pHrs = Number(document.getElementById('prevHours').value) || 0;
       const cum = (hrs + pHrs) ? ((sem * hrs) + (pGpa * pHrs)) / (hrs + pHrs) : 0;
-      document.getElementById('semGpaVal').textContent = sem.toFixed(2);
+      const semEl = document.getElementById('semGpaVal');
+      const gl = document.getElementById('gradeLabelVal');
+      semEl.textContent = sem.toFixed(2);
       document.getElementById('cumGpaVal').textContent = cum.toFixed(2);
       document.getElementById('totHoursVal').textContent = hrs;
-      document.getElementById('gradeLabelVal').textContent = sem >= 3.7 ? 'ممتاز' : sem >= 3.0 ? 'جيد جداً' : sem >= 2.4 ? 'جيد' : sem >= 1.5 ? 'مقبول' : hrs ? 'ضعيف' : '—';
+      gl.textContent = sem >= 3.7 ? 'ممتاز' : sem >= 3.0 ? 'جيد جداً' : sem >= 2.4 ? 'جيد' : sem >= 1.5 ? 'مقبول' : hrs ? 'ضعيف' : '—';
+      const gradeColor = !hrs ? 'var(--red)' : sem >= 3.7 ? '#10b981' : sem >= 3.0 ? '#38bdf8' : sem >= 2.4 ? '#818cf8' : sem >= 1.5 ? '#f59e0b' : '#ef233c';
+      semEl.style.color = gradeColor;
+      gl.style.color = gradeColor;
+      const tInp = document.getElementById('targetGpaInp');
+      const tRes = document.getElementById('targetGpaResult');
+      if (tInp && tRes) {
+        const target = Number(tInp.value);
+        if (target > 0 && hrs > 0) {
+          const req = ((target * (hrs + pHrs)) - (pGpa * pHrs)) / hrs;
+          if (req > 4.0) { tRes.textContent = `محتاج ${req.toFixed(2)} (فوق 4.0 — غير ممكن ترم واحد)`; tRes.style.color = '#ef233c'; }
+          else if (req <= 0) { tRes.textContent = `وصلت للهدف فعلاً! 🎉`; tRes.style.color = '#10b981'; }
+          else { tRes.textContent = `محتاج تجيب ${req.toFixed(2)} في الترم ده`; tRes.style.color = '#10b981'; }
+        } else { tRes.textContent = ''; }
+      }
+      saveGpaState();
     }
     function addRow(name = '', hours = 3, grade = 4.0, placeholder = 'اسم المادة') {
       const tr = document.createElement('tr');
@@ -1425,6 +1681,9 @@
     }
     function initGpa(forceFresh) {
       gpaBody.innerHTML = '';
+      gpaManualMode = false;
+      const ctxKey = getGpaContextKey();
+      const saved = !forceFresh ? loadGpaStateForContext(ctxKey) : null;
       const activeList = getActiveCourses() || [];
       const lvlNames = { '1': 'الأول', '2': 'الثاني', '3': 'الثالث', '4': 'الرابع' };
       const termNames = { '1': 'الترم الأول', '2': 'الترم التاني' };
@@ -1435,19 +1694,26 @@
           ? `مواد المستوى ${lvlNames[selLvl] || selLvl} — ${termNames[selTerm] || ''} • أدخل تقديراتك (${activeList.length} مادة)`
           : `لا توجد مواد مسجلة لهذا الاختيار حالياً — يمكنك إضافة موادك يدوياً`;
       }
-      if (activeList.length) {
+      if (saved) {
+        if (document.getElementById('prevGpa')) document.getElementById('prevGpa').value = saved.prevGpa || '';
+        if (document.getElementById('prevHours')) document.getElementById('prevHours').value = saved.prevHours || '';
+        if (document.getElementById('targetGpaInp')) document.getElementById('targetGpaInp').value = saved.targetGpa || '';
+        applyGpaModeUI(saved.mode || 'cum');
+        saved.rows.forEach((r, idx) => addRow(r.n || '', r.h || 3, Number.isFinite(r.g) ? r.g : 4.0, `مادة ${idx + 1}`));
+      } else if (activeList.length) {
         activeList.forEach(c => {
           const label = (c.elective || c.dayLabel === 'اختياري') ? `${c.title} (اختياري)` : c.title;
           addRow(label, 3, 4.0);
         });
       } else {
-        addRow('', 3, 3.7);
+        addRow('', 3, 4.0);
       }
       calcGpa();
     }
     // [AR] زر تصفير الجدول بالكامل لإدخال 6 مواد يدوياً (3 ساعات و A+ افتراضياً)
     // [EN] Clear GPA table to 6 blank rows (default 3 hours, A+ grade) for manual entry
     function clearGpaToManual() {
+      gpaManualMode = true;
       gpaBody.innerHTML = '';
       const hint = document.getElementById('gpaContextHint');
       if (hint) hint.style.display = 'none';
@@ -1482,7 +1748,7 @@
     document.getElementById('resetGpa').addEventListener('click', () => {
       const hint = document.getElementById('gpaContextHint');
       if (hint) hint.style.display = '';
-      initGpa();
+      initGpa(true);
     });
     document.getElementById('prevGpa').addEventListener('input', calcGpa);
     document.getElementById('prevHours').addEventListener('input', calcGpa);
@@ -1512,8 +1778,20 @@
       return String(s || '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
+    // [AR] تنسيق آمن لردود AI (أكواد SQL، خط عريض، أسطر جديدة) | [EN] Safe lightweight Markdown renderer
     function formatAiText(s) {
-      return escAi(s).replace(/\n/g, '<br>');
+      let out = escAi(s);
+      const codeBlocks = [];
+      out = out.replace(/```(?:[a-zA-Z0-9_+-]*)?\n?([\s\S]*?)```/g, (_, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(`<pre><code>${code.trim()}</code></pre>`);
+        return `@@CB${idx}@@`;
+      });
+      out = out.replace(/`([^`\n]+)`/g, '<code class="ai-inline-code">$1</code>');
+      out = out.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/\n/g, '<br>');
+      out = out.replace(/@@CB(\d+)@@/g, (_, i) => codeBlocks[Number(i)] || '');
+      return out;
     }
     function saveAiHistory() {
       safeSet(AI_HIST_KEY, JSON.stringify(aiHistory.slice(-20)));
@@ -1522,6 +1800,32 @@
       const div = document.createElement('div');
       div.className = 'ai-msg ' + (role === 'user' ? 'user' : 'bot');
       div.innerHTML = role === 'user' ? escAi(text) : formatAiText(text);
+      if (role !== 'user' && !isTemp) {
+        const tools = document.createElement('div');
+        tools.className = 'ai-msg-tools';
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button'; copyBtn.textContent = 'نسخ';
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard?.writeText(String(text || '')).then(() => {
+            copyBtn.textContent = 'تم النسخ ✓';
+            setTimeout(() => { copyBtn.textContent = 'نسخ'; }, 1400);
+          }).catch(() => {});
+        });
+        const speakBtn = document.createElement('button');
+        speakBtn.type = 'button'; speakBtn.textContent = '🔊 استمع';
+        speakBtn.addEventListener('click', () => {
+          if (!('speechSynthesis' in window)) return;
+          if (speechSynthesis.speaking) { speechSynthesis.cancel(); speakBtn.textContent = '🔊 استمع'; return; }
+          const utter = new SpeechSynthesisUtterance(String(text || '').replace(/```[\s\S]*?```/g, ' كود برمجي ').replace(/[*`]/g, ''));
+          utter.lang = 'ar-EG';
+          utter.onend = () => { speakBtn.textContent = '🔊 استمع'; };
+          speakBtn.textContent = '⏹ إيقاف';
+          speechSynthesis.speak(utter);
+        });
+        tools.appendChild(copyBtn);
+        tools.appendChild(speakBtn);
+        div.appendChild(tools);
+      }
       if (isTemp) div.dataset.temp = '1';
       aiMsgs.appendChild(div);
       aiMsgs.scrollTop = aiMsgs.scrollHeight;
@@ -1581,6 +1885,39 @@
         }
       }
 
+      // [AR] أوامر محلية إضافية: تشغيل/إيقاف المؤقت، وضع التركيز، وإضافة ملاحظة اليوم
+      // [EN] Extra local AI actions: timer, focus mode & daily note
+      const timerMatch = q.match(/(?:شغل|ابدأ|افتح)\s*(?:ال)?مؤقت(?:\s*(\d+))?/);
+      if (timerMatch) {
+        const mins = Math.min(180, Math.max(1, Number(timerMatch[1]) || 25));
+        setPomoMinutes(mins);
+        const pBtn = document.getElementById('pomoToggle');
+        if (pBtn && !pomoInt) pBtn.click();
+        const reply = `تمام، شغّلتلك مؤقت التركيز على ${mins} دقيقة ⏱️`;
+        appendAiBubble('bot', reply); aiHistory.push({ role: 'assistant', text: reply }); saveAiHistory(); return;
+      }
+      if (/وقف\s*(?:ال)?مؤقت|إيقاف\s*(?:ال)?مؤقت/.test(q)) {
+        const pBtn = document.getElementById('pomoToggle');
+        if (pBtn && pomoInt) pBtn.click();
+        const reply = 'تم إيقاف مؤقت التركيز مؤقتاً ⏸️';
+        appendAiBubble('bot', reply); aiHistory.push({ role: 'assistant', text: reply }); saveAiHistory(); return;
+      }
+      if (/وضع\s*التركيز|شغل\s*التركيز/.test(q)) {
+        document.body.classList.add('focus-mode');
+        const fb = document.getElementById('focusModeBtn'); if (fb) fb.classList.add('active');
+        const reply = 'فعّلتلك وضع التركيز الكامل 🎯 — اضغط زرار «تركيز» فوق لو حابب ترجع.';
+        appendAiBubble('bot', reply); aiHistory.push({ role: 'assistant', text: reply }); saveAiHistory(); return;
+      }
+      const noteMatch = q.match(/^(?:سجل|اكتب)(?:لي)?\s+ملاحظة\s+(.+)/);
+      if (noteMatch) {
+        const nTxt = noteMatch[1].trim();
+        const todayIso = new Date().toISOString().slice(0, 10);
+        notes[todayIso] = notes[todayIso] ? (notes[todayIso] + '\n' + nTxt) : nTxt;
+        safeSet(NOTES_KEY, JSON.stringify(notes));
+        renderCalendar();
+        const reply = `سجلت ملاحظة النهارده: «${nTxt}» 📝`;
+        appendAiBubble('bot', reply); aiHistory.push({ role: 'assistant', text: reply }); saveAiHistory(); return;
+      }
       const loadingEl = appendAiBubble('bot', 'جاري التفكير... ⏳', true);
       try {
         const res = await fetch(AI_WORKER_URL, {
@@ -1617,6 +1954,172 @@
       const q = inp.value.trim(); inp.value = '';
       askAi(q);
     });
+
+    // [AR] تفعيل وضع التركيز الكامل وحفظ حالته | [EN] Focus Mode Toggle
+    const focusBtn = document.getElementById('focusModeBtn');
+    if (focusBtn) {
+      focusBtn.addEventListener('click', () => {
+        const on = document.body.classList.toggle('focus-mode');
+        focusBtn.classList.toggle('active', on);
+      });
+    }
+
+    // [AR] تفعيل البحث السريع الشامل عبر كل المستويات والترمات (Ctrl+K أو /) | [EN] Global Course Search Modal
+    const allCatalogCourses = () => [
+      ...(typeof COURSES_L1_T1_AR !== 'undefined' ? COURSES_L1_T1_AR.map(c => ({ ...c, _lvl: '1', _term: '1', _tag: 'الأولى • ترم أول' })) : []),
+      ...(typeof COURSES_L1_T2_AR !== 'undefined' ? COURSES_L1_T2_AR.map(c => ({ ...c, _lvl: '1', _term: '2', _tag: 'الأولى • ترم تاني' })) : []),
+      ...(typeof COURSES_L2_T1_AR !== 'undefined' ? COURSES_L2_T1_AR.map(c => ({ ...c, _lvl: '2', _term: '1', _tag: 'الثانية • ترم أول' })) : []),
+      ...(typeof COURSES_L2_T2_AR !== 'undefined' ? COURSES_L2_T2_AR.map(c => ({ ...c, _lvl: '2', _term: '2', _tag: 'الثانية • ترم تاني' })) : []),
+      ...(typeof COURSES_L3_AR !== 'undefined' ? COURSES_L3_AR.map(c => ({ ...c, _lvl: '3', _term: '1', _tag: 'الثالثة • ترم أول' })) : []),
+      ...(typeof COURSES_L3_T2_AR !== 'undefined' ? COURSES_L3_T2_AR.map(c => ({ ...c, _lvl: '3', _term: '2', _tag: 'الثالثة • ترم تاني' })) : []),
+      ...(typeof COURSES_L4_AR !== 'undefined' ? COURSES_L4_AR.map(c => ({ ...c, _lvl: '4', _term: '1', _tag: 'الرابعة • ترم أول' })) : [])
+    ];
+    const searchInp = document.getElementById('globalSearchInp');
+    const searchRes = document.getElementById('globalSearchResults');
+    function renderGlobalSearch(q) {
+      if (!searchRes) return;
+      const term = (q || '').trim().toLowerCase();
+      const items = allCatalogCourses().filter(c =>
+        !term || c.title.toLowerCase().includes(term) || (c.sub || '').toLowerCase().includes(term) || c._tag.includes(term)
+      );
+      searchRes.innerHTML = '';
+      if (!items.length) {
+        searchRes.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;font-size:0.86rem;">مفيش مادة مطابقة للبحث ده.</div>';
+        return;
+      }
+      items.slice(0, 12).forEach(c => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:right;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--input-bg);color:var(--ink);font-family:inherit;cursor:pointer;';
+        el.innerHTML = `<div><div style="font-weight:800;font-size:0.9rem;">${c.title}</div><div style="font-size:0.76rem;color:var(--muted);">${c.sub || ''}</div></div><span style="font-size:0.72rem;font-weight:800;color:${c.ready ? '#10b981' : 'var(--muted)'};background:var(--card);border:1px solid var(--border);border-radius:999px;padding:3px 9px;white-space:nowrap;">${c._tag}</span>`;
+        el.addEventListener('click', () => {
+          closeAllModals();
+          if (c.ready && c.href && c.href !== '#') {
+            window.location.href = c.href;
+          } else {
+            selLvl = c._lvl; selTerm = c._term; selLang = 'ar';
+            saveFilterState(); syncFilterButtons(); renderCourses();
+          }
+        });
+        searchRes.appendChild(el);
+      });
+    }
+    const openSearchBtn = document.getElementById('openSearchBtn');
+    if (openSearchBtn) {
+      openSearchBtn.addEventListener('click', () => {
+        openModal('searchModal');
+        if (searchInp) { searchInp.value = ''; renderGlobalSearch(''); setTimeout(() => searchInp.focus(), 60); }
+      });
+    }
+    if (searchInp) searchInp.addEventListener('input', () => renderGlobalSearch(searchInp.value));
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openModal('searchModal');
+        if (searchInp) { searchInp.value = ''; renderGlobalSearch(''); setTimeout(() => searchInp.focus(), 60); }
+      } else if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) {
+        e.preventDefault();
+        openModal('searchModal');
+        if (searchInp) { searchInp.value = ''; renderGlobalSearch(''); setTimeout(() => searchInp.focus(), 60); }
+      }
+    });
+    // [AR] زر تكبير وتصغير نافذة مساعد AI | [EN] AI Modal Expand/Collapse Toggle
+    const aiExpandBtn = document.getElementById('aiExpandBtn');
+    const aiModalBox = document.getElementById('aiModalBox');
+    if (aiExpandBtn && aiModalBox) {
+      aiExpandBtn.addEventListener('click', () => {
+        const exp = aiModalBox.classList.toggle('ai-expanded');
+        aiExpandBtn.textContent = exp ? '🗗' : '⛶';
+        aiExpandBtn.title = exp ? 'تصغير النافذة' : 'تكبير النافذة';
+      });
+    }
+
+    // [AR] الإدخال الصوتي بالعامية المصرية عبر المتصفح (Web Speech API) | [EN] Built-in Voice Input (ar-EG)
+    const aiMicBtn = document.getElementById('aiMicBtn');
+    const aiInpEl = document.getElementById('aiInput');
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (aiMicBtn && aiInpEl) {
+      if (!SpeechRec) {
+        aiMicBtn.title = 'متصفحك لا يدعم الإدخال الصوتي';
+        aiMicBtn.addEventListener('click', () => showToast('جرّب Chrome أو Edge لاستخدام الميكروفون 🎤'));
+      } else {
+        const rec = new SpeechRec();
+        rec.lang = 'ar-EG';
+        rec.interimResults = true;
+        rec.continuous = false;
+        let isRec = false;
+        aiMicBtn.addEventListener('click', () => {
+          if (isRec) { rec.stop(); return; }
+          try { rec.start(); isRec = true; aiMicBtn.classList.add('listening'); }
+          catch (_) {}
+        });
+        rec.onresult = (e) => {
+          let transcript = '';
+          for (let i = e.resultIndex; i < e.results.length; i++) transcript += e.results[i][0].transcript;
+          aiInpEl.value = transcript;
+        };
+        rec.onerror = () => { isRec = false; aiMicBtn.classList.remove('listening'); };
+        rec.onend = () => { isRec = false; aiMicBtn.classList.remove('listening'); aiInpEl.focus(); };
+      }
+    }
+
+    const targetGpaInpEl = document.getElementById('targetGpaInp');
+    if (targetGpaInpEl) targetGpaInpEl.addEventListener('input', calcGpa);
+
+    // [AR] تصدير واستيراد نسخة احتياطية كاملة (JSON) من الفوتر بدون إزعاج في الواجهة
+    // [EN] Discreet Footer JSON Backup Export & Import
+    const backupExportBtn = document.getElementById('backupExportBtn');
+    const backupImportBtn = document.getElementById('backupImportBtn');
+    const backupImportFile = document.getElementById('backupImportFile');
+    if (backupExportBtn) {
+      backupExportBtn.addEventListener('click', () => {
+        try {
+          const payload = {};
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && (k.startsWith('bis_portal_') || k.includes('_hub_') || k.includes('_v1'))) {
+              payload[k] = localStorage.getItem(k);
+            }
+          }
+          const blob = new Blob([JSON.stringify({ app: 'Youssef-Learning-Hub', exportedAt: new Date().toISOString(), data: payload }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `youssef-hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('تم حفظ النسخة الاحتياطية على جهازك 💾');
+        } catch (_) {
+          showToast('تعذّر إنشاء النسخة الاحتياطية.');
+        }
+      });
+    }
+    if (backupImportBtn && backupImportFile) {
+      backupImportBtn.addEventListener('click', () => backupImportFile.click());
+      backupImportFile.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            const d = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+            let count = 0;
+            Object.entries(d).forEach(([k, v]) => {
+              if (typeof k === 'string' && typeof v === 'string') { safeSet(k, v); count++; }
+            });
+            showToast(`تم استرجاع ${count} عنصر بنجاح! ✅`);
+            setTimeout(() => window.location.reload(), 650);
+          } catch (_) {
+            showToast('الملف غير صالح — اختر ملف نسخة احتياطية JSON صحيح.');
+          }
+        };
+        reader.readAsText(file);
+        backupImportFile.value = '';
+      });
+    }
   })();
   </script>
 </body>
