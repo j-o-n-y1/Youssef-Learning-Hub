@@ -1,5 +1,17 @@
 <!DOCTYPE html>
+<!--
+  === MAINTENANCE HEADER (AR | EN) ===
+  الملف / File: itinfrastructure.html
+  العنوان / Title: صفحة مادة البنية التحتية لتكنولوجيا المعلومات — IT Infrastructure (IT Infrastructure Course Page)
+  الوصف / Purpose: تحتوي على أساسيات البنية التحتية، الهاردوير والسوفتوير، الشبكات، السحابة، الرسوم التوضيحية، IoT/ERP، بنك اختياري وصح/خطأ، وامتحان تجريبي.
+  مفاتيح التخزين المحلي / localStorage Keys: bis_portal_theme_v1, it-infra progress key
+  الروابط المرتبطة / Linked Pages: index.html
+  ملاحظة الصيانة / Maintenance Note:
+    - جميع أسماء ملفات HTML يجب أن تكون بحروف صغيرة (lowercase) لتجنب خطأ 404 على GitHub Pages.
+    - All HTML filenames must remain lowercase to avoid 404 errors on case-sensitive GitHub Pages.
+-->
 <html lang="ar" dir="rtl" data-theme="dark">
+<!-- [AR] رأس الصفحة: الإعدادات والخطوط والعنوان والتنسيقات | [EN] Document Head: Meta, Fonts, Title & Styles -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +19,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- [AR] تنسيقات CSS رقم 1 (الألوان، التخطيط، التجاوب) | [EN] CSS Block #1 (Theme, Layout, Responsive) -->
 <style>
+  /* === [AR/EN] متغيرات الألوان والخطوط العامة (الوضع الداكن الافتراضي) | Root Theme CSS Variables === */
   :root {
     --bg: #08090c;
     --bg-grid: rgba(255,255,255,0.032);
@@ -32,6 +46,7 @@
     --radius: 16px;
     --shadow: 0 10px 30px rgba(0,0,0,0.35);
   }
+  /* === [AR/EN] تعديلات المظهر الفاتح | Light Theme Overrides === */
   [data-theme="light"] {
     --bg: #f4f5f9;
     --bg-grid: rgba(15,23,42,0.04);
@@ -46,8 +61,10 @@
     --accent-border: rgba(217,119,6,0.35);
     --shadow: 0 8px 24px rgba(15,23,42,0.08);
   }
+  /* === [AR/EN] إعادة الضبط الأساسية للعناصر | CSS Reset (Box-Sizing) === */
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
+  /* === [AR/EN] تنسيق جسم الصفحة الأساسي والخط والخلفية | Base Body Styling === */
   body {
     font-family: 'Cairo', system-ui, sans-serif;
     background-color: var(--bg);
@@ -151,6 +168,7 @@
     display: flex;
     flex-direction: column;
   }
+  /* === [AR/EN] الشريط العلوي المتجاوب | Topbar / Mobile Header === */
   .topbar {
     position: sticky;
     top: 0;
@@ -195,6 +213,7 @@
   }
   .topbar-btn:hover { border-color: var(--accent-border); color: var(--accent-2); }
 
+  /* === [AR/EN] حاوية المحتوى الرئيسي | Main Content Container === */
   .content { max-width: 1020px; width: 100%; margin: 0 auto; padding: 26px 24px 80px; }
 
   /* Hero */
@@ -367,7 +386,9 @@
   }
   details.model-ans .ans-body { margin-top: 10px; font-size: 0.88rem; color: var(--text); border-top: 1px solid var(--border); padding-top: 10px; }
 
+  /* === [AR/EN] استعلامات التجاوب للشاشات الصغيرة | Responsive Media Query === */
   @media (max-width: 900px) {
+    /* === [AR/EN] الشريط الجانبي للتنقل | Sidebar Navigation === */
     .sidebar { transform: translateX(100%); }
     .sidebar.open { transform: translateX(0); }
     .sb-backdrop.open { display: block; }
@@ -375,20 +396,999 @@
     .menu-btn { display: inline-flex; }
     .content { padding: 18px 14px 70px; }
     .hero { padding: 20px; }
+    /* === [AR/EN] تنسيق أقسام الدروس | Course Section Panels === */
     .section { padding: 18px; }
   }
+
+/* === [AR] نظام الصفحات الموحد (إخفاء باقي الأقسام + أزرار السابق والتالي) | [EN] Unified Single-Page Pagination & Prev/Next Bar === */
+.section { display: none !important; }
+.section.active { display: block !important; animation: pageFadeIn 0.2s ease; }
+@keyframes pageFadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.uni-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(148, 163, 184, 0.07);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.uni-pager-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.35);
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+[data-theme="light"] .uni-pager-btn,
+body.light .uni-pager-btn {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.uni-pager-btn:hover:not(:disabled) {
+  border-color: var(--accent, #38bdf8);
+  background: rgba(56, 189, 248, 0.12);
+  transform: translateY(-1px);
+}
+.uni-pager-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.uni-pager-btn.prev { text-align: right; align-items: flex-start; }
+.uni-pager-btn.next { text-align: left; align-items: flex-end; }
+.uni-pager-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  opacity: 0.72;
+}
+.uni-pager-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uni-pager-count {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  white-space: nowrap;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .uni-pager { grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+  .uni-pager-count { grid-column: 1 / -1; order: -1; }
+  .uni-pager-title { font-size: 12.5px; }
+}
+
+/* === [AR] تفعيل مربع الإنجاز القابل للنقر في السايد بار | [EN] Clickable Sidebar Checkmark (IT) === */
+.sb-check { cursor: pointer !important; transition: transform 0.15s ease, border-color 0.15s ease; }
+.sb-check:hover { transform: scale(1.16); border-color: #10b981 !important; }
+
+/* === [AR] توحيد صف الأزرار العلوي في السايد بار (نفس الترتيب والمكان والأسماء في كل المواد، اللون فقط يختلف) | [EN] Uniform Sidebar Action Bar === */
+.uni-sb-bar {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  padding: 12px 12px 8px !important;
+  border-bottom: 1px solid rgba(252,211,77,0.45) !important;
+  margin-bottom: 6px !important;
+  order: -10 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.uni-sb-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 7px 6px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid rgba(252,211,77,0.45) !important;
+  background: rgba(245,158,11,0.16) !important;
+  color: #f8fafc !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease !important;
+}
+.uni-sb-btn:hover {
+  background: #d97706 !important;
+  border-color: #f59e0b !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+/* Hide legacy duplicate top controls inside sidebar so ONLY the unified bar appears */
+.sb-top-controls, .sb-actions, #desktopThemeBtn, #themeToggleSide, #sbThemeBtn, #sbResetBtn, #btnResetTop {
+  display: none !important;
+}
+/* Replace hardcoded green on completed sidebar checkboxes with THIS course's own color! */
+.done .sb-check, .is-done .sb-check, .is-done .nav-check, .done .nav-check, .done .dot, .done .check-dot, .is-done .check-dot {
+  background: #d97706 !important;
+  border-color: #f59e0b !important;
+  color: #ffffff !important;
+}
+
+/* === [AR] إصلاح جذري للسايد بار: كل مادة بلونها فقط بدون أي أخضر متسرب | [EN] Clean Fixed Sidebar CSS (No Comma-Expansion Bug) === */
+aside.sidebar, aside#sidebar, aside.sidebar-container {
+  background: #191206 !important;
+  border-left: 2px solid rgba(245,158,11,0.32) !important;
+  width: 295px !important;
+}
+.sb-group, .sb-group-label, .nav-group, .nav-group-label {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  color: #fbbf24 !important;
+  margin: 12px 6px 5px !important;
+  padding: 0 4px !important;
+}
+.sb-link, .nav-btn, .nav-link, #sideNav a {
+  width: 100% !important;
+  text-align: right !important;
+  border: 1.5px solid transparent !important;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  padding: 9px 12px !important;
+  border-radius: 11px !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  text-decoration: none !important;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+.sb-link:hover, .nav-btn:hover, .nav-link:hover, #sideNav a:hover {
+  background: rgba(245,158,11,0.16) !important;
+  color: #ffffff !important;
+}
+.sb-link.active, .nav-btn.active, .nav-link.active, #sideNav a.active {
+  background: linear-gradient(135deg,#d97706,#f59e0b) !important;
+  color: #ffffff !important;
+  border-color: #fcd34d !important;
+}
+.sb-quiz-sub, .nav-sub, .sb-sub {
+  padding: 6px 26px 6px 10px !important;
+  font-size: 0.78rem !important;
+  color: #fcd34d !important;
+}
+.sb-check, .nav-check, .check-dot, #sideNav a .dot {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  border: 1.5px solid rgba(252,211,77,0.5) !important;
+  background: transparent !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  color: transparent !important;
+}
+.sb-link.done .sb-check,
+.sb-link.is-done .sb-check,
+.nav-btn.done .nav-check,
+.nav-btn.is-done .nav-check,
+.nav-link.done .check-dot,
+.nav-link.is-done .check-dot,
+#sideNav a.done .dot {
+  background: #d97706 !important;
+  border-color: #f59e0b !important;
+  color: #ffffff !important;
+}
+
+/* === [AR] توحيد مكان مربع الإنجاز (نفس المكان في يسار السطر RTL في كل المواد) | [EN] Uniform Sidebar Checkbox Alignment === */
+.sb-link, .nav-btn, .nav-link, #sideNav a, #sidebarNav button, #sidebarNav a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.sb-check, .nav-check, .check-dot, #sideNav a .dot {
+  order: 2 !important;
+  margin-right: auto !important;
+  margin-left: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+}
+
+  /* [AR] تنسيق كتاب التطبيقات الشامل للبنية التحتية (ثيم كهرماني) | [EN] IT Infrastructure Booklet Styles */
+  #booklet .bk-index-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  #booklet .bk-jump { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(217,119,6,0.08); color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 700; transition: .15s; }
+  #booklet .bk-jump:hover { border-color: #f59e0b; color: #fbbf24; }
+  #booklet .bk-jump span.pg { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; margin-right: 8px; }
+  #booklet .bk-page-tag { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(217,119,6,0.14); color: #f59e0b; border: 1px solid rgba(245,158,11,0.35); margin-bottom: 10px; }
+  #booklet .bk-tbl-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid var(--border); }
+  #booklet table.bk-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  #booklet table.bk-tbl th, #booklet table.bk-tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: right; vertical-align: middle; line-height: 1.6; }
+  #booklet table.bk-tbl th { background: rgba(217,119,6,0.14); font-weight: 800; }
+  #booklet .bk-q { padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 14px; line-height: 1.8; }
+  #booklet .bk-q:last-child { border-bottom: none; }
+  #booklet .bk-opts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+  #booklet details.bk-ans { margin-top: 6px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; background: rgba(16,185,129,0.06); }
+  #booklet details.bk-ans > summary { cursor: pointer; font-weight: 800; font-size: 13px; color: #10b981; }
+  #booklet details.bk-ans .ans-body { padding-top: 6px; font-size: 13.5px; line-height: 1.75; }
+  #booklet .bk-sub { margin: 18px 0 8px; font-size: 15.5px; font-weight: 800; color: #f59e0b; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  #booklet .card { margin-bottom: 18px; }
+  #booklet .card ul, #booklet .card ol { padding-right: 20px; line-height: 1.85; }
+
+
+/* === [AR] توحيد أيقونات المواد + مسافات كتاب التطبيقات + إغلاق/فتح الفصول | [EN] Unified Icons, Booklet Spacing & Accordion Polish === */
+.uni-course-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  border-radius: 10px !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22) !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+}
+.uni-brand-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+/* Enforce generous spacing between all cards/chapters in #booklet */
+#booklet .card {
+  margin-bottom: 20px !important;
+  padding: 20px !important;
+  border-radius: 14px !important;
+}
+#booklet details.bk-chapter {
+  margin-bottom: 18px !important;
+  border: 1px solid var(--border, rgba(148,163,184,0.25)) !important;
+  border-radius: 14px !important;
+  background: var(--surface, var(--card, rgba(255,255,255,0.03))) !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+}
+#booklet details.bk-chapter > summary.bk-chapter-sum {
+  list-style: none !important;
+  cursor: pointer !important;
+  padding: 16px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  line-height: 1.45 !important;
+  transition: background 0.15s ease !important;
+}
+#booklet details.bk-chapter > summary.bk-chapter-sum::-webkit-details-marker { display: none !important; }
+#booklet details.bk-chapter > summary.bk-chapter-sum:hover {
+  background: rgba(148,163,184,0.08) !important;
+}
+#booklet details.bk-chapter > summary.bk-chapter-sum::after {
+  content: '▾' !important;
+  font-size: 16px !important;
+  opacity: 0.75 !important;
+  transition: transform 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+#booklet details.bk-chapter[open] > summary.bk-chapter-sum::after {
+  transform: rotate(180deg) !important;
+}
+#booklet details.bk-chapter[open] > summary.bk-chapter-sum {
+  border-bottom: 1px solid var(--border, rgba(148,163,184,0.2)) !important;
+}
+#booklet details.bk-chapter > .bk-chapter-body {
+  padding: 18px 20px 22px !important;
+}
+#booklet .bk-index-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+}
+#booklet .bk-jump {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 11px 14px !important;
+  border-radius: 10px !important;
+  line-height: 1.4 !important;
+}
+/* Ensure main content container & pagination never overlap or clip */
+main, .main, .content, #main {
+  overflow-x: hidden !important;
+}
+.uni-pager {
+  margin-top: 28px !important;
+  margin-bottom: 24px !important;
+}
+
+
+
+/* === [AR] إصلاح شامل للتجاوب على الموبايل + منع خروج أزرار التنقل عن الشاشة | [EN] Bulletproof Mobile Layout & Pager Fix === */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+main, .main, #main, .content {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.uni-brand-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0 !important;
+}
+.uni-brand-row > span:last-child {
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.3 !important;
+}
+/* Responsive, non-overflowing bottom pager */
+.uni-pager {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  margin-top: 26px !important;
+  margin-bottom: 22px !important;
+  padding: 12px !important;
+}
+.uni-pager-btn {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  padding: 10px 12px !important;
+}
+.uni-pager-title {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  line-height: 1.35 !important;
+  font-size: 13px !important;
+}
+.uni-pager-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+}
+/* Booklet toggle button breathing room */
+#booklet .bk-toggle-bar, #booklet .uni-bk-toolbar {
+  margin: 14px 0 18px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+#booklet details.bk-chapter {
+  margin-top: 0 !important;
+  margin-bottom: 18px !important;
+}
+@media (max-width: 960px) {
+  html, body {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  aside.sidebar, aside#sidebar, aside.sidebar-container {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: min(300px, 86vw) !important;
+    max-width: 86vw !important;
+    z-index: 60 !important;
+  }
+  main, .main, #main, .content {
+    display: block !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .hero, section.lesson, section.section, .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .hero-badges, .hero h1, .hero p {
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+  }
+}
+@media (max-width: 640px) {
+  .uni-pager {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+  .uni-pager-count {
+    grid-column: 1 / -1 !important;
+    order: -1 !important;
+    width: fit-content !important;
+    margin: 0 auto 2px !important;
+  }
+  .uni-pager-btn {
+    padding: 9px 10px !important;
+  }
+  .uni-pager-label {
+    font-size: 11px !important;
+  }
+  .uni-pager-title {
+    font-size: 12px !important;
+  }
+}
+
+
+
+/* ============================================================================
+   [AR] تنسيق أزرار التنقل السفلية (السابق / التالي) بلون مادة IT Infrastructure (Amber)
+   [EN] Premium Course-Themed Pagination Buttons — IT Infrastructure (Amber)
+   لتعديل الألوان أو المقاسات: عدّل المتغيرات أو القواعد أسفل هذا التعليق مباشرة
+   ============================================================================ */
+
+/* [AR] حاوية شريط التنقل السفلي | [EN] Bottom Pager Card Container */
+.uni-pager {
+  background: rgba(48, 32, 8, 0.55) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.42) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  padding: 14px !important;
+  gap: 12px !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* [AR] شريط التنقل في الوضع الفاتح | [EN] Light Mode Pager Container */
+[data-theme="light"] .uni-pager,
+body.light .uni-pager {
+  background: #ffffff !important;
+  border-color: rgba(251, 191, 36, 0.42) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* [AR] شارة رقم الصفحة في المنتصف | [EN] Page Counter Pill Badge */
+.uni-pager-count {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #fcd34d !important;
+  border: 1px solid rgba(251, 191, 36, 0.42) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2px !important;
+}
+
+[data-theme="light"] .uni-pager-count,
+body.light .uni-pager-count {
+  color: #b45309 !important;
+}
+
+/* [AR] زر السابق (تصميم أنيق محدد بلون المادة) | [EN] Previous Button (Tinted Outline Style) */
+.uni-pager-btn.prev {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.42) !important;
+  border-radius: 14px !important;
+  color: #f8fafc !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+[data-theme="light"] .uni-pager-btn.prev,
+body.light .uni-pager-btn.prev {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #0f172a !important;
+}
+
+.uni-pager-btn.prev:hover:not(:disabled) {
+  background: rgba(245, 158, 11, 0.24) !important;
+  border-color: #f59e0b !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 18px rgba(245, 158, 11, 0.30) !important;
+}
+
+.uni-pager-btn.prev .uni-pager-label {
+  color: #fcd34d !important;
+  opacity: 0.95 !important;
+}
+
+[data-theme="light"] .uni-pager-btn.prev .uni-pager-label,
+body.light .uni-pager-btn.prev .uni-pager-label {
+  color: #b45309 !important;
+}
+
+/* [AR] زر التالي (تصميم بارز متدرج بلون المادة) | [EN] Next Button (Primary Gradient Style) */
+.uni-pager-btn.next {
+  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.30) !important;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
+}
+
+.uni-pager-btn.next:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.30) !important;
+  filter: brightness(1.04) !important;
+}
+
+.uni-pager-btn.next .uni-pager-label {
+  color: rgba(255, 255, 255, 0.92) !important;
+  opacity: 1 !important;
+}
+
+.uni-pager-btn.next .uni-pager-title {
+  color: #ffffff !important;
+}
+
+/* [AR] حالة الضغط والتعطيل للأزرار | [EN] Active Press & Disabled Button States */
+.uni-pager-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985) !important;
+}
+
+.uni-pager-btn:disabled {
+  background: rgba(148, 163, 184, 0.06) !important;
+  border: 1.5px dashed rgba(148, 163, 184, 0.28) !important;
+  color: rgba(148, 163, 184, 0.55) !important;
+  box-shadow: none !important;
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.uni-pager-btn:disabled .uni-pager-label,
+.uni-pager-btn:disabled .uni-pager-title {
+  color: rgba(148, 163, 184, 0.6) !important;
+}
+
+/* [AR] تحسين تباعد الأزرار على شاشات الموبايل | [EN] Mobile Pager Button Spacing */
+@media (max-width: 640px) {
+  .uni-pager {
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+  .uni-pager-btn.prev,
+  .uni-pager-btn.next {
+    padding: 10px 11px !important;
+    border-radius: 12px !important;
+  }
+  .uni-pager-label {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+  }
+  .uni-pager-title {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+  }
+}
+
+
+
+/* ============================================================================
+   [AR] توحيد الهيدر العلوي للموبايل وأيقونة المظهر (نهاري/ليلي) بنفس ستايل الاستثمار
+   [EN] Unified Mobile Header Bar & Single Theme Toggle Icon — itinfrastructure.html
+   ============================================================================ */
+.bp-lb { display: none !important; visibility: hidden !important; }
+
+.uni-compact-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  padding: 11px 16px !important;
+  margin-bottom: 14px !important;
+  border-radius: 14px !important;
+  background: #78350f44 !important;
+  border: 1px solid rgba(251,191,36,0.45) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.uni-ch-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 15.5px !important;
+  font-weight: 900 !important;
+  color: var(--text, #f8fafc) !important;
+}
+.uni-ch-pills {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+.uni-ch-pill {
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  background: #78350f88 !important;
+  color: #fcd34d !important;
+  border: 1px solid rgba(251,191,36,0.45) !important;
+  white-space: nowrap !important;
+}
+
+/* Unified mobile top bar styling matching investment.html */
+.uni-mobile-bar,
+.mobile-bar,
+.mobile-header,
+.mobile-topbar,
+header.topbar,
+div.topbar {
+  background: #1c1205 !important;
+  border-bottom: 2px solid rgba(251,191,36,0.45) !important;
+  min-height: 54px !important;
+  padding: 8px 12px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+}
+.uni-mb-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+.uni-mb-menu,
+#mobileMenuBtn,
+#openMenu,
+#menuBtn {
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  background: #d97706 !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+.uni-mb-title {
+  font-weight: 900 !important;
+  font-size: 0.88rem !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 44vw !important;
+}
+.uni-mb-home {
+  padding: 5px 9px !important;
+  border-radius: 8px !important;
+  background: #78350f !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(251,191,36,0.45) !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+.uni-mb-theme,
+#mobileThemeBtn,
+#mobThemeBtn {
+  padding: 5px 8px !important;
+  border-radius: 8px !important;
+  background: #78350f !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(251, 191, 36, 0.40) !important;
+  font-size: 0.92rem !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  min-width: 32px !important;
+  height: 30px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+/* Hide duplicate legacy sidebar footer note if any */
+footer.page-foot {
+  display: none !important;
+}
+
+
+
+/* ============================================================================
+   [AR] أزرار السابق والتالي المدمجة البسيطة (نفس شكل الاستثمار الأصلي بالظبط، بلون كل مادة)
+   [EN] Sleek Compact Original Investment-Style Buttons — IT Infra (Amber)
+   ============================================================================ */
+
+/* [AR] إلغاء الصندوق الكبير المحيط بالأزرار لتبقى عائمة ونظيفة أسفل الصفحة | [EN] Transparent Container (No Heavy Card Box) */
+.uni-pager {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 6px 0 18px !important;
+  margin-top: 20px !important;
+  margin-bottom: 12px !important;
+  overflow: visible !important;
+}
+
+/* [AR] رقم الصفحة كنص صغير هادئ في المنتصف | [EN] Subtle Inline Page Counter */
+.uni-pager-count {
+  order: 0 !important;
+  grid-column: auto !important;
+  margin: 0 !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+  border: none !important;
+  color: rgba(148, 163, 184, 0.78) !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* [AR] إعادة الأزرار لحجمها الصغير الأنيق (نفس زرار «ابدأ أسئلة» و«الجزء التالي») | [EN] Compact Auto-Width Buttons */
+.uni-pager-btn,
+.uni-pager-btn.prev,
+.uni-pager-btn.next {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 44% !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 9px 16px !important;
+  border-radius: 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease !important;
+}
+
+/* [AR] إخفاء العنوان الطويل داخل الزر ليظهر بشكل مختصر ونظيف مثل الاستثمار | [EN] Keep Buttons Short & Clean */
+.uni-pager-title {
+  display: none !important;
+}
+.uni-pager-label {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
+}
+
+/* [AR] زر السابق: إطار هادئ وخلفية داكنة شفافة (نفس الاستثمار) | [EN] Previous Button (Subtle Outline) */
+.uni-pager-btn.prev {
+  background: rgba(245,158,11,0.08) !important;
+  border: 1px solid rgba(245,158,11,0.45) !important;
+  color: #f8fafc !important;
+}
+.uni-pager-btn.prev .uni-pager-label {
+  color: #f1f5f9 !important;
+}
+[data-theme="light"] .uni-pager-btn.prev,
+body.light .uni-pager-btn.prev {
+  background: #ffffff !important;
+  border: 1px solid rgba(245,158,11,0.45) !important;
+  color: #b45309 !important;
+}
+[data-theme="light"] .uni-pager-btn.prev .uni-pager-label,
+body.light .uni-pager-btn.prev .uni-pager-label {
+  color: #b45309 !important;
+}
+.uni-pager-btn.prev:hover:not(:disabled) {
+  border-color: #f59e0b !important;
+  background: rgba(148, 163, 184, 0.14) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* [AR] زر التالي: لون المادة الأساسي الصافي (نفس زر «الجزء التالي ←» في الاستثمار) | [EN] Next Button (Solid Course Accent) */
+.uni-pager-btn.next {
+  background: #f59e0b !important;
+  border: 1px solid #f59e0b !important;
+  color: #1c1205 !important;
+}
+.uni-pager-btn.next .uni-pager-label {
+  color: #1c1205 !important;
+}
+.uni-pager-btn.next:hover:not(:disabled) {
+  background: #d97706 !important;
+  border-color: #d97706 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* [AR] حالة الزر المعطّل (أول/آخر صفحة) | [EN] Disabled Button State */
+.uni-pager-btn:disabled {
+  background: transparent !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  color: rgba(148, 163, 184, 0.45) !important;
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+.uni-pager-btn:disabled .uni-pager-label {
+  color: rgba(148, 163, 184, 0.5) !important;
+}
+
+/* [AR] تجاوب الأزرار على الموبايل الصغير | [EN] Small Mobile Button Spacing */
+@media (max-width: 640px) {
+  .uni-pager {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 4px 0 18px !important;
+    gap: 8px !important;
+  }
+  .uni-pager-btn,
+  .uni-pager-btn.prev,
+  .uni-pager-btn.next {
+    padding: 8px 13px !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+  }
+  .uni-pager-label {
+    font-size: 13px !important;
+  }
+  .uni-pager-count {
+    font-size: 11.5px !important;
+    padding: 2px 4px !important;
+  }
+}
+
+
+
+/* ============================================================================
+   [AR] إصلاح جذري لفتح وإغلاق السايد بار والتجاوب مع الضغط على الموبايل والتابلت
+   [EN] Bulletproof Mobile Sidebar Drawer Open/Close & Z-Index Fix
+   ============================================================================ */
+aside#sidebar,
+aside.sidebar,
+aside.sidebar-container {
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+aside#sidebar .sb-link,
+aside#sidebar .nav-btn,
+aside#sidebar .nav-link,
+aside#sidebar a,
+aside#sidebar button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+@media (max-width: 960px) {
+  aside#sidebar,
+  aside.sidebar,
+  aside.sidebar-container {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: min(300px, 86vw) !important;
+    max-width: 86vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    z-index: 999 !important;
+    transform: translateX(100%) !important;
+    transition: transform 0.25s ease !important;
+    pointer-events: none !important;
+  }
+  aside#sidebar.open,
+  aside.sidebar.open,
+  aside.sidebar-container.open,
+  aside#sidebar.show,
+  aside.sidebar.show {
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+  /* Backdrop / Overlay behind open drawer */
+  .overlay.open,
+  .overlay.show,
+  .backdrop.open,
+  .backdrop.show,
+  .sidebar-backdrop.open,
+  .sidebar-backdrop.show,
+  .sb-backdrop.open,
+  .sb-backdrop.show,
+  #sidebarOverlay.open,
+  #sidebarOverlay.show,
+  #sidebarBackdrop.open,
+  #sidebarBackdrop.show {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0.62) !important;
+    z-index: 998 !important;
+    pointer-events: auto !important;
+  }
+}
+/* Ensure mobile menu button is always clickable above content */
+#mobileMenuBtn,
+#openMenu,
+#menuBtn,
+.uni-mb-menu {
+  position: relative !important;
+  z-index: 100 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+
 </style>
 </head>
+<!-- [AR] جسم الصفحة الرئيسي | [EN] Document Body -->
 <body>
 
 <aside class="sidebar" id="sidebar">
   <div class="sb-top-controls">
     <a href="index.html" class="sb-ctrl-btn home">← الرئيسية</a>
     <button type="button" class="sb-ctrl-btn" id="sbThemeBtn" title="تبديل المظهر">🌙</button>
-    <button type="button" class="sb-ctrl-btn reset" id="sbResetBtn" title="تصفير التقدم">↺ تصفير</button>
+    <button type="button" class="sb-ctrl-btn reset" id="sbResetBtn" title="تصفير التقدم">↺ إعادة</button>
   </div>
   <div class="sb-head">
-    <div class="sb-title">البنية التحتية لتكنولوجيا المعلومات</div>
+    <div class="uni-brand-row"><span class="uni-course-icon" style="background:linear-gradient(135deg,#b45309,#f59e0b);border:1px solid rgba(245,158,11,.35);" aria-hidden="true">🖥️</span><div class="sb-title">البنية التحتية لتكنولوجيا المعلومات</div></div>
     <div class="sb-sub">IT Infrastructure • 12 وحدة تفاعلية</div>
     <div class="sb-prog-wrap">
       <div class="sb-prog-meta"><span>التقدم</span><span id="sbProgText">0 / 12 (0%)</span></div>
@@ -400,7 +1400,8 @@
 <div class="sb-backdrop" id="sbBackdrop"></div>
 
 <div class="main">
-  <header class="topbar">
+  <!-- [AR] الشريط العلوي / الترويسة (Header / Topbar) | [EN] Top Header / Mobile Navigation Bar -->
+<header class="topbar">
     <button type="button" class="menu-btn" id="menuBtn">☰ المنهج</button>
     <div class="topbar-title">البنية التحتية لتكنولوجيا المعلومات</div>
     <span class="topbar-pct" id="topPct">0%</span>
@@ -408,21 +1409,33 @@
     <button type="button" class="topbar-btn" id="topThemeBtn">🌙</button>
   </header>
 
-  <main class="content">
-    <section class="hero">
-      <div class="hero-badge">🖧 البنية التحتية • IT Infrastructure</div>
-      <h1>دليل المذاكرة والمراجعة النهائية الشامل</h1>
-      <p>شرح منظم ومكثف يغطي المفاهيم الأساسية، المكونات المادية والبرمجية، الشبكات والحوسبة السحابية وتكنولوجيا المعلومات الخضراء، الرسومات التوضيحية، أبحاث IoT و ERP، المشاريع التطبيقية الخمسة، بنوك الأسئلة التفاعلية، وامتحان تجريبي بـ 80 درجة.</p>
-      <div class="hero-stats">
-        <div class="stat-box"><div class="stat-val">12</div><div class="stat-lbl">وحدة مذاكرة وتطبيق</div></div>
-        <div class="stat-box"><div class="stat-val">70</div><div class="stat-lbl">سؤال اختيار من متعدد</div></div>
-        <div class="stat-box"><div class="stat-val">60</div><div class="stat-lbl">سؤال صواب وخطأ</div></div>
-        <div class="stat-box"><div class="stat-val">80</div><div class="stat-lbl">درجة الامتحان التجريبي</div></div>
+  <!-- [AR] منطقة المحتوى الرئيسي للدروس والأقسام | [EN] Main Content Area -->
+<main class="content">
+    <!-- [AR] شريط عنوان مدمج أعلى المحتوى (بدلاً من البانر الضخم) حتى يظهر الدرس مباشرة | [EN] Compact Course Header Bar (IT Infrastructure) -->
+    <header class="uni-compact-header">
+      <div class="uni-ch-title">
+        <span class="uni-course-icon" style="background:linear-gradient(135deg,#b45309,#f59e0b);border:1px solid rgba(251,191,36,.4);" aria-hidden="true">🖥️</span>
+        <span>البنية التحتية لتكنولوجيا المعلومات</span>
       </div>
-    </section>
+      <div class="uni-ch-pills">
+        <span class="uni-ch-pill">14 قسم</span>
+        <span class="uni-ch-pill">IT Infrastructure</span>
+      </div>
+    </header>
 
 
-    <div class="callout" style="margin-bottom:24px">
+    <!-- [AR] تم نقل خريطة الأولويات داخل أول قسم (#infra-basics) حتى لا تظهر فوق باقي الدروس | [EN] Moved priority callout inside first section -->
+    
+
+    <!-- 1 -->
+    
+<!-- [AR] قسم (infra-basics): أساسيات البنية التحتية لتكنولوجيا المعلومات | [EN] Section (infra-basics): IT Infrastructure Fundamentals -->
+<section class="section active" id="infra-basics" data-group="الأساسيات والمفاهيم" data-title="1. أصل البنية التحتية وتصنيفاتها">
+    <!-- [AR] خريطة الأولويات مطوية افتراضياً داخل أول قسم فقط | [EN] Collapsible Priority Map Inside Section 1 Only -->
+    <details style="margin:0 0 18px;border:1px solid rgba(251,191,36,0.35);border-radius:12px;background:rgba(245,158,11,0.08);padding:10px 14px;">
+      <summary style="cursor:pointer;font-weight:800;font-size:0.95rem;color:var(--accent-2,#fcd34d);list-style:none;">🎯 خريطة الأولويات للمراجعة النهائية (اضغط للفتح) ▾</summary>
+      <div style="margin-top:10px;">
+      <div class="callout" style="margin-bottom:24px">
       <div style="font-weight:900;font-size:1rem;color:var(--accent-2);margin-bottom:8px">🎯 خريطة الأولويات للمراجعة النهائية</div>
       <div class="grid-2" style="margin:6px 0 0">
         <div>
@@ -440,9 +1453,9 @@
         </div>
       </div>
     </div>
+      </div>
+    </details>
 
-    <!-- 1 -->
-    <section class="section" id="infra-basics" data-group="الأساسيات والمفاهيم" data-title="1. أصل البنية التحتية وتصنيفاتها">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 1 • الأساسيات</div>
@@ -499,7 +1512,9 @@
     </section>
 
     <!-- 2 -->
-    <section class="section" id="it-intro" data-group="الأساسيات والمفاهيم" data-title="2. تكنولوجيا المعلومات ومكوناتها">
+    
+<!-- [AR] قسم (it-intro): مقدمة في تكنولوجيا المعلومات | [EN] Section (it-intro): Introduction to Information Technology -->
+<section class="section" id="it-intro" data-group="الأساسيات والمفاهيم" data-title="2. تكنولوجيا المعلومات ومكوناتها">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 2 • المكونات والأهمية</div>
@@ -567,7 +1582,9 @@
     </section>
 
     <!-- 3 -->
-    <section class="section" id="hardware" data-group="المكونات الأساسية" data-title="3. المكونات المادية والخوادم والتخزين">
+    
+<!-- [AR] قسم (hardware): المكونات المادية (Hardware) | [EN] Section (hardware): Hardware Components -->
+<section class="section" id="hardware" data-group="المكونات الأساسية" data-title="3. المكونات المادية والخوادم والتخزين">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 3 • Hardware</div>
@@ -620,7 +1637,9 @@
     </section>
 
     <!-- 4 -->
-    <section class="section" id="software" data-group="المكونات الأساسية" data-title="4. البرمجيات وتراخيصها والمحاكاة">
+    
+<!-- [AR] قسم (software): البرمجيات وأنظمة التشغيل (Software) | [EN] Section (software): Software & Operating Systems -->
+<section class="section" id="software" data-group="المكونات الأساسية" data-title="4. البرمجيات وتراخيصها والمحاكاة">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 4 • Software</div>
@@ -683,7 +1702,9 @@
     </section>
 
     <!-- 5 -->
-    <section class="section" id="networks" data-group="الشبكات والبيانات" data-title="5. الشبكات والإنترنت والإنترانت">
+    
+<!-- [AR] قسم (networks): الشبكات والاتصالات (Networks) | [EN] Section (networks): Networks & Communications -->
+<section class="section" id="networks" data-group="الشبكات والبيانات" data-title="5. الشبكات والإنترنت والإنترانت">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 5 • Networking & Data</div>
@@ -734,7 +1755,9 @@
     </section>
 
     <!-- 6 -->
-    <section class="section" id="infra-cloud-green" data-group="السحابة والاستدامة" data-title="6. الأنواع الرئيسية والسحابة وGreen IT">
+    
+<!-- [AR] قسم (infra-cloud-green): الحوسبة السحابية وتكنولوجيا المعلومات الخضراء | [EN] Section (infra-cloud-green): Cloud Computing & Green IT -->
+<section class="section" id="infra-cloud-green" data-group="السحابة والاستدامة" data-title="6. الأنواع الرئيسية والسحابة وGreen IT">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 6 • Cloud & Green IT</div>
@@ -797,7 +1820,9 @@
     </section>
 
     <!-- 7 -->
-    <section class="section" id="diagrams" data-group="الرسومات والأبحاث" data-title="7. الرسومات التوضيحية (3 أشكال)">
+    
+<!-- [AR] قسم (diagrams): الرسوم والمخططات التوضيحية | [EN] Section (diagrams): Diagrams & Visual Charts -->
+<section class="section" id="diagrams" data-group="الرسومات والأبحاث" data-title="7. الرسومات التوضيحية (3 أشكال)">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 7 • أسئلة الرسومات</div>
@@ -888,7 +1913,9 @@
     </section>
 
     <!-- 8 -->
-    <section class="section" id="iot-erp" data-group="الرسومات والأبحاث" data-title="8. أبحاث: إنترنت الأشياء و ERP">
+    
+<!-- [AR] قسم (iot-erp): إنترنت الأشياء (IoT) وأنظمة ERP | [EN] Section (iot-erp): IoT & ERP Systems -->
+<section class="section" id="iot-erp" data-group="الرسومات والأبحاث" data-title="8. أبحاث: إنترنت الأشياء و ERP">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 8 • موضوعات البحث</div>
@@ -930,7 +1957,9 @@
     </section>
 
     <!-- 9 -->
-    <section class="section" id="projects" data-group="التطبيق العملي" data-title="9. المشاريع التطبيقية (5 مشاريع)">
+    
+<!-- [AR] قسم (projects): المشاريع والتطبيقات العملية | [EN] Section (projects): Projects & Case Studies -->
+<section class="section" id="projects" data-group="التطبيق العملي" data-title="9. المشاريع التطبيقية (5 مشاريع)">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 9 • التطبيق العملي</div>
@@ -1018,7 +2047,9 @@
     </section>
 
     <!-- 10 -->
-    <section class="section" id="mcq-bank" data-group="بنوك الأسئلة" data-title="10. بنك الاختيار من متعدد">
+    
+<!-- [AR] قسم (mcq-bank): بنك أسئلة الاختيار من متعدد (MCQ) | [EN] Section (mcq-bank): Multiple Choice Question (MCQ) Bank -->
+<section class="section" id="mcq-bank" data-group="بنوك الأسئلة" data-title="10. بنك الاختيار من متعدد">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 10 • تدريب تفاعلي</div>
@@ -1034,7 +2065,9 @@
     </section>
 
     <!-- 11 -->
-    <section class="section" id="tf-bank" data-group="بنوك الأسئلة" data-title="11. بنك الصواب والخطأ">
+    
+<!-- [AR] قسم (tf-bank): بنك أسئلة الصح والخطأ (True/False) | [EN] Section (tf-bank): True / False Question Bank -->
+<section class="section" id="tf-bank" data-group="بنوك الأسئلة" data-title="11. بنك الصواب والخطأ">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 11 • تدريب تفاعلي</div>
@@ -1050,7 +2083,9 @@
     </section>
 
     <!-- 12 -->
-    <section class="section" id="mock-exam" data-group="بنوك الأسئلة" data-title="12. الامتحان التجريبي (80 درجة)">
+    
+<!-- [AR] قسم (mock-exam): الامتحان التجريبي الشامل مع المؤقت والتصحيح | [EN] Section (mock-exam): Full Mock Exam with Timer & Grading -->
+<section class="section" id="mock-exam" data-group="بنوك الأسئلة" data-title="12. الامتحان التجريبي (80 درجة)">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">الوحدة 12 • محاكاة الامتحان</div>
@@ -1064,7 +2099,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn btn-primary" id="examStart">▶ ابدأ</button>
           <button type="button" class="btn btn-glass" id="examPause">⏸ إيقاف</button>
-          <button type="button" class="btn btn-glass" id="examReset">↺ تصفير</button>
+          <button type="button" class="btn btn-glass" id="examReset">↺ إعادة</button>
         </div>
         <div id="examAutoScore" style="font-weight:800;color:var(--ok)">الموضوعي: 0 / 40</div>
       </div>
@@ -1109,12 +2144,51 @@
         </div>
       </details>
     </section>
+  
+<!-- [AR] قسم (booklet): كتاب التطبيقات الشامل للبنية التحتية | [EN] Section (booklet): IT Infrastructure Applied Booklet -->
+<section class="section" id="booklet" data-group="كتاب التطبيقات الشامل" data-title="13. كتاب التطبيقات الشامل">
+  <div class="hero">
+    <div>
+      <span class="hero-eyebrow">تطبيقات منظّمة • على نفس نظام كتب التطبيقات</span>
+      <h1>كتاب التطبيقات الشامل — البنية التحتية لتكنولوجيا المعلومات</h1>
+      <p>أربعة فصول كاملة (أساسيات البنية التحتية + العتاد والبرمجيات والمحاكاة + الشبكات + السحابة و Green IT و IoT و ERP) مع ملخصات وجداول مقارنة، أسئلة صح وخطأ، اختيار من متعدد، وامتحان تجريبي شامل.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button class="btn btn-glass" type="button" onclick="toggleItBkAnswers(this)">📖 افتح كل الإجابات</button>
+      <button class="btn btn-done" data-done="booklet" type="button">علّم «خلصت»</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>فهرس محتوى كتاب التطبيقات الشامل</h3>
+    <div class="bk-index-grid">
+      <a class="bk-jump" href="#itbk-ch1">الفصل الأول: أصل البنية التحتية و IT <span class="pg">20 سؤال</span></a>
+      <a class="bk-jump" href="#itbk-ch2">الفصل الثاني: العتاد والتخزين والمحاكاة <span class="pg">24 سؤال</span></a>
+      <a class="bk-jump" href="#itbk-ch3">الفصل الثالث: الشبكات والإنترنت <span class="pg">20 سؤال</span></a>
+      <a class="bk-jump" href="#itbk-ch4">الفصل الرابع: السحابة و Green IT و ERP <span class="pg">24 سؤال</span></a>
+      <a class="bk-jump" href="#itbk-exam">الامتحان التجريبي الشامل <span class="pg">80 درجة</span></a>
+    </div>
+  </div>
+  <div class="card" id="itbk-ch1"><span class="bk-page-tag">الفصل 1</span><h2>الفصل الأول: أصل البنية التحتية وتكنولوجيا المعلومات</h2><div class="bk-sub">الجزء الأول: ملخص الفصل</div><ul><li><strong>البنية التحتية لتكنولوجيا المعلومات (IT Infrastructure):</strong> مجموعة المكونات المادية والبرمجية والشبكية والبيانات والمنشآت اللازمة لتشغيل ودعم خدمات المؤسسة الرقمية.</li><li><strong>مكونات تكنولوجيا المعلومات:</strong> الأجهزة (Hardware)، البرمجيات (Software)، الشبكات والاتصالات، البيانات وقواعد البيانات، العنصر البشري (People)، والإجراءات (Procedures).</li></ul><div class="bk-sub">السؤال الأول: صح أم خطأ (1–10)</div><div class="bk-q"><strong>1-</strong> تقتصر البنية التحتية لتكنولوجيا المعلومات على أجهزة الكمبيوتر فقط. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> تشمل العتاد، البرمجيات، الشبكات، مراكز البيانات، الموظفين، والإجراءات.</div></details></div><div class="bk-q"><strong>2-</strong> تُعد البنية التحتية التقنية الأساس الذي تُبنى عليه الخدمات الرقمية للمؤسسة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>3-</strong> البنية التحتية الصلبة (Hard Infrastructure) تشير للمرافق المادية والشبكات والكابلات. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>4-</strong> البنية التحتية المرنة/الناعمة (Soft Infrastructure) تشمل الأنظمة والبرمجيات والسياسات والمهارات البشرية. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>5-</strong> العنصر البشري لا يُعتبر جزءاً من نظام تكنولوجيا المعلومات. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> هو من أهم مكوناته الأساسية.</div></details></div><div class="bk-q"><strong>6-</strong> تهدف البنية التحتية الجيدة إلى رفع الاعتمادية (Reliability) وقابلية التوسع (Scalability). ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>7-</strong> توقف البنية التحتية في المؤسسات الحديثة قد يؤدي إلى توقف العمليات والخسائر المالية. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>8-</strong> تُسمى البنية التي تضم خوادم داخل مقر الشركة نفسها بالبنية المحلية (On-Premises). ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>9-</strong> من معايير جودة البنية التحتية: الأمان، التوافر العالي، وسهولة الصيانة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>10-</strong> تحسين البنية التحتية لا علاقة له بتنافسية المؤسسة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يرفع الكفاءة وسرعة تقديم الخدمات.</div></details></div><div class="bk-sub">السؤال الثاني: اختر الإجابة الصحيحة (1–10)</div><div class="bk-q"><strong>1- أي مما يلي يُعد من مكونات البنية التحتية لتكنولوجيا المعلومات؟</strong><div class="bk-opts"><span>أ) الأجهزة</span><span>ب) البرمجيات</span><span>ج) الشبكات</span><span>د) جميع ما سبق</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">د) جميع ما سبق.</div></details></div><div class="bk-q"><strong>2- القدرة على زيادة الموارد التقنية مع نمو عدد المستخدمين تُسمى:</strong><div class="bk-opts"><span>أ) Scalability</span><span>ب) Downtime</span><span>ج) Redundancy فقط</span><span>د) Encryption</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Scalability.</div></details></div><div class="bk-q"><strong>3- المرافق المادية والكابلات ومراكز البيانات تُصنف ضمن:</strong><div class="bk-opts"><span>أ) Soft Infrastructure</span><span>ب) Hard Infrastructure</span><span>ج) Cloud SaaS</span><span>د) ERP</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) Hard Infrastructure.</div></details></div><div class="bk-q"><strong>4- السياسات الأمنية وتدريب الموظفين تُصنف ضمن:</strong><div class="bk-opts"><span>أ) Hard Infrastructure</span><span>ب) Soft Infrastructure</span><span>ج) Hardware</span><span>د) Cables</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) Soft Infrastructure.</div></details></div><div class="bk-q"><strong>5- وجود أجهزة احتياطية لمنع توقف الخدمة عند عطل أحد المكونات يُعرف بـ:</strong><div class="bk-opts"><span>أ) Redundancy</span><span>ب) Latency</span><span>ج) Virtualization</span><span>د) Compression</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Redundancy.</div></details></div><div class="bk-q"><strong>6- المصطلح الدال على نسبة استمرار عمل النظام دون انقطاع هو:</strong><div class="bk-opts"><span>أ) Uptime / Availability</span><span>ب) Bandwidth</span><span>ج) Boot</span><span>د) Format</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Uptime / Availability.</div></details></div><div class="bk-q"><strong>7- امتلاك المؤسسة لخوادمها داخل مبناها الخاص يُسمى:</strong><div class="bk-opts"><span>أ) On-Premises</span><span>ب) SaaS</span><span>ج) Public Cloud</span><span>د) Extranet</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) On-Premises.</div></details></div><div class="bk-q"><strong>8- الجهة المسؤولة عن تشغيل وصيانة البنية التحتية في المؤسسة:</strong><div class="bk-opts"><span>أ) إدارة تكنولوجيا المعلومات (IT)</span><span>ب) المبيعات فقط</span><span>ج) الأمن المادي فقط</span><span>د) العلاقات العامة</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) إدارة IT.</div></details></div><div class="bk-q"><strong>9- من أهم أهداف الاستثمار في البنية التحتية الحديثة:</strong><div class="bk-opts"><span>أ) خفض الاعتمادية</span><span>ب) دعم النمو والأمان والاستمرارية</span><span>ج) زيادة الأعطال</span><span>د) إبطاء الشبكة</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) دعم النمو والأمان والاستمرارية.</div></details></div><div class="bk-q"><strong>10- المكون الذي يمثل القواعد والخطوات المنظمة لاستخدام الأنظمة هو:</strong><div class="bk-opts"><span>أ) Procedures / الإجراءات</span><span>ب) Router</span><span>ج) RAM</span><span>د) Switch</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Procedures / الإجراءات.</div></details></div></div>
+  <div class="card" id="itbk-ch2"><span class="bk-page-tag">الفصل 2</span><h2>الفصل الثاني: المكونات المادية والخوادم والتخزين والبرمجيات والمحاكاة</h2><div class="bk-sub">الجزء الأول: ملخص وجدول مقارنة</div><div class="bk-tbl-wrap"><table class="bk-tbl"><thead><tr><th>التقنية / النوع</th><th>الوصف</th><th>مثال / استخدام</th></tr></thead><tbody><tr><td><code>DAS</code></td><td>تخزين متصل مباشرة بالجهاز/الخادم</td><td>أقراص داخلية أو USB</td></tr><tr><td><code>NAS</code></td><td>تخزين متصل بالشبكة يخدم ملفات</td><td>مشاركة ملفات داخل المكتب</td></tr><tr><td><code>SAN</code></td><td>شبكة تخزين عالية السرعة للبيانات الحساسة</td><td>قواعد بيانات كبرى ومراكز بيانات</td></tr><tr><td><code>Virtualization</code></td><td>تشغيل عدة أنظمة افتراضية على خادم مادي واحد</td><td>VMware / Hyper-V</td></tr></tbody></table></div><div class="bk-sub">السؤال الأول: صح أم خطأ (1–12)</div><div class="bk-q"><strong>1-</strong> الخادم (Server) جهاز يقدم خدمات أو موارد لأجهزة أخرى (Clients) عبر الشبكة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>2-</strong> ذاكرة RAM تُعد ذاكرة دائمة تحتفظ بالبيانات بعد فصل الكهرباء. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> RAM ذاكرة مؤقتة (متطايرة Volatile).</div></details></div><div class="bk-q"><strong>3-</strong> تقنية SSD أسرع وأكثر كفاءة في استهلاك الطاقة من HDD الميكانيكي. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>4-</strong> المحاكاة الافتراضية (Virtualization) تتيح تشغيل عدة أجهزة افتراضية على خادم مادي واحد. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>5-</strong> البرنامج الوسيط الذي يدير الأجهزة الافتراضية يُسمى Hypervisor. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>6-</strong> برمجيات النظام (System Software) تشمل أنظمة التشغيل مثل Windows Server و Linux. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>7-</strong> البرمجيات التطبيقية (Application Software) تُستخدم لإنجاز مهام المستخدم مثل Excel وقواعد البيانات. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>8-</strong> البرمجيات مفتوحة المصدر (Open Source) يُمنع الاطلاع على كودها المصدري أو تعديله. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يمكن الاطلاع عليها وتعديلها وفق رخصتها.</div></details></div><div class="bk-q"><strong>9-</strong> نظام SAN يُعد عادةً الأسرع والأكثر ملاءمة لتخزين مراكز البيانات الكبيرة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>10-</strong> تقنية RAID تُستخدم لتحسين الأداء أو حماية البيانات عبر تكرارها على عدة أقراص. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>11-</strong> الترخيص بالاشتراك (Subscription) يُدفع سنوياً أو شهرياً بدلاً من دفعة واحدة مدى الحياة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>12-</strong> من عيوب المحاكاة الافتراضية أنها تزيد دائماً من هدر الطاقة والمساحة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> تقلل الهدر وتوفر الطاقة والمساحة.</div></details></div><div class="bk-sub">السؤال الثاني: اختر الإجابة الصحيحة (1–12)</div><div class="bk-q"><strong>1- العقل المنفذ للتعليمات داخل الخادم أو الحاسب هو:</strong><div class="bk-opts"><span>أ) CPU</span><span>ب) HDD</span><span>ج) Switch</span><span>د) Cable</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) CPU.</div></details></div><div class="bk-q"><strong>2- أي وحدة تخزين هي الأسرع للقراءة والكتابة؟</strong><div class="bk-opts"><span>أ) HDD</span><span>ب) SSD / NVMe</span><span>ج) DVD</span><span>د) Tape</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) SSD / NVMe.</div></details></div><div class="bk-q"><strong>3- البرنامج المسؤول عن إنشاء وإدارة الأجهزة الافتراضية (VMs):</strong><div class="bk-opts"><span>أ) Compiler</span><span>ب) Hypervisor</span><span>ج) Browser</span><span>د) Driver</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) Hypervisor.</div></details></div><div class="bk-q"><strong>4- شبكة التخزين المخصصة عالية السرعة في مراكز البيانات هي:</strong><div class="bk-opts"><span>أ) DAS</span><span>ب) NAS</span><span>ج) SAN</span><span>د) LAN</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) SAN.</div></details></div><div class="bk-q"><strong>5- نظام التشغيل يُصنف ضمن:</strong><div class="bk-opts"><span>أ) برمجيات النظام</span><span>ب) البرمجيات التطبيقية</span><span>ج) العتاد</span><span>د) الشبكات</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) برمجيات النظام.</div></details></div><div class="bk-q"><strong>6- مثال على نظام تشغيل مفتوح المصدر للخوادم:</strong><div class="bk-opts"><span>أ) Linux</span><span>ب) MS Word</span><span>ج) Photoshop</span><span>د) Oracle DB فقط</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Linux.</div></details></div><div class="bk-q"><strong>7- تقنية تجميع عدة أقراص صلبة لحماية البيانات من التلف تُعرف بـ:</strong><div class="bk-opts"><span>أ) DNS</span><span>ب) RAID</span><span>ج) DHCP</span><span>د) HTTP</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) RAID.</div></details></div><div class="bk-q"><strong>8- تخزين الملفات المشتركة على الشبكة المحلية عبر جهاز مستقل:</strong><div class="bk-opts"><span>أ) NAS</span><span>ب) RAM</span><span>ج) BIOS</span><span>د) GPU</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) NAS.</div></details></div><div class="bk-q"><strong>9- من أبرز فوائد المحاكاة الافتراضية:</strong><div class="bk-opts"><span>أ) تقليل تكاليف الأجهزة والطاقة</span><span>ب) زيادة عدد الخوادم المادية</span><span>ج) تقليل المرونة</span><span>د) إلغاء النسخ الاحتياطي</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) تقليل تكاليف الأجهزة والطاقة.</div></details></div><div class="bk-q"><strong>10- الرخصة التي تُشترى مرة واحدة للاستخدام الدائم تُسمى:</strong><div class="bk-opts"><span>أ) Perpetual License</span><span>ب) Subscription</span><span>ج) Trial</span><span>د) Freeware</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Perpetual License.</div></details></div><div class="bk-q"><strong>11- الخادم المخصص لإدارة وتخزين واسترجاع قواعد البيانات هو:</strong><div class="bk-opts"><span>أ) Database Server</span><span>ب) Print Server</span><span>ج) DNS Server</span><span>د) File Server</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Database Server.</div></details></div><div class="bk-q"><strong>12- من مكونات العتاد الأساسية في أي خادم:</strong><div class="bk-opts"><span>أ) CPU و RAM و Storage و NIC</span><span>ب) Mouse فقط</span><span>ج) Printer فقط</span><span>د) HTML فقط</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) CPU و RAM و Storage و NIC.</div></details></div></div>
+  <div class="card" id="itbk-ch3"><span class="bk-page-tag">الفصل 3</span><h2>الفصل الثالث: الشبكات والإنترنت والإنترانت والإكسترانت</h2><div class="bk-tbl-wrap"><table class="bk-tbl"><thead><tr><th>الشبكة</th><th>النطاق / الوصول</th><th>مثال</th></tr></thead><tbody><tr><td><code>LAN</code></td><td>محلية داخل مبنى أو معمل</td><td>شبكة مكتب أو جامعة</td></tr><tr><td><code>MAN</code></td><td>حضرية على مستوى مدينة</td><td>ربط فروع بنك داخل مدينة</td></tr><tr><td><code>WAN</code></td><td>واسعة بين مدن ودول</td><td>الإنترنت</td></tr><tr><td><code>Intranet</code></td><td>داخلية خاصة بموظفي المؤسسة</td><td>بوابة الموظفين الداخلية</td></tr><tr><td><code>Extranet</code></td><td>امتداد آمن لشركاء/موردين خارجيين</td><td>بوابة الموردين</td></tr></tbody></table></div><div class="bk-sub">السؤال الأول: صح أم خطأ (1–10)</div><div class="bk-q"><strong>1-</strong> شبكة LAN تغطي منطقة جغرافية واسعة مثل دول وقارات. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> تغطي مساحة صغيرة؛ WAN هي الواسعة.</div></details></div><div class="bk-q"><strong>2-</strong> جهاز Switch يربط الأجهزة داخل نفس الشبكة المحلية (LAN). ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>3-</strong> جهاز Router يربط بين شبكات مختلفة ويوجّه الحزم. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>4-</strong> الإنترانت (Intranet) شبكة خاصة متاحة فقط لأعضاء وموظفي المؤسسة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>5-</strong> الإكسترانت (Extranet) تسمح بوصول آمن ومحدود لشركاء العمل والموردين. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>6-</strong> كابلات الألياف الضوئية (Fiber Optic) أسرع وأقل تأثراً بالتشويش من النحاس. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>7-</strong> جدار الحماية (Firewall) يُستخدم لتصفية حركة الشبكة وحمايتها من الوصول غير المصرح. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>8-</strong> توزيع عناوين IP تلقائياً على الأجهزة يتم عبر بروتوكول DHCP. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>9-</strong> VPN تُنشئ اتصالاً مشفراً آمناً عبر شبكة عامة مثل الإنترنت. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>10-</strong> عرض النطاق الترددي (Bandwidth) يقاس بالثانية فقط. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يقاس بوحدات مثل Mbps أو Gbps.</div></details></div><div class="bk-sub">السؤال الثاني: اختر الإجابة الصحيحة (1–10)</div><div class="bk-q"><strong>1- الجهاز المسؤول عن التوجيه بين الشبكات المختلفة هو:</strong><div class="bk-opts"><span>أ) Switch</span><span>ب) Router</span><span>ج) Hub</span><span>د) Repeater</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) Router.</div></details></div><div class="bk-q"><strong>2- أكبر شبكة حاسب من حيث النطاق الجغرافي:</strong><div class="bk-opts"><span>أ) LAN</span><span>ب) PAN</span><span>ج) MAN</span><span>د) WAN</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">د) WAN.</div></details></div><div class="bk-q"><strong>3- البروتوكول المسؤول عن منح عناوين IP تلقائياً للأجهزة:</strong><div class="bk-opts"><span>أ) DHCP</span><span>ب) HTTP</span><span>ج) FTP</span><span>د) SMTP</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) DHCP.</div></details></div><div class="bk-q"><strong>4- شبكة داخلية خاصة بموظفي الشركة فقط:</strong><div class="bk-opts"><span>أ) Internet</span><span>ب) Intranet</span><span>ج) Extranet</span><span>د) Darknet</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) Intranet.</div></details></div><div class="bk-q"><strong>5- وسيط النقل الأسرع لمسافات طويلة دون فقد كبير للإشارة:</strong><div class="bk-opts"><span>أ) Twisted Pair</span><span>ب) Fiber Optic</span><span>ج) Coaxial</span><span>د) Bluetooth</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) Fiber Optic.</div></details></div><div class="bk-q"><strong>6- أداة حماية تراقب وتسمح أو تمنع مرور البيانات بين الشبكة الداخلية والخارجية:</strong><div class="bk-opts"><span>أ) Firewall</span><span>ب) RAM</span><span>ج) Monitor</span><span>د) Printer</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Firewall.</div></details></div><div class="bk-q"><strong>7- لتوصيل موظف عن بُعد بشبكة الشركة بشكل مشفر نستخدم:</strong><div class="bk-opts"><span>أ) VPN</span><span>ب) USB</span><span>ج) VGA</span><span>د) HDMI</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) VPN.</div></details></div><div class="bk-q"><strong>8- البروتوكول المخصص لنقل الملفات:</strong><div class="bk-opts"><span>أ) FTP / SFTP</span><span>ب) DNS</span><span>ج) ARP</span><span>د) ICMP</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) FTP / SFTP.</div></details></div><div class="bk-q"><strong>9- الشبكة التي تتيح للموردين الاطلاع على طلبات الشراء بأمان:</strong><div class="bk-opts"><span>أ) Intranet</span><span>ب) Extranet</span><span>ج) PAN</span><span>د) Bluetooth</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) Extranet.</div></details></div><div class="bk-q"><strong>10- الجهاز الذي يربط أجهزة المعمل الواحد معاً عبر كابلات:</strong><div class="bk-opts"><span>أ) Switch</span><span>ب) Keyboard</span><span>ج) UPS</span><span>د) CPU</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Switch.</div></details></div></div>
+  <div class="card" id="itbk-ch4"><span class="bk-page-tag">الفصل 4</span><h2>الفصل الرابع: الحوسبة السحابية و Green IT و IoT و ERP</h2><div class="bk-tbl-wrap"><table class="bk-tbl"><thead><tr><th>نموذج السحابة</th><th>المعنى</th><th>مثال</th></tr></thead><tbody><tr><td><code>IaaS</code></td><td>البنية التحتية كخدمة (خوادم، تخزين، شبكات)</td><td>AWS EC2, Azure VMs</td></tr><tr><td><code>PaaS</code></td><td>المنصة كخدمة (بيئة تطوير وتشغيل جاهزة)</td><td>Google App Engine, Azure App Service</td></tr><tr><td><code>SaaS</code></td><td>البرمجيات كخدمة (تطبيق جاهز عبر المتصفح)</td><td>Microsoft 365, Google Workspace</td></tr></tbody></table></div><div class="bk-sub">السؤال الأول: صح أم خطأ (1–12)</div><div class="bk-q"><strong>1-</strong> في نموذج SaaS يدير المستخدم نظام التشغيل والخوادم المادية بنفسه. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يدير مزود السحابة ذلك بالكامل؛ المستخدم يستخدم التطبيق فقط.</div></details></div><div class="bk-q"><strong>2-</strong> الحوسبة السحابية الهجينة (Hybrid Cloud) تجمع بين السحابة الخاصة والعامة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>3-</strong> تهدف تقنية Green IT إلى خفض استهلاك الطاقة وتقليل النفايات الإلكترونية. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>4-</strong> إنترنت الأشياء (IoT) يربط الأجهزة والمستشعرات بالإنترنت لتبادل البيانات. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>5-</strong> أنظمة ERP تدمج أقسام المؤسسة (المالية، الموارد البشرية، المخازن، المبيعات) في قاعدة بيانات موحدة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>6-</strong> نموذج الدفع حسب الاستخدام (Pay-as-you-go) من أهم مزايا الحوسبة السحابية. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>7-</strong> السحابة الخاصة (Private Cloud) تكون مخصصة لمؤسسة واحدة فقط. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>8-</strong> مثال على PaaS هو تطبيق البريد الإلكتروني Gmail فقط. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> Gmail مثال على SaaS.</div></details></div><div class="bk-q"><strong>9-</strong> التبريد الفعال واستخدام المحاكاة الافتراضية يساعدان في تحقيق Green IT. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>10-</strong> من تحديات الحوسبة السحابية: الاعتماد على اتصال الإنترنت ومخاوف أمن البيانات. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>11-</strong> تُستخدم المستشعرات (Sensors) في أنظمة IoT لجمع البيانات من البيئة المحيطة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>12-</strong> نظام ERP يزيد من عزلة الإدارات وتكرار البيانات داخل الشركة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يوحد البيانات ويمنع العزلة والتكرار.</div></details></div><div class="bk-sub">السؤال الثاني: اختر الإجابة الصحيحة (1–12)</div><div class="bk-q"><strong>1- تطبيق Microsoft 365 أو Google Docs يُعد مثالاً على:</strong><div class="bk-opts"><span>أ) IaaS</span><span>ب) PaaS</span><span>ج) SaaS</span><span>د) On-Premises</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) SaaS.</div></details></div><div class="bk-q"><strong>2- استئجار خوادم افتراضية وتخزين من السحابة يُعد:</strong><div class="bk-opts"><span>أ) IaaS</span><span>ب) SaaS</span><span>ج) ERP</span><span>د) Green IT</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) IaaS.</div></details></div><div class="bk-q"><strong>3- البيئة الجاهزة للمبرمجين لبناء وتشغيل التطبيقات دون إدارة الخوادم:</strong><div class="bk-opts"><span>أ) IaaS</span><span>ب) PaaS</span><span>ج) SaaS</span><span>د) LAN</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) PaaS.</div></details></div><div class="bk-q"><strong>4- النظام الذي يوحّد إدارات الشركة في منصة وقاعدة بيانات واحدة:</strong><div class="bk-opts"><span>أ) ERP</span><span>ب) DNS</span><span>ج) VPN</span><span>د) RAID</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) ERP.</div></details></div><div class="bk-q"><strong>5- المفهوم الذي يركز على الاستدامة وتقليل الانبعاثات واستهلاك الطاقة في التقنية:</strong><div class="bk-opts"><span>أ) Green IT</span><span>ب) IoT</span><span>ج) VoIP</span><span>د) WAN</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Green IT.</div></details></div><div class="bk-q"><strong>6- شبكة من الأجهزة الذكية والمستشعرات المتصلة بالإنترنت:</strong><div class="bk-opts"><span>أ) IoT</span><span>ب) BIOS</span><span>ج) LAN فقط</span><span>د) RAID</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) IoT.</div></details></div><div class="bk-q"><strong>7- الدمج بين خوادم الشركة الخاصة والسحابة العامة يُسمى:</strong><div class="bk-opts"><span>أ) Public Cloud</span><span>ب) Private Cloud</span><span>ج) Hybrid Cloud</span><span>د) Intranet</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) Hybrid Cloud.</div></details></div><div class="bk-q"><strong>8- من مزايا السحابة العامة:</strong><div class="bk-opts"><span>أ) التوسع السريع وتوفير التكلفة الرأسمالية</span><span>ب) صيانة كاملة للكهرباء والتبريد على العميل</span><span>ج) عدم إمكانية الوصول عن بُعد</span><span>د) انعدام المرونة</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) التوسع السريع وتوفير التكلفة الرأسمالية.</div></details></div><div class="bk-q"><strong>9- تقنية تساعد في Green IT عبر تقليل عدد الخوادم المادية:</strong><div class="bk-opts"><span>أ) Virtualization</span><span>ب) تكرار الأجهزة دون حاجة</span><span>ج) زيادة الحرارة</span><span>د) إيقاف النسخ الاحتياطي</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Virtualization.</div></details></div><div class="bk-q"><strong>10- من تحديات تطبيق أنظمة ERP:</strong><div class="bk-opts"><span>أ) التكلفة العالية وتدريب الموظفين</span><span>ب) سهولة التفعيل في ساعة واحدة</span><span>ج) عدم الحاجة لقاعدة بيانات</span><span>د) لا توجد تحديات</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) التكلفة العالية وتدريب الموظفين.</div></details></div><div class="bk-q"><strong>11- أحد أمثلة تطبيقات IoT في الحياة العملية:</strong><div class="bk-opts"><span>أ) المدن والمنازل الذكية</span><span>ب) الآلة الحاسبة التقليدية</span><span>ج) الكابل النحاسي</span><span>د) الطابعة الورقية فقط</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) المدن والمنازل الذكية.</div></details></div><div class="bk-q"><strong>12- سياسة السحابة «ادفع بقدر استخدامك» تُعرف بـ:</strong><div class="bk-opts"><span>أ) Pay-as-you-go</span><span>ب) Hard Infrastructure</span><span>ج) RAID 0</span><span>د) Batching</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Pay-as-you-go.</div></details></div></div>
+  <div class="card" id="itbk-exam"><span class="bk-page-tag">امتحان 80 درجة</span><h2>الامتحان التجريبي الشامل — البنية التحتية لتكنولوجيا المعلومات</h2><div class="bk-sub">السؤال الأول: صح أم خطأ (20 درجة)</div><div class="bk-q"><strong>1-</strong> البنية التحتية تشمل العتاد والبرمجيات والشبكات والعنصر البشري. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>2-</strong> Hypervisor هو البرنامج المسؤول عن إدارة الأجهزة الافتراضية. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>3-</strong> جهاز Switch يوجّه البيانات بين شبكات مختلفة عبر الإنترنت. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> Router هو الذي يوجّه بين شبكات مختلفة.</div></details></div><div class="bk-q"><strong>4-</strong> SaaS توفر تطبيقاً جاهزاً للاستخدام عبر المتصفح. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>5-</strong> نظام ERP يعزل كل إدارة في ملف منفصل. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يوحّد جميع الإدارات في قاعدة بيانات واحدة.</div></details></div><div class="bk-sub">السؤال الثاني: اختر الإجابة الصحيحة (30 درجة)</div><div class="bk-q"><strong>1- أفضل حل تخزين شبكي عالي السرعة لقواعد البيانات الكبرى:</strong><div class="bk-opts"><span>أ) DAS</span><span>ب) USB</span><span>ج) SAN</span><span>د) DVD</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) SAN.</div></details></div><div class="bk-q"><strong>2- نموذج السحابة الذي يعطيك خوادم وتخزين وتدير أنت نظام التشغيل:</strong><div class="bk-opts"><span>أ) IaaS</span><span>ب) PaaS</span><span>ج) SaaS</span><span>د) ERP</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) IaaS.</div></details></div><div class="bk-q"><strong>3- الشبكة المخصصة لربط موظفي شركة واحدة داخلياً:</strong><div class="bk-opts"><span>أ) Intranet</span><span>ب) Extranet</span><span>ج) WAN عامة</span><span>د) Internet</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Intranet.</div></details></div><div class="bk-sub">السؤال الثالث: سؤال تطبيقي محلول (30 درجة)</div><div class="bk-q"><strong>1- شركة ناشئة تحتاج لتقليل التكاليف الرأسمالية، والعمل عن بُعد بأمان، وربط أقسامها (مبيعات، مخازن، حسابات). ما هي مكونات البنية التحتية التي توصي بها؟</strong><details class="bk-ans"><summary>نموذج الإجابة</summary><div class="ans-body"><ul><li><strong>السحابة:</strong> استخدام IaaS/SaaS (دفع حسب الاستخدام لتجنب شراء خوادم باهظة).</li><li><strong>الشبكة والأمان:</strong> VPN مشفرة للعمل عن بُعد + Firewall + صلاحيات وصول.</li><li><strong>النظام المؤسسي:</strong> نظام ERP سحابي يربط المبيعات والمخازن والحسابات في قاعدة بيانات موحدة.</li><li><strong>الاستدامة والنسخ الاحتياطي:</strong> نسخ احتياطي آلي دوري وتطبيق مبادئ Green IT.</li></ul></div></details></div></div>
+</section>
+
   </main>
 </div>
 
+<!-- [AR] كود JavaScript رقم 1 | [EN] JavaScript Block #1 -->
 <script>
+// ============================================================================
+// [AR] بداية كود JavaScript رقم 1 — منطق الصفحة والتفاعل والصيانة
+// [EN] Start of JavaScript block #1 — UI Logic, State & Maintenance
+// ============================================================================
+
 (() => {
+  // [AR] مفتاح التخزين المحلي (localStorage) — لا تغيّره إلا عند الحاجة لتصفير التقدم المحفوظ | [EN] localStorage key — avoid renaming to preserve saved user progress
   const THEME_KEY = 'bis_portal_theme_v1';
+  // [AR] مفتاح التخزين المحلي (localStorage) — لا تغيّره إلا عند الحاجة لتصفير التقدم المحفوظ | [EN] localStorage key — avoid renaming to preserve saved user progress
   const STORE_KEY = 'it_study_hub_v1';
   const MCQ_DATA = [["يمكن تعريف التكنولوجيا على أنها:", ["البيانات المعالجة فقط", "التطبيقات العلمية للعلم والمعرفة في جميع المجالات لتحقيق أهداف معينة", "الأنشطة الفرعية للعمليات الإدارية", "لا شيء مما سبق"], 1], ["يمكن تعريف نظم المعلومات على أنها:", ["مجموعة الإجراءات التي تتم من خلالها معالجة البيانات للوصول إلى المعلومات لدعم العمليات واتخاذ القرار", "الأجهزة المادية فقط", "الاستخدام الأمثل للمعرفة", "لا شيء مما سبق"], 0], ["تشمل تكنولوجيا المعلومات:", ["جميع الوسائل الإلكترونية الحديثة المستخدمة في تجميع البيانات وإدخالها وتخزينها ومعالجتها واسترجاعها وتوزيعها", "التطبيقات الورقية فقط", "البنية السياحية فقط", "لا شيء مما سبق"], 0], ["المقصود بالبنية التحتية السياحية:", ["المنشآت الداخلية للنشاط التجاري", "مجموعة المرافق والمؤسسات المادية والتنظيمية لتطوير السياحة مثل الفنادق والأماكن السياحية", "الأجهزة المنزلية الذكية", "لا شيء مما سبق"], 1], ["المقصود بالبنية التحتية الاقتصادية:", ["المنشآت الداخلية لبلد التي تجعل النشاط التجاري ممكناً مثل المؤسسات المالية والأسواق والبورصة", "التطبيقات العلمية للعلم", "الفنادق والأماكن السياحية", "لا شيء مما سبق"], 0], ["المقصود بالتكنولوجيا المنزلية:", ["البورصة والأسواق المالية", "التقنية التي تؤثر على النشاطات المنزلية للعائلات مثل الثلاجة الذكية والميكروويف", "الاستخدام الأمثل للمعلومات", "لا شيء مما سبق"], 1], ["من مجالات الإنفاق العالمي في تخصص تكنولوجيا المعلومات:", ["مجال شبكات التواصل الاجتماعي", "مجال الإعلانات الرقمية", "مجال عقد مؤتمرات الفيديو عبر الإنترنت", "كل ما سبق"], 3], ["من مزايا تكنولوجيا المعلومات على منظمات الأعمال:", ["رفع مستوى أداء العمل", "تحسين المركز التنافسي للمنظمات", "زيادة فعالية اتخاذ القرارات", "كل ما سبق"], 3], ["يقصد بالريادة (التمييز) في عمليات التشغيل أن المنظمة تحقق:", ["الكفاءة", "الفعالية", "تحسين الإنتاجية", "كل ما سبق"], 3], ["يعني مفهوم إدارة علاقات العملاء (CRM):", ["نظام لإدارة تفاعل الشركة مع العملاء الحاليين والمستقبليين", "عقد مؤتمرات الفيديو عبر الإنترنت", "الاستخدام الأفضل للبيانات الورقية", "لا شيء مما سبق"], 0], ["نظام دعم القرار (DSS) هو:", ["نظام معلومات يخدم الأعمال السكرتارية المكتبية", "نظام معلومات يخدم مستوى الإدارة التنفيذية", "نظام معلومات يخدم مستوى الإدارة العليا", "لا شيء مما سبق"], 2], ["تتحقق الميزة التنافسية للمنظمة عند تحقق:", ["الريادة (التمييز) في عمليات التشغيل", "استحداث منتجات جديدة", "توطيد وتحسين العلاقة بين المورد والعميل", "كل ما سبق"], 3], ["يقصد بمفهوم البقاء في الأعمال للمنظمات:", ["استمرارية عمل المنظمة وبقاؤها في السوق", "نظام لعقد مؤتمرات الفيديو", "استحداث منتجات جديدة فقط", "لا شيء مما سبق"], 0], ["تتكون البنية التحتية لتكنولوجيا المعلومات من:", ["خمسة مكونات أساسية", "أربعة مكونات", "ثلاثة مكونات", "لا شيء مما سبق"], 0], ["من تطبيقات تكنولوجيا المعلومات في مجال البنوك:", ["أجهزة الصراف الآلي (ATM)", "التحويل الإلكتروني للنقود (EFT)", "محطات نقاط البيع (POS)", "كل ما سبق"], 3], ["نوع الجهاز المستخدم لتصفية حركة مرور الشبكة الواردة والصادرة بناءً على قواعد وسياسات الأمان هو:", ["المودم (Modem)", "جدار الحماية (Firewall)", "المحوّل (Switch)", "الموزّع (Hub)"], 1], ["الوظيفة الأساسية لخادم قاعدة البيانات في البنية التحتية لتكنولوجيا المعلومات هي:", ["استضافة مواقع الويب والتطبيقات", "إدارة أمن الشبكة والتحكم في الوصول", "تخزين البيانات وإدارتها واسترجاعها", "ترجمة أسماء النطاقات إلى عناوين IP"], 2], ["يعد نوعاً شائعاً من أجهزة التخزين المستخدمة في البنية التحتية لتكنولوجيا المعلومات:", ["وحدة المعالجة المركزية (CPU)", "الشاشة", "القرص الصلب (Hard Disk)", "لوحة المفاتيح"], 2], ["الوظيفة الأساسية لمحرك الأقراص ذو الحالة الصلبة (SSD) هي:", ["عرض الرسومات", "تخزين البيانات واسترجاعها بسرعة عالية", "تنفيذ التعليمات البرمجية", "الاتصال بالإنترنت"], 1], ["جهاز التخزين المعروف بسرعته العالية في الوصول إلى البيانات واستخدامه كذاكرة تخزين مؤقت هو:", ["القرص الضوئي", "محرك فلاش USB", "ذاكرة الوصول العشوائي (RAM)", "القرص الصلب الخارجي"], 2], ["جهاز التخزين المستخدم للاحتفاظ بالبيانات والنسخ الاحتياطي على المدى الطويل:", ["وحدات الإدخال", "الطابعة", "السماعات", "محركات الأقراص الصلبة / DVD"], 3], ["جهاز التخزين الشائع للبيانات المحمولة المعروف بصغر حجمه وقدرته العالية:", ["محرك الأقراص الضوئية", "محرك فلاش USB", "القرص الصلب الخارجي", "القرص المرن"], 1], ["الفرق الأساسي بين HDD و SSD كأجهزة تخزين هو:", ["القدرة فقط", "السرعة (وتقنية التخزين)", "اللون", "الوزن"], 1], ["جهاز التخزين المعروف بقدرته على الأرشفة والنسخ الاحتياطي في حلول التخزين المتصلة بالشبكة هو:", ["محرك الأقراص الضوئية", "التخزين المتصل بالشبكة (NAS)", "محرك الشريط", "محور USB"], 1], ["أي مما يلي لا يعتبر أحد مكونات البنية التحتية لتكنولوجيا المعلومات:", ["أجهزة الحاسب الآلي", "برامج الحاسب الآلي", "الشبكات والاتصالات", "التسويق"], 3], ["الغرض الرئيسي من جدار الحماية (Firewall) هو:", ["تخزين البيانات", "أمن الشبكة وحمايتها من الوصول غير المصرح به", "صيانة الأجهزة", "تطوير البرمجيات"], 1], ["التقنية التي توفر الوصول اللاسلكي إلى الإنترنت والشبكات المحلية (LAN) هي:", ["البلوتوث", "Wi-Fi", "إيثرنت (Ethernet)", "USB"], 1], ["نوع البرنامج الذي يسمح للمستخدمين بإنشاء المستندات وتحريرها وإدارتها هو:", ["نظام التشغيل", "برامج قواعد البيانات", "برامج معالجة النصوص", "برامج جدار الحماية"], 2], ["ماذا تمثل أجهزة UPS في سياق البنية التحتية لتكنولوجيا المعلومات؟", ["إمدادات الطاقة غير المنقطعة", "نظام الطباعة الموحد", "أمان ملف تعريف المستخدم", "خدمة كلمة المرور العالمية"], 0], ["يعني مفهوم قابلية التوسع (Scalability) في الحوسبة السحابية:", ["زيادة حجم الأقراص المادية فقط", "قدرة النظام على التعامل مع نمو الطلب بزيادة الموارد برمجياً وبمرونة", "تشفير البيانات المهمة", "نقل البيانات عبر الكابلات المحورية"], 1], ["خط الدفاع الأول الذي يقوم بفحص الحزم الواردة والصادرة ومنع الوصول غير المصرح به هو:", ["جدار الحماية (Firewall)", "المبدل (Switch)", "نقطة الوصول (Access Point)", "نظام التخزين NAS"], 0], ["المكان المخصص والمجهز بيئياً من حيث التبريد والطاقة والأمان لاستضافة الخوادم وأجهزة الشبكة يسمى:", ["نظام RAID", "مركز البيانات (Data Center)", "الحوسبة الهجينة", "Middleware"], 1], ["أي من أنواع كابلات الشبكة يعد الأسرع والأكثر مقاومة للتشويش الكهرومغناطيسي؟", ["الكابلات المحورية (Coaxial)", "الألياف الضوئية (Fiber Optic)", "الأسلاك المجدولة (UTP)", "كابلات الهاتف"], 1], ["الهدف الأساسي من توفير أنظمة النسخ الاحتياطي (Backup) في مراكز البيانات هو:", ["زيادة سرعة المعالجة", "تقليل تكلفة شراء الكابلات", "استعادة البيانات في حالة التلف أو الكوارث", "تحويل الإشارات التماثلية"], 2], ["تعتبر حزمة برامج SAP و Oracle أمثلة شهيرة على تطبيقات:", ["أنظمة تشغيل العملاء", "قواعد البيانات المحلية", "أنظمة مراقبة الكابلات والحرارة", "تخطيط موارد المؤسسات (ERP)"], 3], ["تسمى البرمجيات التي تعمل كوسيط يربط بين أنظمة التشغيل المختلفة والتطبيقات البرمجية لضمان تكاملها:", ["Hardware", "Middleware", "Firmwares", "Subnets"], 1], ["منصة AWS الشهيرة لتقديم خدمات الحوسبة السحابية تابعة لشركة:", ["Microsoft", "Amazon", "Oracle", "VMware"], 1], ["أي من النماذج التالية يعد من نماذج خدمة الحوسبة السحابية الرئيسية؟", ["Hypervisor", "IaaS, PaaS, SaaS", "Routing Table", "RAID 0, RAID 1"], 1], ["الهدف التكنولوجي الأساسي من التحول الرقمي في البنية التحتية هو:", ["إبقاء الأنظمة القديمة كما هي", "تقليل مساحة المراكز فقط", "تعزيز الكفاءة والسرعة والمرونة لمواكبة متطلبات العصر", "إلغاء الاعتماد على الشبكات نهائياً"], 2], ["يعد خادم الويب IIS منتجاً برمجياً تابعاً لشركة:", ["IBM", "Apache Foundation", "Oracle", "Microsoft"], 3], ["يعد مثالاً على برامج نظم التشغيل (OS):", ["Microsoft Word", "Windows 10", "Photoshop", "Excel"], 1], ["يمثل نظام تخطيط موارد المؤسسات (ERP) في البرامج المستخدمة بالأعمال التجارية:", ["تخطيط موارد المؤسسات", "برمجة الموارد الخارجية", "تخطيط موارد المشاريع فقط", "تطوير الموارد الأساسية"], 0], ["نوع البرامج المستخدمة لحماية أنظمة الكمبيوتر من البرامج الضارة:", ["برامج إدارة قواعد البيانات", "برامج مكافحة الفيروسات", "برامج المحاكاة الافتراضية", "البرمجيات الوسيطة"], 1], ["الغرض الأساسي من برامج المحاكاة الافتراضية (Virtualization) هو:", ["إدارة قواعد البيانات", "تشغيل أنظمة تشغيل متعددة على جهاز مادي واحد", "الحماية من الفيروسات", "تحليل ذكاء الأعمال"], 1], ["يعد مثالاً على البرامج التطبيقية (Application Software):", ["Linux", "Windows Server", "Apache Web Server", "Microsoft Excel"], 3], ["يعد الغرض من نظام إدارة قواعد البيانات (DBMS):", ["تنظيم وإدارة البيانات", "الحماية من الفيروسات", "تحليل ذكاء الأعمال", "إدارة موارد الشركة"], 0], ["البرنامج المستخدم لتحليل وتصور البيانات التنظيمية لاتخاذ قرارات مستنيرة مثل (Power BI):", ["برامج مكافحة الفيروسات", "برنامج ذكاء الأعمال (BI)", "البرمجيات الوسيطة", "برنامج تخطيط موارد المؤسسات"], 1], ["المقصود بـ (Green IT) تكنولوجيا المعلومات الخضراء:", ["استخدام الحاسوب بدون كهرباء", "استخدام تقنيات المعلومات بطريقة صديقة للبيئة ومسؤولة", "منع استخدام الإنترنت", "استبدال الحاسوب بالورق"], 1], ["الممارسة التي تقلل من عدد الخوادم الفعلية وتوفر الطاقة هي:", ["المحاكاة الافتراضية (Virtualization)", "التخزين على الورق", "إيقاف الشبكة", "تبريد الخادم"], 0], ["تشير 'البصمة الكربونية' (Carbon Footprint) في Green IT إلى:", ["سرعة الإنترنت", "نوعية الأجهزة", "كمية الكربون المنبعثة من الأجهزة والعمليات", "استبدال الحاسوب بالورق"], 2], ["إعادة تدوير النفايات الإلكترونية (E-waste) تساعد في:", ["تقليل الطاقة", "تقليل التلوث واسترداد مواد قيمة", "استبدال الحاسوب بالورق", "تبريد الخادم"], 1], ["تعني 'الاستدامة' (Sustainability) في تكنولوجيا المعلومات الخضراء:", ["استخدام الموارد دون الإضرار بالأجيال القادمة", "استنزاف الموارد الطبيعية", "تقليل التلوث فقط", "تلبية احتياجات الحاضر فقط"], 0], ["تسمح المحاكاة الافتراضية (Virtualization) بـ:", ["زيادة حجم الشاشة", "تشغيل عدة أنظمة افتراضية على خادم واحد", "إلغاء الشبكة", "استبدال الكهرباء"], 1], ["المقصود بالصيانة الوقائية (Preventive Maintenance):", ["فحص الأجهزة وتحديثها قبل حدوث الأعطال", "إصلاح الجهاز بعد تعطله فقط", "عمل النسخ الاحتياطية فقط", "إيقاف التبريد"], 0], ["الدفع حسب الاستخدام (Pay-as-you-go) في الحوسبة السحابية يعني:", ["الدفع مقابل ما يستخدمه المستخدم فقط", "الدفع مرة واحدة فقط", "الخدمة مجانية دائماً", "الدفع مقابل عدد الموظفين فقط"], 0], ["تجمع بين السحابة العامة والخاصة:", ["السحابة الهجينة (Hybrid Cloud)", "السحابة العامة", "السحابة الخاصة", "السحابة المحلية"], 0], ["من أشهر أمثلة خدمات الحوسبة السحابية:", ["Google Cloud", "Facebook", "Photoshop", "Excel"], 0], ["يقصد بمفهوم الحوسبة الذكية (Smart Computing) في سياق البنية التحتية:", ["استخدام التحليلات الذكية والذكاء الاصطناعي لتحسين الأداء واتخاذ القرارات", "توفير البنية التحتية كخدمة فقط", "توفير البرمجيات كخدمة فقط", "البرمجيات الوسيطة"], 0], ["من التحديات الرئيسية التي تواجه الحوسبة السحابية:", ["تحديات الأمان والخصوصية والتوافقية", "تحديات التجارة الإلكترونية", "تحديات البريد الإلكتروني", "تحديات البرمجيات الوسيطة"], 0], ["ما هي الحوسبة السحابية (Cloud Computing)؟", ["تخزين البيانات على القرص الصلب فقط", "تقديم خدمات الحوسبة والتخزين عبر الإنترنت", "برنامج لتصميم الصور", "نوع من كابلات الشبكة"], 1], ["أي مما يلي يُعد مثالاً على السحابة العامة (Public Cloud)؟", ["سحابة مخصصة لمؤسسة واحدة فقط", "خدمات سحابية متاحة لعدة عملاء عبر مزود خارجي متصل بالإنترنت", "جهاز حاسوب شخصي", "شبكة محلية داخل مكتب"], 1], ["أي مما يلي يُعد من فوائد الحوسبة السحابية؟", ["منع النسخ الاحتياطي", "إلغاء استخدام الشبكات", "إيقاف التشفير", "إمكانية الوصول إلى الخدمات عبر الإنترنت"], 3], ["ما الهدف الأساسي من أمن السحابة (Cloud Security)؟", ["حماية البيانات والخدمات السحابية من الاختراق", "إيقاف التشفير", "منع النسخ الاحتياطي", "زيادة سرعة الطباعة"], 0], ["أي مما يلي يُعد مثالاً على خدمة تخزين سحابي؟", ["Microsoft Word بدون إنترنت", "كابل الشبكة", "Google Drive", "التشفير"], 2], ["من أهم مزايا تعاقد المنظمات مع شركات متخصصة لصيانة بنيتها المعلوماتية (Outsourcing IT):", ["تسمح للمنظمة بالتركيز على عملها المتخصص", "تؤدي إلى تقليص قطاع نظم المعلومات وتوفير تكاليف المرتبات", "تقلل الاعتماد على استبقاء الأفراد الرئيسيين", "كل ما سبق"], 3], ["من أهم عيوب تعاقد المنظمات مع شركات متخصصة لصيانة بنيتها المعلوماتية (Outsourcing IT):", ["تجريد المنظمة من العاملين المختصين والاعتماد على الشركة الخارجية", "يصبح اختيار التكنولوجيا في يد أطراف خارجية", "لا بد من طرف ثالث للمراجعة على مهام الشركة الخارجية", "كل ما سبق"], 3], ["ما وظيفة نظام التشغيل مثل Windows أو Linux؟", ["إدارة موارد الجهاز وتشغيل البرامج", "تبريد الخادم", "تمديد الشبكة", "تخزين البيانات فقط"], 0], ["ما وظيفة جهاز UPS؟", ["تسريع الإنترنت", "تخزين البيانات", "توفير طاقة مؤقتة عند انقطاع الكهرباء", "تمديد الشبكة"], 2], ["الخادم (Server) هو حاسوب:", ["للاستخدام الشخصي فقط", "يقدم خدمات لأجهزة أخرى عبر الشبكة", "لا يحتاج نظام تشغيل", "لا يتصل بالشبكة"], 1], ["السكك الحديدية والطرق والكباري والموانئ والمطارات تُصنّف ضمن:", ["البنية التحتية الأساسية", "البنية التحتية الاقتصادية", "البنية التحتية الاجتماعية", "البنية التحتية السياحية"], 0]];
   const TF_DATA = [["يمكن أن تؤثر البنية التحتية لتكنولوجيا المعلومات بشكل مباشر على قدرة المؤسسة على الابتكار والبقاء والمنافسة في السوق.", true, ""], ["لا تلعب البنية التحتية لتكنولوجيا المعلومات دوراً مهماً في الأمن السيبراني.", false, "خطأ: تلعب دوراً محورياً وحاسماً في الأمن السيبراني وحماية البيانات."], ["يعد تقييم البنية التحتية لتكنولوجيا المعلومات أمراً ضرورياً لتقييم أمان وأداء أصول التكنولوجيا الخاصة بالمؤسسة.", true, ""], ["يجب أن يراعي تخطيط البنية التحتية لتكنولوجيا المعلومات قابلية التوسع لاستيعاب النمو المستقبلي.", true, ""], ["تهتم البنية التحتية لتكنولوجيا المعلومات بتطبيقات البرامج فقط.", false, "خطأ: تشمل 5 مكونات متكاملة (أجهزة، برمجيات، شبكات، إدارة بيانات، خدمات تكنولوجية)."], ["جدار الحماية (Firewall) هو أحد العناصر الهامة التي تساعد على حماية الشبكة من الوصول غير المصرح به.", true, ""], ["المكونات المادية (الأجهزة) من المكونات الأساسية للبنية التحتية لتكنولوجيا المعلومات.", true, ""], ["المكونات غير المادية (البرامج) من المكونات الأساسية للبنية التحتية لتكنولوجيا المعلومات.", true, ""], ["الشبكات من المكونات الأساسية للبنية التحتية لتكنولوجيا المعلومات.", true, ""], ["قواعد البيانات من المكونات الأساسية للبنية التحتية لتكنولوجيا المعلومات.", true, ""], ["تقلل الحوسبة السحابية من الحاجة إلى امتلاك بنية تحتية مادية ضخمة لتكنولوجيا المعلومات.", true, ""], ["الخوادم (Servers) هي أنظمة حاسب آلي متخصصة بها برامج مصممة لتوفير الخدمات والبيانات والموارد لأجهزة الشركة.", true, ""], ["جميع الملفات والبرامج الموجودة على الخادم متاحة تلقائياً لكل المستخدمين داخل المؤسسة.", false, "خطأ: يتم التحكم في الوصول حسب صلاحيات المستخدمين (Access Control)."], ["يتم إغلاق الخوادم وفصل التيار عنها نهاية كل يوم عمل.", false, "خطأ: صُممت الخوادم للعمل بشكل متواصل 24/7 دون توقف."], ["يمكن الوصول إلى البيانات والبرامج الموجودة على الخادم من خارج المؤسسة من خلال الإنترنت (بصلاحيات آمنة).", true, ""], ["يعد التشفير وإدارة الهوية الرقمية جزءاً لا يتجزأ من استراتيجية الأمن السيبراني الشاملة لأي بنية تحتية.", true, ""], ["تعد إدارة التحديثات (Update Management) عملية غير ضرورية للأنظمة المستقرة ويمكن تجاهلها.", false, "خطأ: التحديثات ضرورية لسد الثغرات الأمنية وإصلاح الأخطاء البرمجية."], ["يستخدم خادم قواعد البيانات لتخزين كل البيانات الخاصة بالمؤسسة أو الشركة وإدارتها.", true, ""], ["يمكن استخدام خادم واحد فقط للقيام بخدمات الويب وقواعد البيانات والبريد الإلكتروني.", true, ""], ["تصمم أنظمة تشغيل الخوادم (Server OS) للتعامل مع عدد محدود جداً من الطلبات والمستخدمين مقارنة بالعميل.", false, "خطأ: العكس صحيح؛ صُممت للتعامل مع أعداد كبيرة من الطلبات والمستخدمين المتزامنين."], ["ميزانية المؤسسة أو الشركة من معايير اختيار جهاز التخزين.", true, ""], ["تعد محركات أقراص SSD أبطأ من محركات الأقراص الصلبة التقليدية HDD.", false, "خطأ: SSD أسرع بكثير وأكثر كفاءة في استهلاك الطاقة من HDD."], ["تتمتع أجهزة التخزين الضوئية مثل DVD بوصول أسرع مقارنة بمحركات SSD.", false, "خطأ: SSD أسرع بمراحل كبيرة من الأقراص الضوئية."], ["يعد محرك الأقراص المحمول (فلاش/خارجي) مثالاً على جهاز تخزين متطاير.", false, "خطأ: التخزين غير متطاير (يحتفظ بالبيانات عند فصل الطاقة)؛ الذاكرة المتطايرة هي RAM."], ["توفر الأجهزة الافتراضية (Virtual Machines) مرونة عالية وتساعد في تقليل الهدر في الموارد المادية للخوادم.", true, ""], ["تعتبر حماية البنية التحتية من الكوارث الطبيعية كالحرائق والفيضانات جزءاً من مفاهيم الأمن المادي لمركز البيانات.", true, ""], ["في الطوبولوجيا الحلقية (Ring Topology)، إذا تعطل جهاز قد تتأثر الشبكة بالكامل.", true, ""], ["تقتصر أدوات مراقبة البرمجيات على فحص مساحة القرص الصلب فقط ولا تتتبع أداء المعالج أو استجابة التطبيقات.", false, "خطأ: تراقب أداء المعالج والذاكرة والشبكة واستجابة التطبيقات وصحة البنية التحتية."], ["تغطي الشبكات المحلية (LAN) مساحات جغرافية شاسعة كالدول والقارات.", false, "خطأ: هذه الشبكات الواسعة (WAN)؛ أما LAN فتغطي مبنى أو نطاقاً محدوداً."], ["يعتبر خادم الويب Apache أحد أكثر الحلول البرمجية استخداماً في استضافة المواقع الإلكترونية.", true, ""], ["لا يوجد عيوب للطريقة الإلكترونية لمعالجة البيانات.", false, "خطأ: لها تحديات مثل التكلفة الأولية والمخاطر الأمنية والحاجة لصيانة وتدريب."], ["المعلومات هي بيانات تمت معالجتها وأصبحت ذات معنى.", true, ""], ["المعرفة هي الاستخدام الأمثل للمعلومات.", true, ""], ["يمكن تعريف نظم المعلومات بأنها مجموعة الإجراءات التي تتم من خلالها معالجة البيانات للوصول إلى المعلومات لدعم العمليات والقرار.", true, ""], ["البرمجيات الخبيثة (Malware) تشمل الفيروسات وبرامج الفدية وأحصنة طروادة وغيرها.", true, ""], ["التشفير (Encryption) يحمي سرية البيانات بتحويلها إلى صيغة غير مفهومة لغير المصرح لهم.", true, ""], ["السحابة الهجينة (Hybrid Cloud) تجمع بين السحابة العامة والخاصة.", true, ""], ["الدفع حسب الاستخدام (Pay-as-you-go) يعني أن المستخدم يدفع مقابل ما يستخدمه فقط.", true, ""], ["السحابة العامة (Public Cloud) مملوكة لمزود خدمة وتتاح لعدة عملاء عبر الإنترنت.", true, ""], ["من عيوب المخطط النجمي (Star) التكلفة العالية لأنه يتطلب توصيلات متكررة وكابلات كثيرة.", false, "خطأ: الشبكة المتداخلة (Mesh) هي ذات التكلفة والتوصيلات الأعلى؛ أما النجمية فمن أسهل الشبكات تنفيذاً وعيبها الرئيسي تعطل الموزع المركزي."], ["أحد عيوب المخطط الحلقي (Ring) أنه يوجد دائماً مسار بديل للبيانات.", false, "خطأ: في الحلقة البسيطة لا يوجد مسار بديل، وتعطل جهاز واحد يؤثر على الشبكة."], ["المخطط الخطي (Bus) هو الأنسب لتوصيل أجهزة الحاسب الحديثة في الشركات الكبرى.", false, "خطأ: المخطط النجمي (Star) هو الأكثر شيوعاً واستخداماً؛ والخطي يتوقف بالكامل عند قطع الكابل الرئيسي."], ["من مميزات كابلات الألياف الضوئية أنها منخفضة الثمن.", false, "خطأ: الألياف الضوئية مرتفعة التكلفة نسبياً، ومميزتها الأساسية السرعة العالية ومقاومة التشويش."], ["من عيوب كابلات النحاس أنها تنقل البيانات لمسافات قصيرة مقارنة بالألياف الضوئية.", true, ""], ["تربط الشبكة المحلية (LAN) الأجهزة داخل نطاق جغرافي صغير مثل مكتب أو مبنى.", true, ""], ["النسخ الاحتياطي (Backup) هو إنشاء نسخة من البيانات لحمايتها من الفقدان أو التلف واستعادتها عند الحاجة.", true, ""], ["يهدف الأمن السيبراني (Cybersecurity) لحماية الأنظمة والشبكات والبيانات من الهجمات والاختراقات.", true, ""], ["تحديثات الأمان (Security Patches) تعالج ثغرات معروفة ويجب تثبيتها بانتظام.", true, ""], ["نظام إدارة قواعد البيانات (DBMS) هو برنامج يسمح بإنشاء وإدارة قواعد البيانات.", true, ""], ["السحابة الخاصة (Private Cloud) توفر موارد الحوسبة السحابية للجمهور بشكل عام ومفتوح.", false, "خطأ: السحابة الخاصة مخصصة لمؤسسة واحدة فقط؛ العامة هي المتاحة للجمهور."], ["لا توفر الحوسبة السحابية ميزة القدرة على التوسع بسهولة وفقاً للاحتياجات.", false, "خطأ: المرونة وقابلية التوسع (Elasticity/Scalability) من أهم مميزات السحابة."], ["تعتبر تكنولوجيا المعلومات الخضراء مبادرة للحد من التأثير البيئي للتكنولوجيا.", true, ""], ["استخدام تقنيات إدارة الطاقة الذكية يمكن أن يساهم في تحقيق تكنولوجيا المعلومات الخضراء.", true, ""], ["تشجيع استخدام أجهزة الكمبيوتر المعاد تدويرها يعزز من مفهوم تكنولوجيا المعلومات الخضراء.", true, ""], ["استخدام خدمات الحوسبة السحابية يمكن أن يقلل من استهلاك الطاقة مقارنة بمراكز البيانات التقليدية.", true, ""], ["تقليل النفايات الإلكترونية وإعادة تدوير الأجهزة يسهم في تحقيق تكنولوجيا المعلومات الخضراء.", true, ""], ["المرحلة الثانية من مراحل دورة حياة تطوير أنظمة المعلومات هي مرحلة التحليل.", true, ""], ["تعتمد تقنيات الطباعة الصديقة للبيئة على استخدام الحبر الكيميائي القابل للتحلل.", true, ""], ["تقنيات إدارة الطاقة الذكية يمكن أن تقلل من استهلاك الطاقة لأجهزة الكمبيوتر عندما تكون في وضع الخمول.", true, ""], ["تكنولوجيا المعلومات الخضراء لا تؤثر على أداء الأنظمة والتطبيقات.", false, "خطأ: تؤثر وتُحسّن الكفاءة وتقلل استهلاك الطاقة والموارد."]];
@@ -1132,6 +2206,7 @@
     if (b2) b2.textContent = icon;
   };
   applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+  // [AR] التبديل بين الوضع الداكن والفاتح وحفظ الاختيار في localStorage | [EN] Toggle dark/light theme and persist to localStorage
   const toggleTheme = () => {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     localStorage.setItem(THEME_KEY, next);
@@ -1184,6 +2259,7 @@
     sbNav.appendChild(a);
   });
 
+  // [AR] مزامنة واجهة المستخدم مع حالة الأقسام المكتملة | [EN] Sync UI elements with completed-sections state
   function syncUI() {
     let count = 0;
     sections.forEach(sec => {
@@ -1203,6 +2279,7 @@
     document.getElementById('topPct').textContent = pct + '%';
   }
 
+  // [AR] تبديل حالة إكمال قسم (مكتمل / غير مكتمل) وحفظها | [EN] Toggle section completed state and persist
   function toggleDone(id) {
     if (state.done[id]) delete state.done[id];
     else state.done[id] = true;
@@ -1225,7 +2302,9 @@
   // Mobile sidebar
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('sbBackdrop');
+  // [AR] فتح القائمة الجانبية على شاشات الموبايل | [EN] Open mobile sidebar drawer
   const openSidebar = () => { sidebar.classList.add('open'); backdrop.classList.add('open'); };
+  // [AR] إغلاق القائمة الجانبية على شاشات الموبايل | [EN] Close mobile sidebar drawer
   const closeSidebar = () => { sidebar.classList.remove('open'); backdrop.classList.remove('open'); };
   document.getElementById('menuBtn').addEventListener('click', openSidebar);
   backdrop.addEventListener('click', closeSidebar);
@@ -1242,6 +2321,7 @@
 
   // MCQ Bank
   let mcqRight = 0;
+  // [AR] عرض بنك أسئلة الاختيار من متعدد (MCQ) | [EN] Render MCQ question bank
   function renderMcq() {
     mcqRight = 0;
     const box = document.getElementById('mcqContainer');
@@ -1280,6 +2360,7 @@
 
   // T/F Bank
   let tfRight = 0;
+  // [AR] عرض بنك أسئلة الصح والخطأ (T/F) | [EN] Render True/False question bank
   function renderTf() {
     tfRight = 0;
     const box = document.getElementById('tfContainer');
@@ -1324,6 +2405,7 @@
 
   // Mock Exam
   let examPts = 0;
+  // [AR] عرض الامتحان التجريبي الشامل | [EN] Render full mock exam
   function renderExam() {
     examPts = 0;
     document.getElementById('examAutoScore').textContent = 'الموضوعي: 0 / 40';
@@ -1415,5 +2497,453 @@
   syncUI();
 })();
 </script>
+
+<!-- [AR] محرك نظام الصفحات الموحد (السابق / التالي) مع منع تداخل الأقسام | [EN] Unified Single-Page Pagination Engine (Prev / Next) -->
+<script>
+(function () {
+  function initUnifiedPager() {
+    const secs = Array.from(document.querySelectorAll('section.section[id], section.lesson[id]'));
+    if (!secs.length) return;
+
+    // Ensure at least one (and only one) section is active on initial load
+    let activeIdx = secs.findIndex(s => s.classList.contains('active'));
+    if (activeIdx < 0) activeIdx = 0;
+    secs.forEach((s, i) => s.classList.toggle('active', i === activeIdx));
+
+    function getSecTitle(sec, idx) {
+      const ds = (sec.dataset.title || '').trim();
+      if (ds) return ds;
+      const h = sec.querySelector('h1, h2, h3');
+      return h ? h.textContent.trim().slice(0, 42) : ('صفحة ' + (idx + 1));
+    }
+
+    function navigateTo(targetId) {
+      // Reuse existing course navigation functions if available
+      if (typeof window.goTo === 'function') {
+        window.goTo(targetId);
+      } else if (typeof window.showSection === 'function') {
+        window.showSection(targetId);
+      } else {
+        secs.forEach(s => s.classList.toggle('active', s.id === targetId));
+        // Sync common sidebar nav active classes
+        document.querySelectorAll('[data-target],[data-nav],[data-sec],nav a').forEach(el => {
+          const matchId = el.dataset.target || el.dataset.nav || el.dataset.sec || (el.getAttribute('href') || '').replace('#', '');
+          if (matchId) el.classList.toggle('active', matchId === targetId);
+        });
+      }
+      // Guarantee single active section & scroll smoothly to top
+      secs.forEach(s => s.classList.toggle('active', s.id === targetId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const mainEl = document.querySelector('main, .main, .content');
+      if (mainEl && mainEl.scrollTop > 0) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Append clean Prev / Next bar to the bottom of every section (idempotent)
+    secs.forEach((sec, idx) => {
+      if (sec.querySelector('.uni-pager')) return;
+      const prevSec = idx > 0 ? secs[idx - 1] : null;
+      const nextSec = idx < secs.length - 1 ? secs[idx + 1] : null;
+
+      const pager = document.createElement('div');
+      pager.className = 'uni-pager';
+      pager.setAttribute('role', 'navigation');
+      pager.setAttribute('aria-label', 'التنقل بين الصفحات');
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'uni-pager-btn prev';
+      prevBtn.disabled = !prevSec;
+      prevBtn.innerHTML = prevSec
+        ? `<span class="uni-pager-label">→ السابق</span><span class="uni-pager-title">${getSecTitle(prevSec, idx - 1)}</span>`
+        : `<span class="uni-pager-label">→ السابق</span><span class="uni-pager-title">أول صفحة</span>`;
+      if (prevSec) prevBtn.addEventListener('click', () => navigateTo(prevSec.id));
+
+      const count = document.createElement('div');
+      count.className = 'uni-pager-count';
+      count.textContent = `صفحة ${idx + 1} من ${secs.length}`;
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'uni-pager-btn next';
+      nextBtn.disabled = !nextSec;
+      nextBtn.innerHTML = nextSec
+        ? `<span class="uni-pager-label">التالي ←</span><span class="uni-pager-title">${getSecTitle(nextSec, idx + 1)}</span>`
+        : `<span class="uni-pager-label">التالي ←</span><span class="uni-pager-title">نهاية المادة ✓</span>`;
+      if (nextSec) nextBtn.addEventListener('click', () => navigateTo(nextSec.id));
+
+      pager.appendChild(prevBtn);
+      pager.appendChild(count);
+      pager.appendChild(nextBtn);
+      sec.appendChild(pager);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initUnifiedPager);
+  } else {
+    initUnifiedPager();
+  }
+})();
+</script>
+
+<!-- [AR] تفعيل النقر المباشر على مربع الإنجاز في السايد بار (IT) | [EN] Direct Sidebar Checkmark Click Handler -->
+<script>
+document.addEventListener('click', function (e) {
+  const chk = e.target.closest('.sb-check');
+  if (!chk) return;
+  const item = chk.closest('[data-target],[data-sec],[data-id]');
+  if (!item) return;
+  const id = item.dataset.target || item.dataset.sec || item.dataset.id;
+  if (!id) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const pageDoneBtn = document.querySelector(`.btn-done[data-done="${id}"]`);
+  if (pageDoneBtn) pageDoneBtn.click();
+}, true);
+</script>
+
+<!-- [AR] توحيد أزرار السايد بار (← الرئيسية | 🌓 المظهر | ↺ تصفير) بنفس الترتيب والأسماء في كل المواد | [EN] Uniform Sidebar Controls Bar -->
+<script>
+(function () {
+  function mountUniformSidebarBar() {
+    const sb = document.querySelector('aside#sidebar, aside.sidebar, aside.sidebar-container, aside');
+    if (!sb || sb.querySelector('.uni-sb-bar')) return;
+
+    // Hide original inline home links inside sidebar header so no duplicate "← الرئيسية" remains
+    sb.querySelectorAll('a[href="index.html"]').forEach(a => {
+      if (!a.classList.contains('uni-sb-btn')) a.style.display = 'none';
+    });
+
+    const bar = document.createElement('div');
+    bar.className = 'uni-sb-bar';
+
+    const home = document.createElement('a');
+    home.className = 'uni-sb-btn';
+    home.href = 'index.html';
+    home.textContent = '← الرئيسية';
+
+    const themeBtn = document.createElement('button');
+    themeBtn.type = 'button';
+    themeBtn.className = 'uni-sb-btn';
+    themeBtn.textContent = '🌓 المظهر';
+    themeBtn.addEventListener('click', () => {
+      if (typeof window.toggleTheme === 'function') {
+        window.toggleTheme();
+        return;
+      }
+      const nativeTheme = document.querySelector('#sbThemeBtn');
+      if (nativeTheme) {
+        nativeTheme.click();
+      } else {
+        const cur = document.documentElement.getAttribute('data-theme') || (document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        document.body.classList.toggle('dark-mode', next === 'dark');
+        document.body.classList.toggle('light', next === 'light');
+        try { localStorage.setItem('bis_portal_theme_v1', next); } catch (_) {}
+      }
+    });
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'uni-sb-btn';
+    resetBtn.textContent = '↺ إعادة';
+    resetBtn.addEventListener('click', () => {
+      const nativeReset = document.querySelector('#sbResetBtn');
+      if (nativeReset) {
+        nativeReset.click();
+        return;
+      }
+      if (typeof window.resetProgress === 'function') {
+        window.resetProgress();
+        return;
+      }
+      if (confirm('هل أنت متأكد من تصفير تقدمك في هذه المادة؟')) {
+        try { localStorage.removeItem('it_infra_study_hub_v1'); } catch (_) {}
+        location.reload();
+      }
+    });
+
+    bar.appendChild(home);
+    bar.appendChild(themeBtn);
+    bar.appendChild(resetBtn);
+    sb.prepend(bar);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountUniformSidebarBar);
+  } else {
+    mountUniformSidebarBar();
+  }
+})();
+</script>
+
+<!-- [AR] زر «↺ إعادة» الحي بدون reload (يشتغل في المعاينة وGitHub Pages بدون ERR_FILE_NOT_FOUND) | [EN] Live In-Place Reset Engine (Zero reload) -->
+<script>
+(function () {
+  const PROG_KEY = 'it_infra_study_hub_v1';
+  function resetAllInPlace(btn) {
+    try { ['it_infra_study_hub_v1', 'it_study_hub_v1'].forEach(k => localStorage.removeItem(k)); } catch (_) {}
+    try { if (typeof doneMap === 'object' && doneMap) Object.keys(doneMap).forEach(k => delete doneMap[k]); } catch (_) {}
+    try { if (typeof doneSet === 'object' && doneSet && doneSet.clear) doneSet.clear(); } catch (_) {}
+    try { if (typeof state === 'object' && state && state.done) state.done = {}; } catch (_) {}
+    try { if (typeof appState === 'object' && appState && appState.completed) appState.completed = {}; } catch (_) {}
+
+    document.querySelectorAll('.done, .is-done, .checked, .completed').forEach(el => {
+      el.classList.remove('done', 'is-done', 'checked');
+    });
+    document.querySelectorAll('.sb-check, .nav-check, .check-dot, .db-sb-chk').forEach(el => {
+      el.textContent = '';
+      el.setAttribute('aria-checked', 'false');
+    });
+    document.querySelectorAll('.btn-done').forEach(b => {
+      b.classList.remove('done', 'is-done');
+      if (b.textContent.includes('مكتمل') || b.textContent.includes('✓')) b.textContent = 'تحديد كمكتمل';
+    });
+    document.querySelectorAll('#progressPct, #progPct, #mobilePct, #mobileProgressBadge').forEach(el => {
+      el.textContent = '0%';
+    });
+    document.querySelectorAll('#progressFill, #progFill, #sbProgFill').forEach(el => {
+      el.style.width = '0%';
+    });
+    document.querySelectorAll('#progressText, #progText, #sbProgText').forEach(el => {
+      el.textContent = (el.textContent || '').replace(/\d+/, '0').replace(/\d+%/, '0%');
+    });
+    try { if (typeof updateProgressUI === 'function') updateProgressUI(); } catch (_) {}
+    try { if (typeof updateProgress === 'function') updateProgress(); } catch (_) {}
+    try { if (typeof renderProgress === 'function') renderProgress(); } catch (_) {}
+    try { if (typeof syncUI === 'function') syncUI(); } catch (_) {}
+
+    if (btn) {
+      btn.textContent = 'تم ✓';
+      btn.style.background = '#d97706';
+      btn.style.color = '#ffffff';
+      setTimeout(() => {
+        btn.textContent = '↺ إعادة';
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 1100);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('#uniResetBtn, .uni-sb-btn');
+    if (!btn) return;
+    const t = (btn.textContent || '').trim();
+    if (!t.includes('إعادة') && !t.includes('مسح') && !t.includes('تصفير')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    resetAllInPlace(btn);
+  }, true);
+})();
+</script>
+
+<script>
+function toggleItBkAnswers(btn) {
+  const details = document.querySelectorAll('#booklet details.bk-ans');
+  const anyClosed = Array.from(details).some(d => !d.open);
+  details.forEach(d => d.open = anyClosed);
+  btn.textContent = anyClosed ? '📕 اقفل كل الإجابات' : '📖 افتح كل الإجابات';
+}
+</script>
+
+
+<script>
+// [AR] فتح/إغلاق جميع شروحات وإجابات كتاب التطبيقات + فتح الفصل تلقائياً عند الضغط من الفهرس | [EN] Toggle-all chapters & auto-open on index jump
+(function () {
+  function initBookletAccordions() {
+    const bk = document.getElementById('booklet');
+    if (!bk) return;
+    // Wrap each chapter card (<div class="card" id="...bk-...">) in a clean collapsible <details class="bk-chapter">
+    const cards = Array.from(bk.querySelectorAll(':scope > .card[id]'));
+    cards.forEach((card, idx) => {
+      if (card.closest('details.bk-chapter')) return;
+      const cid = card.id;
+      const heading = card.querySelector('h2, h3, h4');
+      const tag = card.querySelector('.bk-page-tag');
+      const titleText = heading ? heading.textContent.trim() : cid;
+      const tagText = tag ? tag.textContent.trim() : '';
+
+      const det = document.createElement('details');
+      det.className = 'bk-chapter';
+      det.id = cid;
+      // Keep first chapter open? No, match clean closed/accordion overview (index stays open above)
+      const sum = document.createElement('summary');
+      sum.className = 'bk-chapter-sum';
+      sum.innerHTML = `<span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span>${titleText}</span>${tagText ? `<span class="bk-page-tag" style="margin:0;">${tagText}</span>` : ''}</span>`;
+
+      const body = document.createElement('div');
+      body.className = 'bk-chapter-body';
+      if (heading) heading.style.display = 'none';
+      if (tag) tag.style.display = 'none';
+      card.removeAttribute('id');
+      card.style.marginBottom = '0';
+      card.style.border = 'none';
+      card.style.boxShadow = 'none';
+      card.style.padding = '0';
+      card.style.background = 'transparent';
+
+      card.parentNode.insertBefore(det, card);
+      body.appendChild(card);
+      det.appendChild(sum);
+      det.appendChild(body);
+    });
+
+    // Replace/attach toggle-all button behavior
+    const toggleBtns = bk.querySelectorAll('button');
+    toggleBtns.forEach(btn => {
+      if (btn.textContent.includes('افتح كل') || btn.textContent.includes('اقفل كل')) {
+        btn.textContent = '📖 افتح كل الشروحات';
+        btn.removeAttribute('onclick');
+        btn.addEventListener('click', () => {
+          const chs = bk.querySelectorAll('details.bk-chapter');
+          const ans = bk.querySelectorAll('details.bk-ans');
+          const anyClosed = Array.from(chs).some(d => !d.open) || Array.from(ans).some(d => !d.open);
+          chs.forEach(d => d.open = anyClosed);
+          ans.forEach(d => d.open = anyClosed);
+          btn.textContent = anyClosed ? '📕 اقفل كل الشروحات' : '📖 افتح كل الشروحات';
+        });
+      }
+    });
+
+    // Jump links auto-open target chapter and scroll cleanly
+    bk.querySelectorAll('a.bk-jump[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const targetId = a.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          if (target.tagName === 'DETAILS') target.open = true;
+          const parentDet = target.closest('details.bk-chapter');
+          if (parentDet) parentDet.open = true;
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBookletAccordions);
+  else initBookletAccordions();
+})();
+</script>
+
+
+<!-- [AR] مزامنة أيقونة النهاري/الليلي (شمس واحدة في الداكن، قمر واحد في الفاتح) | [EN] Unified Theme Icon Sync -->
+<script>
+(function() {
+  function syncThemeIcons() {
+    var root = document.documentElement;
+    var isLight = root.getAttribute('data-theme') === 'light' ||
+                  document.body.classList.contains('light') ||
+                  document.body.classList.contains('light-mode');
+    var icon = isLight ? '🌙' : '☀️';
+    ['mobileThemeBtn', 'mobThemeBtn', 'themeBtn'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && (id === 'mobileThemeBtn' || id === 'mobThemeBtn' || el.textContent.indexOf('☀') !== -1 || el.textContent.indexOf('🌙') !== -1)) {
+        el.textContent = icon;
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', syncThemeIcons);
+  document.addEventListener('click', function() { setTimeout(syncThemeIcons, 40); });
+})();
+</script>
+
+
+<!-- [AR] تحكم موحد ومضمون في فتح وإغلاق السايد بار + الانتقال بين الدروس على الموبايل | [EN] Bulletproof Unified Sidebar Drawer Controller -->
+<script>
+(function() {
+  function getSidebar() {
+    return document.getElementById('sidebar') ||
+           document.querySelector('aside.sidebar, aside.sidebar-container, aside');
+  }
+  function getBackdrops() {
+    return document.querySelectorAll(
+      '#overlay, #backdrop, #sidebarBackdrop, #sbBackdrop, #sidebarOverlay, .overlay, .backdrop, .sidebar-backdrop, .sb-backdrop'
+    );
+  }
+  function openDrawer(ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    var sb = getSidebar();
+    if (!sb) return;
+    sb.classList.add('open');
+    sb.classList.add('show');
+    getBackdrops().forEach(function(bd) {
+      bd.classList.add('open');
+      bd.classList.add('show');
+      bd.style.display = 'block';
+    });
+  }
+  function closeDrawer() {
+    var sb = getSidebar();
+    if (sb) {
+      sb.classList.remove('open');
+      sb.classList.remove('show');
+    }
+    getBackdrops().forEach(function(bd) {
+      bd.classList.remove('open');
+      bd.classList.remove('show');
+      bd.style.display = '';
+    });
+  }
+
+  // Override toggleSidebar safely so inline onclick="toggleSidebar()" always works
+  window.toggleSidebar = function(ev) {
+    var sb = getSidebar();
+    if (!sb) return;
+    if (sb.classList.contains('open') || sb.classList.contains('show')) {
+      closeDrawer();
+    } else {
+      openDrawer(ev);
+    }
+  };
+  window.uniOpenSidebar = openDrawer;
+  window.uniCloseSidebar = closeDrawer;
+
+  // Bind delegated click handlers once DOM is ready
+  document.addEventListener('click', function(e) {
+    var menuBtn = e.target.closest('#mobileMenuBtn, #openMenu, #menuBtn, .uni-mb-menu');
+    if (menuBtn && !menuBtn.hasAttribute('onclick')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.toggleSidebar(e);
+      return;
+    }
+    var bd = e.target.closest('#overlay, #backdrop, #sidebarBackdrop, #sbBackdrop, #sidebarOverlay, .overlay, .backdrop, .sidebar-backdrop, .sb-backdrop');
+    if (bd && e.target === bd) {
+      closeDrawer();
+      return;
+    }
+    // Close drawer automatically after picking a lesson on mobile/tablet
+    var navItem = e.target.closest('aside#sidebar a[href^="#"], aside#sidebar button[data-target], aside#sidebar button[data-sec], aside#sidebar .nav-link, aside#sidebar .sb-link, aside#sidebar .nav-btn');
+    if (navItem && !e.target.closest('.check-dot, .sb-check, .nav-check, .uni-chk')) {
+      if (window.innerWidth <= 960) {
+        setTimeout(closeDrawer, 80);
+      }
+      // Ensure hash links also switch sections cleanly even if a legacy listener missed them
+      var href = navItem.getAttribute('href');
+      var targetId = navItem.getAttribute('data-target') || navItem.getAttribute('data-sec') || (href && href.startsWith('#') ? href.slice(1) : '');
+      if (targetId) {
+        var targetSec = document.getElementById(targetId);
+        if (targetSec && (targetSec.classList.contains('section') || targetSec.classList.contains('lesson'))) {
+          document.querySelectorAll('section.section, section.lesson').forEach(function(sec) {
+            sec.classList.toggle('active', sec === targetSec);
+          });
+          document.querySelectorAll('aside#sidebar .nav-link, aside#sidebar .sb-link, aside#sidebar .nav-btn').forEach(function(b) {
+            b.classList.toggle('active', b === navItem);
+          });
+          setTimeout(function() { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 20);
+        }
+      }
+    }
+  }, true);
+
+  // Close drawer on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+})();
+</script>
+
 </body>
 </html>

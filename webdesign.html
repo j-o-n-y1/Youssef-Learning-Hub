@@ -1,924 +1,665 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<!--
+  === MAINTENANCE HEADER (AR | EN) ===
+  الملف / File: webdesign.html
+  العنوان / Title: تصميم مواقع إلكترونية — Web Design (أُعيد بناؤه وتصميمه من الصفر)
+  السمة / Theme: Sky Blue (#0284c7 / #0ea5e9 / #38bdf8) — موحدة مع تقسيمة investment.html
+  مفاتيح التخزين المحلي / localStorage Keys: bis_portal_theme_v1, wd_study_hub_v1
+  الروابط المرتبطة / Linked Pages: index.html
+-->
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تصميم مواقع إلكترونية — Youssef almohamady</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
 
-    :root {
-      --bg: #f6f7fb;
-      --paper-line: rgba(2, 132, 199, 0.085);
-      --surface: #ffffff;
-      --surface-2: #f1f5ff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #0284c7;
-      --accent-2: #0ea5e9;
-      --accent-soft: rgba(2, 132, 199, 0.11);
-      --ok: #059669;
-      --ok-soft: rgba(5, 150, 105, 0.12);
-      --bad: #dc2626;
-      --bad-soft: rgba(220, 38, 38, 0.12);
-      --warn: #d97706;
-      --warn-soft: rgba(217, 119, 6, 0.12);
-      --sidebar-bg: #0b1020;
-      --sidebar-ink: #e2e8f0;
-      --sidebar-muted: #94a3b8;
-      --code-bg: #0f172a;
-      --code-ink: #e2e8f0;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-    }
-    html.dark {
-      --bg: #090d16;
-      --paper-line: rgba(14, 165, 233, 0.12);
-      --surface: #111827;
-      --surface-2: #172036;
-      --ink: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #23304a;
-      --accent: #818cf8;
-      --accent-2: #0ea5e9;
-      --accent-soft: rgba(129, 140, 248, 0.15);
-      --ok: #34d399;
-      --ok-soft: rgba(52, 211, 153, 0.14);
-      --bad: #f87171;
-      --bad-soft: rgba(248, 113, 113, 0.14);
-      --warn: #fbbf24;
-      --warn-soft: rgba(251, 191, 36, 0.14);
-      --sidebar-bg: #050811;
-      --code-bg: #050914;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Cairo', system-ui, sans-serif;
-      color: var(--ink);
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(var(--paper-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
-      background-size: 28px 28px;
-      line-height: 1.75;
-    }
-    .app { display: flex; min-height: 100vh; }
-    /* Sidebar */
-    .sidebar {
-      width: 295px;
-      flex-shrink: 0;
-      background: var(--sidebar-bg);
-      color: var(--sidebar-ink);
-      position: fixed;
-      top: 0; right: 0; bottom: 0;
-      display: flex;
-      flex-direction: column;
-      z-index: 60;
-      border-left: 1px solid rgba(148,163,184,0.14);
-      transition: transform .25s ease;
-    }
-    .sb-head {
-      padding: 18px 18px 14px;
-      border-bottom: 1px solid rgba(148,163,184,0.14);
-    }
-    .sb-brand {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 10px;
-    }
-    .sb-logo {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: linear-gradient(135deg, #4f46e5, #818cf8);
-      display: grid; place-items: center;
-      font-weight: 900; color: #fff; font-size: 16px;
-      font-family: 'JetBrains Mono', monospace;
-      flex-shrink: 0;
-    }
-    .sb-title { font-size: 15px; font-weight: 900; line-height: 1.25; }
-    .sb-sub { font-size: 11.5px; color: var(--sidebar-muted); }
-    .sb-progress {
-      background: rgba(148,163,184,0.14);
-      height: 8px; border-radius: 99px; overflow: hidden; margin: 10px 0 6px;
-    }
-    .sb-progress > div {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, #6366f1, #22d3ee);
-      transition: width .3s ease;
-    }
-    .sb-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--sidebar-muted); }
-    .sb-search {
-      width: 100%; margin-top: 10px; padding: 9px 12px;
-      border-radius: 10px; border: 1px solid rgba(148,163,184,0.22);
-      background: rgba(255,255,255,0.06); color: #fff;
-      font-family: inherit; font-size: 13px; outline: none;
-    }
-    .sb-search::placeholder { color: #94a3b8; }
-    .sb-nav { flex: 1; overflow-y: auto; padding: 10px 10px 24px; }
-    .sb-group {
-      font-size: 11px; font-weight: 800; color: #818cf8;
-      padding: 12px 10px 5px; letter-spacing: .2px;
-    }
-    .sb-link {
-      width: 100%; text-align: right;
-      background: transparent; border: none; color: #cbd5e1;
-      padding: 9px 12px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-family: inherit; font-size: 13px; font-weight: 600;
-      cursor: pointer; margin-bottom: 2px; transition: background .15s;
-    }
-    .sb-link:hover { background: rgba(255,255,255,0.07); color: #fff; }
-    .sb-link.active { background: linear-gradient(90deg, rgba(99,102,241,0.32), rgba(79,70,229,0.18)); color: #fff; font-weight: 800; border-right: 3px solid #818cf8; }
-    .sb-check {
-      width: 18px; height: 18px; border-radius: 6px;
-      border: 1.5px solid rgba(148,163,184,0.45);
-      display: grid; place-items: center; font-size: 11px; flex-shrink: 0;
-    }
-    .sb-link.done .sb-check { background: #10b981; border-color: #10b981; color: #fff; }
-    .sb-foot {
-      padding: 10px 14px; border-top: 1px solid rgba(148,163,184,0.14);
-      display: flex; gap: 8px;
-    }
-    .sb-foot a, .sb-foot button {
-      flex: 1; padding: 8px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
-      border: 1px solid rgba(148,163,184,0.22); background: rgba(255,255,255,0.06);
-      color: #fff; text-decoration: none; text-align: center; cursor: pointer; font-family: inherit;
-    }
-    /* Mobile topbar */
-    .topbar {
-      display: none; position: sticky; top: 0; z-index: 50;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 10px 14px; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .tb-btn {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
-      padding: 7px 11px; border-radius: 10px; font-family: inherit; font-weight: 800; font-size: 12.5px;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-    }
-    .tb-badge {
-      width: 34px; height: 34px; border-radius: 99px;
-      background: var(--accent-soft); color: var(--accent);
-      display: grid; place-items: center; font-size: 11px; font-weight: 900; flex-shrink: 0;
-    }
-    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 55; }
-    /* Main */
-    .main { flex: 1; margin-right: 295px; padding: 26px clamp(16px, 3vw, 40px) 60px; max-width: 1120px; width: 100%; }
-    .section { display: none; animation: fade .2s ease; }
-    .section.active { display: block; }
-    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    .hero {
-      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #4f46e5 100%);
-      color: #fff; border-radius: 20px; padding: 24px 26px; margin-bottom: 20px;
-      box-shadow: var(--shadow);
-    }
-    .hero-eyebrow { font-size: 12px; font-weight: 700; opacity: .88; margin-bottom: 4px; }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(20px, 2.7vw, 28px); font-weight: 900; line-height: 1.3; }
-    .hero p { margin: 0 0 14px; opacity: .92; font-size: 14.5px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      border: none; border-radius: 11px; padding: 9px 15px;
-      font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; transition: transform .1s, opacity .15s;
-    }
-    .btn:active { transform: scale(.98); }
-    .btn-primary { background: #fff; color: #312e81; }
-    .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-soft { background: var(--accent-soft); color: var(--accent); }
-    .btn-done.is-done { background: #10b981; color: #fff; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
-    }
-    .card h2 { margin: 0 0 10px; font-size: 18px; font-weight: 900; color: var(--accent); }
-    .card h3 { margin: 14px 0 8px; font-size: 15.5px; font-weight: 800; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .mini-box {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 13px; padding: 14px;
-    }
-    .mini-box strong { color: var(--accent); display: block; margin-bottom: 4px; font-size: 14.5px; }
-    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th { background: var(--surface-2); color: var(--accent); text-align: right; padding: 10px 12px; font-weight: 800; border-bottom: 1px solid var(--border); }
-    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    tr:last-child td { border-bottom: none; }
-    pre.code {
-      direction: ltr; text-align: left;
-      background: var(--code-bg); color: var(--code-ink);
-      font-family: 'JetBrains Mono', monospace; font-size: 12.8px; line-height: 1.65;
-      padding: 14px 16px; border-radius: 12px; overflow-x: auto; margin: 10px 0;
-      border: 1px solid rgba(148,163,184,0.18);
-    }
-    code.inl {
-      direction: ltr; display: inline-block;
-      background: var(--accent-soft); color: var(--accent);
-      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
-      padding: 1px 6px; border-radius: 6px; font-weight: 700;
-    }
-    .callout {
-      border-right: 4px solid var(--accent); background: var(--accent-soft);
-      padding: 12px 15px; border-radius: 12px; margin: 12px 0; font-size: 13.8px;
-    }
-    .callout.warn { border-right-color: var(--warn); background: var(--warn-soft); }
-    .callout.ok { border-right-color: var(--ok); background: var(--ok-soft); }
-    details.acc {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 13px; margin-bottom: 10px; overflow: hidden;
-    }
-    details.acc > summary {
-      padding: 12px 16px; font-weight: 800; cursor: pointer; list-style: none;
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--surface-2);
-    }
-    details.acc > summary::-webkit-details-marker { display: none; }
-    details.acc > summary::after { content: '▾'; font-size: 14px; color: var(--accent); }
-    details.acc[open] > summary::after { transform: rotate(180deg); }
-    details.acc > .acc-body { padding: 14px 16px; font-size: 14px; }
-    .svg-wrap { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin: 10px 0; }
-    .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; }
-    .fc-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
-    .fc-title { font-weight: 800; font-size: 13.5px; color: var(--accent); text-align: center; margin-bottom: 8px; }
-    /* Quiz */
-    .q-item {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
-    }
-    .q-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
-    .q-badge {
-      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
-      background: var(--accent-soft); color: var(--accent); white-space: nowrap;
-    }
-    .q-text { font-weight: 800; font-size: 14.5px; }
-    .q-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .q-opt {
-      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--ink);
-      padding: 8px 13px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 13px;
-      cursor: pointer; transition: all .15s;
-    }
-    .q-opt:hover { border-color: var(--accent); }
-    .q-opt.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
-    .q-opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
-    .q-exp {
-      display: none; margin-top: 10px; padding: 9px 12px; border-radius: 10px;
-      font-size: 13px; background: var(--surface-2); border-right: 3px solid var(--accent);
-    }
-    .q-exp.show { display: block; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
-    .chip {
-      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
-      padding: 6px 12px; border-radius: 99px; font-family: inherit; font-weight: 700; font-size: 12.5px;
-      cursor: pointer;
-    }
-    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .score-bar {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px;
-      padding: 10px 14px; margin-bottom: 14px; font-weight: 800; font-size: 13.5px;
-    }
-    /* Tracer */
-    .trace-box { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-    .cell {
-      min-width: 44px; padding: 8px 10px; border-radius: 10px; text-align: center;
-      border: 2px solid var(--border); background: var(--surface-2); font-weight: 800;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .cell .idx { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
-    .cell.active { border-color: var(--warn); background: var(--warn-soft); }
-    .cell.found { border-color: var(--ok); background: var(--ok-soft); }
-    .cell.dim { opacity: .35; }
-    .nav-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
-    @media (max-width: 960px) {
-      .topbar { display: flex; }
-      .sidebar { transform: translateX(100%); }
-      .sidebar.open { transform: translateX(0); }
-      .backdrop.show { display: block; }
-      .main { margin-right: 0; padding: 14px 14px 48px; }
-    }
-  
-    /* === Notebook (28 images) styles === */
-    .nb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 14px 0; }
-    .nb-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-    .nb-card-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border);
-    }
-    .nb-card-head h3 { margin: 0; font-size: 1.02rem; color: var(--ink); }
-    .nb-tag {
-      font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent); white-space: nowrap;
-    }
-    .nb-tag.ok { background: var(--ok-soft); color: var(--ok); }
-    .nb-tag.warn { background: var(--warn-soft); color: var(--warn); }
-    .nb-tag.bad { background: var(--bad-soft); color: var(--bad); }
-    .nb-fix {
-      background: var(--warn-soft); border-right: 4px solid var(--warn);
-      border-radius: 8px; padding: 9px 12px; margin: 10px 0; font-size: 0.88rem; color: var(--ink);
-    }
-    .nb-fix.err { background: var(--bad-soft); border-right-color: var(--bad); }
-    .nb-fix.ok { background: var(--ok-soft); border-right-color: var(--ok); }
-    .nb-code {
-      background: var(--code-bg); color: var(--code-ink);
-      border-radius: 10px; padding: 12px 14px; margin: 8px 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem; line-height: 1.6; overflow-x: auto; direction: ltr; text-align: left;
-      white-space: pre;
-    }
-    .nb-out {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 12px; margin-top: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem; direction: ltr; text-align: left; color: var(--ink);
-    }
-    .nb-svg {
-      display: flex; justify-content: center; align-items: center;
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; margin-top: 8px; overflow-x: auto;
-    }
-    .nb-svg svg { max-width: 100%; height: auto; font-family: inherit; }
-    .nb-svg .box { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
-    .nb-svg .term { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
-    .nb-svg .dec { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 2; }
-    .nb-svg .io { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2; }
-    .nb-svg .ln { stroke: var(--muted); stroke-width: 2; fill: none; }
-    .nb-svg .ln-red { stroke: var(--bad); stroke-width: 2; fill: none; }
-    .nb-svg text { fill: var(--ink); font-size: 12px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
-    .nb-svg text.sm { font-size: 11px; fill: var(--muted); font-weight: 600; }
-    .nb-array { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; margin: 8px 0; }
-    .nb-cell {
-      min-width: 44px; padding: 6px 8px; border-radius: 8px; text-align: center;
-      border: 1px solid var(--border); background: var(--surface-2); font-family: ui-monospace, monospace;
-      font-size: 0.85rem; color: var(--ink);
-    }
-    .nb-cell .idx { display: block; font-size: 0.68rem; color: var(--muted); margin-bottom: 2px; }
-    .nb-cell.hit { background: var(--ok-soft); border-color: var(--ok); font-weight: 800; color: var(--ok); }
-    .nb-cell.mid { background: var(--warn-soft); border-color: var(--warn); font-weight: 800; }
-    .nb-cell.hi { background: var(--accent-soft); border-color: var(--accent); }
-    .nb-steps { margin: 8px 0 0; padding-right: 18px; font-size: 0.88rem; line-height: 1.7; }
-    .nb-tree {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px;
-    }
-    .nb-tree-col {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-      font-size: 0.86rem; line-height: 1.65;
-    }
-    .nb-tree-col strong { color: var(--accent); display: block; margin-bottom: 4px; }
+/* ============================================================================
+   [AR] تصميم جديد بالكامل من الصفر — مادة تصميم مواقع إلكترونية (Web Design)
+   [EN] Fresh From-Scratch Stylesheet — Sky Blue Theme matching investment.html UX
+   ============================================================================ */
 
-  
+/* === [AR] متغيرات الألوان (الوضع الداكن والفاتح) | [EN] Theme Variables === */
+:root {
+  --bg: #f0f9ff;
+  --grid-line: rgba(2, 132, 199, 0.07);
+  --surface: #ffffff;
+  --surface-2: #e0f2fe;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: rgba(2, 132, 199, 0.22);
+  --sidebar-bg: #061826;
+  --sidebar-line: rgba(56, 189, 248, 0.28);
+  --accent: #0284c7;
+  --accent-bright: #0ea5e9;
+  --accent-light: #38bdf8;
+  --accent-soft: rgba(14, 165, 233, 0.12);
+  --gold: #fbbf24;
+  --ok: #10b981;
+  --ok-soft: rgba(16, 185, 129, 0.12);
+  --bad: #ef4444;
+  --bad-soft: rgba(239, 68, 68, 0.12);
+  --code-bg: #0b1622;
+  --code-text: #e2e8f0;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(2, 132, 199, 0.08);
+}
 
-    /* Web Design specific components */
-    .swatch-bar {
-      display: flex;
-      height: 52px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin: 12px 0;
-      direction: ltr;
-    }
-    .swatch-bar > div {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .harmony-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin: 12px 0;
-    }
-    .harmony-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .dots-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .cdot {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1px solid rgba(0,0,0,0.12);
-    }
-    .preview-box {
-      background: #ffffff;
-      color: #0f172a;
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-top: 10px;
-      font-family: system-ui, sans-serif;
-    }
-    .preview-box.yellow-bg { background: yellow; }
-    .preview-box.powderblue-bg { background: powderblue; }
-    .preview-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-      display: inline-block;
-      background: var(--surface-2);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .playground-wrap {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-    @media (max-width: 760px) {
-      .playground-wrap { grid-template-columns: 1fr; }
-    }
-    .playground-wrap textarea {
-      width: 100%;
-      min-height: 220px;
-      background: var(--code-bg);
-      color: var(--code-ink);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      line-height: 1.55;
-      direction: ltr;
-      text-align: left;
-      resize: vertical;
-    }
-    .playground-frame {
-      width: 100%;
-      min-height: 220px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    details.essay-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 10px;
-      transition: border-color .2s;
-    }
-    details.essay-item[open] {
-      border-color: var(--accent);
-    }
-    details.essay-item summary {
-      cursor: pointer;
-      font-weight: 700;
-      list-style: none;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    details.essay-item summary::-webkit-details-marker { display: none; }
-    details.essay-item .e-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    details.essay-item .e-ans {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      color: var(--ink);
-      line-height: 1.85;
-    }
-    .svg-wrap {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin: 14px 0;
-      overflow-x: auto;
-      text-align: center;
-    }
-    .badge-ok { background: var(--ok-soft); color: var(--ok); padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .badge-bad { background: var(--bad-soft); color: var(--bad); padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .badge-warn { background: var(--warn-soft); color: var(--warn); padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .code-caption { font-size: 0.82rem; color: var(--muted); margin: 4px 0 8px; }
+body.dark-mode, html[data-theme="dark"] {
+  --bg: #061018;
+  --grid-line: rgba(56, 189, 248, 0.07);
+  --surface: #0b1a26;
+  --surface-2: #102536;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: rgba(56, 189, 248, 0.22);
+  --sidebar-bg: #040d15;
+  --sidebar-line: rgba(56, 189, 248, 0.25);
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
 
-  
-/* === UNIFIED PORTAL LAYOUT FIX === */
-.layout {
+/* === [AR] إعادة الضبط الأساسية | [EN] Reset & Base === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%;
+  direction: rtl;
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text);
+  line-height: 1.7;
+}
+button, input, textarea, select { font-family: inherit; }
+code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; direction: ltr; text-align: left; }
+
+/* === [AR] تخطيط الصفحة الرئيسي (سايد بار + محتوى) | [EN] App Shell Layout === */
+.app-shell {
   display: flex;
   min-height: 100vh;
 }
-.mobile-bar {
+
+/* === [AR] الشريط العلوي للموبايل (تباين عالي واضح) | [EN] High-Contrast Mobile Header === */
+.mobile-topbar {
   display: none;
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: rgba(9, 13, 22, 0.9);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 10px 14px;
+  z-index: 40;
+  background: #062338;
+  color: #ffffff;
+  padding: 10px 12px;
+  border-bottom: 2px solid rgba(56, 189, 248, 0.35);
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-html:not(.dark) .mobile-bar { background: rgba(246, 247, 251, 0.92); }
-.m-title {
-  font-size: 0.92rem;
+.mtb-left, .mtb-right { display: flex; align-items: center; gap: 6px; }
+.mtb-title {
+  font-size: 0.9rem;
   font-weight: 800;
-  flex: 1;
+  color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.m-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.badge-pct {
-  background: var(--accent-soft);
-  color: var(--accent-2);
-  border: 1px solid rgba(14,165,233,0.35);
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 0.78rem;
-  font-weight: 800;
-}
-.sidebar .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 16px 12px;
-  border-bottom: 1px solid rgba(148,163,184,0.14);
-}
-.sidebar .logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(129,140,248,0.22));
-  border: 1px solid rgba(14,165,233,0.35);
-  display: flex;
+.mtb-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
-  flex-shrink: 0;
-}
-.sidebar .brand h1 {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: var(--sidebar-ink);
-  line-height: 1.35;
-}
-.sidebar .brand p {
-  margin: 2px 0 0;
-  font-size: 0.74rem;
-  color: var(--sidebar-muted);
-}
-.prog-card {
-  margin: 12px 14px 8px;
-  padding: 11px 12px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(148,163,184,0.16);
-  border-radius: 12px;
-}
-.prog-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.78rem;
-  color: var(--sidebar-muted);
-  margin-bottom: 6px;
-}
-.prog-row strong { color: var(--accent-2); font-weight: 800; }
-.prog-bar {
-  height: 7px;
-  background: rgba(148,163,184,0.2);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.prog-bar i {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #0ea5e9, #818cf8);
-  border-radius: 999px;
-  transition: width 0.3s ease;
-}
-.prog-sub {
-  margin-top: 6px;
-  font-size: 0.73rem;
-  color: var(--sidebar-muted);
-}
-.sb-actions {
-  display: flex;
-  gap: 6px;
-  padding: 0 14px 12px;
-  border-bottom: 1px solid rgba(148,163,184,0.14);
-}
-.sb-actions .btn {
-  flex: 1;
-  padding: 7px 8px;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  color: #ffffff;
   font-size: 0.78rem;
   font-weight: 700;
-  border-radius: 10px;
   text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mtb-btn:hover { background: rgba(14, 165, 233, 0.38); }
+.mtb-badge {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.28);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  color: #e0f2fe;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+/* === [AR] القائمة الجانبية الموحدة (نفس تقسيمة investment.html) | [EN] Unified Sidebar === */
+.sidebar {
+  width: 295px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  border-left: 2px solid var(--sidebar-line);
+  color: #f8fafc;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  z-index: 60;
+}
+.uni-sb-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid var(--sidebar-line);
+}
+.uni-sb-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  color: var(--sidebar-ink);
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(148,163,184,0.2);
+  padding: 7px 6px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(125, 211, 252, 0.42);
+  background: rgba(14, 165, 233, 0.14);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
   cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease;
 }
-.sb-actions .btn:hover {
-  background: rgba(14,165,233,0.18);
-  border-color: rgba(14,165,233,0.45);
+.uni-sb-btn:hover { background: var(--accent); border-color: var(--accent-light); transform: translateY(-1px); }
+
+.sb-brand {
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
 }
-.sb-actions .btn.reset-btn:hover {
-  background: rgba(239,68,68,0.18);
-  border-color: rgba(239,68,68,0.45);
-  color: #f87171;
+.sb-brand h1 { font-size: 1.08rem; font-weight: 900; color: #ffffff; margin: 0 0 2px; }
+.sb-brand p { font-size: 0.74rem; color: #7dd3fc; margin: 0 0 10px; }
+
+.prog-card {
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 11px;
+  padding: 9px 11px;
 }
+.prog-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #e0f2fe;
+  margin-bottom: 6px;
+}
+.prog-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.prog-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.prog-sub { font-size: 0.72rem; color: #93c5fd; margin-top: 5px; }
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 10px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nav-group {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold);
+  margin: 10px 6px 4px;
+}
+.nav a {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1.5px solid transparent;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.nav a:hover { background: rgba(56, 189, 248, 0.14); color: #fff; }
+.nav a.active {
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  border-color: #7dd3fc;
+  color: #fff;
+}
+.nav a .dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(125, 211, 252, 0.5);
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: transparent;
+  flex-shrink: 0;
+  order: 2;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.nav a .dot:hover { transform: scale(1.14); border-color: #38bdf8; }
+.nav a.done .dot {
+  background: #0284c7;
+  border-color: #7dd3fc;
+  color: #fff;
+}
+.nav a.done .dot::after { content: '✓'; }
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 50;
+}
+.sidebar-backdrop.open { display: block; }
+
+/* === [AR] منطقة المحتوى الرئيسي | [EN] Main Content Area === */
 .main {
   flex: 1;
-  margin-right: 295px;
-  padding: 24px 26px 80px;
   min-width: 0;
-  max-width: calc(100% - 295px);
+  padding: 20px 22px 60px;
 }
-.hero-top {
+.section { display: none; animation: fadeIn 0.2s ease; max-width: 980px; margin: 0 auto; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* === [AR] كارت البداية (Hero) والكروت والجداول | [EN] Hero, Cards & Tables === */
+.hero {
+  background: linear-gradient(135deg, #062338 0%, #0369a1 58%, #0ea5e9 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 12px;
 }
-.hero-stats {
+.hero-eyebrow { font-size: 0.78rem; font-weight: 800; color: #bae6fd; }
+.hero h1, .hero h2 { font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-weight: 900; line-height: 1.3; margin: 0; }
+.hero p { font-size: 0.92rem; color: #e0f2fe; margin: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card h2, .card h3 { color: var(--accent-bright); margin-bottom: 8px; font-weight: 800; }
+body:not(.dark-mode) .card h2, body:not(.dark-mode) .card h3 { color: #0369a1; }
+.card p, .card li { font-size: 0.93rem; }
+.card ul, .card ol { padding-right: 20px; margin: 8px 0; }
+
+.stats, .grid-2, .grid-3, .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(84px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
-  min-width: 190px;
+  margin-top: 8px;
 }
-.hero-stats .stat {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+.stat, .kpi {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(186, 230, 253, 0.35);
   border-radius: 12px;
   padding: 10px 12px;
   text-align: center;
 }
-.hero-stats .stat strong {
-  display: block;
-  font-size: 1.2rem;
-  font-weight: 900;
-  color: var(--accent-2);
-  line-height: 1.2;
-}
-.hero-stats .stat span {
-  font-size: 0.74rem;
-  color: var(--muted);
-  font-weight: 600;
-}
-.pill {
-  display: inline-block;
-  padding: 3px 11px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-2);
-  border: 1px solid rgba(14,165,233,0.3);
-  font-size: 0.76rem;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-.btn-glass {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid var(--border);
-  color: var(--ink);
-  border-radius: 10px;
-  padding: 6px 11px;
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
+.stat b, .kpi b { display: block; font-size: 1.25rem; font-weight: 900; }
+.stat span, .kpi span { font-size: 0.78rem; opacity: 0.92; }
+
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.14s ease, background 0.16s ease;
 }
-.btn-glass:hover {
-  border-color: var(--accent-2);
-  background: var(--accent-soft);
-}
-@media (max-width: 960px) {
-  .mobile-bar { display: flex; }
-  .sidebar { transform: translateX(100%); }
-  .sidebar.open { transform: translateX(0); }
-  .main { margin-right: 0; max-width: 100%; padding: 16px 14px 70px; }
-}
-/* === END UNIFIED PORTAL LAYOUT FIX === */
+.btn:hover { transform: translateY(-1px); border-color: var(--accent-bright); }
+.btn-primary { background: #ffffff; color: #0c4a6e; border-color: #bae6fd; }
+.btn-glass { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.34); }
+.btn-done.done, .btn-done.is-done { background: var(--accent); color: #fff; border-color: var(--accent-light); }
 
-  
-/* === SIDEBAR NAV POLISH === */
-.nav {
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px 12px 24px;
+/* === [AR] كتل الأكواد والجداول | [EN] Code Blocks & Tables === */
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 14px;
+  border-radius: 12px;
+  overflow-x: auto;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  margin: 10px 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+th, td {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  text-align: right;
+}
+th { background: #0369a1; color: #fff; font-weight: 800; }
+tr:nth-child(even) td { background: var(--accent-soft); }
+
+/* === [AR] الأسئلة التفاعلية والمحرر المباشر | [EN] Quizzes & Playground === */
+.q-item {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.q-opts { display: grid; gap: 7px; margin-top: 9px; }
+.q-opt {
+  text-align: right;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+.q-opt.correct { background: var(--ok-soft); border-color: var(--ok); color: #059669; }
+.q-opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: #dc2626; }
+.q-exp { margin-top: 8px; padding: 8px 10px; border-radius: 9px; background: var(--accent-soft); font-size: 0.84rem; }
+
+.playground textarea {
+  width: 100%;
+  min-height: 180px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 11px;
+  padding: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  direction: ltr;
+  text-align: left;
+  font-size: 0.84rem;
+}
+.playground iframe {
+  width: 100%;
+  min-height: 220px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  margin-top: 10px;
+}
+
+/* === [AR] أزرار التنقل بين الصفحات (السابق / التالي) | [EN] Pagination Bar === */
+.uni-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 14px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+}
+.uni-pager-btn {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
 }
-.nav::-webkit-scrollbar { width: 5px; }
-.nav::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.22); border-radius: 99px; }
-.nav-group {
-  font-size: 0.7rem;
+.uni-pager-btn:hover:not(:disabled) { border-color: var(--accent-bright); transform: translateY(-1px); }
+.uni-pager-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.uni-pager-btn.prev { text-align: right; align-items: flex-start; }
+.uni-pager-btn.next { text-align: left; align-items: flex-end; }
+.uni-pager-label { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+.uni-pager-title { font-size: 0.84rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.uni-pager-count {
+  font-size: 0.78rem;
   font-weight: 800;
-  color: var(--sidebar-muted);
-  padding: 10px 8px 4px;
-  letter-spacing: 0.25px;
-  margin-top: 4px;
-}
-.nav a {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  color: #cbd5e1;
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.4;
-  border: 1px solid transparent;
-  transition: background 0.16s, color 0.16s, border-color 0.16s;
-}
-.nav a:hover {
-  background: rgba(255,255,255,0.06);
-  color: #ffffff;
-}
-.nav a.active {
-  background: rgba(14,165,233,0.16);
-  color: #38bdf8;
-  border-color: rgba(14,165,233,0.34);
-  font-weight: 800;
-}
-.nav a .dot {
-  width: 9px;
-  height: 9px;
+  padding: 6px 12px;
   border-radius: 999px;
-  border: 1.8px solid rgba(148,163,184,0.55);
-  background: transparent;
-  flex-shrink: 0;
-  transition: 0.16s;
-}
-.nav a.active .dot {
-  border-color: #38bdf8;
-  background: #38bdf8;
-  box-shadow: 0 0 8px rgba(56,189,248,0.55);
-}
-.nav a.done .dot {
-  border-color: #34d399;
-  background: #34d399;
-}
-.nav a.done {
-  color: #a7f3d0;
-}
-.sb-actions {
-  flex-wrap: nowrap;
-}
-.sb-actions .btn {
+  background: var(--accent-soft);
+  color: var(--accent);
   white-space: nowrap;
-  font-size: 0.75rem;
-  padding: 7px 6px;
 }
-/* === END SIDEBAR NAV POLISH === */
+
+/* === [AR] التجاوب مع شاشات الموبايل | [EN] Responsive Mobile Layout === */
+@media (max-width: 900px) {
+  .app-shell { display: block; }
+  .mobile-topbar { display: flex; }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 86vw;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main { padding: 14px 12px 72px; }
+  .uni-pager { grid-template-columns: 1fr 1fr; }
+  .uni-pager-count { grid-column: 1 / -1; order: -1; text-align: center; }
+}
 
   
-/* === SECTION HEADER & INVESTMENT-STYLE POLISH === */
-.sec-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border);
+/* === [AR] توحيد مكان مربع الإنجاز (نفس المكان في يسار السطر RTL في كل المواد) | [EN] Uniform Sidebar Checkbox Alignment === */
+.sb-link, .nav-btn, .nav-link, #sideNav a, #sidebarNav button, #sidebarNav a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
 }
-.sec-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--accent-2);
-  background: var(--accent-soft);
-  border: 1px solid rgba(14,165,233,0.32);
-  border-radius: 999px;
-  padding: 2px 10px;
-  margin-bottom: 5px;
+.sb-check, .nav-check, .check-dot, #sideNav a .dot {
+  order: 2 !important;
+  margin-right: auto !important;
+  margin-left: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
 }
-.sec-head h2 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 900;
-  color: var(--ink);
-  line-height: 1.35;
-}
-.section {
-  background: var(--surface);
-  border: 2px solid var(--border);
-  box-shadow: 4px 4px 0 rgba(14,165,233,0.28);
-  border-radius: 16px;
-  padding: 20px 22px;
-  margin-bottom: 18px;
-}
-.hero {
-  border: 2px solid rgba(14,165,233,0.38);
-  box-shadow: 4px 4px 0 rgba(14,165,233,0.25);
-}
-/* === END SECTION HEADER POLISH === */
 
-  </style>
+  /* [AR] تنسيق كتاب التطبيقات الشامل لتصميم المواقع (ثيم سماوي) | [EN] Web Design Booklet Styles */
+  #booklet .bk-index-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  #booklet .bk-jump { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(2,132,199,0.08); color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 700; transition: .15s; }
+  #booklet .bk-jump:hover { border-color: #0ea5e9; color: #38bdf8; }
+  #booklet .bk-jump span.pg { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; margin-right: 8px; }
+  #booklet .bk-page-tag { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(2,132,199,0.14); color: #0ea5e9; border: 1px solid rgba(14,165,233,0.35); margin-bottom: 10px; }
+  #booklet .bk-tbl-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid var(--border); }
+  #booklet table.bk-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  #booklet table.bk-tbl th, #booklet table.bk-tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: right; vertical-align: middle; line-height: 1.6; }
+  #booklet table.bk-tbl th { background: rgba(2,132,199,0.14); font-weight: 800; }
+  #booklet .bk-q { padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 14px; line-height: 1.8; }
+  #booklet .bk-q:last-child { border-bottom: none; }
+  #booklet .bk-opts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+  #booklet details.bk-ans { margin-top: 6px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; background: rgba(16,185,129,0.06); }
+  #booklet details.bk-ans > summary { cursor: pointer; font-weight: 800; font-size: 13px; color: #10b981; }
+  #booklet details.bk-ans .ans-body { padding-top: 6px; font-size: 13.5px; line-height: 1.75; }
+  #booklet .bk-sub { margin: 18px 0 8px; font-size: 15.5px; font-weight: 800; color: #0ea5e9; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  #booklet .bk-code { background: #0b1220; color: #e2e8f0; padding: 12px 14px; border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.65; overflow-x: auto; direction: ltr; text-align: left; margin: 10px 0; border: 1px solid rgba(14,165,233,0.28); }
+  #booklet .card { margin-bottom: 18px; }
+  #booklet .card ul, #booklet .card ol { padding-right: 20px; line-height: 1.85; }
+
+
+/* === [AR] توحيد أيقونات المواد + مسافات كتاب التطبيقات + إغلاق/فتح الفصول | [EN] Unified Icons, Booklet Spacing & Accordion Polish === */
+.uni-course-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  border-radius: 10px !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22) !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+}
+.uni-brand-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+/* Enforce generous spacing between all cards/chapters in #booklet */
+#booklet .card {
+  margin-bottom: 20px !important;
+  padding: 20px !important;
+  border-radius: 14px !important;
+}
+#booklet details.bk-chapter {
+  margin-bottom: 18px !important;
+  border: 1px solid var(--border, rgba(148,163,184,0.25)) !important;
+  border-radius: 14px !important;
+  background: var(--surface, var(--card, rgba(255,255,255,0.03))) !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+}
+#booklet details.bk-chapter > summary.bk-chapter-sum {
+  list-style: none !important;
+  cursor: pointer !important;
+  padding: 16px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  line-height: 1.45 !important;
+  transition: background 0.15s ease !important;
+}
+#booklet details.bk-chapter > summary.bk-chapter-sum::-webkit-details-marker { display: none !important; }
+#booklet details.bk-chapter > summary.bk-chapter-sum:hover {
+  background: rgba(148,163,184,0.08) !important;
+}
+#booklet details.bk-chapter > summary.bk-chapter-sum::after {
+  content: '▾' !important;
+  font-size: 16px !important;
+  opacity: 0.75 !important;
+  transition: transform 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+#booklet details.bk-chapter[open] > summary.bk-chapter-sum::after {
+  transform: rotate(180deg) !important;
+}
+#booklet details.bk-chapter[open] > summary.bk-chapter-sum {
+  border-bottom: 1px solid var(--border, rgba(148,163,184,0.2)) !important;
+}
+#booklet details.bk-chapter > .bk-chapter-body {
+  padding: 18px 20px 22px !important;
+}
+#booklet .bk-index-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+}
+#booklet .bk-jump {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 11px 14px !important;
+  border-radius: 10px !important;
+  line-height: 1.4 !important;
+}
+/* Ensure main content container & pagination never overlap or clip */
+main, .main, .content, #main {
+  overflow-x: hidden !important;
+}
+.uni-pager {
+  margin-top: 28px !important;
+  margin-bottom: 24px !important;
+}
+
+</style>
 </head>
 <body>
+  <!-- [AR] الشريط العلوي المتجاوب للموبايل | [EN] High-Contrast Mobile Topbar -->
+  <header class="mobile-topbar">
+    <div class="mtb-left">
+      <button type="button" class="mtb-btn" id="openMenu">☰ المنهج</button>
+      <span class="mtb-title">تصميم مواقع إلكترونية</span>
+    </div>
+    <div class="mtb-right">
+      <span class="mtb-badge" id="mobilePct">0%</span>
+      <button type="button" class="mtb-btn" id="mtbThemeBtn" title="تبديل المظهر">🌓</button>
+      <a class="mtb-btn" href="index.html">← الرئيسية</a>
+    </div>
+  </header>
 
-<div class="mobile-bar">
-  <button class="btn btn-glass" id="btnMenu">☰ المنهج</button>
-  <div class="m-title">تصميم مواقع إلكترونية</div>
-  <div class="m-actions">
-    <span class="badge-pct" id="mobPct">0%</span>
-    <a class="btn btn-glass" href="index.html">← الرئيسية</a>
-    <button class="btn btn-glass" id="btnThemeMob" title="تبديل المظهر">🌓</button>
-  </div>
-</div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-<div class="backdrop" id="backdrop"></div>
-
-<div class="layout">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="logo">🌐</div>
-      <div>
-        <h1>تصميم مواقع إلكترونية</h1>
+  <div class="app-shell">
+    <!-- [AR] السايد بار الموحد (نفس ترتيب وأسماء زراير كل المواد) | [EN] Uniform Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="uni-sb-bar">
+        <a class="uni-sb-btn" href="index.html">← الرئيسية</a>
+        <button type="button" class="uni-sb-btn" id="uniThemeBtn">🌓 المظهر</button>
+        <button type="button" class="uni-sb-btn" id="uniResetBtn">↺ إعادة</button>
+      </div>
+      <div class="sb-brand">
+        <div class="uni-brand-row"><span class="uni-course-icon" style="background:linear-gradient(135deg,#0284c7,#38bdf8);border:1px solid rgba(14,165,233,.35);" aria-hidden="true">🌐</span><h1>تصميم مواقع إلكترونية</h1></div>
         <p>الامتحان: الأربعاء 13 يناير · 12:00 – 2:00 م</p>
-      </div>
-    </div>
-
-    <div class="prog-card">
-      <div class="prog-row">
-        <span>تقدمك في المادة</span>
-        <strong id="progPct">0%</strong>
-      </div>
-      <div class="prog-bar"><i id="progFill"></i></div>
-      <div class="prog-sub" id="progText">أنهيت 0 من 16 أقسام</div>
-    </div>
-
-    <div class="sb-actions">
-      <a class="btn btn-glass" href="index.html">← الرئيسية</a>
-      <button class="btn btn-glass" id="btnTheme">🌓 المظهر</button>
-      <button class="btn btn-glass reset-btn" id="btnResetTop" title="تصفير التقدم">↺ تصفير</button>
-    </div>
-
-    <nav class="nav" id="sideNav"></nav>
-  </aside>
-
-  <main class="main">
-    <div class="hero">
-      <div class="hero-top">
-        <div>
-          <span class="pill">الامتحان: الأربعاء 13 يناير · 12:00 – 2:00 م</span>
-          <h2>ملخص تصميم مواقع إلكترونية</h2>
-          <p>4 أدلة كاملة (الويب والإنترنت، HTML، CSS، JavaScript) + المحاضرات والسكاشن + 7 مسائل عملية + 30 سؤال مقالي + بنك 120 سؤال تفاعلي.</p>
-        </div>
-        <div class="hero-stats">
-          <div class="stat"><strong>16</strong><span>أقسام</span></div>
-          <div class="stat"><strong>7</strong><span>مسائل كود</span></div>
-          <div class="stat"><strong>30</strong><span>مقالي</span></div>
-          <div class="stat"><strong>120</strong><span>بنك أسئلة</span></div>
+        <div class="prog-card">
+          <div class="prog-row">
+            <span>تقدمك في المادة</span>
+            <strong id="progPct">0%</strong>
+          </div>
+          <div class="prog-bar"><i id="progFill"></i></div>
+          <div class="prog-sub" id="progText">أنهيت 0 من 16 أقسام</div>
         </div>
       </div>
-    </div>
+      <nav class="nav" id="sideNav"></nav>
+    </aside>
 
-
-    <!-- ============ NEW SECTION A: WEB & INTERNET BASICS ============ -->
-    <section class="section active" id="web-basics" data-title="أساسيات الويب والإنترنت" data-group="الأدلة الأساسية">
+    <!-- [AR] المحتوى الرئيسي (جميع الأقسام والاختبارات والمحرر المباشر) | [EN] Main Content -->
+    <main class="main" id="mainContent">
+<!-- [AR] قسم (web-basics): أساسيات الويب والإنترنت | [EN] Section (web-basics): أساسيات الويب والإنترنت -->
+<section class="section active" id="web-basics" data-title="أساسيات الويب والإنترنت" data-group="الأدلة الأساسية">
       <div class="sec-head">
         <div>
           <span class="sec-tag">الدليل 1 · 15 درس</span>
@@ -1031,8 +772,8 @@ html:not(.dark) .mobile-bar { background: rgba(246, 247, 251, 0.92); }
       </div>
     </section>
 
-    <!-- ============ NEW SECTION B: HTML COMPLETE GUIDE ============ -->
-    <section class="section" id="html-guide" data-title="أساسيات لغة HTML" data-group="الأدلة الأساسية">
+<!-- [AR] قسم (html-guide): أساسيات لغة HTML | [EN] Section (html-guide): أساسيات لغة HTML -->
+<section class="section" id="html-guide" data-title="أساسيات لغة HTML" data-group="الأدلة الأساسية">
       <div class="sec-head">
         <div>
           <span class="sec-tag">الدليل 2 · 16 درس</span>
@@ -1114,8 +855,8 @@ html:not(.dark) .mobile-bar { background: rgba(246, 247, 251, 0.92); }
       </div>
     </section>
 
-    <!-- ============ NEW SECTION C: CSS COMPLETE GUIDE ============ -->
-    <section class="section" id="css-guide" data-title="أساسيات لغة CSS" data-group="الأدلة الأساسية">
+<!-- [AR] قسم (css-guide): أساسيات لغة CSS | [EN] Section (css-guide): أساسيات لغة CSS -->
+<section class="section" id="css-guide" data-title="أساسيات لغة CSS" data-group="الأدلة الأساسية">
       <div class="sec-head">
         <div>
           <span class="sec-tag">الدليل 3 · 17 درس</span>
@@ -1183,8 +924,8 @@ html:not(.dark) .mobile-bar { background: rgba(246, 247, 251, 0.92); }
       </div>
     </section>
 
-    <!-- ============ NEW SECTION D: JAVASCRIPT COMPLETE GUIDE ============ -->
-    <section class="section" id="js-guide" data-title="أساسيات لغة JavaScript" data-group="الأدلة الأساسية">
+<!-- [AR] قسم (js-guide): أساسيات لغة JavaScript | [EN] Section (js-guide): أساسيات لغة JavaScript -->
+<section class="section" id="js-guide" data-title="أساسيات لغة JavaScript" data-group="الأدلة الأساسية">
       <div class="sec-head">
         <div>
           <span class="sec-tag">الدليل 4 · 17 درس</span>
@@ -1252,8 +993,8 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
       </div>
     </section>
 
-    <!-- ============ SECTION 1: LECTURE 1 ============ -->
-    <section class="section" id="lec1" data-title="المحاضرة 1: مقدمة التصميم" data-group="الشرح والسكاشن">
+<!-- [AR] قسم (lec1): المحاضرة 1: مقدمة التصميم | [EN] Section (lec1): المحاضرة 1: مقدمة التصميم -->
+<section class="section" id="lec1" data-title="المحاضرة 1: مقدمة التصميم" data-group="الشرح والسكاشن">
       <div class="sec-head">
         <div>
           <span class="sec-tag">المحاضرة الأولى</span>
@@ -1385,8 +1126,8 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
       </div>
     </section>
 
-    <!-- ============ SECTION 2: S8 COLORS ============ -->
-    <section class="section" id="s8-colors" data-title="S8: اختيار وتنسيق الألوان" data-group="الشرح والسكاشن">
+<!-- [AR] قسم (s8-colors): S8: اختيار وتنسيق الألوان | [EN] Section (s8-colors): S8: اختيار وتنسيق الألوان -->
+<section class="section" id="s8-colors" data-title="S8: اختيار وتنسيق الألوان" data-group="الشرح والسكاشن">
       <div class="sec-head">
         <div>
           <span class="sec-tag">سكشن S8</span>
@@ -1469,8 +1210,8 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
       </div>
     </section>
 
-    <!-- ============ SECTION 3: S16 ARCHITECTURE ============ -->
-    <section class="section" id="s16-arch" data-title="S16: مكونات صفحة الويب" data-group="الشرح والسكاشن">
+<!-- [AR] قسم (s16-arch): S16: مكونات صفحة الويب | [EN] Section (s16-arch): S16: مكونات صفحة الويب -->
+<section class="section" id="s16-arch" data-title="S16: مكونات صفحة الويب" data-group="الشرح والسكاشن">
       <div class="sec-head">
         <div>
           <span class="sec-tag">سكشن S16</span>
@@ -1558,8 +1299,8 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
       </div>
     </section>
 
-    <!-- ============ SECTION 4: HTML BASICS ============ -->
-    <section class="section" id="lec4-html" data-title="أساسيات وسوم HTML" data-group="الشرح والسكاشن">
+<!-- [AR] قسم (lec4-html): أساسيات وسوم HTML | [EN] Section (lec4-html): أساسيات وسوم HTML -->
+<section class="section" id="lec4-html" data-title="أساسيات وسوم HTML" data-group="الشرح والسكاشن">
       <div class="sec-head">
         <div>
           <span class="sec-tag">ملخص الوسوم</span>
@@ -1593,16 +1334,921 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
           <div>
             <textarea id="pgCode" spellcheck="false"><!DOCTYPE html>
 <html lang="ar" dir="rtl">
+<!-- [AR] رأس الصفحة: الإعدادات والخطوط والعنوان والتنسيقات | [EN] Document Head: Meta, Fonts, Title & Styles -->
 <head>
-  <style>
+  <!-- [AR] تنسيقات CSS رقم 2 (الألوان، التخطيط، التجاوب) | [EN] CSS Block #2 (Theme, Layout, Responsive) -->
+<style>
     body { background: powderblue; font-family: sans-serif; padding: 14px; }
     h1 { color: #0c4a6e; }
     p { background: yellow; padding: 10px; border-radius: 6px; }
-  </style>
+  
+
+/* === [AR] إصلاح شامل للتجاوب على الموبايل + منع خروج أزرار التنقل عن الشاشة | [EN] Bulletproof Mobile Layout & Pager Fix === */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+main, .main, #main, .content {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.uni-brand-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0 !important;
+}
+.uni-brand-row > span:last-child {
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.3 !important;
+}
+/* Responsive, non-overflowing bottom pager */
+.uni-pager {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  margin-top: 26px !important;
+  margin-bottom: 22px !important;
+  padding: 12px !important;
+}
+.uni-pager-btn {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  padding: 10px 12px !important;
+}
+.uni-pager-title {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  line-height: 1.35 !important;
+  font-size: 13px !important;
+}
+.uni-pager-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+}
+/* Booklet toggle button breathing room */
+#booklet .bk-toggle-bar, #booklet .uni-bk-toolbar {
+  margin: 14px 0 18px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+#booklet details.bk-chapter {
+  margin-top: 0 !important;
+  margin-bottom: 18px !important;
+}
+@media (max-width: 960px) {
+  html, body {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  aside.sidebar, aside#sidebar, aside.sidebar-container {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: min(300px, 86vw) !important;
+    max-width: 86vw !important;
+    z-index: 60 !important;
+  }
+  main, .main, #main, .content {
+    display: block !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .hero, section.lesson, section.section, .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .hero-badges, .hero h1, .hero p {
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+  }
+}
+@media (max-width: 640px) {
+  .uni-pager {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+  .uni-pager-count {
+    grid-column: 1 / -1 !important;
+    order: -1 !important;
+    width: fit-content !important;
+    margin: 0 auto 2px !important;
+  }
+  .uni-pager-btn {
+    padding: 9px 10px !important;
+  }
+  .uni-pager-label {
+    font-size: 11px !important;
+  }
+  .uni-pager-title {
+    font-size: 12px !important;
+  }
+}
+
+
+
+/* ============================================================================
+   [AR] تنسيق أزرار التنقل السفلية (السابق / التالي) بلون مادة Web Design (Sky Blue)
+   [EN] Premium Course-Themed Pagination Buttons — Web Design (Sky Blue)
+   لتعديل الألوان أو المقاسات: عدّل المتغيرات أو القواعد أسفل هذا التعليق مباشرة
+   ============================================================================ */
+
+/* [AR] حاوية شريط التنقل السفلي | [EN] Bottom Pager Card Container */
+.uni-pager {
+  background: rgba(8, 36, 56, 0.55) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.42) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  padding: 14px !important;
+  gap: 12px !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* [AR] شريط التنقل في الوضع الفاتح | [EN] Light Mode Pager Container */
+[data-theme="light"] .uni-pager,
+body.light .uni-pager {
+  background: #ffffff !important;
+  border-color: rgba(56, 189, 248, 0.42) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* [AR] شارة رقم الصفحة في المنتصف | [EN] Page Counter Pill Badge */
+.uni-pager-count {
+  background: rgba(14, 165, 233, 0.14) !important;
+  color: #7dd3fc !important;
+  border: 1px solid rgba(56, 189, 248, 0.42) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2px !important;
+}
+
+[data-theme="light"] .uni-pager-count,
+body.light .uni-pager-count {
+  color: #0369a1 !important;
+}
+
+/* [AR] زر السابق (تصميم أنيق محدد بلون المادة) | [EN] Previous Button (Tinted Outline Style) */
+.uni-pager-btn.prev {
+  background: rgba(14, 165, 233, 0.14) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.42) !important;
+  border-radius: 14px !important;
+  color: #f8fafc !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+[data-theme="light"] .uni-pager-btn.prev,
+body.light .uni-pager-btn.prev {
+  background: rgba(14, 165, 233, 0.14) !important;
+  color: #0f172a !important;
+}
+
+.uni-pager-btn.prev:hover:not(:disabled) {
+  background: rgba(14, 165, 233, 0.24) !important;
+  border-color: #0ea5e9 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 18px rgba(14, 165, 233, 0.30) !important;
+}
+
+.uni-pager-btn.prev .uni-pager-label {
+  color: #7dd3fc !important;
+  opacity: 0.95 !important;
+}
+
+[data-theme="light"] .uni-pager-btn.prev .uni-pager-label,
+body.light .uni-pager-btn.prev .uni-pager-label {
+  color: #0369a1 !important;
+}
+
+/* [AR] زر التالي (تصميم بارز متدرج بلون المادة) | [EN] Next Button (Primary Gradient Style) */
+.uni-pager-btn.next {
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.30) !important;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
+}
+
+.uni-pager-btn.next:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.30) !important;
+  filter: brightness(1.04) !important;
+}
+
+.uni-pager-btn.next .uni-pager-label {
+  color: rgba(255, 255, 255, 0.92) !important;
+  opacity: 1 !important;
+}
+
+.uni-pager-btn.next .uni-pager-title {
+  color: #ffffff !important;
+}
+
+/* [AR] حالة الضغط والتعطيل للأزرار | [EN] Active Press & Disabled Button States */
+.uni-pager-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985) !important;
+}
+
+.uni-pager-btn:disabled {
+  background: rgba(148, 163, 184, 0.06) !important;
+  border: 1.5px dashed rgba(148, 163, 184, 0.28) !important;
+  color: rgba(148, 163, 184, 0.55) !important;
+  box-shadow: none !important;
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.uni-pager-btn:disabled .uni-pager-label,
+.uni-pager-btn:disabled .uni-pager-title {
+  color: rgba(148, 163, 184, 0.6) !important;
+}
+
+/* [AR] تحسين تباعد الأزرار على شاشات الموبايل | [EN] Mobile Pager Button Spacing */
+@media (max-width: 640px) {
+  .uni-pager {
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+  .uni-pager-btn.prev,
+  .uni-pager-btn.next {
+    padding: 10px 11px !important;
+    border-radius: 12px !important;
+  }
+  .uni-pager-label {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+  }
+  .uni-pager-title {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+  }
+}
+
+
+
+/* ============================================================================
+   [AR] توحيد الهيدر العلوي للموبايل وأيقونة المظهر (نهاري/ليلي) بنفس ستايل الاستثمار
+   [EN] Unified Mobile Header Bar & Single Theme Toggle Icon — webdesign.html
+   ============================================================================ */
+.bp-lb { display: none !important; visibility: hidden !important; }
+
+.uni-compact-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  padding: 11px 16px !important;
+  margin-bottom: 14px !important;
+  border-radius: 14px !important;
+  background: #0c4a6e44 !important;
+  border: 1px solid rgba(56,189,248,0.45) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.uni-ch-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 15.5px !important;
+  font-weight: 900 !important;
+  color: var(--text, #f8fafc) !important;
+}
+.uni-ch-pills {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+.uni-ch-pill {
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  background: #0c4a6e88 !important;
+  color: #7dd3fc !important;
+  border: 1px solid rgba(56,189,248,0.45) !important;
+  white-space: nowrap !important;
+}
+
+/* Unified mobile top bar styling matching investment.html */
+.uni-mobile-bar,
+.mobile-bar,
+.mobile-header,
+.mobile-topbar,
+header.topbar,
+div.topbar {
+  background: #071b29 !important;
+  border-bottom: 2px solid rgba(56,189,248,0.45) !important;
+  min-height: 54px !important;
+  padding: 8px 12px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+}
+.uni-mb-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+.uni-mb-menu,
+#mobileMenuBtn,
+#openMenu,
+#menuBtn {
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+.uni-mb-title {
+  font-weight: 900 !important;
+  font-size: 0.88rem !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 44vw !important;
+}
+.uni-mb-home {
+  padding: 5px 9px !important;
+  border-radius: 8px !important;
+  background: #0c4a6e !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(56,189,248,0.45) !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+.uni-mb-theme,
+#mobileThemeBtn,
+#mobThemeBtn {
+  padding: 5px 8px !important;
+  border-radius: 8px !important;
+  background: #0c4a6e !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(251, 191, 36, 0.40) !important;
+  font-size: 0.92rem !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  min-width: 32px !important;
+  height: 30px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+/* Hide duplicate legacy sidebar footer note if any */
+footer.page-foot {
+  display: none !important;
+}
+
+
+
+/* ============================================================================
+   [AR] أزرار السابق والتالي المدمجة البسيطة (نفس شكل الاستثمار الأصلي بالظبط، بلون كل مادة)
+   [EN] Sleek Compact Original Investment-Style Buttons — Web Design (Sky Blue)
+   ============================================================================ */
+
+/* [AR] إلغاء الصندوق الكبير المحيط بالأزرار لتبقى عائمة ونظيفة أسفل الصفحة | [EN] Transparent Container (No Heavy Card Box) */
+.uni-pager {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 6px 0 18px !important;
+  margin-top: 20px !important;
+  margin-bottom: 12px !important;
+  overflow: visible !important;
+}
+
+/* [AR] رقم الصفحة كنص صغير هادئ في المنتصف | [EN] Subtle Inline Page Counter */
+.uni-pager-count {
+  order: 0 !important;
+  grid-column: auto !important;
+  margin: 0 !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+  border: none !important;
+  color: rgba(148, 163, 184, 0.78) !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* [AR] إعادة الأزرار لحجمها الصغير الأنيق (نفس زرار «ابدأ أسئلة» و«الجزء التالي») | [EN] Compact Auto-Width Buttons */
+.uni-pager-btn,
+.uni-pager-btn.prev,
+.uni-pager-btn.next {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 44% !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 9px 16px !important;
+  border-radius: 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease !important;
+}
+
+/* [AR] إخفاء العنوان الطويل داخل الزر ليظهر بشكل مختصر ونظيف مثل الاستثمار | [EN] Keep Buttons Short & Clean */
+.uni-pager-title {
+  display: none !important;
+}
+.uni-pager-label {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
+}
+
+/* [AR] زر السابق: إطار هادئ وخلفية داكنة شفافة (نفس الاستثمار) | [EN] Previous Button (Subtle Outline) */
+.uni-pager-btn.prev {
+  background: rgba(14,165,233,0.08) !important;
+  border: 1px solid rgba(14,165,233,0.45) !important;
+  color: #f8fafc !important;
+}
+.uni-pager-btn.prev .uni-pager-label {
+  color: #f1f5f9 !important;
+}
+[data-theme="light"] .uni-pager-btn.prev,
+body.light .uni-pager-btn.prev {
+  background: #ffffff !important;
+  border: 1px solid rgba(14,165,233,0.45) !important;
+  color: #0369a1 !important;
+}
+[data-theme="light"] .uni-pager-btn.prev .uni-pager-label,
+body.light .uni-pager-btn.prev .uni-pager-label {
+  color: #0369a1 !important;
+}
+.uni-pager-btn.prev:hover:not(:disabled) {
+  border-color: #0284c7 !important;
+  background: rgba(148, 163, 184, 0.14) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* [AR] زر التالي: لون المادة الأساسي الصافي (نفس زر «الجزء التالي ←» في الاستثمار) | [EN] Next Button (Solid Course Accent) */
+.uni-pager-btn.next {
+  background: #0284c7 !important;
+  border: 1px solid #0284c7 !important;
+  color: #ffffff !important;
+}
+.uni-pager-btn.next .uni-pager-label {
+  color: #ffffff !important;
+}
+.uni-pager-btn.next:hover:not(:disabled) {
+  background: #0369a1 !important;
+  border-color: #0369a1 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* [AR] حالة الزر المعطّل (أول/آخر صفحة) | [EN] Disabled Button State */
+.uni-pager-btn:disabled {
+  background: transparent !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  color: rgba(148, 163, 184, 0.45) !important;
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+.uni-pager-btn:disabled .uni-pager-label {
+  color: rgba(148, 163, 184, 0.5) !important;
+}
+
+/* [AR] تجاوب الأزرار على الموبايل الصغير | [EN] Small Mobile Button Spacing */
+@media (max-width: 640px) {
+  .uni-pager {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 4px 0 18px !important;
+    gap: 8px !important;
+  }
+  .uni-pager-btn,
+  .uni-pager-btn.prev,
+  .uni-pager-btn.next {
+    padding: 8px 13px !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+  }
+  .uni-pager-label {
+    font-size: 13px !important;
+  }
+  .uni-pager-count {
+    font-size: 11.5px !important;
+    padding: 2px 4px !important;
+  }
+}
+
+
+
+/* ============================================================================
+   [AR] إصلاح جذري لفتح وإغلاق السايد بار والتجاوب مع الضغط على الموبايل والتابلت
+   [EN] Bulletproof Mobile Sidebar Drawer Open/Close & Z-Index Fix
+   ============================================================================ */
+aside#sidebar,
+aside.sidebar,
+aside.sidebar-container {
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+aside#sidebar .sb-link,
+aside#sidebar .nav-btn,
+aside#sidebar .nav-link,
+aside#sidebar a,
+aside#sidebar button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+@media (max-width: 960px) {
+  aside#sidebar,
+  aside.sidebar,
+  aside.sidebar-container {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: min(300px, 86vw) !important;
+    max-width: 86vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    z-index: 999 !important;
+    transform: translateX(100%) !important;
+    transition: transform 0.25s ease !important;
+    pointer-events: none !important;
+  }
+  aside#sidebar.open,
+  aside.sidebar.open,
+  aside.sidebar-container.open,
+  aside#sidebar.show,
+  aside.sidebar.show {
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+  /* Backdrop / Overlay behind open drawer */
+  .overlay.open,
+  .overlay.show,
+  .backdrop.open,
+  .backdrop.show,
+  .sidebar-backdrop.open,
+  .sidebar-backdrop.show,
+  .sb-backdrop.open,
+  .sb-backdrop.show,
+  #sidebarOverlay.open,
+  #sidebarOverlay.show,
+  #sidebarBackdrop.open,
+  #sidebarBackdrop.show {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0.62) !important;
+    z-index: 998 !important;
+    pointer-events: auto !important;
+  }
+}
+/* Ensure mobile menu button is always clickable above content */
+#mobileMenuBtn,
+#openMenu,
+#menuBtn,
+.uni-mb-menu {
+  position: relative !important;
+  z-index: 100 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+
+</style>
 </head>
+<!-- [AR] جسم الصفحة الرئيسي | [EN] Document Body -->
 <body>
   <h1>this is heading</h1>
   <p>this is paragraph<br>سطر جديد في نفس الفقرة</p>
+
+<!-- [AR] محرك نظام الصفحات الموحد (السابق / التالي) مع منع تداخل الأقسام | [EN] Unified Single-Page Pagination Engine (Prev / Next) -->
+<script>
+(function () {
+  function initUnifiedPager() {
+    const secs = Array.from(document.querySelectorAll('section.section[id], section.lesson[id]'));
+    if (!secs.length) return;
+
+    // Ensure at least one (and only one) section is active on initial load
+    let activeIdx = secs.findIndex(s => s.classList.contains('active'));
+    if (activeIdx < 0) activeIdx = 0;
+    secs.forEach((s, i) => s.classList.toggle('active', i === activeIdx));
+
+    function getSecTitle(sec, idx) {
+      const ds = (sec.dataset.title || '').trim();
+      if (ds) return ds;
+      const h = sec.querySelector('h1, h2, h3');
+      return h ? h.textContent.trim().slice(0, 42) : ('صفحة ' + (idx + 1));
+    }
+
+    function navigateTo(targetId) {
+      // Reuse existing course navigation functions if available
+      if (typeof window.goTo === 'function') {
+        window.goTo(targetId);
+      } else if (typeof window.showSection === 'function') {
+        window.showSection(targetId);
+      } else {
+        secs.forEach(s => s.classList.toggle('active', s.id === targetId));
+        // Sync common sidebar nav active classes
+        document.querySelectorAll('[data-target],[data-nav],[data-sec],nav a').forEach(el => {
+          const matchId = el.dataset.target || el.dataset.nav || el.dataset.sec || (el.getAttribute('href') || '').replace('#', '');
+          if (matchId) el.classList.toggle('active', matchId === targetId);
+        });
+      }
+      // Guarantee single active section & scroll smoothly to top
+      secs.forEach(s => s.classList.toggle('active', s.id === targetId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const mainEl = document.querySelector('main, .main, .content');
+      if (mainEl && mainEl.scrollTop > 0) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Append clean Prev / Next bar to the bottom of every section (idempotent)
+    secs.forEach((sec, idx) => {
+      if (sec.querySelector('.uni-pager')) return;
+      const prevSec = idx > 0 ? secs[idx - 1] : null;
+      const nextSec = idx < secs.length - 1 ? secs[idx + 1] : null;
+
+      const pager = document.createElement('div');
+      pager.className = 'uni-pager';
+      pager.setAttribute('role', 'navigation');
+      pager.setAttribute('aria-label', 'التنقل بين الصفحات');
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'uni-pager-btn prev';
+      prevBtn.disabled = !prevSec;
+      prevBtn.innerHTML = prevSec
+        ? `<span class="uni-pager-label">→ السابق</span><span class="uni-pager-title">${getSecTitle(prevSec, idx - 1)}</span>`
+        : `<span class="uni-pager-label">→ السابق</span><span class="uni-pager-title">أول صفحة</span>`;
+      if (prevSec) prevBtn.addEventListener('click', () => navigateTo(prevSec.id));
+
+      const count = document.createElement('div');
+      count.className = 'uni-pager-count';
+      count.textContent = `صفحة ${idx + 1} من ${secs.length}`;
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'uni-pager-btn next';
+      nextBtn.disabled = !nextSec;
+      nextBtn.innerHTML = nextSec
+        ? `<span class="uni-pager-label">التالي ←</span><span class="uni-pager-title">${getSecTitle(nextSec, idx + 1)}</span>`
+        : `<span class="uni-pager-label">التالي ←</span><span class="uni-pager-title">نهاية المادة ✓</span>`;
+      if (nextSec) nextBtn.addEventListener('click', () => navigateTo(nextSec.id));
+
+      pager.appendChild(prevBtn);
+      pager.appendChild(count);
+      pager.appendChild(nextBtn);
+      sec.appendChild(pager);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initUnifiedPager);
+  } else {
+    initUnifiedPager();
+  }
+})();
+</script>
+
+<!-- [AR] توحيد أزرار السايد بار (← الرئيسية | 🌓 المظهر | ↺ تصفير) بنفس الترتيب والأسماء في كل المواد | [EN] Uniform Sidebar Controls Bar -->
+<script>
+(function () {
+  function mountUniformSidebarBar() {
+    const sb = document.querySelector('aside#sidebar, aside.sidebar, aside.sidebar-container, aside');
+    if (!sb || sb.querySelector('.uni-sb-bar')) return;
+
+    // Hide original inline home links inside sidebar header so no duplicate "← الرئيسية" remains
+    sb.querySelectorAll('a[href="index.html"]').forEach(a => {
+      if (!a.classList.contains('uni-sb-btn')) a.style.display = 'none';
+    });
+
+    const bar = document.createElement('div');
+    bar.className = 'uni-sb-bar';
+
+    const home = document.createElement('a');
+    home.className = 'uni-sb-btn';
+    home.href = 'index.html';
+    home.textContent = '← الرئيسية';
+
+    const themeBtn = document.createElement('button');
+    themeBtn.type = 'button';
+    themeBtn.className = 'uni-sb-btn';
+    themeBtn.textContent = '🌓 المظهر';
+    themeBtn.addEventListener('click', () => {
+      if (typeof window.toggleTheme === 'function') {
+        window.toggleTheme();
+        return;
+      }
+      const nativeTheme = document.querySelector('#btnTheme');
+      if (nativeTheme) {
+        nativeTheme.click();
+      } else {
+        const cur = document.documentElement.getAttribute('data-theme') || (document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        document.body.classList.toggle('dark-mode', next === 'dark');
+        document.body.classList.toggle('light', next === 'light');
+        try { localStorage.setItem('bis_portal_theme_v1', next); } catch (_) {}
+      }
+    });
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'uni-sb-btn';
+    resetBtn.textContent = '↺ إعادة';
+    resetBtn.addEventListener('click', () => {
+      const nativeReset = document.querySelector('#btnResetTop');
+      if (nativeReset) {
+        nativeReset.click();
+        return;
+      }
+      if (typeof window.resetProgress === 'function') {
+        window.resetProgress();
+        return;
+      }
+      if (true) {
+        try { localStorage.removeItem('wd_study_hub_v1'); } catch (_) {}
+        location.reload();
+      }
+    });
+
+    bar.appendChild(home);
+    bar.appendChild(themeBtn);
+    bar.appendChild(resetBtn);
+    sb.prepend(bar);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountUniformSidebarBar);
+  } else {
+    mountUniformSidebarBar();
+  }
+})();
+</script>
+
+<script>
+function toggleWdBkAnswers(btn) {
+  const details = document.querySelectorAll('#booklet details.bk-ans');
+  const anyClosed = Array.from(details).some(d => !d.open);
+  details.forEach(d => d.open = anyClosed);
+  btn.textContent = anyClosed ? '📕 اقفل كل الإجابات' : '📖 افتح كل الإجابات';
+}
+</script>
+
+
+<script>
+// [AR] فتح/إغلاق جميع شروحات وإجابات كتاب التطبيقات + فتح الفصل تلقائياً عند الضغط من الفهرس | [EN] Toggle-all chapters & auto-open on index jump
+(function () {
+  function initBookletAccordions() {
+    const bk = document.getElementById('booklet');
+    if (!bk) return;
+    // Wrap each chapter card (<div class="card" id="...bk-...">) in a clean collapsible <details class="bk-chapter">
+    const cards = Array.from(bk.querySelectorAll(':scope > .card[id]'));
+    cards.forEach((card, idx) => {
+      if (card.closest('details.bk-chapter')) return;
+      const cid = card.id;
+      const heading = card.querySelector('h2, h3, h4');
+      const tag = card.querySelector('.bk-page-tag');
+      const titleText = heading ? heading.textContent.trim() : cid;
+      const tagText = tag ? tag.textContent.trim() : '';
+
+      const det = document.createElement('details');
+      det.className = 'bk-chapter';
+      det.id = cid;
+      // Keep first chapter open? No, match clean closed/accordion overview (index stays open above)
+      const sum = document.createElement('summary');
+      sum.className = 'bk-chapter-sum';
+      sum.innerHTML = `<span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span>${titleText}</span>${tagText ? `<span class="bk-page-tag" style="margin:0;">${tagText}</span>` : ''}</span>`;
+
+      const body = document.createElement('div');
+      body.className = 'bk-chapter-body';
+      if (heading) heading.style.display = 'none';
+      if (tag) tag.style.display = 'none';
+      card.removeAttribute('id');
+      card.style.marginBottom = '0';
+      card.style.border = 'none';
+      card.style.boxShadow = 'none';
+      card.style.padding = '0';
+      card.style.background = 'transparent';
+
+      card.parentNode.insertBefore(det, card);
+      body.appendChild(card);
+      det.appendChild(sum);
+      det.appendChild(body);
+    });
+
+    // Replace/attach toggle-all button behavior
+    const toggleBtns = bk.querySelectorAll('button');
+    toggleBtns.forEach(btn => {
+      if (btn.textContent.includes('افتح كل') || btn.textContent.includes('اقفل كل')) {
+        btn.textContent = '📖 افتح كل الشروحات';
+        btn.removeAttribute('onclick');
+        btn.addEventListener('click', () => {
+          const chs = bk.querySelectorAll('details.bk-chapter');
+          const ans = bk.querySelectorAll('details.bk-ans');
+          const anyClosed = Array.from(chs).some(d => !d.open) || Array.from(ans).some(d => !d.open);
+          chs.forEach(d => d.open = anyClosed);
+          ans.forEach(d => d.open = anyClosed);
+          btn.textContent = anyClosed ? '📕 اقفل كل الشروحات' : '📖 افتح كل الشروحات';
+        });
+      }
+    });
+
+    // Jump links auto-open target chapter and scroll cleanly
+    bk.querySelectorAll('a.bk-jump[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const targetId = a.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          if (target.tagName === 'DETAILS') target.open = true;
+          const parentDet = target.closest('details.bk-chapter');
+          if (parentDet) parentDet.open = true;
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBookletAccordions);
+  else initBookletAccordions();
+})();
+</script>
+
 </body>
 </html></textarea>
             <button class="btn btn-glass" id="pgRun" style="margin-top:8px;">▶ تشغيل الكود</button>
@@ -1612,8 +2258,8 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
       </div>
     </section>
 
-    <!-- ============ SECTION 5: 7 PRACTICAL PROBLEMS ============ -->
-    <section class="section" id="practical" data-title="العملي: 7 مسائل كود" data-group="مراجعة الفاينال">
+<!-- [AR] قسم (practical): العملي: 7 مسائل كود | [EN] Section (practical): العملي: 7 مسائل كود -->
+<section class="section" id="practical" data-title="العملي: 7 مسائل كود" data-group="مراجعة الفاينال">
       <div class="sec-head">
         <div>
           <span class="sec-tag">عملي الفاينال</span>
@@ -1763,8 +2409,8 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
       </div>
     </section>
 
-    <!-- ============ SECTION 6: 30 ESSAY ============ -->
-    <section class="section" id="essay" data-title="المقالي: 30 سؤال وإجابة" data-group="مراجعة الفاينال">
+<!-- [AR] قسم (essay): المقالي: 30 سؤال وإجابة | [EN] Section (essay): المقالي: 30 سؤال وإجابة -->
+<section class="section" id="essay" data-title="المقالي: 30 سؤال وإجابة" data-group="مراجعة الفاينال">
       <div class="sec-head">
         <div>
           <span class="sec-tag">أسئلة مقالية</span>
@@ -2080,8 +2726,8 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
 </details>
     </section>
 
-    <!-- ============ SECTION 7: 60 T/F ============ -->
-    <section class="section" id="q-tf" data-title="صح / خطأ (60)" data-group="بنك الأسئلة">
+<!-- [AR] قسم (q-tf): صح / خطأ (60) | [EN] Section (q-tf): صح / خطأ (60) -->
+<section class="section" id="q-tf" data-title="صح / خطأ (60)" data-group="بنك الأسئلة">
       <div class="sec-head">
         <div>
           <span class="sec-tag">تدريب صح / خطأ</span>
@@ -2096,8 +2742,8 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
       <div id="quiz-q-tf"></div>
     </section>
 
-    <!-- ============ SECTION 8: 60 MCQ ============ -->
-    <section class="section" id="q-mcq" data-title="اختياري HTML/CSS (60)" data-group="بنك الأسئلة">
+<!-- [AR] قسم (q-mcq): اختياري HTML/CSS (60) | [EN] Section (q-mcq): اختياري HTML/CSS (60) -->
+<section class="section" id="q-mcq" data-title="اختياري HTML/CSS (60)" data-group="بنك الأسئلة">
       <div class="sec-head">
         <div>
           <span class="sec-tag">تدريب اختياري</span>
@@ -2112,8 +2758,8 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
       <div id="quiz-q-mcq"></div>
     </section>
 
-    <!-- ============ SECTION 9: FULL QUESTION BANK (120) ============ -->
-    <section class="section" id="qbank" data-title="بنك الأسئلة الشامل (120)" data-group="بنك الأسئلة">
+<!-- [AR] قسم (qbank): بنك الأسئلة الشامل (120) | [EN] Section (qbank): بنك الأسئلة الشامل (120) -->
+<section class="section" id="qbank" data-title="بنك الأسئلة الشامل (120)" data-group="بنك الأسئلة">
       <div class="sec-head">
         <div>
           <span class="sec-tag">اختبار شامل</span>
@@ -2128,7 +2774,7 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
         <button class="chip" data-bank-filter="html">HTML (30)</button>
         <button class="chip" data-bank-filter="css">CSS (30)</button>
         <button class="btn btn-glass" id="btnShuffleBank">🔀 لخبطة الأسئلة</button>
-        <button class="btn btn-glass" id="btnResetBank">↺ تصفير</button>
+        <button class="btn btn-glass" id="btnResetBank">↺ إعادة</button>
       </div>
       <div class="quiz-bar">
         <span class="score-pill" id="score-qbank">النتيجة: 0 / 120</span>
@@ -2136,10 +2782,8 @@ console.log(calculateFinalPrice(500, 100)); // 400</code></pre>
       <div id="quiz-qbank"></div>
     </section>
 
-    
-
-    <!-- SECTION: JavaScript DOM & jQuery Complete Guide -->
-    <section class="section" id="jquery-guide" data-group="الأدلة الأساسية" data-title="JavaScript DOM و jQuery">
+<!-- [AR] قسم (jquery-guide): JavaScript DOM و jQuery | [EN] Section (jquery-guide): JavaScript DOM و jQuery -->
+<section class="section" id="jquery-guide" data-group="الأدلة الأساسية" data-title="JavaScript DOM و jQuery">
       <div class="sec-head">
         <div>
           <div class="sec-eyebrow">مرجع شامل • JS DOM + jQuery + AJAX</div>
@@ -2232,8 +2876,8 @@ $("#list").on("click", ".delete", function() { $(this).parent().remove(); }); //
       </div>
     </section>
 
-    <!-- SECTION: Networks, Protocols, HTML Rules & CSS Layout Extras -->
-    <section class="section" id="lect-extras" data-group="الأدلة الأساسية" data-title="الشبكات والبروتوكولات وتخطيط CSS">
+<!-- [AR] قسم (lect-extras): الشبكات والبروتوكولات وتخطيط CSS | [EN] Section (lect-extras): الشبكات والبروتوكولات وتخطيط CSS -->
+<section class="section" id="lect-extras" data-group="الأدلة الأساسية" data-title="الشبكات والبروتوكولات وتخطيط CSS">
       <div class="sec-head">
         <div>
           <div class="sec-eyebrow">ملخص المحاضرات • الشبكات + URL + HTML + CSS</div>
@@ -2309,8 +2953,8 @@ $("#list").on("click", ".delete", function() { $(this).parent().remove(); }); //
       </div>
     </section>
 
-    <!-- SECTION: 80-Mark Mock Exam -->
-    <section class="section" id="mock-exam" data-group="الامتحان التجريبي" data-title="امتحان تجريبي (80 درجة)">
+<!-- [AR] قسم (mock-exam): امتحان تجريبي (80 درجة) | [EN] Section (mock-exam): امتحان تجريبي (80 درجة) -->
+<section class="section" id="mock-exam" data-group="الامتحان التجريبي" data-title="امتحان تجريبي (80 درجة)">
       <div class="sec-head">
         <div>
           <div class="sec-eyebrow">محاكاة الفاينال • 80 درجة • ساعتان</div>
@@ -2326,7 +2970,7 @@ $("#list").on("click", ".delete", function() { $(this).parent().remove(); }); //
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <span id="wdMockTimer" style="font-weight:900;font-variant-numeric:tabular-nums;padding:6px 14px;border-radius:10px;background:var(--accent-soft);color:var(--accent);direction:ltr;">02:00:00</span>
           <button type="button" class="btn" id="wdMockStart">▶ بدء الوقت</button>
-          <button type="button" class="btn" id="wdMockReset">↺ تصفير</button>
+          <button type="button" class="btn" id="wdMockReset">↺ إعادة</button>
         </div>
       </div>
 
@@ -2437,17 +3081,68 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
         </div>
       </div>
     </section>
+    
+<!-- [AR] قسم (booklet): كتاب التطبيقات الشامل لتصميم المواقع | [EN] Section (booklet): Web Design Applied Booklet -->
+<section class="section" id="booklet" data-title="كتاب التطبيقات الشامل" data-group="كتاب التطبيقات الشامل">
+  <div class="hero">
+    <div>
+      <span class="hero-eyebrow">تطبيقات منظّمة • على نفس نظام كتب التطبيقات</span>
+      <h1>كتاب التطبيقات الشامل — تصميم مواقع إلكترونية</h1>
+      <p>أربعة فصول كاملة (أساسيات الويب والألوان + HTML + CSS + JavaScript &amp; DOM) مع ملخصات وجداول مقارنة، أسئلة صح وخطأ، اختيار من متعدد، تتبع كود، وامتحان تجريبي شامل.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button class="btn btn-glass" type="button" onclick="toggleWdBkAnswers(this)">📖 افتح كل الإجابات</button>
+      <button class="btn btn-done" data-done="booklet" type="button">علّم «خلصت»</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>فهرس محتوى كتاب التطبيقات الشامل</h3>
+    <div class="bk-index-grid">
+      <a class="bk-jump" href="#wdbk-ch1">الفصل الأول: الويب ومبادئ التصميم <span class="pg">20 سؤال</span></a>
+      <a class="bk-jump" href="#wdbk-ch2">الفصل الثاني: لغة HTML <span class="pg">25 سؤال</span></a>
+      <a class="bk-jump" href="#wdbk-ch3">الفصل الثالث: لغة CSS والتجاوب <span class="pg">24 سؤال</span></a>
+      <a class="bk-jump" href="#wdbk-ch4">الفصل الرابع: JavaScript &amp; DOM <span class="pg">21 سؤال</span></a>
+      <a class="bk-jump" href="#wdbk-exam">الامتحان التجريبي الشامل <span class="pg">80 درجة</span></a>
+    </div>
+  </div>
+  <div class="card" id="wdbk-ch1"><span class="bk-page-tag">الفصل 1</span><h2>الفصل الأول: أساسيات الويب ومبادئ التصميم وتنسيق الألوان</h2><div class="bk-sub">الجزء الأول: ملخص الفصل (أهم النقاط)</div><ul><li><strong>الإنترنت vs الويب:</strong> الإنترنت هو البنية التحتية العالمية للشبكات، أما الويب (WWW) فهو خدمة تعتمد على بروتوكول HTTP/HTTPS لعرض الصفحات.</li><li><strong>نظام أسماء النطاقات (DNS):</strong> يحوّل أسماء المواقع النصية (مثل <code>google.com</code>) إلى عناوين IP رقمية.</li><li><strong>قاعدة 60-30-10 للألوان:</strong> 60% لون أساسي (خلفية)، 30% لون ثانوي (بطاقات وأقسام)، 10% لون إبراز (أزرار وروابط).</li><li><strong>مكونات صفحة الويب القياسية:</strong> Header، Navigation، Main Content، Sidebar، Footer.</li></ul><div class="bk-tbl-wrap"><table class="bk-tbl"><thead><tr><th>البروتوكول / المفهوم</th><th>الوظيفة</th></tr></thead><tbody><tr><td><code>HTTP / HTTPS</code></td><td>نقل صفحات الويب بين المتصفح والخادم (HTTPS مشفر)</td></tr><tr><td><code>DNS</code></td><td>ترجمة اسم النطاق Domain Name إلى عنوان IP</td></tr><tr><td><code>URL</code></td><td>العنوان الكامل لمورد معين على الويب</td></tr><tr><td><code>Hosting</code></td><td>استضافة ملفات الموقع على خادم متصل بالإنترنت</td></tr></tbody></table></div><div class="bk-sub">السؤال الأول: صح أم خطأ (1–10)</div><div class="bk-q"><strong>1-</strong> الويب (WWW) والإنترنت مفهومان متطابقان تماماً. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> الإنترنت شبكة الشبكات، والويب إحدى خدماتها.</div></details></div><div class="bk-q"><strong>2-</strong> بروتوكول HTTPS أكثر أماناً من HTTP لأنه يشفر البيانات. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>3-</strong> وظيفة DNS هي تحويل عنوان IP إلى HTML. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يحوّل اسم النطاق (Domain) إلى عنوان IP.</div></details></div><div class="bk-q"><strong>4-</strong> في قاعدة 60-30-10 يُخصص 10% للأزرار وعناصر لفت الانتباه (Accent). ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>5-</strong> التباين العالي بين لون النص ولون الخلفية يحسّن سهولة القراءة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>6-</strong> النموذج Client-Server يعني أن المتصفح يرسل طلباً والخادم يرد بالصفحة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>7-</strong> تحتوي منطقة Header عادةً على الشعار وشريط التنقل الرئيسي. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>8-</strong> تحتوي منطقة Footer عادةً على حقوق الملكية وروابط التواصل. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>9-</strong> الألوان المكملة (Complementary) تقع متقابلة على عجلة الألوان. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>10-</strong> لا يؤثر اختيار الخطوط والمسافات البيضاء (Whitespace) على تجربة المستخدم. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يؤثران بشكل مباشر على الوضوح وسهولة القراءة.</div></details></div><div class="bk-sub">السؤال الثاني: اختر الإجابة الصحيحة (1–10)</div><div class="bk-q"><strong>1- الخدمة المسؤولة عن تحويل اسم الموقع إلى عنوان IP هي:</strong><div class="bk-opts"><span>أ) HTTP</span><span>ب) DNS</span><span>ج) CSS</span><span>د) FTP</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) DNS.</div></details></div><div class="bk-q"><strong>2- أي بروتوكول يُستخدم لتشفير الاتصال في المتاجر الإلكترونية؟</strong><div class="bk-opts"><span>أ) HTTP</span><span>ب) HTTPS</span><span>ج) SMTP</span><span>د) POP3</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) HTTPS.</div></details></div><div class="bk-q"><strong>3- في قاعدة 60-30-10 تمثل نسبة 60%:</strong><div class="bk-opts"><span>أ) لون الأزرار</span><span>ب) اللون الأساسي/الخلفية</span><span>ج) لون التحذيرات</span><span>د) لون الحدود</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) اللون الأساسي/الخلفية.</div></details></div><div class="bk-q"><strong>4- الجزء المسؤول عن إرسال الطلب للخادم وعرض الصفحة هو:</strong><div class="bk-opts"><span>أ) المتصفح (Client)</span><span>ب) قاعدة البيانات</span><span>ج) Router فقط</span><span>د) DNS فقط</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) المتصفح (Client).</div></details></div><div class="bk-q"><strong>5- مجموعة الألوان المتجاورة على عجلة الألوان تُسمى:</strong><div class="bk-opts"><span>أ) أحادية</span><span>ب) متماثلة (Analogous)</span><span>ج) مكملة</span><span>د) عشوائية</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) متماثلة (Analogous).</div></details></div><div class="bk-q"><strong>6- المساحة الفارغة حول العناصر في التصميم تُعرف بـ:</strong><div class="bk-opts"><span>أ) Overflow</span><span>ب) Whitespace</span><span>ج) Border</span><span>د) Script</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) Whitespace.</div></details></div><div class="bk-q"><strong>7- أي عنصر يُوضع في أعلى الصفحة ويعرض شعار الموقع؟</strong><div class="bk-opts"><span>أ) Footer</span><span>ب) Header</span><span>ج) Aside</span><span>د) Table</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) Header.</div></details></div><div class="bk-q"><strong>8- اختصار URL يعني:</strong><div class="bk-opts"><span>أ) Uniform Resource Locator</span><span>ب) User Render Language</span><span>ج) Universal Route Link</span><span>د) لا شيء مما سبق</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) Uniform Resource Locator.</div></details></div><div class="bk-q"><strong>9- لتحقيق تباين ممتاز للنص يُفضل:</strong><div class="bk-opts"><span>أ) رمادي فاتح على أبيض</span><span>ب) أسود أو داكن على أبيض</span><span>ج) أصفر على أبيض</span><span>د) أخضر فاتح على سماوي</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) أسود أو داكن على أبيض.</div></details></div><div class="bk-q"><strong>10- من الأجزاء الرئيسية في بنية صفحة الويب:</strong><div class="bk-opts"><span>أ) Header</span><span>ب) Main</span><span>ج) Footer</span><span>د) جميع ما سبق</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">د) جميع ما سبق.</div></details></div></div>
+  <div class="card" id="wdbk-ch2"><span class="bk-page-tag">الفصل 2</span><h2>الفصل الثاني: لغة HTML وهيكلة الصفحات والوسوم</h2><div class="bk-sub">الجزء الأول: ملخص الفصل ومقارنة Block vs Inline</div><div class="bk-tbl-wrap"><table class="bk-tbl"><thead><tr><th>المقارنة</th><th>Block (مثل <code>div, p, h1</code>)</th><th>Inline (مثل <code>span, a, strong</code>)</th></tr></thead><tbody><tr><td>يبدأ بسطر جديد؟</td><td>نعم</td><td>لا</td></tr><tr><td>العرض الافتراضي</td><td>كامل عرض الحاوية</td><td>على قدر المحتوى فقط</td></tr><tr><td>يقبل <code>width / height</code></td><td>نعم</td><td>لا</td></tr></tbody></table></div><div class="bk-sub">السؤال الأول: صح أم خطأ (1–12)</div><div class="bk-q"><strong>1-</strong> HTML هي لغة برمجة حقيقية تحتوي على حلقات وشروط. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> HTML هي لغة ترميز (Markup Language) لهيكلة المحتوى.</div></details></div><div class="bk-q"><strong>2-</strong> السطر <code>&lt;!DOCTYPE html&gt;</code> يخبر المتصفح بأن الصفحة مكتوبة بـ HTML5. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>3-</strong> الوسم <code>&lt;img&gt;</code> من الوسوم الفارغة (Void/Self-closing) التي لا تحتاج وسم إغلاق. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>4-</strong> السمة <code>alt</code> في الصورة مهمة لإتاحة الوصول وعند تعذر تحميل الصورة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>5-</strong> الوسم <code>&lt;div&gt;</code> عنصر Inline بينما <code>&lt;span&gt;</code> عنصر Block. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> العكس صحيح.</div></details></div><div class="bk-q"><strong>6-</strong> تُستخدم الوسوم <code>&lt;header&gt;</code> و <code>&lt;nav&gt;</code> و <code>&lt;footer&gt;</code> كوسوم دلالية (Semantic). ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>7-</strong> القائمة المرقّمة تُنشأ بالوسم <code>&lt;ul&gt;</code> وغير المرقّمة بـ <code>&lt;ol&gt;</code>. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> المرقّمة <code>&lt;ol&gt;</code> وغير المرقّمة <code>&lt;ul&gt;</code>.</div></details></div><div class="bk-q"><strong>8-</strong> السمة <code>href</code> تُستخدم في الوسم <code>&lt;a&gt;</code> لتحديد وجهة الرابط. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>9-</strong> لإنشاء رابط يفتح في تبويب جديد نستخدم <code>target="_blank"</code>. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>10-</strong> في الجداول يُستخدم <code>&lt;tr&gt;</code> لإنشاء صف و <code>&lt;td&gt;</code> لإنشاء خلية بيانات. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>11-</strong> السمة <code>required</code> تمنع إرسال النموذج إذا تُرك الحقل فارغاً. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>12-</strong> يجب أن يكون وسم <code>&lt;title&gt;</code> داخل <code>&lt;body&gt;</code>. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يوضع داخل <code>&lt;head&gt;</code>.</div></details></div><div class="bk-sub">السؤال الثاني: اختر الإجابة الصحيحة (1–12)</div><div class="bk-q"><strong>1- أكبر عنوان في HTML هو:</strong><div class="bk-opts"><span>أ) &lt;h6&gt;</span><span>ب) &lt;h1&gt;</span><span>ج) &lt;head&gt;</span><span>د) &lt;title&gt;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) &lt;h1&gt;.</div></details></div><div class="bk-q"><strong>2- لإدراج صورة في الصفحة نستخدم:</strong><div class="bk-opts"><span>أ) &lt;image&gt;</span><span>ب) &lt;img&gt;</span><span>ج) &lt;pic&gt;</span><span>د) &lt;src&gt;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) &lt;img&gt;.</div></details></div><div class="bk-q"><strong>3- السمة التي تحدد مسار الصورة هي:</strong><div class="bk-opts"><span>أ) href</span><span>ب) alt</span><span>ج) src</span><span>د) path</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) src.</div></details></div><div class="bk-q"><strong>4- لدمج خليتين أفقياً في جدول نستخدم:</strong><div class="bk-opts"><span>أ) rowspan="2"</span><span>ب) colspan="2"</span><span>ج) merge="2"</span><span>د) span="2"</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) colspan="2".</div></details></div><div class="bk-q"><strong>5- لإنشاء حقل إدخال كلمة مرور نستخدم:</strong><div class="bk-opts"><span>أ) type="text"</span><span>ب) type="hidden"</span><span>ج) type="password"</span><span>د) type="secret"</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) type="password".</div></details></div><div class="bk-q"><strong>6- الوسم المخصص للروابط التشعبية هو:</strong><div class="bk-opts"><span>أ) &lt;link&gt;</span><span>ب) &lt;a&gt;</span><span>ج) &lt;nav&gt;</span><span>د) &lt;href&gt;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) &lt;a&gt;.</div></details></div><div class="bk-q"><strong>7- لإنشاء قائمة منسدلة في نموذج نستخدم:</strong><div class="bk-opts"><span>أ) &lt;input&gt;</span><span>ب) &lt;select&gt;</span><span>ج) &lt;list&gt;</span><span>د) &lt;ul&gt;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) &lt;select&gt;.</div></details></div><div class="bk-q"><strong>8- الوسم الذي يُنشئ سطراً جديداً هو:</strong><div class="bk-opts"><span>أ) &lt;lb&gt;</span><span>ب) &lt;br&gt;</span><span>ج) &lt;hr&gt;</span><span>د) &lt;p&gt;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) &lt;br&gt;.</div></details></div><div class="bk-q"><strong>9- لإنشاء خط أفقي فاصل نستخدم:</strong><div class="bk-opts"><span>أ) &lt;br&gt;</span><span>ب) &lt;line&gt;</span><span>ج) &lt;hr&gt;</span><span>د) &lt;border&gt;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) &lt;hr&gt;.</div></details></div><div class="bk-q"><strong>10- في أزرار الاختيار الوحيد (Radio) يجب توحيد سمة:</strong><div class="bk-opts"><span>أ) id</span><span>ب) name</span><span>ج) value</span><span>د) class</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) name.</div></details></div><div class="bk-q"><strong>11- أي مما يلي ليس وسماً دلالياً في HTML5؟</strong><div class="bk-opts"><span>أ) &lt;article&gt;</span><span>ب) &lt;section&gt;</span><span>ج) &lt;div&gt;</span><span>د) &lt;nav&gt;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) &lt;div&gt;.</div></details></div><div class="bk-q"><strong>12- لإدخال نص متعدد الأسطر في النموذج نستخدم:</strong><div class="bk-opts"><span>أ) &lt;input type="area"&gt;</span><span>ب) &lt;textarea&gt;</span><span>ج) &lt;text&gt;</span><span>د) &lt;p&gt;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) &lt;textarea&gt;.</div></details></div><div class="bk-sub">السؤال الثالث: تطبيق عملي محلول</div><div class="bk-q"><strong>1- اكتب كود نموذج HTML لتسجيل الدخول (بريد إلكتروني مطلوب + كلمة مرور + زر إرسال).</strong><details class="bk-ans"><summary>نموذج الإجابة</summary><div class="ans-body"><pre class='bk-code'>&lt;form action="/login" method="post"&gt;
+  &lt;label for="em"&gt;البريد الإلكتروني:&lt;/label&gt;
+  &lt;input id="em" type="email" name="email" required&gt;
+  &lt;label for="pw"&gt;كلمة المرور:&lt;/label&gt;
+  &lt;input id="pw" type="password" name="password" required&gt;
+  &lt;button type="submit"&gt;دخول&lt;/button&gt;
+&lt;/form&gt;</pre></div></details></div></div>
+  <div class="card" id="wdbk-ch3"><span class="bk-page-tag">الفصل 3</span><h2>الفصل الثالث: لغة CSS والتصميم المتجاوب (Box Model, Flexbox, Grid)</h2><div class="bk-sub">الجزء الأول: ملخص الفصل ومقارنة Selectors</div><div class="bk-tbl-wrap"><table class="bk-tbl"><thead><tr><th>المحدد Selector</th><th>الطريقة</th><th>الأولوية (Specificity)</th></tr></thead><tbody><tr><td>Element (<code>p</code>)</td><td>يستهدف كل العناصر من نفس النوع</td><td>منخفضة</td></tr><tr><td>Class (<code>.card</code>)</td><td>يستهدف عناصر متعددة بنفس الكلاس</td><td>متوسطة</td></tr><tr><td>ID (<code>#hero</code>)</td><td>يستهدف عنصراً فريداً واحداً</td><td>عالية</td></tr><tr><td>Inline Style</td><td>داخل وسم العنصر مباشرة</td><td>أعلى من السابقة</td></tr></tbody></table></div><div class="bk-sub">السؤال الأول: صح أم خطأ (1–12)</div><div class="bk-q"><strong>1-</strong> يُفضّل ربط ملف CSS خارجي بـ <code>&lt;link rel="stylesheet"&gt;</code> لسهولة الصيانة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>2-</strong> في CSS يُكتب محدد الـ ID باستخدام النقطة (<code>.</code>). ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يُكتب بـ <code>#</code>، والنقطة للـ Class.</div></details></div><div class="bk-q"><strong>3-</strong> الخاصية <code>padding</code> تمثل المسافة الداخلية بين المحتوى والحدود. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>4-</strong> الخاصية <code>margin</code> تمثل المسافة الخارجية حول العنصر. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>5-</strong> مع <code>box-sizing: border-box</code> يُحسب <code>padding</code> و <code>border</code> ضمن العرض المحدد. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>6-</strong> <code>display: flex</code> يجعل التخطيط ثنائي الأبعاد (صفوف وأعمدة معاً) مثل Grid. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> Flexbox أحادي البُعد (صف أو عمود)، و Grid ثنائي الأبعاد.</div></details></div><div class="bk-q"><strong>7-</strong> تُستخدم <code>@media</code> لتطبيق تصميم متجاوب مع شاشات الموبايل. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>8-</strong> الخاصية <code>color</code> تغيّر لون خلفية العنصر. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> تغيّر لون النص؛ الخلفية عبر <code>background-color</code>.</div></details></div><div class="bk-q"><strong>9-</strong> قيمة <code>position: fixed</code> تثبّت العنصر بالنسبة لنافذة المتصفح أثناء التمرير. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>10-</strong> في Flexbox تُستخدم <code>justify-content</code> للمحاذاة على المحور الرئيسي. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>11-</strong> الخاصية <code>z-index</code> تتحكم في ترتيب العناصر فوق بعضها (تعمل مع العناصر الموضعة). ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>12-</strong> <code>!important</code> تُلغي كل قواعد الأولوية العادية لذلك يُنصح بعدم الإكثار منها. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-sub">السؤال الثاني: اختر الإجابة الصحيحة (1–12)</div><div class="bk-q"><strong>1- ترتيب مكونات Box Model من الداخل للخارج:</strong><div class="bk-opts"><span>أ) Margin, Border, Padding, Content</span><span>ب) Content, Padding, Border, Margin</span><span>ج) Border, Content, Margin, Padding</span><span>د) Padding, Content, Margin, Border</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) Content, Padding, Border, Margin.</div></details></div><div class="bk-q"><strong>2- لتغيير لون خلفية الصفحة نستخدم:</strong><div class="bk-opts"><span>أ) color</span><span>ب) bgcolor</span><span>ج) background-color</span><span>د) text-bg</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) background-color.</div></details></div><div class="bk-q"><strong>3- لتوسيط عنصر أفقياً داخل حاوية Flexbox نستخدم:</strong><div class="bk-opts"><span>أ) justify-content: center;</span><span>ب) align-text: center;</span><span>ج) float: center;</span><span>د) margin: none;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) justify-content: center;.</div></details></div><div class="bk-q"><strong>4- لعمل حواف دائرية للزر نستخدم:</strong><div class="bk-opts"><span>أ) border-style</span><span>ب) border-radius</span><span>ج) corner-round</span><span>د) outline</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) border-radius.</div></details></div><div class="bk-q"><strong>5- أي محدد له أعلى أولوية من الخيارات التالية؟</strong><div class="bk-opts"><span>أ) p</span><span>ب) .box</span><span>ج) #main</span><span>د) *</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) #main.</div></details></div><div class="bk-q"><strong>6- الوحدة النسبية المعتمدة على حجم خط العنصر الجذري <code>html</code>:</strong><div class="bk-opts"><span>أ) px</span><span>ب) rem</span><span>ج) cm</span><span>د) pt</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) rem.</div></details></div><div class="bk-q"><strong>7- لإخفاء عنصر تماماً من الصفحة دون حجز مساحته:</strong><div class="bk-opts"><span>أ) visibility: hidden;</span><span>ب) display: none;</span><span>ج) opacity: 0;</span><span>د) z-index: -1;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) display: none;.</div></details></div><div class="bk-q"><strong>8- لتكرار 3 أعمدة متساوية في CSS Grid:</strong><div class="bk-opts"><span>أ) grid-template-columns: repeat(3, 1fr);</span><span>ب) flex: 3;</span><span>ج) columns: 3px;</span><span>د) display: block;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) grid-template-columns: repeat(3, 1fr);.</div></details></div><div class="bk-q"><strong>9- لإضافة ظل خفيف حول بطاقة:</strong><div class="bk-opts"><span>أ) text-shadow</span><span>ب) box-shadow</span><span>ج) border-shadow</span><span>د) drop-glow</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) box-shadow.</div></details></div><div class="bk-q"><strong>10- قاعدة CSS الصحيحة لاستهداف الشاشات الأصغر من أو تساوي 768px:</strong><div class="bk-opts"><span>أ) @media (max-width: 768px)</span><span>ب) @screen (768px)</span><span>ج) @mobile (768px)</span><span>د) @size <= 768</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) @media (max-width: 768px).</div></details></div><div class="bk-q"><strong>11- لجعل الرابط بدون خط تحتي:</strong><div class="bk-opts"><span>أ) text-decoration: none;</span><span>ب) underline: false;</span><span>ج) font-style: plain;</span><span>د) border: 0;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) text-decoration: none;.</div></details></div><div class="bk-q"><strong>12- لتنسيق زر عند مرور مؤشر الفأرة عليه نستخدم:</strong><div class="bk-opts"><span>أ) button:click</span><span>ب) button:hover</span><span>ج) button:over</span><span>د) button.active</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) button:hover.</div></details></div></div>
+  <div class="card" id="wdbk-ch4"><span class="bk-page-tag">الفصل 4</span><h2>الفصل الرابع: لغة JavaScript و DOM و jQuery</h2><div class="bk-sub">الجزء الأول: ملخص الفصل</div><ul><li><strong><code>const</code>:</strong> لا يمكن إعادة إسناد قيمتها. <strong><code>let</code>:</strong> متغير بـ Block Scope. <strong><code>var</code>:</strong> الأقدم بـ Function Scope.</li><li><strong>التحديد في DOM:</strong> <code>document.getElementById()</code>، <code>document.querySelector()</code>، <code>querySelectorAll()</code>.</li><li><strong>الفرق بين <code>==</code> و <code>===</code>:</strong> الأولى تقارن القيمة فقط، والثانية تقارن القيمة والنوع معاً.</li></ul><div class="bk-sub">السؤال الأول: صح أم خطأ (1–10)</div><div class="bk-q"><strong>1-</strong> تُنفَّذ لغة JavaScript أساساً داخل المتصفح لإضافة التفاعلية. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>2-</strong> المقارنة <code>'5' === 5</code> تُرجع <code>true</code>. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> تُرجع <code>false</code> لاختلاف النوع.</div></details></div><div class="bk-q"><strong>3-</strong> الدالة <code>addEventListener</code> تسمح بربط أكثر من مستمع حدث على نفس العنصر. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>4-</strong> الوسم <code>&lt;script&gt;</code> يُستخدم لتضمين أو ربط كود JavaScript. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>5-</strong> يمكن تغيير قيمة متغير معرّف بـ <code>const</code> بسهولة عبر إعادة الإسناد. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> يسبب خطأ TypeError.</div></details></div><div class="bk-q"><strong>6-</strong> المصفوفات في JavaScript تبدأ بالفهرس 0. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>7-</strong> <code>innerText</code> و <code>textContent</code> آمنان من إدخال وسوم HTML مقارنة بـ <code>innerHTML</code>. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>8-</strong> الاختصار <code>$</code> في jQuery يُستخدم لتحديد العناصر والتعامل معها بسرعة. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>9-</strong> <code>localStorage</code> تُمسح بياناتها تلقائياً بمجرد إغلاق المتصفح. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> تبقى محفوظة؛ <code>sessionStorage</code> هي التي تُمسح.</div></details></div><div class="bk-q"><strong>10-</strong> <code>console.log()</code> تُستخدم لطباعة رسائل التصحيح داخل أدوات المطور. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-sub">السؤال الثاني: اختر الإجابة الصحيحة (1–10)</div><div class="bk-q"><strong>1- للحصول على عنصر بالـ ID في DOM:</strong><div class="bk-opts"><span>أ) document.getElement('x')</span><span>ب) document.getElementById('x')</span><span>ج) document.id('x')</span><span>د) getById('x')</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) document.getElementById('x').</div></details></div><div class="bk-q"><strong>2- ناتج <code>typeof "hello"</code> هو:</strong><div class="bk-opts"><span>أ) text</span><span>ب) char</span><span>ج) string</span><span>د) object</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) string.</div></details></div><div class="bk-q"><strong>3- الكلمة المفتاحية لتعريف دالة:</strong><div class="bk-opts"><span>أ) def</span><span>ب) func</span><span>ج) function</span><span>د) method</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) function.</div></details></div><div class="bk-q"><strong>4- لإضافة عنصر في نهاية مصفوفة نستخدم:</strong><div class="bk-opts"><span>أ) pop()</span><span>ب) push()</span><span>ج) shift()</span><span>د) slice()</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) push().</div></details></div><div class="bk-q"><strong>5- لتحويل نص JSON إلى كائن JavaScript:</strong><div class="bk-opts"><span>أ) JSON.parse()</span><span>ب) JSON.stringify()</span><span>ج) JSON.object()</span><span>د) parseJSON()</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) JSON.parse().</div></details></div><div class="bk-q"><strong>6- الحدث الذي يقع عند النقر على زر هو:</strong><div class="bk-opts"><span>أ) hover</span><span>ب) click</span><span>ج) submit</span><span>د) load</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) click.</div></details></div><div class="bk-q"><strong>7- في jQuery لإخفاء عنصر بـ id="box":</strong><div class="bk-opts"><span>أ) $('#box').hide();</span><span>ب) $('.box').none();</span><span>ج) hide('#box');</span><span>د) #box.hide()</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) $('#box').hide();.</div></details></div><div class="bk-q"><strong>8- ناتج <code>'5' == 5</code>:</strong><div class="bk-opts"><span>أ) true</span><span>ب) false</span><span>ج) undefined</span><span>د) Error</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) true.</div></details></div><div class="bk-q"><strong>9- لإيقاف إعادة تحميل الصفحة عند إرسال نموذج (Form):</strong><div class="bk-opts"><span>أ) e.stop()</span><span>ب) e.preventDefault()</span><span>ج) return null</span><span>د) break</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) e.preventDefault().</div></details></div><div class="bk-q"><strong>10- أفضل خيار لتعريف ثابت لا يتغير:</strong><div class="bk-opts"><span>أ) var</span><span>ب) let</span><span>ج) const</span><span>د) static</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) const.</div></details></div><div class="bk-sub">السؤال الثالث: تتبع كود محلول</div><div class="bk-q"><strong>1- ما ناتج تنفيذ الكود التالي؟<pre class='bk-code'>let total = 0;
+for (let i = 1; i &lt;= 4; i++) { total += i; }
+console.log(total);</pre></strong><details class="bk-ans"><summary>نموذج الإجابة</summary><div class="ans-body">يطبع <strong><code>10</code></strong> (1 + 2 + 3 + 4).</div></details></div></div>
+  <div class="card" id="wdbk-exam"><span class="bk-page-tag">امتحان 80 درجة</span><h2>الامتحان التجريبي الشامل — تصميم مواقع إلكترونية</h2><div class="bk-sub">السؤال الأول: صح أم خطأ (20 درجة)</div><div class="bk-q"><strong>1-</strong> تُكتب التعليقات في HTML بين <code>&lt;!-- --&gt;</code>. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>2-</strong> <code>padding</code> تُضيف مسافة خارج حدود العنصر. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>خطأ.</strong> داخل الحدود.</div></details></div><div class="bk-q"><strong>3-</strong> الوسم <code>&lt;a&gt;</code> عنصر Inline. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>4-</strong> <code>===</code> تقارن القيمة والنوع معاً. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-q"><strong>5-</strong> CSS Grid نظام تخطيط ثنائي الأبعاد. ( )<details class="bk-ans"><summary>الإجابة</summary><div class="ans-body"><strong>صح.</strong></div></details></div><div class="bk-sub">السؤال الثاني: اختر الإجابة الصحيحة (30 درجة)</div><div class="bk-q"><strong>1- لربط ملف CSS خارجي نستخدم وسم:</strong><div class="bk-opts"><span>أ) &lt;style&gt;</span><span>ب) &lt;link&gt;</span><span>ج) &lt;script&gt;</span><span>د) &lt;css&gt;</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ب) &lt;link&gt;.</div></details></div><div class="bk-q"><strong>2- لتغيير نص عنصر بأمان نستخدم:</strong><div class="bk-opts"><span>أ) textContent</span><span>ب) src</span><span>ج) href</span><span>د) alt</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">أ) textContent.</div></details></div><div class="bk-q"><strong>3- أعلى أولوية للمحددات التالية:</strong><div class="bk-opts"><span>أ) div</span><span>ب) .card</span><span>ج) #nav</span><span>د) *</span></div><details class="bk-ans"><summary>الإجابة</summary><div class="ans-body">ج) #nav.</div></details></div><div class="bk-sub">السؤال الثالث: كود متكامل (HTML + CSS + JS) (30 درجة)</div><div class="bk-q"><strong>1- اكتب زراً يغيّر نص فقرة من «أهلاً» إلى «تم الضغط» عند النقر عليه.</strong><details class="bk-ans"><summary>نموذج الإجابة</summary><div class="ans-body"><pre class='bk-code'>&lt;p id="msg"&gt;أهلاً&lt;/p&gt;
+&lt;button id="btn"&gt;اضغط هنا&lt;/button&gt;
+&lt;script&gt;
+  document.getElementById('btn').addEventListener('click', () =&gt; {
+    document.getElementById('msg').textContent = 'تم الضغط';
+  });
+&lt;/script&gt;</pre></div></details></div></div>
+</section>
 
-    <footer class="footer-note">
-      بالتوفيق في امتحان تصميم مواقع إلكترونية — الأربعاء 13 يناير 2027 (12:00 – 2:00 م)
-    </footer>
-  </main>
-</div>
+    </main>
+  </div>
 
-<script>
+  <!-- [AR] المحرك الأساسي للأسئلة والمحرر المباشر والتقدم | [EN] Native Course JS Engine -->
+  <script>
+
+// ============================================================================
+// [AR] بداية كود JavaScript رقم 1 — منطق الصفحة والتفاعل والصيانة
+// [EN] Start of JavaScript block #1 — UI Logic, State & Maintenance
+// ============================================================================
+
 (() => {
+  // [AR] مفتاح التخزين المحلي (localStorage) — لا تغيّره إلا عند الحاجة لتصفير التقدم المحفوظ | [EN] localStorage key — avoid renaming to preserve saved user progress
   const THEME_KEY = 'bis_portal_theme_v1';
+  // [AR] مفتاح التخزين المحلي (localStorage) — لا تغيّره إلا عند الحاجة لتصفير التقدم المحفوظ | [EN] localStorage key — avoid renaming to preserve saved user progress
   const PROG_KEY = 'wd_study_hub_v1';
+  // Clear all done states
 
   // Theme sync
   function applyTheme(t) {
@@ -2456,6 +3151,7 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
   }
   let savedTheme = localStorage.getItem(THEME_KEY) || 'light';
   applyTheme(savedTheme);
+  // [AR] التبديل بين الوضع الداكن والفاتح وحفظ الاختيار في localStorage | [EN] Toggle dark/light theme and persist to localStorage
   function toggleTheme() {
     savedTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
     localStorage.setItem(THEME_KEY, savedTheme);
@@ -2467,6 +3163,7 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
   // Mobile sidebar
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('backdrop');
+  // [AR] إغلاق القائمة الجانبية على شاشات الموبايل | [EN] Close mobile sidebar drawer
   function closeMenu() { sidebar.classList.remove('open'); backdrop.classList.remove('show'); }
   document.getElementById('btnMenu')?.addEventListener('click', () => {
     sidebar.classList.toggle('open');
@@ -2478,11 +3175,13 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
   const sections = [...document.querySelectorAll('section.section')];
   let doneSet = new Set(JSON.parse(localStorage.getItem(PROG_KEY) || '[]'));
 
+  // [AR] حفظ تقدم المادة في localStorage | [EN] Save course progress to localStorage
   function saveProg() {
     localStorage.setItem(PROG_KEY, JSON.stringify([...doneSet]));
     updateProgress();
   }
 
+  // [AR] إظهار القسم المختار وإخفاء باقي الأقسام وتحديث التنقل | [EN] Show selected section and update nav state
   function showSection(id) {
     const target = sections.find(s => s.id === id) || sections[0];
     if (!target) return;
@@ -2497,6 +3196,7 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
     closeMenu();
   }
 
+  // [AR] بناء روابط القائمة الجانبية ديناميكياً من الأقسام | [EN] Dynamically build sidebar navigation links
   function buildNav() {
     const nav = document.getElementById('sideNav');
     nav.innerHTML = '';
@@ -2521,19 +3221,41 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
           e.preventDefault();
           showSection(sec.id);
         });
+        const dotEl = a.querySelector('.dot');
+        if (dotEl) {
+          dotEl.title = 'تحديد كمكتمل';
+          dotEl.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (doneSet.has(sec.id)) doneSet.delete(sec.id);
+            else doneSet.add(sec.id);
+            if (typeof saveProg === 'function') saveProg();
+            if (typeof updateProgress === 'function') updateProgress();
+          });
+        }
         nav.appendChild(a);
       });
     });
   }
 
+  // [AR] حساب وتحديث نسبة الإنجاز وشريط التقدم | [EN] Recalculate and update progress bar UI
+  // [AR] دالة إعادة التقدم الحقيقية (تمسح doneSet من الذاكرة و localStorage وتحدّث كل العناصر فوراً)
+  window.__wdResetProgress = function () {
+    doneSet.clear();
+    try { localStorage.removeItem(PROG_KEY); } catch (_) {}
+    updateProgress();
+    const mb = document.getElementById('mobilePct');
+    if (mb) mb.textContent = '0%';
+  };
+
   function updateProgress() {
     const total = sections.length;
     const done = sections.filter(s => doneSet.has(s.id)).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
-    document.getElementById('progPct').textContent = pct + '%';
-    document.getElementById('mobPct').textContent = pct + '%';
-    document.getElementById('progFill').style.width = pct + '%';
-    document.getElementById('progText').textContent = `أنهيت ${done} من ${total} أقسام`;
+    const _pp = document.getElementById('progPct'); if (_pp) _pp.textContent = pct + '%';
+    const _mp = document.getElementById('mobilePct') || document.getElementById('mobPct'); if (_mp) _mp.textContent = pct + '%';
+    const _pf = document.getElementById('progFill'); if (_pf) _pf.style.width = pct + '%';
+    const _pt = document.getElementById('progText'); if (_pt) _pt.textContent = `أنهيت ${done} من ${total} أقسام`;
 
     document.querySelectorAll('.btn-done').forEach(btn => {
       const id = btn.dataset.done;
@@ -2565,6 +3287,7 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
   // Live Playground
   const pgCode = document.getElementById('pgCode');
   const pgOut = document.getElementById('pgOut');
+  // [AR] تشغيل كود HTML/CSS/JS داخل نافذة المعاينة الحية | [EN] Execute user code inside live preview iframe
   function runPlayground() {
     if (pgOut && pgCode) pgOut.srcdoc = pgCode.value;
   }
@@ -2583,6 +3306,7 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
   const TF_DATA = [{"q": "تُستخدم لغة HTML لبناء الهيكل الأساسي ومحتوى صفحة الويب.", "a": true, "exp": "صحيح — HTML لغة ترميز/توصيف لبناء الهيكل والمحتوى."}, {"q": "تُستخدم لغة CSS للتحكم في تنسيق وتصميم ومظهر عناصر صفحة الويب.", "a": true, "exp": "صحيح — CSS مسؤولة عن الألوان والخطوط والتخطيط."}, {"q": "الوسم <h1> يُستخدم لكتابة العنوان الرئيسي الأهم والأكبر في الصفحة.", "a": true, "exp": "صحيح — العناوين تتدرج من <h1> (الأكبر) إلى <h6> (الأصغر)."}, {"q": "الخاصية color في CSS تُستخدم لتغيير لون النص داخل العنصر.", "a": true, "exp": "صحيح — بينما background-color تغيّر لون الخلفية."}, {"q": "الوسم <a> يُستخدم لإنشاء الروابط التشعبية للانتقال بين الصفحات.", "a": true, "exp": "صحيح — مع السمة href لتحديد الوجهة."}, {"q": "الخاصية background-color تحدّد لون الخلفية لأي عنصر HTML.", "a": true, "exp": "صحيح."}, {"q": "يُكتب كود CSS الداخلي (Internal CSS) داخل وسم <style> في قسم <head>.", "a": true, "exp": "صحيح."}, {"q": "الوسم <img> يُعد من الوسوم الفارغة (Self-closing) التي لا تحتاج إلى وسم إغلاق.", "a": true, "exp": "صحيح — مثل <br> و<hr> أيضاً."}, {"q": "تُستخدم الخاصية margin لإنشاء مسافة خارجية حول حدود العنصر.", "a": true, "exp": "صحيح — أما المسافة الداخلية فهي padding."}, {"q": "المعرّف id في HTML يجب أن يكون فريداً ولا يتكرر لأكثر من عنصر في نفس الصفحة.", "a": true, "exp": "صحيح — التكرار مسموح مع class فقط."}, {"q": "السمة alt داخل وسم الصورة <img> تعرض نصاً بديلاً في حال فشل تحميل الصورة.", "a": true, "exp": "صحيح — ومهمة أيضاً لإتاحة الوصول (Accessibility) وSEO."}, {"q": "يُستخدم نظام Flexbox لتسهيل توزيع ومحاذاة العناصر في بُعد واحد (صف أو عمود).", "a": true, "exp": "صحيح — بينما CSS Grid ثنائي الأبعاد."}, {"q": "الخاصية border-radius تُستخدم لجعل زوايا العناصر دائرية أو منحنية.", "a": true, "exp": "صحيح."}, {"q": "الوسم <div> هو عنصر حاوية (Container) يُستخدم لتجميع العناصر وتقسيم الصفحة.", "a": true, "exp": "صحيح — وهو عنصر كتلي (Block-level)."}, {"q": "يُستخدم المحدد الشامل * في CSS لتطبيق التنسيق على جميع عناصر الصفحة دفعة واحدة.", "a": true, "exp": "صحيح."}, {"q": "السمة target=\"_blank\" في الرابط تجعل الصفحة تُفتح في تبويب جديد.", "a": true, "exp": "صحيح."}, {"q": "تُستخدم استعلامات الوسائط (@media) لجعل تصميم الموقع متجاوباً مع مختلف أحجام الشاشات.", "a": true, "exp": "صحيح."}, {"q": "الخاصية text-align: center تُستخدم لتوسيط النص أفقياً داخل العنصر.", "a": true, "exp": "صحيح."}, {"q": "يُكتب التعليق في لغة CSS بين الرمزين /* و */.", "a": true, "exp": "صحيح."}, {"q": "الوسم <table> يُستخدم لإنشاء الجداول، ويُستخدم <tr> لتعريف كل صف بداخلها.", "a": true, "exp": "صحيح."}, {"q": "تُستخدم الخاصية box-sizing: border-box لحساب padding و border ضمن العرض والطول الكلي للعنصر.", "a": true, "exp": "صحيح."}, {"q": "الوسم <input type=\"password\"> يُخفي الأحرف المكتوبة داخله على شكل نقاط أو نجوم.", "a": true, "exp": "صحيح."}, {"q": "المحدد :hover يُستخدم لتغيير تنسيق العنصر عند مرور مؤشر الفأرة فوقه.", "a": true, "exp": "صحيح."}, {"q": "التعريف <!DOCTYPE html> في بداية الملف يُخبر المتصفح أن الصفحة مكتوبة بإصدار HTML5.", "a": true, "exp": "صحيح."}, {"q": "الخاصية text-decoration: none تُستخدم غالباً لإزالة الخط السفلي الافتراضي من الروابط التشعبية.", "a": true, "exp": "صحيح."}, {"q": "الوسم <nav> هو وسم دلالي (Semantic) يُستخدم لتعريف قائمة الروابط الرئيسية للتنقل.", "a": true, "exp": "صحيح."}, {"q": "الوحدة rem في CSS تعتمد في قياسها على حجم الخط الخاص بالعنصر الجذري (<html>).", "a": true, "exp": "صحيح."}, {"q": "الخاصية overflow: hidden تُخفي أي محتوى يخرج عن حدود أبعاد العنصر المحددة.", "a": true, "exp": "صحيح."}, {"q": "السمة required في حقول الإدخال تمنع إرسال النموذج إذا تُرك الحقل فارغاً.", "a": true, "exp": "صحيح."}, {"q": "الخاصية cursor: pointer تحوّل شكل مؤشر الفأرة إلى علامة اليد عند الوقوف على العنصر.", "a": true, "exp": "صحيح."}, {"q": "لغة HTML تُعتبر لغة برمجة متكاملة تدعم الحلقات التكرارية والشروط المنطقية.", "a": false, "exp": "خطأ — هي لغة توصيف/ترميز (Markup Language) وليست لغة برمجة."}, {"q": "الخاصية padding تُستخدم لإنشاء مسافة خارجية بين العنصر والعناصر المجاورة له.", "a": false, "exp": "خطأ — padding تُنشئ مسافة داخلية، والخارجية هي margin."}, {"q": "الوسم <p> يُستخدم لإدراج صورة داخل صفحة الويب.", "a": false, "exp": "خطأ — <p> يُستخدم للفقرات النصية، والصورة هي <img>."}, {"q": "يمكن ربط ملف CSS خارجي بصفحة HTML باستخدام الوسم <script>.", "a": false, "exp": "خطأ — يُربط باستخدام الوسم <link> داخل <head>."}, {"q": "في CSS، يُستخدم الرمز # لاستدعاء وتنسيق العناصر التي تحمل سمة class.", "a": false, "exp": "خطأ — تُستخدم النقطة (.) للـ class، والرمز (#) للـ id."}, {"q": "الوسم <br> يُستخدم لإنشاء خط أفقي فاصل بعرض الصفحة.", "a": false, "exp": "خطأ — <br> للنزول سطر جديد، والخط الأفقي الفاصل هو <hr>."}, {"q": "القيمة display: none تجعل العنصر غير مرئي ولكنها تحتفظ بمساحته فارغة في الصفحة.", "a": false, "exp": "خطأ — display: none تخفي العنصر وتلغي مساحته تماماً (الاحتفاظ بالمساحة هو visibility: hidden)."}, {"q": "الخاصية font-size تتحكم في نوع الخط المستخدم وليس حجمه.", "a": false, "exp": "خطأ — تتحكم في حجم الخط، ونوع الخط هو font-family."}, {"q": "الوسم <ul> يُستخدم لإنشاء قائمة مرتبة بالأرقام (1، 2، 3).", "a": false, "exp": "خطأ — <ul> ينشئ قائمة غير مرتبة بنقاط، والمرتبة هي <ol>."}, {"q": "يظهر المحتوى المكتوب داخل وسم <title> كعنوان رئيسي في منتصف جسم الصفحة.", "a": false, "exp": "خطأ — يظهر في شريط عنوان المتصفح أو التبويب."}, {"q": "يُكتب التعليق في لغة HTML بنفس طريقة لغة CSS باستخدام /* التعليق */.", "a": false, "exp": "خطأ — في HTML يُكتب هكذا: <!-- التعليق -->."}, {"q": "الخاصية font-weight: bold تجعل النص مائلاً.", "a": false, "exp": "خطأ — تجعله عريضاً، والمائل هو font-style: italic."}, {"q": "العنصر <span> هو عنصر كتلي (Block-level) يأخذ عرض الصفحة بالكامل ويبدأ بسطر جديد.", "a": false, "exp": "خطأ — هو عنصر سطري (Inline)."}, {"q": "الخاصية z-index تعمل مع أي عنصر حتى لو كانت قيمة position له هي static.", "a": false, "exp": "خطأ — تتطلب أن يكون للعنصر position غير static (مثل relative أو absolute أو fixed)."}, {"q": "يُستخدم الوسم <form> لتشغيل مقاطع الفيديو داخل صفحة الويب.", "a": false, "exp": "خطأ — يُستخدم لإنشاء نماذج إدخال البيانات (والفيديو هو <video>)."}, {"q": "في CSS، الأولوية الأعلى للتنسيق تكون للملف الخارجي (External) مقارنة بالتنسيق السطري (Inline).", "a": false, "exp": "خطأ — التنسيق السطري (Inline) له الأولوية الأعلى."}, {"q": "الخاصية opacity: 1 تجعل العنصر شفافاً ومخفياً بالكامل.", "a": false, "exp": "خطأ — 1 تجعله واضحاً بالكامل، والشفاف تماماً هو 0."}, {"q": "تُستخدم السمة href داخل وسم <img> لتحديد مسار الصورة.", "a": false, "exp": "خطأ — تُستخدم السمة src مع <img>."}, {"q": "نظام CSS Grid مخصص لتوزيع العناصر في بُعد واحد فقط ولا يدعم الصفوف والأعمدة معاً.", "a": false, "exp": "خطأ — هو نظام ثنائي الأبعاد للصفوف والأعمدة معاً."}, {"q": "الوسم <head> يحتوي على جميع المحتويات المرئية للمستخدم مثل النصوص والصور والأزرار.", "a": false, "exp": "خطأ — الوسم <body> هو الذي يحتوي على المحتوى المرئي."}, {"q": "الوسم <footer> يجب وضعه دائماً في أعلى صفحة الويب قبل المحتوى.", "a": false, "exp": "خطأ — يُوضع في أسفل الصفحة أو القسم."}, {"q": "الخاصية letter-spacing تتحكم في المسافة الرأسية بين السطور.", "a": false, "exp": "خطأ — تتحكم في المسافة بين الحروف، وبين السطور هي line-height."}, {"q": "يمكن تكرار نفس قيمة id لعشرة عناصر مختلفة في نفس الصفحة دون أي مخالفة لمعايير HTML.", "a": false, "exp": "خطأ — لا يجوز تكرار id؛ التكرار مسموح للـ class فقط."}, {"q": "الخاصية position: fixed تجعل العنصر يتحرك ويختفي عند تمرير الصفحة (Scroll) للأسفل.", "a": false, "exp": "خطأ — تثبّت العنصر في مكانه على الشاشة أثناء التمرير."}, {"q": "الوسم <strong> يُستخدم لتصغير حجم الخط وجعله باهتاً.", "a": false, "exp": "خطأ — يُستخدم لإبراز النص كخط عريض ومهم دلالياً."}, {"q": "في CSS، القيمة flex-direction: column تقوم بترتيب العناصر أفقياً بجانب بعضها.", "a": false, "exp": "خطأ — ترتبها عمودياً فوق بعضها."}, {"q": "السمة placeholder تُستخدم لتحديد القيمة النهائية الثابتة لحقل الإدخال ولا تختفي عند الكتابة.", "a": false, "exp": "خطأ — هي نص إرشادي مؤقت يختفي بمجرد البدء بالكتابة."}, {"q": "الخاصية list-style: none تُستخدم لإضافة أرقام تلقائية بجانب عناصر القائمة.", "a": false, "exp": "خطأ — تُستخدم لإزالة النقاط أو الأرقام من القائمة."}, {"q": "لغة CSS حساسة لحالة الأحرف (Case-sensitive) في أسماء الخصائص مثل COLOR و color.", "a": false, "exp": "خطأ — أسماء خصائص CSS غير حساسة لحالة الأحرف."}, {"q": "الوسم <button> لا يمكن تنسيقه باستخدام لغة CSS ويحتفظ دائماً بشكله الافتراضي.", "a": false, "exp": "خطأ — يمكن تنسيقه بالكامل مثل أي عنصر آخر."}];
   const MCQ_DATA = [{"ch": "html", "q": "ما هو الوسم الأساسي الذي يحيط بجميع محتويات صفحة الويب؟", "opts": ["<html>", "<head>", "<body>", "<web>"], "ans": 0}, {"ch": "html", "q": "أين يتم وضع عنوان الصفحة الذي يظهر في شريط المتصفح العلوي؟", "opts": ["داخل وسم <body>", "داخل وسم <head>", "داخل وسم <footer>", "داخل وسم <header>"], "ans": 1}, {"ch": "html", "q": "ما هو الوسم المستخدم لإنشاء أكبر عنوان رئيسي في الصفحة؟", "opts": ["<h6>", "<head>", "<h1>", "<heading>"], "ans": 2}, {"ch": "html", "q": "أي من الوسوم التالية يُستخدم لإضافة فاصل سطري (Line Break)؟", "opts": ["<lb>", "<break>", "<hr>", "<br>"], "ans": 3}, {"ch": "html", "q": "ما هو الوسم الصحيح لإنشاء رابط تشعبي (Hyperlink)؟", "opts": ["<a>", "<link>", "<href>", "<url>"], "ans": 0}, {"ch": "html", "q": "ما هي الخاصية (Attribute) التي تحدد مسار الصورة في وسم <img>؟", "opts": ["href", "src", "alt", "link"], "ans": 1}, {"ch": "html", "q": "أي وسم يُستخدم لإنشاء قائمة غير مرتبة (نقطية)؟", "opts": ["<ol>", "<li>", "<ul>", "<dl>"], "ans": 2}, {"ch": "html", "q": "ما هو الوسم المسؤول عن تعريف صف داخل جدول HTML؟", "opts": ["<td>", "<th>", "<table>", "<tr>"], "ans": 3}, {"ch": "html", "q": "أي نوع من حقول الإدخال <input> يُستخدم لإنشاء زر اختيار واحد من مجموعة؟", "opts": ["type=\"radio\"", "type=\"checkbox\"", "type=\"select\"", "type=\"button\""], "ans": 0}, {"ch": "html", "q": "ما هي الخاصية المستخدمة لتوفير نص بديل للصورة في حال فشل تحميلها؟", "opts": ["title", "alt", "text", "caption"], "ans": 1}, {"ch": "html", "q": "أي وسم من وسوم HTML5 الدلالية يُستخدم لتحديد شريط التنقل؟", "opts": ["<menu>", "<links>", "<nav>", "<bar>"], "ans": 2}, {"ch": "html", "q": "كيف يتم فتح الرابط التشعبي في نافذة أو تبويب جديد؟", "opts": ["target=\"_self\"", "target=\"_new\"", "open=\"tab\"", "target=\"_blank\""], "ans": 3}, {"ch": "html", "q": "ما هو الوسم المستخدم لجعل النص عريضاً (Bold) مع إعطائه أهمية دلالية؟", "opts": ["<strong>", "<i>", "<bold>", "<big>"], "ans": 0}, {"ch": "html", "q": "ما هو الوسم الصحيح لإدراج خط أفقي فاصل في الصفحة؟", "opts": ["<line>", "<hr>", "<br>", "<border>"], "ans": 1}, {"ch": "html", "q": "أي وسم يُستخدم لتجميع عناصر النموذج (Form) ذات الصلة معاً؟", "opts": ["<group>", "<formgroup>", "<fieldset>", "<section>"], "ans": 2}, {"ch": "html", "q": "ما هو الوسم المستخدم لتضمين ملف صوتي في HTML5؟", "opts": ["<sound>", "<mp3>", "<music>", "<audio>"], "ans": 3}, {"ch": "html", "q": "ما هي الخاصية التي تجعل حقل الإدخال إلزامياً قبل إرسال النموذج؟", "opts": ["required", "validate", "important", "must"], "ans": 0}, {"ch": "html", "q": "أي وسم يُستخدم لإنشاء قائمة منسدلة (Dropdown List)؟", "opts": ["<dropdown>", "<select>", "<list>", "<option>"], "ans": 1}, {"ch": "html", "q": "ما هو الاختصار الصحيح لمصطلح HTML؟", "opts": ["Hyperlinks and Text Markup Language", "Home Tool Markup Language", "HyperText Markup Language", "HyperText Machine Language"], "ans": 2}, {"ch": "html", "q": "كيف يتم كتابة تعليق (Comment) في لغة HTML؟", "opts": ["// تعليق", "/* تعليق */", "# تعليق", "<!-- تعليق -->"], "ans": 3}, {"ch": "html", "q": "أي وسم يُستخدم لتعريف خلية رأسية (عنوان عمود) في الجدول؟", "opts": ["<th>", "<td>", "<thead>", "<tr>"], "ans": 0}, {"ch": "html", "q": "ما هو الوسم المناسب لاحتواء التذييل السفلي للصفحة أو القسم؟", "opts": ["<bottom>", "<footer>", "<end>", "<section>"], "ans": 1}, {"ch": "html", "q": "أي عنصر يُستخدم لإنشاء مربع نص متعدد الأسطر في النماذج؟", "opts": ["<input type=\"text\">", "<textbox>", "<textarea>", "<multiline>"], "ans": 2}, {"ch": "html", "q": "ما هي الخاصية التي تحدد الترميز العالمي للحروف مثل UTF-8؟", "opts": ["encoding", "lang", "type", "charset"], "ans": 3}, {"ch": "html", "q": "أي وسم يُستخدم لتمييز نص باللون الأصفر وكأنه محدد بقلم تمييز؟", "opts": ["<mark>", "<highlight>", "<em>", "<yellow>"], "ans": 0}, {"ch": "html", "q": "ما هو العنصر الحاوي العام (Block-level) الذي ليس له معنى دلالي محدد؟", "opts": ["<span>", "<div>", "<section>", "<article>"], "ans": 1}, {"ch": "html", "q": "ما هو العنصر الحاوي السطري (Inline) المستخدم لتنسيق جزء صغير من النص؟", "opts": ["<div>", "<p>", "<span>", "<inline>"], "ans": 2}, {"ch": "html", "q": "أي خاصية تُستخدم لدمج خليتين أفقياً في جدول HTML؟", "opts": ["rowspan", "merge", "span", "colspan"], "ans": 3}, {"ch": "html", "q": "ما هو السطر الأول الذي يجب كتابته في مستند HTML5 لتعريف نوع المستند؟", "opts": ["<!DOCTYPE html>", "<!HTML5>", "<DOCTYPE html>", "<html>"], "ans": 0}, {"ch": "html", "q": "أي وسم يُستخدم لتضمين صفحة ويب أخرى داخل الصفحة الحالية؟", "opts": ["<embed>", "<iframe>", "<frame>", "<window>"], "ans": 1}, {"ch": "css", "q": "ما هو الاختصار الصحيح لمصطلح CSS؟", "opts": ["Creative Style Sheets", "Computer Style Sheets", "Cascading Style Sheets", "Colorful Style Sheets"], "ans": 2}, {"ch": "css", "q": "أين يُفضل وضع رابط استدعاء ملف CSS الخارجي داخل صفحة HTML؟", "opts": ["داخل وسم <body>", "في نهاية المستند", "داخل وسم <footer>", "داخل وسم <head>"], "ans": 3}, {"ch": "css", "q": "ما هي الخاصية المستخدمة لتغيير لون خلفية العنصر؟", "opts": ["background-color", "bgcolor", "color", "background-style"], "ans": 0}, {"ch": "css", "q": "أي خاصية تُستخدم لتغيير لون النص؟", "opts": ["text-color", "color", "font-color", "fgcolor"], "ans": 1}, {"ch": "css", "q": "ما هي الخاصية المسؤولة عن التحكم في حجم الخط؟", "opts": ["text-size", "font-style", "font-size", "text-style"], "ans": 2}, {"ch": "css", "q": "كيف يتم تحديد عنصر يمتلك المعرّف id=\"header\" في CSS؟", "opts": [".header", "*header", "header", "#header"], "ans": 3}, {"ch": "css", "q": "كيف يتم تحديد جميع العناصر التي تمتلك الفئة class=\"box\" في CSS؟", "opts": [".box", "#box", "box", "@box"], "ans": 0}, {"ch": "css", "q": "ما هي الخاصية المستخدمة لإزالة الخط السفلي من الروابط التشعبية؟", "opts": ["text-style: none;", "text-decoration: none;", "underline: none;", "font-decoration: none;"], "ans": 1}, {"ch": "css", "q": "أي خاصية تُستخدم لجعل الخط عريضاً (Bold) في CSS؟", "opts": ["font-style: bold;", "text-weight: bold;", "font-weight: bold;", "font: bold;"], "ans": 2}, {"ch": "css", "q": "ما هي الخاصية التي تتحكم في المسافة الداخلية بين محتوى العنصر وحدوده؟", "opts": ["margin", "spacing", "border-space", "padding"], "ans": 3}, {"ch": "css", "q": "ما هي الخاصية التي تتحكم في المسافة الخارجية حول حدود العنصر؟", "opts": ["margin", "padding", "outer-space", "gap"], "ans": 0}, {"ch": "css", "q": "كيف يتم جعل القائمة تعرض عناصرها بشكل أفقي باستخدام Flexbox؟", "opts": ["flex: row;", "display: flex;", "position: flex;", "align: flex;"], "ans": 1}, {"ch": "css", "q": "ما هي الخاصية المستخدمة لتغيير نوع الخط (Font Family)؟", "opts": ["font-type", "text-font", "font-family", "font-name"], "ans": 2}, {"ch": "css", "q": "كيف يتم كتابة تعليق (Comment) داخل ملف CSS؟", "opts": ["// تعليق", "<!-- تعليق -->", "# تعليق", "/* تعليق */"], "ans": 3}, {"ch": "css", "q": "أي قيمة لخاصية position تجعل العنصر ثابتاً في مكانه حتى عند التمرير؟", "opts": ["fixed", "relative", "static", "absolute"], "ans": 0}, {"ch": "css", "q": "ما هي الخاصية المسؤولة عن استدارة زوايا العنصر؟", "opts": ["corner-radius", "border-radius", "round-border", "box-radius"], "ans": 1}, {"ch": "css", "q": "أي خاصية تُستخدم لمحاذاة النص إلى المنتصف أفقياً؟", "opts": ["align: center;", "font-align: center;", "text-align: center;", "horizontal-align: center;"], "ans": 2}, {"ch": "css", "q": "ما هي الخاصية التي تتحكم في ترتيب العناصر فوق بعضها البعض (العمق)؟", "opts": ["layer", "depth", "order", "z-index"], "ans": 3}, {"ch": "css", "q": "أي محدد (Selector) يُستخدم لتطبيق التنسيق عند مرور مؤشر الفأرة فوق العنصر؟", "opts": [":hover", ":focus", ":active", ":mouse"], "ans": 0}, {"ch": "css", "q": "ما هي الخاصية التي تحدد طريقة حساب العرض والارتفاع لتشمل الحواف والهوامش الداخلية؟", "opts": ["box-model: border-box;", "box-sizing: border-box;", "size-mode: border-box;", "width-mode: border-box;"], "ans": 1}, {"ch": "css", "q": "في نظام Flexbox، أي خاصية تقوم بمحاذاة العناصر على المحور الرئيسي (أفقياً افتراضياً)؟", "opts": ["align-items", "align-content", "justify-content", "flex-align"], "ans": 2}, {"ch": "css", "q": "ما هي وحدة القياس النسبية التي تعتمد على حجم خط العنصر الجذري <html>؟", "opts": ["em", "px", "%", "rem"], "ans": 3}, {"ch": "css", "q": "أي خاصية تُستخدم لإخفاء العنصر تماماً من الصفحة دون ترك مساحة فارغة مكانه؟", "opts": ["display: none;", "visibility: hidden;", "opacity: 0;", "hidden: true;"], "ans": 0}, {"ch": "css", "q": "ما هو الرمز المستخدم لتحديد جميع العناصر في الصفحة (Universal Selector)؟", "opts": ["#", "*", ".", "&"], "ans": 1}, {"ch": "css", "q": "أي خاصية تُستخدم لإضافة ظل للنص؟", "opts": ["box-shadow", "font-shadow", "text-shadow", "shadow"], "ans": 2}, {"ch": "css", "q": "في نظام CSS Grid، ما هي الخاصية التي تحدد عدد وعرض الأعمدة؟", "opts": ["grid-columns", "column-template", "grid-rows", "grid-template-columns"], "ans": 3}, {"ch": "css", "q": "أي قاعدة تُستخدم لجعل تصميم الموقع متجاوباً مع أحجام الشاشات المختلفة؟", "opts": ["@media", "@responsive", "@screen", "@viewport"], "ans": 0}, {"ch": "css", "q": "ما هي الخاصية التي تتحكم في شفافية العنصر بالكامل؟", "opts": ["transparency", "opacity", "alpha", "visibility"], "ans": 1}, {"ch": "css", "q": "أي قيمة لخاصية overflow تضيف أشرطة تمرير فقط عند تجاوز المحتوى لحجم الصندوق؟", "opts": ["hidden", "visible", "auto", "clip"], "ans": 2}, {"ch": "css", "q": "ما هي الخاصية المستخدمة لإنشاء انتقال ناعم عند تغيّر خصائص العنصر؟", "opts": ["animation", "transform", "smooth", "transition"], "ans": 3}];
 
+  // [AR] توليد وعرض قائمة أسئلة تفاعلية مع التصحيح الفوري | [EN] Render interactive quiz with instant grading
   function renderQuiz(containerId, scoreId, items) {
     const box = document.getElementById(containerId);
     const sc = document.getElementById(scoreId);
@@ -2591,6 +3315,7 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
     let correct = 0;
     let answered = 0;
     const total = items.length;
+    // [AR] تحديث نتيجة الاختبار (صح / غلط / الإجمالي) | [EN] Update quiz score display
     function updScore() {
       if (sc) sc.textContent = `النتيجة: ${correct} / ${total} (تم حل ${answered})`;
     }
@@ -2669,6 +3394,7 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
   // Full Question Bank (120)
   let bankBase = [...tfItems, ...mcqItems];
   let bankFilter = 'all';
+  // [AR] إرجاع الأسئلة بعد تطبيق الفلتر المختار | [EN] Return question bank items matching active filter
   function getFilteredBank() {
     if (bankFilter === 'tf') return bankBase.filter(x => x.kind === 'tf');
     if (bankFilter === 'mcq') return bankBase.filter(x => x.kind === 'mcq');
@@ -2676,6 +3402,7 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
     if (bankFilter === 'css') return bankBase.filter(x => x.ch === 'css');
     return bankBase;
   }
+  // [AR] إعادة رسم أسئلة بنك الأسئلة على الشاشة | [EN] Re-render question bank cards
   function drawBank() {
     renderQuiz('quiz-qbank', 'score-qbank', getFilteredBank());
   }
@@ -2738,10 +3465,12 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
     { q: 'أول فهرس (Index) في مصفوفات JavaScript هو:', opts: ['1', '-1', '0', 'غير ثابت'], a: 2, exp: 'العد يبدأ من 0.' }
   ];
 
+  // [AR] تهيئة وربط قسم أسئلة داخل الامتحان التجريبي | [EN] Mount a quiz section inside the mock exam
   function mountMockQuiz(boxId, scoreId, data, isTf) {
     const box = document.getElementById(boxId);
     if (!box) return;
     const ansMap = {};
+    // [AR] تحديث عداد أو حالة عنصر في الواجهة | [EN] Update UI counter or state
     function upd() {
       const ok = Object.keys(ansMap).filter(k => ansMap[k]).length;
       const pill = document.getElementById(scoreId);
@@ -2785,6 +3514,7 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
 
   // Mock Exam 2-Hour Timer
   let mockLeft = 7200, mockInt = null;
+  // [AR] تحديث عرض عداد وقت الامتحان التجريبي | [EN] Update mock exam timer display
   function drawMockTimer() {
     const h = String(Math.floor(mockLeft / 3600)).padStart(2, '0');
     const m = String(Math.floor((mockLeft % 3600) / 60)).padStart(2, '0');
@@ -2826,6 +3556,221 @@ console.log("5" == 5, "5" === 5, nums[1], total);</code></pre>
   });
 
 })();
+
+  </script>
+
+  <!-- [AR] محرك التنقل بالصفحات ومربعات الإنجاز الموحد | [EN] Clean Pagination & Sidebar Engine -->
+  <script>
+
+// [AR] محرك التنقل بين الصفحات ومزامنة التقدم والمظهر (تصميم نظيف من الصفر) | [EN] Clean Pager & Sidebar Engine
+(function () {
+  const secs = Array.from(document.querySelectorAll('section.section[id], section.lesson[id]'));
+  const nav = document.getElementById('sideNav');
+  const sb = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+
+  // Ensure initial active section
+  if (secs.length && !secs.some(s => s.classList.contains('active'))) {
+    secs[0].classList.add('active');
+  }
+
+  function closeDrawer() {
+    sb?.classList.remove('open');
+    backdrop?.classList.remove('open');
+  }
+  document.getElementById('openMenu')?.addEventListener('click', () => {
+    sb?.classList.add('open');
+    backdrop?.classList.add('open');
+  });
+  backdrop?.addEventListener('click', closeDrawer);
+
+  function gotoSection(id) {
+    if (typeof window.showSection === 'function') {
+      window.showSection(id);
+    }
+    secs.forEach(s => s.classList.toggle('active', s.id === id));
+    nav?.querySelectorAll('a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === id));
+    closeDrawer();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // Checkbox click handled ONCE inside native buildNav() (no double-toggle!)
+
+  // Sync mobile badge percentage
+  const obs = new MutationObserver(() => {
+    const pct = document.getElementById('progPct')?.textContent || '0%';
+    const mb = document.getElementById('mobilePct');
+    if (mb) mb.textContent = pct;
+  });
+  const pctEl = document.getElementById('progPct');
+  if (pctEl) obs.observe(pctEl, { childList: true, characterData: true, subtree: true });
+
+  // Mount clean Prev / Next bar on every section
+  secs.forEach((sec, idx) => {
+    if (sec.querySelector('.uni-pager')) return;
+    const prevSec = idx > 0 ? secs[idx - 1] : null;
+    const nextSec = idx < secs.length - 1 ? secs[idx + 1] : null;
+    const pager = document.createElement('div');
+    pager.className = 'uni-pager';
+    const prevTitle = prevSec ? (prevSec.dataset.title || prevSec.id) : 'أول صفحة';
+    const nextTitle = nextSec ? (nextSec.dataset.title || nextSec.id) : 'نهاية المادة ✓';
+    pager.innerHTML = `
+      <button type="button" class="uni-pager-btn prev" ${!prevSec ? 'disabled' : ''}>
+        <span class="uni-pager-label">→ السابق</span>
+        <span class="uni-pager-title">${prevTitle}</span>
+      </button>
+      <div class="uni-pager-count">صفحة ${idx + 1} من ${secs.length}</div>
+      <button type="button" class="uni-pager-btn next" ${!nextSec ? 'disabled' : ''}>
+        <span class="uni-pager-label">التالي ←</span>
+        <span class="uni-pager-title">${nextTitle}</span>
+      </button>
+    `;
+    if (prevSec) pager.querySelector('.prev').addEventListener('click', () => gotoSection(prevSec.id));
+    if (nextSec) pager.querySelector('.next').addEventListener('click', () => gotoSection(nextSec.id));
+    sec.appendChild(pager);
+  });
+
+  // Wire unified sidebar top buttons
+  document.getElementById('uniThemeBtn')?.addEventListener('click', () => {
+    if (typeof window.toggleTheme === 'function') window.toggleTheme();
+    else {
+      document.body.classList.toggle('dark-mode');
+      const next = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('bis_portal_theme_v1', next); } catch (_) {}
+    }
+  });
+  document.getElementById('mtbThemeBtn')?.addEventListener('click', () => {
+    document.getElementById('uniThemeBtn')?.click();
+  });
+  document.getElementById('uniResetBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (typeof window.__wdResetProgress === 'function') window.__wdResetProgress();
+    const btn = document.getElementById('uniResetBtn');
+    if (btn) {
+      btn.textContent = 'تم ✓';
+      setTimeout(() => { btn.textContent = '↺ إعادة'; }, 900);
+    }
+  });
+})();
+
+  </script>
+
+<!-- [AR] مزامنة أيقونة النهاري/الليلي (شمس واحدة في الداكن، قمر واحد في الفاتح) | [EN] Unified Theme Icon Sync -->
+<script>
+(function() {
+  function syncThemeIcons() {
+    var root = document.documentElement;
+    var isLight = root.getAttribute('data-theme') === 'light' ||
+                  document.body.classList.contains('light') ||
+                  document.body.classList.contains('light-mode');
+    var icon = isLight ? '🌙' : '☀️';
+    ['mobileThemeBtn', 'mobThemeBtn', 'themeBtn'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && (id === 'mobileThemeBtn' || id === 'mobThemeBtn' || el.textContent.indexOf('☀') !== -1 || el.textContent.indexOf('🌙') !== -1)) {
+        el.textContent = icon;
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', syncThemeIcons);
+  document.addEventListener('click', function() { setTimeout(syncThemeIcons, 40); });
+})();
 </script>
+
+
+<!-- [AR] تحكم موحد ومضمون في فتح وإغلاق السايد بار + الانتقال بين الدروس على الموبايل | [EN] Bulletproof Unified Sidebar Drawer Controller -->
+<script>
+(function() {
+  function getSidebar() {
+    return document.getElementById('sidebar') ||
+           document.querySelector('aside.sidebar, aside.sidebar-container, aside');
+  }
+  function getBackdrops() {
+    return document.querySelectorAll(
+      '#overlay, #backdrop, #sidebarBackdrop, #sbBackdrop, #sidebarOverlay, .overlay, .backdrop, .sidebar-backdrop, .sb-backdrop'
+    );
+  }
+  function openDrawer(ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    var sb = getSidebar();
+    if (!sb) return;
+    sb.classList.add('open');
+    sb.classList.add('show');
+    getBackdrops().forEach(function(bd) {
+      bd.classList.add('open');
+      bd.classList.add('show');
+      bd.style.display = 'block';
+    });
+  }
+  function closeDrawer() {
+    var sb = getSidebar();
+    if (sb) {
+      sb.classList.remove('open');
+      sb.classList.remove('show');
+    }
+    getBackdrops().forEach(function(bd) {
+      bd.classList.remove('open');
+      bd.classList.remove('show');
+      bd.style.display = '';
+    });
+  }
+
+  // Override toggleSidebar safely so inline onclick="toggleSidebar()" always works
+  window.toggleSidebar = function(ev) {
+    var sb = getSidebar();
+    if (!sb) return;
+    if (sb.classList.contains('open') || sb.classList.contains('show')) {
+      closeDrawer();
+    } else {
+      openDrawer(ev);
+    }
+  };
+  window.uniOpenSidebar = openDrawer;
+  window.uniCloseSidebar = closeDrawer;
+
+  // Bind delegated click handlers once DOM is ready
+  document.addEventListener('click', function(e) {
+    var menuBtn = e.target.closest('#mobileMenuBtn, #openMenu, #menuBtn, .uni-mb-menu');
+    if (menuBtn && !menuBtn.hasAttribute('onclick')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.toggleSidebar(e);
+      return;
+    }
+    var bd = e.target.closest('#overlay, #backdrop, #sidebarBackdrop, #sbBackdrop, #sidebarOverlay, .overlay, .backdrop, .sidebar-backdrop, .sb-backdrop');
+    if (bd && e.target === bd) {
+      closeDrawer();
+      return;
+    }
+    // Close drawer automatically after picking a lesson on mobile/tablet
+    var navItem = e.target.closest('aside#sidebar a[href^="#"], aside#sidebar button[data-target], aside#sidebar button[data-sec], aside#sidebar .nav-link, aside#sidebar .sb-link, aside#sidebar .nav-btn');
+    if (navItem && !e.target.closest('.check-dot, .sb-check, .nav-check, .uni-chk')) {
+      if (window.innerWidth <= 960) {
+        setTimeout(closeDrawer, 80);
+      }
+      // Ensure hash links also switch sections cleanly even if a legacy listener missed them
+      var href = navItem.getAttribute('href');
+      var targetId = navItem.getAttribute('data-target') || navItem.getAttribute('data-sec') || (href && href.startsWith('#') ? href.slice(1) : '');
+      if (targetId) {
+        var targetSec = document.getElementById(targetId);
+        if (targetSec && (targetSec.classList.contains('section') || targetSec.classList.contains('lesson'))) {
+          document.querySelectorAll('section.section, section.lesson').forEach(function(sec) {
+            sec.classList.toggle('active', sec === targetSec);
+          });
+          document.querySelectorAll('aside#sidebar .nav-link, aside#sidebar .sb-link, aside#sidebar .nav-btn').forEach(function(b) {
+            b.classList.toggle('active', b === navItem);
+          });
+          setTimeout(function() { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 20);
+        }
+      }
+    }
+  }, true);
+
+  // Close drawer on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+})();
+</script>
+
 </body>
 </html>

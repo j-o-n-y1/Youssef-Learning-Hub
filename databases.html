@@ -1,5 +1,17 @@
 <!DOCTYPE html>
+<!--
+  === MAINTENANCE HEADER (AR | EN) ===
+  الملف / File: databases.html
+  العنوان / Title: صفحة مادة قواعد البيانات (SQL Server) — Databases Study Hub (Databases Course Page (SQL Server))
+  الوصف / Purpose: تحتوي على شرح المنهج بالكامل، رسوم ERD بصيغة SVG، محاكي أوامر SQL، بنك أسئلة تفاعلي، ومشغل فيديو الدرس الأول.
+  مفاتيح التخزين المحلي / localStorage Keys: bis_portal_theme_v1, db_study_hub_redblack_v1
+  الروابط المرتبطة / Linked Pages: index.html
+  ملاحظة الصيانة / Maintenance Note:
+    - جميع أسماء ملفات HTML يجب أن تكون بحروف صغيرة (lowercase) لتجنب خطأ 404 على GitHub Pages.
+    - All HTML filenames must remain lowercase to avoid 404 errors on case-sensitive GitHub Pages.
+-->
 <html lang="ar" dir="rtl">
+<!-- [AR] رأس الصفحة: الإعدادات والخطوط والعنوان والتنسيقات | [EN] Document Head: Meta, Fonts, Title & Styles -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,54 +20,58 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
-  <style>
+  <!-- [AR] تنسيقات CSS رقم 1 (الألوان، التخطيط، التجاوب) | [EN] CSS Block #1 (Theme, Layout, Responsive) -->
+<style>
+    /* === [AR/EN] متغيرات الألوان والخطوط العامة (الوضع الداكن الافتراضي) | Root Theme CSS Variables === */
     :root {
-      --bg-paper: #f3f7ff;
-      --paper-line: rgba(37, 99, 235, 0.08);
+      --bg-paper: #eef4ff;
+      --paper-line: rgba(59, 130, 246, 0.08);
       --card-bg: #ffffff;
-      --card-border: #172554;
-      --card-shadow: 4px 4px 0px #1e3a8a;
+      --card-border: #1f1f24;
+      --card-shadow: 4px 4px 0px #141418;
       --text-main: #18181b;
       --text-muted: #52525b;
-      --sidebar-bg: #070e1f;
-      --sidebar-panel: #0f1b38;
+      --sidebar-bg: #0c0c0f;
+      --sidebar-panel: #16161b;
       --accent-red: #2563eb;
-      --accent-red-hover: #3b82f6;
-      --accent-red-soft: #eff6ff;
+      --accent-red-hover: #ef4444;
+      --accent-red-soft: #fef2f2;
       --callout-amber-bg: #fffbeb;
       --callout-amber-border: #d97706;
       --callout-green-bg: #f0fdf4;
       --callout-green-border: #16a34a;
-      --callout-red-bg: #eff6ff;
+      --callout-red-bg: #fef2f2;
       --callout-red-border: #2563eb;
-      --code-bg: #091224;
-      --table-head: #1e3a8a;
-      --table-stripe: #f1f5ff;
+      --code-bg: #0f0f13;
+      --table-head: #141418;
+      --table-stripe: #f4f8ff;
     }
 
     body.dark-mode {
-      --bg-paper: #050a16;
-      --paper-line: rgba(59, 130, 246, 0.10);
-      --card-bg: #0c162b;
-      --card-border: #1e3a8a;
+      --bg-paper: #09090b;
+      --paper-line: rgba(59, 130, 246, 0.11);
+      --card-bg: #131318;
+      --card-border: #3f3f46;
       --card-shadow: 4px 4px 0px #2563eb;
       --text-main: #f4f4f5;
       --text-muted: #a1a1aa;
-      --sidebar-bg: #040814;
-      --sidebar-panel: #0a142b;
-      --accent-red-soft: rgba(37, 99, 235, 0.16);
+      --sidebar-bg: #050507;
+      --sidebar-panel: #121216;
+      --accent-red-soft: rgba(59, 130, 246, 0.15);
       --callout-amber-bg: rgba(217, 119, 6, 0.12);
       --callout-amber-border: #f59e0b;
       --callout-green-bg: rgba(22, 163, 74, 0.12);
       --callout-green-border: #22c55e;
-      --callout-red-bg: rgba(37, 99, 235, 0.15);
-      --callout-red-border: #60a5fa;
-      --code-bg: #060d1c;
+      --callout-red-bg: rgba(59, 130, 246, 0.14);
+      --callout-red-border: #ef4444;
+      --code-bg: #08080a;
       --table-head: #1e40af;
-      --table-stripe: #091224;
+      --table-stripe: #18181f;
     }
 
+    /* === [AR/EN] إعادة الضبط الأساسية للعناصر | CSS Reset (Box-Sizing) === */
     * { box-sizing: border-box; }
+    /* === [AR/EN] تنسيق جسم الصفحة الأساسي والخط والخلفية | Base Body Styling === */
     body {
       margin: 0;
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
@@ -67,11 +83,12 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    /* === [AR/EN] الشريط الجانبي للتنقل | Sidebar Navigation === */
     .sidebar {
       background-color: var(--sidebar-bg);
       color: #f4f4f5;
       scrollbar-width: thin;
-      scrollbar-color: #2563eb #0f172a;
+      scrollbar-color: #2563eb #18181b;
     }
     .sidebar::-webkit-scrollbar { width: 6px; }
     .sidebar::-webkit-scrollbar-track { background: #18181b; }
@@ -92,7 +109,7 @@
     }
 
     .banner-hero {
-      background: linear-gradient(135deg, #050b1a 0%, #0e2047 55%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #09090b 0%, #091529 55%, #1e40af 100%);
       border: 2px solid #2563eb;
       box-shadow: 5px 5px 0px #2563eb;
     }
@@ -113,14 +130,14 @@
       overflow: hidden;
     }
     .detailed-panel-header {
-      background: linear-gradient(90deg, #1d4ed8 0%, #0b1736 100%);
+      background: linear-gradient(90deg, #1e40af 0%, #141418 100%);
       color: #fff;
       padding: 12px 18px;
     }
     .btn-detail-toggle {
       background: #0c0c0f;
       color: #fff;
-      border: 2px solid #f87171;
+      border: 2px solid #60a5fa;
       transition: all 0.15s ease;
     }
     .btn-detail-toggle:hover { background: #2563eb; border-color: #fff; }
@@ -183,15 +200,15 @@
       font-size: 13px;
       line-height: 1.75;
       color: var(--text-main);
-      border-top: 1px dashed rgba(220,38,38,0.3);
+      border-top: 1px dashed rgba(59, 130, 246,0.3);
       padding-top: 10px;
-      background: rgba(220,38,38,0.03);
+      background: rgba(59, 130, 246,0.03);
     }
     .acc-item.open .acc-body {
       display: block;
     }
     body.dark-mode .acc-body {
-      background: rgba(220,38,38,0.07);
+      background: rgba(59, 130, 246,0.07);
     }
 
     .erd-canvas {
@@ -285,7 +302,7 @@
       background: #0c0c0f;
       border: 2px solid #2563eb;
       border-radius: 18px;
-      box-shadow: 0 20px 60px rgba(220, 38, 38, 0.35);
+      box-shadow: 0 20px 60px rgba(59, 130, 246, 0.35);
       overflow: hidden;
     }
     .video-frame-wrap {
@@ -316,7 +333,7 @@
       border: 1.5px solid #2563eb;
     }
 
-    .sql-kw { color: #f87171; font-weight: 600; }
+    .sql-kw { color: #60a5fa; font-weight: 600; }
     .sql-str { color: #86efac; }
     .sql-cmt { color: #94a3b8; font-style: italic; }
 
@@ -347,7 +364,7 @@
     .nav-item.active {
       background: #2563eb;
       color: #ffffff;
-      border-color: #f87171;
+      border-color: #60a5fa;
       font-weight: 800;
     }
     .nav-item:not(.active):hover {
@@ -384,12 +401,12 @@
       box-shadow: 3px 3px 0px #141418;
       transition: transform 0.1s ease, background 0.15s ease;
     }
-    .btn-red:hover { background: #3b82f6; transform: translate(-1px, -1px); }
+    .btn-red:hover { background: #ef4444; transform: translate(-1px, -1px); }
     .btn-red:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px #141418; }
 
     body.dark-mode .btn-red {
-      border-color: #7f1d1d;
-      box-shadow: 3px 3px 0px #7f1d1d;
+      border-color: #1e3a8a;
+      box-shadow: 3px 3px 0px #1e3a8a;
     }
 
     .btn-dark {
@@ -401,6 +418,7 @@
     }
     .btn-dark:hover { background: #27272a; transform: translate(-1px, -1px); }
 
+    /* === [AR/EN] استعلامات التجاوب للشاشات الصغيرة | Responsive Media Query === */
     @media (max-width: 1023px) {
       #sidebar {
         position: fixed;
@@ -418,51 +436,979 @@
       }
     }
   
-    pre, pre code {
-      font-family: 'Fira Code', 'Cairo', monospace;
-      font-size: 0.92rem !important;
-      line-height: 1.95 !important;
-      letter-spacing: 0.01em;
-    }
-    pre {
-      padding: 18px 20px !important;
-      border-radius: 14px !important;
-      border-left: 4px solid #3b82f6 !important;
-      background: #071022 !important;
-      color: #e2e8f0 !important;
-      overflow-x: auto;
-      margin: 12px 0 !important;
-    }
-    .acc-body code, .callout-amber code, .callout-red code, .callout-blue code {
-      font-family: 'Fira Code', monospace;
-      direction: ltr;
-      unicode-bidi: isolate;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(37, 99, 235, 0.14);
-      color: #60a5fa;
-      font-weight: 600;
-      font-size: 0.85em;
-    }
-    body:not(.dark-mode) .acc-body code,
-    body:not(.dark-mode) .callout-amber code,
-    body:not(.dark-mode) .callout-red code {
-      background: rgba(37, 99, 235, 0.10);
-      color: #1d4ed8;
-    }
-    .acc-body {
-      padding: 16px 20px !important;
-      line-height: 1.95 !important;
-    }
-    .syntax-guide {
-      background: rgba(37, 99, 235, 0.08);
-      border: 1.5px solid #3b82f6;
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin: 12px 0;
-    }
-  </style>
+/* === [AR] تفعيل مربع الإنجاز القابل للنقر في السايد بار | [EN] Clickable Sidebar Checkmark (DB) === */
+#sidebarNav [data-check], #sidebarNav .sb-check, #sidebarNav .lesson-check, #sidebarNav .check-dot {
+  cursor: pointer !important;
+}
+
+/* === [AR] توحيد صف الأزرار العلوي في السايد بار (نفس الترتيب والمكان والأسماء في كل المواد، اللون فقط يختلف) | [EN] Uniform Sidebar Action Bar === */
+.uni-sb-bar {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  padding: 12px 12px 8px !important;
+  border-bottom: 1px solid rgba(147,197,253,0.45) !important;
+  margin-bottom: 6px !important;
+  order: -10 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.uni-sb-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 7px 6px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid rgba(147,197,253,0.45) !important;
+  background: rgba(59,130,246,0.16) !important;
+  color: #f8fafc !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease !important;
+}
+.uni-sb-btn:hover {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+/* Hide legacy duplicate top controls inside sidebar so ONLY the unified bar appears */
+.sb-top-controls, .sb-actions, #desktopThemeBtn, #themeToggleSide, #sbThemeBtn, #sbResetBtn, #btnResetTop {
+  display: none !important;
+}
+/* Replace hardcoded green on completed sidebar checkboxes with THIS course's own color! */
+.done .sb-check, .is-done .sb-check, .is-done .nav-check, .done .nav-check, .done .dot, .done .check-dot, .is-done .check-dot {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* === [AR] إصلاح جذري للسايد بار: كل مادة بلونها فقط بدون أي أخضر متسرب | [EN] Clean Fixed Sidebar CSS (No Comma-Expansion Bug) === */
+aside.sidebar, aside#sidebar, aside.sidebar-container {
+  background: #071122 !important;
+  border-left: 2px solid rgba(59,130,246,0.32) !important;
+  width: 295px !important;
+}
+.sb-group, .sb-group-label, .nav-group, .nav-group-label {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  color: #fbbf24 !important;
+  margin: 12px 6px 5px !important;
+  padding: 0 4px !important;
+}
+.sb-link, .nav-btn, .nav-link, #sideNav a {
+  width: 100% !important;
+  text-align: right !important;
+  border: 1.5px solid transparent !important;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  padding: 9px 12px !important;
+  border-radius: 11px !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  text-decoration: none !important;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+.sb-link:hover, .nav-btn:hover, .nav-link:hover, #sideNav a:hover {
+  background: rgba(59,130,246,0.16) !important;
+  color: #ffffff !important;
+}
+.sb-link.active, .nav-btn.active, .nav-link.active, #sideNav a.active {
+  background: linear-gradient(135deg,#2563eb,#3b82f6) !important;
+  color: #ffffff !important;
+  border-color: #93c5fd !important;
+}
+.sb-quiz-sub, .nav-sub, .sb-sub {
+  padding: 6px 26px 6px 10px !important;
+  font-size: 0.78rem !important;
+  color: #93c5fd !important;
+}
+.sb-check, .nav-check, .check-dot, #sideNav a .dot {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  border: 1.5px solid rgba(147,197,253,0.5) !important;
+  background: transparent !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  color: transparent !important;
+}
+.sb-link.done .sb-check,
+.sb-link.is-done .sb-check,
+.nav-btn.done .nav-check,
+.nav-btn.is-done .nav-check,
+.nav-link.done .check-dot,
+.nav-link.is-done .check-dot,
+#sideNav a.done .dot {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* === [AR] توحيد مكان مربع الإنجاز (نفس المكان في يسار السطر RTL في كل المواد) | [EN] Uniform Sidebar Checkbox Alignment === */
+.sb-link, .nav-btn, .nav-link, #sideNav a, #sidebarNav button, #sidebarNav a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.sb-check, .nav-check, .check-dot, #sideNav a .dot {
+  order: 2 !important;
+  margin-right: auto !important;
+  margin-left: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+}
+
+/* === [AR] مربع الإنجاز الموحد في يسار كل درس بقواعد البيانات + إخفاء رابط التصفير المكرر | [EN] DB Sidebar Checkboxes & Hide Duplicate Reset === */
+#resetProgressBtn { display: none !important; }
+.db-sb-chk {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(147, 197, 253, 0.55);
+  background: transparent;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: transparent;
+  flex-shrink: 0;
+  cursor: pointer;
+  margin-right: auto;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.db-sb-chk:hover { transform: scale(1.14); border-color: #60a5fa; }
+.db-sb-chk.checked {
+  background: #2563eb;
+  border-color: #93c5fd;
+  color: #ffffff;
+}
+
+/* === [AR] إزالة علامة الصح الخضراء المكررة + تحويل شريط التقدم للأزرق | [EN] DB Remove Duplicate Check & Blue Progress Bar === */
+#sidebarNav button[data-nav] .text-green-400,
+#sidebarNav button[data-nav] .text-emerald-400,
+#sidebarNav button[data-nav] .text-green-500,
+#sidebarNav button[data-nav] .text-emerald-500,
+#sidebarNav button[data-nav] span.font-black.text-green-400 {
+  display: none !important;
+}
+#progressBar, #progressFill, .bg-red-500, .bg-red-600 {
+  background: linear-gradient(90deg, #2563eb, #3b82f6) !important;
+}
+
+  /* [AR] تنسيق كتاب التطبيقات الشامل لقواعد البيانات (ثيم أزرق) | [EN] Databases Booklet Styles */
+  .db-bk-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 8px; }
+  .db-bk-jump { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(37,99,235,0.08); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; }
+  .db-bk-jump:hover { border-color: #3b82f6; color: #60a5fa; }
+  .db-bk-q { padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 14px; line-height: 1.75; }
+  .db-bk-q:last-child { border-bottom: none; }
+  .db-bk-opts { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 4px; font-size: 13.5px; opacity: 0.85; }
+  details.db-bk-ans { margin-top: 6px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; background: rgba(16,185,129,0.07); }
+  details.db-bk-ans > summary { cursor: pointer; font-weight: 800; font-size: 13px; color: #10b981; }
+  details.db-bk-ans .ans-body { padding-top: 5px; font-size: 13.5px; line-height: 1.7; }
+  pre.db-bk-code { background: #0b1220; color: #e2e8f0; padding: 11px 13px; border-radius: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.65; overflow-x: auto; direction: ltr; text-align: left; margin: 8px 0; border: 1px solid rgba(59,130,246,0.28); }
+  table.db-bk-tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+  table.db-bk-tbl th, table.db-bk-tbl td { border: 1px solid var(--border); padding: 7px 9px; text-align: right; line-height: 1.6; }
+  table.db-bk-tbl th { background: rgba(37,99,235,0.16); font-weight: 800; }
+
+
+/* === [AR] توحيد أيقونات المواد + مسافات كتاب التطبيقات + إغلاق/فتح الفصول | [EN] Unified Icons, Booklet Spacing & Accordion Polish === */
+.uni-course-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  border-radius: 10px !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22) !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+}
+.uni-brand-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+/* Enforce generous spacing between all cards/chapters in #booklet */
+#booklet .card {
+  margin-bottom: 20px !important;
+  padding: 20px !important;
+  border-radius: 14px !important;
+}
+#booklet details.bk-chapter {
+  margin-bottom: 18px !important;
+  border: 1px solid var(--border, rgba(148,163,184,0.25)) !important;
+  border-radius: 14px !important;
+  background: var(--surface, var(--card, rgba(255,255,255,0.03))) !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+}
+#booklet details.bk-chapter > summary.bk-chapter-sum {
+  list-style: none !important;
+  cursor: pointer !important;
+  padding: 16px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  line-height: 1.45 !important;
+  transition: background 0.15s ease !important;
+}
+#booklet details.bk-chapter > summary.bk-chapter-sum::-webkit-details-marker { display: none !important; }
+#booklet details.bk-chapter > summary.bk-chapter-sum:hover {
+  background: rgba(148,163,184,0.08) !important;
+}
+#booklet details.bk-chapter > summary.bk-chapter-sum::after {
+  content: '▾' !important;
+  font-size: 16px !important;
+  opacity: 0.75 !important;
+  transition: transform 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+#booklet details.bk-chapter[open] > summary.bk-chapter-sum::after {
+  transform: rotate(180deg) !important;
+}
+#booklet details.bk-chapter[open] > summary.bk-chapter-sum {
+  border-bottom: 1px solid var(--border, rgba(148,163,184,0.2)) !important;
+}
+#booklet details.bk-chapter > .bk-chapter-body {
+  padding: 18px 20px 22px !important;
+}
+#booklet .bk-index-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+}
+#booklet .bk-jump {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 11px 14px !important;
+  border-radius: 10px !important;
+  line-height: 1.4 !important;
+}
+/* Ensure main content container & pagination never overlap or clip */
+main, .main, .content, #main {
+  overflow-x: hidden !important;
+}
+.uni-pager {
+  margin-top: 28px !important;
+  margin-bottom: 24px !important;
+}
+
+
+
+/* === [AR] إصلاح شامل للتجاوب على الموبايل + منع خروج أزرار التنقل عن الشاشة | [EN] Bulletproof Mobile Layout & Pager Fix === */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+main, .main, #main, .content {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.uni-brand-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0 !important;
+}
+.uni-brand-row > span:last-child {
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.3 !important;
+}
+/* Responsive, non-overflowing bottom pager */
+.uni-pager {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  margin-top: 26px !important;
+  margin-bottom: 22px !important;
+  padding: 12px !important;
+}
+.uni-pager-btn {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  padding: 10px 12px !important;
+}
+.uni-pager-title {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  line-height: 1.35 !important;
+  font-size: 13px !important;
+}
+.uni-pager-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+}
+/* Booklet toggle button breathing room */
+#booklet .bk-toggle-bar, #booklet .uni-bk-toolbar {
+  margin: 14px 0 18px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+#booklet details.bk-chapter {
+  margin-top: 0 !important;
+  margin-bottom: 18px !important;
+}
+@media (max-width: 960px) {
+  html, body {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  aside.sidebar, aside#sidebar, aside.sidebar-container {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: min(300px, 86vw) !important;
+    max-width: 86vw !important;
+    z-index: 60 !important;
+  }
+  main, .main, #main, .content {
+    display: block !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .hero, section.lesson, section.section, .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .hero-badges, .hero h1, .hero p {
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+  }
+}
+@media (max-width: 640px) {
+  .uni-pager {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+  .uni-pager-count {
+    grid-column: 1 / -1 !important;
+    order: -1 !important;
+    width: fit-content !important;
+    margin: 0 auto 2px !important;
+  }
+  .uni-pager-btn {
+    padding: 9px 10px !important;
+  }
+  .uni-pager-label {
+    font-size: 11px !important;
+  }
+  .uni-pager-title {
+    font-size: 12px !important;
+  }
+}
+
+
+
+/* ============================================================================
+   [AR] تنسيق أزرار التنقل السفلية (السابق / التالي) بلون مادة Databases (Blue)
+   [EN] Premium Course-Themed Pagination Buttons — Databases (Blue)
+   لتعديل الألوان أو المقاسات: عدّل المتغيرات أو القواعد أسفل هذا التعليق مباشرة
+   ============================================================================ */
+
+/* [AR] حاوية شريط التنقل السفلي | [EN] Bottom Pager Card Container */
+.uni-pager {
+  background: rgba(15, 28, 56, 0.55) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.42) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  padding: 14px !important;
+  gap: 12px !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* [AR] شريط التنقل في الوضع الفاتح | [EN] Light Mode Pager Container */
+[data-theme="light"] .uni-pager,
+body.light .uni-pager {
+  background: #ffffff !important;
+  border-color: rgba(96, 165, 250, 0.42) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* [AR] شارة رقم الصفحة في المنتصف | [EN] Page Counter Pill Badge */
+.uni-pager-count {
+  background: rgba(59, 130, 246, 0.14) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(96, 165, 250, 0.42) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2px !important;
+}
+
+[data-theme="light"] .uni-pager-count,
+body.light .uni-pager-count {
+  color: #1d4ed8 !important;
+}
+
+/* [AR] زر السابق (تصميم أنيق محدد بلون المادة) | [EN] Previous Button (Tinted Outline Style) */
+.uni-pager-btn.prev {
+  background: rgba(59, 130, 246, 0.14) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.42) !important;
+  border-radius: 14px !important;
+  color: #f8fafc !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+[data-theme="light"] .uni-pager-btn.prev,
+body.light .uni-pager-btn.prev {
+  background: rgba(59, 130, 246, 0.14) !important;
+  color: #0f172a !important;
+}
+
+.uni-pager-btn.prev:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.24) !important;
+  border-color: #3b82f6 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 18px rgba(59, 130, 246, 0.30) !important;
+}
+
+.uni-pager-btn.prev .uni-pager-label {
+  color: #93c5fd !important;
+  opacity: 0.95 !important;
+}
+
+[data-theme="light"] .uni-pager-btn.prev .uni-pager-label,
+body.light .uni-pager-btn.prev .uni-pager-label {
+  color: #1d4ed8 !important;
+}
+
+/* [AR] زر التالي (تصميم بارز متدرج بلون المادة) | [EN] Next Button (Primary Gradient Style) */
+.uni-pager-btn.next {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.30) !important;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
+}
+
+.uni-pager-btn.next:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.30) !important;
+  filter: brightness(1.04) !important;
+}
+
+.uni-pager-btn.next .uni-pager-label {
+  color: rgba(255, 255, 255, 0.92) !important;
+  opacity: 1 !important;
+}
+
+.uni-pager-btn.next .uni-pager-title {
+  color: #ffffff !important;
+}
+
+/* [AR] حالة الضغط والتعطيل للأزرار | [EN] Active Press & Disabled Button States */
+.uni-pager-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985) !important;
+}
+
+.uni-pager-btn:disabled {
+  background: rgba(148, 163, 184, 0.06) !important;
+  border: 1.5px dashed rgba(148, 163, 184, 0.28) !important;
+  color: rgba(148, 163, 184, 0.55) !important;
+  box-shadow: none !important;
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.uni-pager-btn:disabled .uni-pager-label,
+.uni-pager-btn:disabled .uni-pager-title {
+  color: rgba(148, 163, 184, 0.6) !important;
+}
+
+/* [AR] تحسين تباعد الأزرار على شاشات الموبايل | [EN] Mobile Pager Button Spacing */
+@media (max-width: 640px) {
+  .uni-pager {
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+  .uni-pager-btn.prev,
+  .uni-pager-btn.next {
+    padding: 10px 11px !important;
+    border-radius: 12px !important;
+  }
+  .uni-pager-label {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+  }
+  .uni-pager-title {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+  }
+}
+
+/* [AR] تنسيق أزرار السابق والتالي داخل دروس قواعد البيانات لتطابق باقي المواد | [EN] Databases Lesson Nav Buttons */
+.btn-red[data-jump] {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.30) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+.btn-red[data-jump]:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.30) !important;
+}
+button[data-jump]:not(.btn-red) {
+  border-radius: 12px !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease !important;
+}
+
+
+
+/* ============================================================================
+   [AR] توحيد الهيدر العلوي للموبايل وأيقونة المظهر (نهاري/ليلي) بنفس ستايل الاستثمار
+   [EN] Unified Mobile Header Bar & Single Theme Toggle Icon — databases.html
+   ============================================================================ */
+.bp-lb { display: none !important; visibility: hidden !important; }
+
+.uni-compact-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  padding: 11px 16px !important;
+  margin-bottom: 14px !important;
+  border-radius: 14px !important;
+  background: #1e3a8a44 !important;
+  border: 1px solid rgba(96,165,250,0.45) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.uni-ch-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 15.5px !important;
+  font-weight: 900 !important;
+  color: var(--text, #f8fafc) !important;
+}
+.uni-ch-pills {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+.uni-ch-pill {
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  background: #1e3a8a88 !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(96,165,250,0.45) !important;
+  white-space: nowrap !important;
+}
+
+/* Unified mobile top bar styling matching investment.html */
+.uni-mobile-bar,
+.mobile-bar,
+.mobile-header,
+.mobile-topbar,
+header.topbar,
+div.topbar {
+  background: #0b1426 !important;
+  border-bottom: 2px solid rgba(96,165,250,0.45) !important;
+  min-height: 54px !important;
+  padding: 8px 12px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+}
+.uni-mb-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+.uni-mb-menu,
+#mobileMenuBtn,
+#openMenu,
+#menuBtn {
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+.uni-mb-title {
+  font-weight: 900 !important;
+  font-size: 0.88rem !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 44vw !important;
+}
+.uni-mb-home {
+  padding: 5px 9px !important;
+  border-radius: 8px !important;
+  background: #1e3a8a !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(96,165,250,0.45) !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+.uni-mb-theme,
+#mobileThemeBtn,
+#mobThemeBtn {
+  padding: 5px 8px !important;
+  border-radius: 8px !important;
+  background: #1e3a8a !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(251, 191, 36, 0.40) !important;
+  font-size: 0.92rem !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  min-width: 32px !important;
+  height: 30px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+/* Hide duplicate legacy sidebar footer note if any */
+footer.page-foot {
+  display: none !important;
+}
+
+
+
+/* ============================================================================
+   [AR] أزرار السابق والتالي المدمجة البسيطة (نفس شكل الاستثمار الأصلي بالظبط، بلون كل مادة)
+   [EN] Sleek Compact Original Investment-Style Buttons — Databases (Blue)
+   ============================================================================ */
+
+/* [AR] إلغاء الصندوق الكبير المحيط بالأزرار لتبقى عائمة ونظيفة أسفل الصفحة | [EN] Transparent Container (No Heavy Card Box) */
+.uni-pager {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 6px 0 18px !important;
+  margin-top: 20px !important;
+  margin-bottom: 12px !important;
+  overflow: visible !important;
+}
+
+/* [AR] رقم الصفحة كنص صغير هادئ في المنتصف | [EN] Subtle Inline Page Counter */
+.uni-pager-count {
+  order: 0 !important;
+  grid-column: auto !important;
+  margin: 0 !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+  border: none !important;
+  color: rgba(148, 163, 184, 0.78) !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* [AR] إعادة الأزرار لحجمها الصغير الأنيق (نفس زرار «ابدأ أسئلة» و«الجزء التالي») | [EN] Compact Auto-Width Buttons */
+.uni-pager-btn,
+.uni-pager-btn.prev,
+.uni-pager-btn.next {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 44% !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 9px 16px !important;
+  border-radius: 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease !important;
+}
+
+/* [AR] إخفاء العنوان الطويل داخل الزر ليظهر بشكل مختصر ونظيف مثل الاستثمار | [EN] Keep Buttons Short & Clean */
+.uni-pager-title {
+  display: none !important;
+}
+.uni-pager-label {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
+}
+
+/* [AR] زر السابق: إطار هادئ وخلفية داكنة شفافة (نفس الاستثمار) | [EN] Previous Button (Subtle Outline) */
+.uni-pager-btn.prev {
+  background: rgba(59,130,246,0.08) !important;
+  border: 1px solid rgba(59,130,246,0.45) !important;
+  color: #f8fafc !important;
+}
+.uni-pager-btn.prev .uni-pager-label {
+  color: #f1f5f9 !important;
+}
+[data-theme="light"] .uni-pager-btn.prev,
+body.light .uni-pager-btn.prev {
+  background: #ffffff !important;
+  border: 1px solid rgba(59,130,246,0.45) !important;
+  color: #1d4ed8 !important;
+}
+[data-theme="light"] .uni-pager-btn.prev .uni-pager-label,
+body.light .uni-pager-btn.prev .uni-pager-label {
+  color: #1d4ed8 !important;
+}
+.uni-pager-btn.prev:hover:not(:disabled) {
+  border-color: #2563eb !important;
+  background: rgba(148, 163, 184, 0.14) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* [AR] زر التالي: لون المادة الأساسي الصافي (نفس زر «الجزء التالي ←» في الاستثمار) | [EN] Next Button (Solid Course Accent) */
+.uni-pager-btn.next {
+  background: #2563eb !important;
+  border: 1px solid #2563eb !important;
+  color: #ffffff !important;
+}
+.uni-pager-btn.next .uni-pager-label {
+  color: #ffffff !important;
+}
+.uni-pager-btn.next:hover:not(:disabled) {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* [AR] حالة الزر المعطّل (أول/آخر صفحة) | [EN] Disabled Button State */
+.uni-pager-btn:disabled {
+  background: transparent !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  color: rgba(148, 163, 184, 0.45) !important;
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+.uni-pager-btn:disabled .uni-pager-label {
+  color: rgba(148, 163, 184, 0.5) !important;
+}
+
+/* [AR] تجاوب الأزرار على الموبايل الصغير | [EN] Small Mobile Button Spacing */
+@media (max-width: 640px) {
+  .uni-pager {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 4px 0 18px !important;
+    gap: 8px !important;
+  }
+  .uni-pager-btn,
+  .uni-pager-btn.prev,
+  .uni-pager-btn.next {
+    padding: 8px 13px !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+  }
+  .uni-pager-label {
+    font-size: 13px !important;
+  }
+  .uni-pager-count {
+    font-size: 11.5px !important;
+    padding: 2px 4px !important;
+  }
+}
+
+/* [AR] أزرار السابق والتالي في قواعد البيانات بنفس الحجم الصغير النظيف | [EN] Databases Compact Nav Buttons */
+.btn-red[data-jump] {
+  background: #2563eb !important;
+  border: 1px solid #2563eb !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 9px 16px !important;
+  font-size: 13.5px !important;
+  box-shadow: none !important;
+}
+.btn-red[data-jump]:hover {
+  background: #1d4ed8 !important;
+}
+
+
+
+/* ============================================================================
+   [AR] إصلاح جذري لفتح وإغلاق السايد بار والتجاوب مع الضغط على الموبايل والتابلت
+   [EN] Bulletproof Mobile Sidebar Drawer Open/Close & Z-Index Fix
+   ============================================================================ */
+aside#sidebar,
+aside.sidebar,
+aside.sidebar-container {
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+aside#sidebar .sb-link,
+aside#sidebar .nav-btn,
+aside#sidebar .nav-link,
+aside#sidebar a,
+aside#sidebar button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+@media (max-width: 960px) {
+  aside#sidebar,
+  aside.sidebar,
+  aside.sidebar-container {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: min(300px, 86vw) !important;
+    max-width: 86vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    z-index: 999 !important;
+    transform: translateX(100%) !important;
+    transition: transform 0.25s ease !important;
+    pointer-events: none !important;
+  }
+  aside#sidebar.open,
+  aside.sidebar.open,
+  aside.sidebar-container.open,
+  aside#sidebar.show,
+  aside.sidebar.show {
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+  /* Backdrop / Overlay behind open drawer */
+  .overlay.open,
+  .overlay.show,
+  .backdrop.open,
+  .backdrop.show,
+  .sidebar-backdrop.open,
+  .sidebar-backdrop.show,
+  .sb-backdrop.open,
+  .sb-backdrop.show,
+  #sidebarOverlay.open,
+  #sidebarOverlay.show,
+  #sidebarBackdrop.open,
+  #sidebarBackdrop.show {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0.62) !important;
+    z-index: 998 !important;
+    pointer-events: auto !important;
+  }
+}
+/* Ensure mobile menu button is always clickable above content */
+#mobileMenuBtn,
+#openMenu,
+#menuBtn,
+.uni-mb-menu {
+  position: relative !important;
+  z-index: 100 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+
+</style>
 </head>
+<!-- [AR] جسم الصفحة الرئيسي | [EN] Document Body -->
 <body class="min-h-screen flex flex-col lg:flex-row">
 
   <!-- Mobile Header -->
@@ -482,14 +1428,15 @@
   <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/60 z-40 lg:hidden"></div>
 
   <!-- Right Sidebar (RTL Navigation) -->
-  <aside id="sidebar" class="sidebar w-full lg:w-[310px] lg:sticky lg:top-0 lg:h-screen flex-shrink-0 border-l-2 border-blue-600 flex flex-col">
+  <!-- [AR] القائمة الجانبية للتنقل بين الأقسام | [EN] Sidebar Navigation Drawer -->
+<aside id="sidebar" class="sidebar w-full lg:w-[310px] lg:sticky lg:top-0 lg:h-screen flex-shrink-0 border-l-2 border-blue-600 flex flex-col">
     <div class="p-4 border-b border-zinc-800">
       <div class="flex items-start justify-between gap-2">
         <div>
           <div class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded bg-blue-600/20 text-blue-300 border border-blue-600/50 mb-1.5">
             SQL Server • نظري + عملي
           </div>
-          <h1 class="text-lg font-black leading-tight text-white">قواعد البيانات</h1>
+          <div class="uni-brand-row"><span class="uni-course-icon" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);border:1px solid rgba(59,130,246,.35);" aria-hidden="true">🗄️</span><h1 class="text-lg font-black leading-tight text-white">قواعد البيانات</h1></div>
           <p class="text-xs text-zinc-400 mt-0.5">شرح مبسط من الصفر للامتحان</p>
           <p class="text-[11px] font-bold text-blue-300 mt-1">by Youssef almohamady</p>
         </div>
@@ -514,7 +1461,7 @@
           <div id="progressBar" class="h-full bg-gradient-to-l from-red-500 to-red-700 transition-all duration-300" style="width: 0%;"></div>
         </div>
         <div class="flex items-center justify-between mt-1.5 text-[11px] text-zinc-400">
-          <span id="progressCount">0 من 15 درس</span>
+          <span id="progressCount">0 من 16 درس</span>
           <button id="resetProgressBtn" class="text-blue-300 hover:text-red-300 underline font-semibold">تصفير</button>
         </div>
       </div>
@@ -530,7 +1477,8 @@
   </aside>
 
   <!-- Main Content Area -->
-  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
+  <!-- [AR] منطقة المحتوى الرئيسي للدروس والأقسام | [EN] Main Content Area -->
+<main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
     <div id="mainContent">
       <!-- Populated by JS -->
     </div>
@@ -559,9 +1507,16 @@
     </div>
   </div>
 
-  <script>
+  <!-- [AR] كود JavaScript رقم 1 | [EN] JavaScript Block #1 -->
+<script>
+// ============================================================================
+// [AR] بداية كود JavaScript رقم 1 — منطق الصفحة والتفاعل والصيانة
+// [EN] Start of JavaScript block #1 — UI Logic, State & Maintenance
+// ============================================================================
+
     // ===================== STORAGE HELPERS =====================
     const STORAGE_KEY = 'db_study_hub_redblack_v1';
+    // [AR] تحميل حالة التقدم المحفوظة من localStorage | [EN] Load saved progress state from localStorage
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -569,6 +1524,7 @@
       } catch (e) {}
       return { completed: {}, darkMode: false, detailedMode: false };
     }
+    // [AR] حفظ حالة التقدم الحالية في localStorage | [EN] Save current progress state to localStorage
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
@@ -2398,6 +3354,42 @@ CREATE TABLE Hotel_Complaint (
             "html": "<p class=\"font-bold mb-1\">ثانيًا: إضافة عمود السعر (<code>Price</code>) لجدول المركز الطبي:</p><pre dir=\"ltr\" class=\"sql-block p-3 rounded-lg text-xs sm:text-sm overflow-x-auto mb-3\">ALTER TABLE Medical_center\nADD Price money;</pre><p class=\"font-bold mb-1\">ثالثًا: إدخال سجلَّين جديدَين <span class=\"text-xs font-semibold opacity-90\">(تصحيح SQL Server #1 و #2)</span>:</p><pre dir=\"ltr\" class=\"sql-block p-3 rounded-lg text-xs sm:text-sm overflow-x-auto mb-2\">INSERT INTO Medical_center (name, phone)\nVALUES (N'مركز الأمل', '0100000001');\n\nINSERT INTO Medical_center (name, phone)\nVALUES (N'مركز الحياة', '0100000002');</pre><p class=\"text-xs mb-3\"><strong>ملاحظة دقيقة لـ SQL Server:</strong> استخدمنا البادئة <code>N'...'</code> لتخزين النص العربي بترميز Unicode دون أن يتحول إلى <code>????</code>. كما يجب أن يكون العمود <code>code</code> مُعرَّفًا كـ <code>IDENTITY</code> (ترقيم تلقائي)؛ أما إذا لم يكن كذلك فيلزم تمرير قيم صريحة لـ <code>code</code> لأن SQL Server يرفض قيمة <code>NULL</code> في المفتاح الأساسي (<code>PRIMARY KEY</code>).</p><p class=\"font-bold mb-1\">رابعًا: الاستعلام عن المراكز بالمعادي أو التي يقل سعرها عن 1000 <span class=\"text-xs font-semibold opacity-90\">(تصحيح SQL Server #1)</span>:</p><pre dir=\"ltr\" class=\"sql-block p-3 rounded-lg text-xs sm:text-sm overflow-x-auto mb-3\">SELECT *\nFROM Medical_center\nWHERE address = N'المعادي' OR Price &lt; 1000;</pre><p class=\"font-bold mb-1\">خامسًا: تغيير نوع <code>S_address</code> من <code>varchar(50)</code> إلى <code>tinyint</code> <span class=\"text-xs font-semibold opacity-90\">(تصحيح SQL Server #3)</span>:</p><pre dir=\"ltr\" class=\"sql-block p-3 rounded-lg text-xs sm:text-sm overflow-x-auto mb-2\">ALTER TABLE School\nALTER COLUMN S_address tinyint;</pre><p class=\"text-xs\"><strong>النتيجة الفعلية الصحيحة في SQL Server:</strong> إذا احتوى العمود على أي نصوص سابقة غير رقمية (أو أرقام خارج النطاق <code>0–255</code>)، <strong>يفشل الأمر فورًا برسالة خطأ تحويل:</strong><br><code dir=\"ltr\">Conversion failed when converting the varchar value '...' to data type tinyint.</code><br>ولا يقوم SQL Server بتحويل النصوص السابقة إلى <code>NULL</code> تلقائيًا.</p>"
           }
         ]
+      },
+      {
+            "id": "lesson-16",
+            "num": 16,
+            "group": "كتاب التطبيقات الشامل",
+            "title": "كتاب التطبيقات الشامل (تطبيقات + امتحان)",
+            "source": "تجميع منظم على نمط كتب التطبيقات",
+            "summary": "كتاب تطبيقات متكامل لقواعد البيانات (SQL Server) بنفس أسلوب وتنظيم الاستثمار وتصميم البرامج والاقتصاد: ملخصات مركزة، أسئلة صح وخطأ، اختيار من متعدد، مسائل ERD/Mapping، أكواد SQL Server محلولة، وامتحان تدريبي شامل.",
+            "keywords": "كتاب التطبيقات الشامل اسئلة صح وخطأ اختيار متعدد امتحان ERD Mapping SQL Server DDL DML DQL JOIN GROUP BY HAVING",
+            "blocks": [
+                  {
+                        "type": "callout-green",
+                        "title": "فهرس محتوى كتاب التطبيقات الشامل — قواعد البيانات (SQL Server)",
+                        "html": "<p>تم إعداد هذا الكتيب بنفس ترتيب وفكر كتب التطبيقات: كل فصل يبدأ بملخص مركز، يليه صح وخطأ، اختيار من متعدد، توصيل وتطبيقات عملية محلولة، ثم امتحان شامل.</p><div class='db-bk-index'><span class='db-bk-jump'>الفصل الأول: الأساسيات النظري و BI</span><span class='db-bk-jump'>الفصل الثاني: ERD والتحويل لجداول</span><span class='db-bk-jump'>الفصل الثالث: أوامر SQL Server</span><span class='db-bk-jump'>الامتحان التجريبي الشامل (80 درجة)</span></div>"
+                  },
+                  {
+                        "type": "accordion",
+                        "title": "الفصل الأول: الأساسيات النظري وذكاء الأعمال (BI) — ملخص + 33 سؤالاً",
+                        "html": "<p><strong>أهم المفاهيم:</strong> البيانات (Data) حقائق خام غير معالجة؛ المعلومات (Information) بيانات تمت معالجتها فأصبحت ذات معنى لدعم القرار؛ النظام يتكون من مدخلات ← معالجة ← مخرجات + تغذية عكسية؛ طرق المعالجة: يدوية، ميكانيكية، إلكترونية. قاعدة البيانات (Database) مجموعة من البيانات المرتبطة منطقياً والمخزنة دون تكرار غير ضروري. نظام إدارة قواعد البيانات (DBMS) برنامج وسيط بين المستخدمين وقاعدة البيانات (مثل SQL Server). ذكاء الأعمال (BI) تحويل البيانات الخام إلى رؤى وتقارير لدعم القرار.</p><table class='db-bk-tbl'><thead><tr><th>نوع النظام</th><th>الهدف الأساسي</th><th>مثال</th></tr></thead><tbody><tr><td>معالجة المعاملات (OLTP)</td><td>تسجيل العمليات اليومية السريعة</td><td>تسجيل مبيعات وحجوزات</td></tr><tr><td>ذكاء الأعمال والتحليل (OLAP / BI)</td><td>تحليل البيانات التاريخية ودعم القرار</td><td>تقارير المبيعات السنوية ولوحات المؤشرات</td></tr><tr><td>مستودع البيانات (Data Warehouse)</td><td>تجميع بيانات تاريخية متكاملة من عدة مصادر</td><td>مستودع بيانات بنك</td></tr></tbody></table><h4>السؤال الأول: صح أم خطأ (1–15)</h4><div class=\"db-bk-q\"><strong>1-</strong> البيانات هي الناتج النهائي بعد معالجة المعلومات وتفسيرها. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> المعلومات هي الناتج النهائي بعد معالجة البيانات.</div></details></div><div class=\"db-bk-q\"><strong>2-</strong> من عناصر النظام الأساسية: المدخلات، المعالجة، المخرجات، والتغذية العكسية. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>3-</strong> من طرق معالجة البيانات: الطريقة اليدوية والميكانيكية والإلكترونية. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>4-</strong> التكرار غير المنضبط للبيانات (Redundancy) قد يؤدي إلى تعارض البيانات وعدم اتساقها. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>5-</strong> يُعد نظام إدارة قواعد البيانات (DBMS) مسؤولاً عن الأمان والتحكم في الوصول المتزامن والنسخ الاحتياطي. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>6-</strong> في قواعد البيانات العلائقية، تُخزن البيانات داخل جداول تتكون من صفوف (Records) وأعمدة (Fields). ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>7-</strong> المفتاح الأساسي (Primary Key) يقبل القيم الفارغة (NULL) والتكرار. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> لا يقبل NULL ولا يقبل التكرار (فريد).</div></details></div><div class=\"db-bk-q\"><strong>8-</strong> المفتاح الأجنبي (Foreign Key) يُستخدم للربط بين جدولين وتحقيق التكامل المرجعي. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>9-</strong> من خصائص المعلومات الجيدة: الدقة، التوقيت المناسب، الملاءمة، والاكتمال. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>10-</strong> في أنظمة الملفات التقليدية يسهل مشاركة البيانات وتقليل التكرار مقارنة بـ DBMS. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> العكس صحيح؛ أنظمة الملفات تعاني من التكرار وعزلة البيانات.</div></details></div><div class=\"db-bk-q\"><strong>11-</strong> يُستخدم ذكاء الأعمال (BI) لتحويل البيانات التاريخية إلى تقارير ومؤشرات تدعم اتخاذ القرار. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>12-</strong> مستودع البيانات (Data Warehouse) مخصص لتسجيل حركات الإدخال والتعديل اللحظية فقط. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> مستودع البيانات للتخزين التاريخي والتحليل، أما العمليات اللحظية ففي OLTP.</div></details></div><div class=\"db-bk-q\"><strong>13-</strong> عملية ETL تعني: الاستخراج (Extract)، التحويل (Transform)، والتحميل (Load). ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>14-</strong> الاستقلالية بين البيانات والبرامج (Data Independence) من أهم مزايا DBMS. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>15-</strong> كل مفتاح مرشح (Candidate Key) يمكن اختياره كمفتاح أساسي. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><h4>السؤال الثاني: اختر الإجابة الصحيحة (1–15)</h4><div class=\"db-bk-q\"><strong>1- حقائق وأرقام خام لم تخضع للمعالجة بعد تُسمى:</strong><div class=\"db-bk-opts\"><span>أ) معلومات</span><span>ب) بيانات</span><span>ج) معرفة</span><span>د) قرارات</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) بيانات.</div></details></div><div class=\"db-bk-q\"><strong>2- أي مما يلي ليس من خصائص المعلومات الجيدة؟</strong><div class=\"db-bk-opts\"><span>أ) الدقة</span><span>ب) التوقيت المناسب</span><span>ج) الغموض والتحيز</span><span>د) الاكتمال</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) الغموض والتحيز.</div></details></div><div class=\"db-bk-q\"><strong>3- البرنامج الذي يعمل كوسيط بين المستخدمين وقاعدة البيانات هو:</strong><div class=\"db-bk-opts\"><span>أ) المتصفح</span><span>ب) DBMS</span><span>ج) المترجم</span><span>د) نظام التشغيل فقط</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) DBMS.</div></details></div><div class=\"db-bk-q\"><strong>4- في النموذج العلائقي، يُطلق على الصف الواحد داخل الجدول اسم:</strong><div class=\"db-bk-opts\"><span>أ) حقل</span><span>ب) عمود</span><span>ج) سجل (Tuple / Record)</span><span>د) مخطط</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) سجل (Tuple / Record).</div></details></div><div class=\"db-bk-q\"><strong>5- المفتاح الذي يميز كل صف في الجدول بشكل فريد ولا يقبل NULL هو:</strong><div class=\"db-bk-opts\"><span>أ) Foreign Key</span><span>ب) Primary Key</span><span>ج) Alternate Key فقط</span><span>د) Index</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) Primary Key.</div></details></div><div class=\"db-bk-q\"><strong>6- الغرض الأساسي من المفتاح الأجنبي (Foreign Key) هو:</strong><div class=\"db-bk-opts\"><span>أ) زيادة التكرار</span><span>ب) ربط الجداول وتحقيق التكامل المرجعي</span><span>ج) حذف الجدول</span><span>د) تشفير البيانات</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) ربط الجداول وتحقيق التكامل المرجعي.</div></details></div><div class=\"db-bk-q\"><strong>7- أي مما يلي يُعد من عيوب أنظمة الملفات التقليدية؟</strong><div class=\"db-bk-opts\"><span>أ) سهولة التكامل</span><span>ب) انعدام التكرار</span><span>ج) تكرار البيانات وتضاربها</span><span>د) أمن عالٍ جداً</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) تكرار البيانات وتضاربها.</div></details></div><div class=\"db-bk-q\"><strong>8- اختصار عملية نقل البيانات إلى مستودع البيانات هو:</strong><div class=\"db-bk-opts\"><span>أ) SQL</span><span>ب) ERD</span><span>ج) ETL</span><span>د) DDL</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) ETL.</div></details></div><div class=\"db-bk-q\"><strong>9- الأنظمة المخصصة لتسجيل العمليات اليومية اللحظية (بيع، حجز) هي:</strong><div class=\"db-bk-opts\"><span>أ) OLAP</span><span>ب) OLTP</span><span>ج) Data Mining فقط</span><span>د) Dashboards</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) OLTP.</div></details></div><div class=\"db-bk-q\"><strong>10- في لوحة المؤشرات (Dashboard) يُستخدم ذكاء الأعمال (BI) بغرض:</strong><div class=\"db-bk-opts\"><span>أ) كتابة أكواد C++</span><span>ب) دعم اتخاذ القرار</span><span>ج) استبدال نظام التشغيل</span><span>د) تخفيض دقة البيانات</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) دعم اتخاذ القرار.</div></details></div><div class=\"db-bk-q\"><strong>11- تُعرف البيانات التي تصف بيانات أخرى (مثل نوع العمود وحجمه) بـ:</strong><div class=\"db-bk-opts\"><span>أ) Metadata</span><span>ب) Redundancy</span><span>ج) Query</span><span>د) Record</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">أ) Metadata.</div></details></div><div class=\"db-bk-q\"><strong>12- إذا أُدخل رقم قسم غير موجود في جدول الأقسام داخل جدول الموظفين فهذا ينتهك:</strong><div class=\"db-bk-opts\"><span>أ) الاستقلالية</span><span>ب) التكامل المرجعي (Referential Integrity)</span><span>ج) سرعة المعالجة</span><span>د) التوقيت</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) التكامل المرجعي.</div></details></div><div class=\"db-bk-q\"><strong>13- أي مما يلي يُعد مثالاً على نظام إدارة قواعد بيانات علائقية (RDBMS)؟</strong><div class=\"db-bk-opts\"><span>أ) HTML</span><span>ب) SQL Server</span><span>ج) CSS</span><span>د) Word</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) SQL Server.</div></details></div><div class=\"db-bk-q\"><strong>14- الوظيفة التي تمنع تلف البيانات عند انقطاع الكهرباء أثناء تنفيذ عملية هي:</strong><div class=\"db-bk-opts\"><span>أ) الاسترجاع والنسخ الاحتياطي (Backup & Recovery)</span><span>ب) التنسيق</span><span>ج) العرض</span><span>د) الفهرسة فقط</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">أ) الاسترجاع والنسخ الاحتياطي.</div></details></div><div class=\"db-bk-q\"><strong>15- التغذية العكسية (Feedback) في النظام تعني:</strong><div class=\"db-bk-opts\"><span>أ) حذف المدخلات</span><span>ب) استخدام جزء من المخرجات لتحسين وتصحيح المدخلات أو المعالجة</span><span>ج) إيقاف النظام</span><span>د) تكرار البيانات</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) استخدام جزء من المخرجات لتحسين المدخلات أو المعالجة.</div></details></div><h4>السؤال الثالث: أسئلة مقالية وتوصيل</h4><div class=\"db-bk-q\"><strong>1- قارن بين البيانات (Data) والمعلومات (Information) مع مثال عملي.</strong><details class=\"db-bk-ans\"><summary>نموذج الإجابة</summary><div class=\"ans-body\">البيانات: حقائق خام غير معالجة مثل درجات الطلاب <code>[70, 85, 90]</code>. المعلومات: بيانات معالجة ذات معنى مثل «متوسط درجات المادة 81.6% ونسبة النجاح 100%».</div></details></div><div class=\"db-bk-q\"><strong>2- اذكر 4 مزايا لاستخدام DBMS مقارنة بأنظمة الملفات التقليدية.</strong><details class=\"db-bk-ans\"><summary>نموذج الإجابة</summary><div class=\"ans-body\">(1) تقليل تكرار البيانات وتضاربها. (2) مشاركة البيانات بين عدة مستخدمين. (3) الأمان والصلاحيات والنسخ الاحتياطي. (4) استقلالية البيانات عن البرامج التطبيقية.</div></details></div><div class=\"db-bk-q\"><strong>3- اشرح باختصار مراحل ETL في ذكاء الأعمال (BI).</strong><details class=\"db-bk-ans\"><summary>نموذج الإجابة</summary><div class=\"ans-body\"><strong>Extract:</strong> استخراج البيانات من المصادر المختلفة. <strong>Transform:</strong> تنظيف وتوحيد وتحويل البيانات. <strong>Load:</strong> تحميل البيانات النظيفة داخل مستودع البيانات.</div></details></div>"
+                  },
+                  {
+                        "type": "accordion",
+                        "title": "الفصل الثاني: نمذجة البيانات و ERD والتحويل لجداول — ملخص + 25 سؤالاً وتطبيقاً",
+                        "html": "<table class='db-bk-tbl'><thead><tr><th>عنصر ERD</th><th>الشكل الهندسي</th><th>قاعدة التحويل لجداول (Mapping)</th></tr></thead><tbody><tr><td>كيان قوي (Strong Entity)</td><td>مستطيل</td><td>يُحوَّل إلى جدول مستقل ومفتاحه الأساسي PK</td></tr><tr><td>كيان ضعيف (Weak Entity)</td><td>مستطيل مزدوج</td><td>جدول يأخذ PK الكيان القوي + المفتاح الجزئي كمفتاح مركب</td></tr><tr><td>سمة متعددة القيم (Multivalued)</td><td>بيضاوي مزدوج</td><td>جدول جديد (PK الأصلي + السمة) كمفتاح أساسي مركب</td></tr><tr><td>علاقة 1 : 1</td><td>معين</td><td>يُوضع PK أحد الجدولين كـ FK في الآخر (يفضل في جهة المشاركة الكلية)</td></tr><tr><td>علاقة 1 : N</td><td>معين</td><td>يُوضع PK جهة الـ (1) كـ FK في جهة الـ (N)</td></tr><tr><td>علاقة M : N</td><td>معين</td><td>يُنشأ جدول وسيط يحوي PK الجدولين معاً (كمفتاح مركب و FKs)</td></tr></tbody></table><h4>السؤال الأول: صح أم خطأ (1–12)</h4><div class=\"db-bk-q\"><strong>1-</strong> يُمثَّل الكيان (Entity) في مخطط ERD بشكل بيضاوي. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> الكيان يُمثَّل بمستطيل؛ الشكل البيضاوي للسمات (Attributes).</div></details></div><div class=\"db-bk-q\"><strong>2-</strong> السمة المشتقة (Derived Attribute) مثل العمر المحسوب من تاريخ الميلاد تُرسم بشكل بيضاوي متقطع. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>3-</strong> السمة متعددة القيم (Multivalued) مثل أرقام الهواتف تُرسم بشكل بيضاوي مزدوج. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>4-</strong> في علاقة (1 : N) نضع المفتاح الأساسي لجهة الـ N كمفتاح أجنبي في جهة الـ 1. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> العكس صحيح: نضع PK جهة الـ 1 كـ FK في جهة الـ N.</div></details></div><div class=\"db-bk-q\"><strong>5-</strong> كل علاقة (M : N) تتحول دائماً إلى جدول وسيط (Associative Table). ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>6-</strong> الكيان الضعيف (Weak Entity) لا يمتلك مفتاحاً أساسياً كاملاً بمفرده ويعتمد على كيان قوي. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>7-</strong> تُوضع السمة الوصفية الخاصة بعلاقة (M : N) مثل (الدرجة) داخل جدول الطالب. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> تُوضع داخل الجدول الوسيط للعلاقة (مثل جدول Enrollment).</div></details></div><div class=\"db-bk-q\"><strong>8-</strong> الخط المزدوج بين الكيان والعلاقة يعني مشاركة كلية (Total Participation). ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>9-</strong> السمة المركبة (Composite Attribute) مثل الاسم الكامل تُقسَّم إلى سمات بسيطة عند التحويل لجداول. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>10-</strong> المفتاح المركب (Composite Key) يتكون من عمودين أو أكثر معاً لتمييز كل صف بشكل فريد. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>11-</strong> العلاقة الأحادية (Recursive) تحدث عندما يرتبط الكيان بنفسه (مثل الموظف والمدير). ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>12-</strong> في العلاقة (1 : 1) إذا كانت جهة واحدة فقط ذات مشاركة كلية، نضع FK فيها لتجنب قيم NULL. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><h4>السؤال الثاني: اختر الإجابة الصحيحة (1–12)</h4><div class=\"db-bk-q\"><strong>1- الشكل الذي يمثل العلاقة (Relationship) في ERD هو:</strong><div class=\"db-bk-opts\"><span>أ) مستطيل</span><span>ب) بيضاوي</span><span>ج) معين</span><span>د) مثلث</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) معين.</div></details></div><div class=\"db-bk-q\"><strong>2- أي سمة تُرسم تحت اسمها خط في ERD؟</strong><div class=\"db-bk-opts\"><span>أ) المشتقة</span><span>ب) المفتاح الأساسي (PK)</span><span>ج) متعددة القيم</span><span>د) المركبة</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) المفتاح الأساسي (PK).</div></details></div><div class=\"db-bk-q\"><strong>3- علاقة «القسم به عدة موظفين، والموظف يعمل في قسم واحد» نوعها:</strong><div class=\"db-bk-opts\"><span>أ) 1:1</span><span>ب) 1:N</span><span>ج) M:N</span><span>د) أحادية</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) 1:N.</div></details></div><div class=\"db-bk-q\"><strong>4- علاقة «الطالب يسجل في عدة مواد، والمادة يسجل فيها عدة طلاب» نوعها:</strong><div class=\"db-bk-opts\"><span>أ) 1:1</span><span>ب) 1:N</span><span>ج) M:N</span><span>د) ضعيفة</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) M:N.</div></details></div><div class=\"db-bk-q\"><strong>5- عند تحويل علاقة M:N بين Student و Course نحصل على:</strong><div class=\"db-bk-opts\"><span>أ) جدول واحد</span><span>ب) جدولين فقط</span><span>ج) 3 جداول (بإضافة جدول وسيط)</span><span>د) 4 جداول</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) 3 جداول.</div></details></div><div class=\"db-bk-q\"><strong>6- عند تحويل سمة متعددة القيم مثل Phone لموظف:</strong><div class=\"db-bk-opts\"><span>أ) تُحذف</span><span>ب) تُنشأ لها جدول منفصل يحوي EmpID و Phone</span><span>ج) تُضاف كعمود نصي فقط دائماً</span><span>د) تصبح كياناً قوياً</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) جدول منفصل يحوي EmpID و Phone.</div></details></div><div class=\"db-bk-q\"><strong>7- مثال على السمة المشتقة (Derived):</strong><div class=\"db-bk-opts\"><span>أ) رقم البطاقة</span><span>ب) تاريخ الميلاد</span><span>ج) العمر (Age)</span><span>د) المدينة</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) العمر (Age).</div></details></div><div class=\"db-bk-q\"><strong>8- مثال على السمة المركبة (Composite):</strong><div class=\"db-bk-opts\"><span>أ) الجنس</span><span>ب) العنوان (الشارع، المدينة، المحافظة)</span><span>ج) السعر</span><span>د) الرقم القومي</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) العنوان.</div></details></div><div class=\"db-bk-q\"><strong>9- لتحويل علاقة 1:N بين Department (1) و Employee (N):</strong><div class=\"db-bk-opts\"><span>أ) نضع DeptID كـ FK داخل Employee</span><span>ب) نضع EmpID كـ FK داخل Department</span><span>ج) ننشئ جدولاً وسيطاً دائماً</span><span>د) ندمجهما دائماً</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">أ) نضع DeptID كـ FK داخل Employee.</div></details></div><div class=\"db-bk-q\"><strong>10- في العلاقة الأحادية للموظف والمدير نضع:</strong><div class=\"db-bk-opts\"><span>أ) جدولاً جديداً دائماً</span><span>ب) عمود ManagerID كـ FK يشير لنفس جدول الموظفين</span><span>ج) PK مزدوج</span><span>د) سمة مشتقة</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) عمود ManagerID يشير لنفس الجدول.</div></details></div><div class=\"db-bk-q\"><strong>11- الكيان الضعيف مثل «المعالين Dependents» للموظف يعتمد في تعريفه على:</strong><div class=\"db-bk-opts\"><span>أ) جدول منفصل بلا علاقات</span><span>ب) الكيان القوي Employee</span><span>ج) سمة مشتقة</span><span>د) جدول وسيط M:N</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) الكيان القوي Employee.</div></details></div><div class=\"db-bk-q\"><strong>12- تُسمى الخطوة التي نحول فيها مخطط ERD إلى جداول علائقية (Schemas):</strong><div class=\"db-bk-opts\"><span>أ) التطبيع</span><span>ب) Mapping / التحويل</span><span>ج) الاستعلام</span><span>د) النسخ الاحتياطي</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) Mapping / التحويل.</div></details></div><h4>السؤال الثالث: تطبيق عملي محلول (تحويل ERD إلى جداول)</h4><div class=\"db-bk-q\"><strong>1- لديك نظام جامعة: الطالب (StuID, Name, Phones[])، المادة (CourseID, Title, Hours)، وعلاقة M:N «يسجل» تحمل سمة الدرجة (Grade). حوّل النظام إلى جداول مع تحديد PK و FK.</strong><details class=\"db-bk-ans\"><summary>نموذج الإجابة</summary><div class=\"ans-body\"><ul><li><code>Student(<u>StuID</u>, Name)</code></li><li><code>Student_Phones(<u>StuID, Phone</u>)</code> — <code>StuID</code> FK يشير إلى <code>Student</code></li><li><code>Course(<u>CourseID</u>, Title, Hours)</code></li><li><code>Enrollment(<u>StuID, CourseID</u>, Grade)</code> — <code>StuID</code> FK، <code>CourseID</code> FK</li></ul></div></details></div>"
+                  },
+                  {
+                        "type": "accordion",
+                        "title": "الفصل الثالث: لغة SQL وأوامر DDL و DML و DQL (SQL Server) — ملخص + 32 سؤالاً وكوداً",
+                        "html": "<table class='db-bk-tbl'><thead><tr><th>الأمر</th><th>النوع</th><th>الوظيفة</th><th>يحذف بنية الجدول؟</th></tr></thead><tbody><tr><td><code>DELETE</code></td><td>DML</td><td>حذف صفوف محددة بـ <code>WHERE</code> (أو الكل)</td><td>لا</td></tr><tr><td><code>TRUNCATE</code></td><td>DDL</td><td>تفريغ كل الصفوف بسرعة وإعادة تصفير IDENTITY</td><td>لا</td></tr><tr><td><code>DROP</code></td><td>DDL</td><td>حذف الجدول بالكامل (بيانات + هيكل)</td><td>نعم</td></tr></tbody></table><h4>السؤال الأول: صح أم خطأ (1–12)</h4><div class=\"db-bk-q\"><strong>1-</strong> أوامر DDL تشمل: <code>CREATE</code> و <code>ALTER</code> و <code>DROP</code> و <code>TRUNCATE</code>. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>2-</strong> أوامر DML تشمل: <code>INSERT</code> و <code>UPDATE</code> و <code>DELETE</code>. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>3-</strong> جملة <code>UPDATE</code> بدون شرط <code>WHERE</code> تعدّل صفاً واحداً فقط. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> تعدّل <strong>جميع</strong> صفوف الجدول!</div></details></div><div class=\"db-bk-q\"><strong>4-</strong> في SQL Server نستخدم <code>LIMIT</code> لتحديد عدد الصفوف المرجعة. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> في SQL Server نستخدم <code>TOP N</code> وليس <code>LIMIT</code>.</div></details></div><div class=\"db-bk-q\"><strong>5-</strong> يُستخدم <code>HAVING</code> لفلترة المجموعات بعد <code>GROUP BY</code>، بينما <code>WHERE</code> لفلترة الصفوف قبل التجميع. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>6-</strong> المقارنة مع القيمة الفارغة في SQL تكون باستخدام <code>= NULL</code>. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> تكون باستخدام <code>IS NULL</code> أو <code>IS NOT NULL</code>.</div></details></div><div class=\"db-bk-q\"><strong>7-</strong> الشرط <code>LIKE 'A%'</code> يطابق أي نص يبدأ بحرف A. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>8-</strong> القيد <code>UNIQUE</code> يمنع التكرار في العمود ويسمح بقيمة <code>NULL</code> (واحدة في SQL Server). ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>9-</strong> دالة <code>COUNT(*)</code> تحسب جميع الصفوف حتى التي تحتوي على قيم NULL. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>10-</strong> <code>ORDER BY</code> ترتّب النتائج تصاعدياً (<code>ASC</code>) بشكل افتراضي. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>11-</strong> القيد <code>CHECK (Salary &gt; 0)</code> يمنع إدخال راتب سالب أو صفر. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>12-</strong> <code>INNER JOIN</code> يُرجع كل الصفوف من الجدولين حتى غير المتطابقة. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> يُرجع فقط الصفوف المتطابقة في الجدولين.</div></details></div><h4>السؤال الثاني: اختر الإجابة الصحيحة (1–15)</h4><div class=\"db-bk-q\"><strong>1- أي أمر ينتمي إلى DDL؟</strong><div class=\"db-bk-opts\"><span>أ) SELECT</span><span>ب) INSERT</span><span>ج) CREATE</span><span>د) UPDATE</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) CREATE.</div></details></div><div class=\"db-bk-q\"><strong>2- أي أمر يُستخدم لتعديل بنية جدول وإضافة عمود جديد؟</strong><div class=\"db-bk-opts\"><span>أ) UPDATE TABLE</span><span>ب) ALTER TABLE</span><span>ج) MODIFY ROW</span><span>د) INSERT COLUMN</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) ALTER TABLE.</div></details></div><div class=\"db-bk-q\"><strong>3- لحذف الجدول بالكامل بما في ذلك هيكله نستخدم:</strong><div class=\"db-bk-opts\"><span>أ) DELETE</span><span>ب) TRUNCATE</span><span>ج) DROP</span><span>د) CLEAR</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) DROP.</div></details></div><div class=\"db-bk-q\"><strong>4- لاسترجاع أول 5 صفوف في SQL Server نكتب:</strong><div class=\"db-bk-opts\"><span>أ) SELECT LIMIT 5 *</span><span>ب) SELECT TOP 5 *</span><span>ج) SELECT FIRST 5 *</span><span>د) SELECT ROW 5 *</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) SELECT TOP 5 *.</div></details></div><div class=\"db-bk-q\"><strong>5- لإزالة القيم المكررة من نتيجة <code>SELECT</code> نستخدم:</strong><div class=\"db-bk-opts\"><span>أ) UNIQUE</span><span>ب) DISTINCT</span><span>ج) SINGLE</span><span>د) FILTER</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) DISTINCT.</div></details></div><div class=\"db-bk-q\"><strong>6- الرمز الذي يمثل «أي عدد من الحروف» مع <code>LIKE</code> هو:</strong><div class=\"db-bk-opts\"><span>أ) _</span><span>ب) *</span><span>ج) %</span><span>د) ?</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) %.</div></details></div><div class=\"db-bk-q\"><strong>7- للبحث عن الموظفين الذين رواتبهم بين 5000 و 10000 (شاملة الحدين):</strong><div class=\"db-bk-opts\"><span>أ) BETWEEN 5000 AND 10000</span><span>ب) IN (5000, 10000)</span><span>ج) LIKE 5000-10000</span><span>د) RANGE</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">أ) BETWEEN 5000 AND 10000.</div></details></div><div class=\"db-bk-q\"><strong>8- الجملة المستخدمة لفلترة المجموعات الناتجة عن <code>GROUP BY</code>:</strong><div class=\"db-bk-opts\"><span>أ) WHERE</span><span>ب) HAVING</span><span>ج) ORDER BY</span><span>د) TOP</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) HAVING.</div></details></div><div class=\"db-bk-q\"><strong>9- للحصول على أعلى راتب في جدول الموظفين نستخدم:</strong><div class=\"db-bk-opts\"><span>أ) SUM(Salary)</span><span>ب) AVG(Salary)</span><span>ج) MAX(Salary)</span><span>د) COUNT(Salary)</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) MAX(Salary).</div></details></div><div class=\"db-bk-q\"><strong>10- القيد الذي يضع قيمة تلقائية للعمود عند عدم إدخال قيمة هو:</strong><div class=\"db-bk-opts\"><span>أ) CHECK</span><span>ب) DEFAULT</span><span>ج) UNIQUE</span><span>د) NOT NULL</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) DEFAULT.</div></details></div><div class=\"db-bk-q\"><strong>11- في SQL Server لعمل ترقيم تلقائي للمفتاح الأساسي نستخدم:</strong><div class=\"db-bk-opts\"><span>أ) AUTO_INCREMENT</span><span>ب) IDENTITY(1,1)</span><span>ج) SERIAL</span><span>د) NEXTVAL</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) IDENTITY(1,1).</div></details></div><div class=\"db-bk-q\"><strong>12- الشرط الصحيح لاختبار أن عمود الإيميل فارغ:</strong><div class=\"db-bk-opts\"><span>أ) Email = NULL</span><span>ب) Email == NULL</span><span>ج) Email IS NULL</span><span>د) Email NULL</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) Email IS NULL.</div></details></div><div class=\"db-bk-q\"><strong>13- لترتيب الموظفين من الأعلى راتباً إلى الأقل نكتب:</strong><div class=\"db-bk-opts\"><span>أ) ORDER BY Salary</span><span>ب) ORDER BY Salary ASC</span><span>ج) ORDER BY Salary DESC</span><span>د) GROUP BY Salary DESC</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) ORDER BY Salary DESC.</div></details></div><div class=\"db-bk-q\"><strong>14- الربط الذي يُرجع جميع صفوف الجدول الأيسر والمتطابق من الأيمن:</strong><div class=\"db-bk-opts\"><span>أ) INNER JOIN</span><span>ب) LEFT JOIN</span><span>ج) RIGHT JOIN</span><span>د) CROSS JOIN</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) LEFT JOIN.</div></details></div><div class=\"db-bk-q\"><strong>15- الأمر الذي يُستخدم لمنح صلاحيات للمستخدم في DCL:</strong><div class=\"db-bk-opts\"><span>أ) CREATE</span><span>ب) GRANT</span><span>ج) SELECT</span><span>د) ALTER</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) GRANT.</div></details></div><h4>السؤال الثالث: مسائل كتابة أكواد SQL Server محلولة</h4><div class=\"db-bk-q\"><strong>1- اكتب أمر إنشاء جدول <code>Students</code> يحتوي على: رقم الطالب (مفتاح أساسي)، الاسم (لا يقبل NULL)، العمر (أكبر من 15)، والمدينة (القيمة الافتراضية 'Cairo').</strong><details class=\"db-bk-ans\"><summary>نموذج الإجابة</summary><div class=\"ans-body\"><pre class='db-bk-code'>CREATE TABLE Students (\n  StuID INT PRIMARY KEY,\n  FullName NVARCHAR(100) NOT NULL,\n  Age INT CHECK (Age &gt; 15),\n  City NVARCHAR(50) DEFAULT 'Cairo'\n);</pre></div></details></div><div class=\"db-bk-q\"><strong>2- اكتب أمراً لإضافة طالب جديد (101, 'Ahmed', 20) ثم تعديل عمره إلى 21.</strong><details class=\"db-bk-ans\"><summary>نموذج الإجابة</summary><div class=\"ans-body\"><pre class='db-bk-code'>INSERT INTO Students (StuID, FullName, Age)\nVALUES (101, N'Ahmed', 20);\n\nUPDATE Students\nSET Age = 21\nWHERE StuID = 101;</pre></div></details></div><div class=\"db-bk-q\"><strong>3- اكتب استعلاماً يعرض رقم القسم وعدد الموظفين ومتوسط رواتبهم لكل قسم، بحيث تظهر الأقسام التي يزيد عدد موظفيها عن 3 فقط، مرتبة تنازلياً حسب المتوسط.</strong><details class=\"db-bk-ans\"><summary>نموذج الإجابة</summary><div class=\"ans-body\"><pre class='db-bk-code'>SELECT DeptID, COUNT(*) AS EmpCount, AVG(Salary) AS AvgSal\nFROM Employees\nGROUP BY DeptID\nHAVING COUNT(*) &gt; 3\nORDER BY AvgSal DESC;</pre></div></details></div><div class=\"db-bk-q\"><strong>4- اكتب استعلاماً يعرض اسم الموظف واسم قسمه باستخدام <code>INNER JOIN</code>.</strong><details class=\"db-bk-ans\"><summary>نموذج الإجابة</summary><div class=\"ans-body\"><pre class='db-bk-code'>SELECT E.EmpName, D.DeptName\nFROM Employees E\nINNER JOIN Departments D ON E.DeptID = D.DeptID;</pre></div></details></div><div class=\"db-bk-q\"><strong>5- اكتشف الخطأ وصحّحه في الجملة: <code>SELECT * FROM Employees WHERE DeptID = NULL LIMIT 3;</code></strong><details class=\"db-bk-ans\"><summary>نموذج الإجابة</summary><div class=\"ans-body\">خطآن: (1) لا نستخدم <code>= NULL</code> بل <code>IS NULL</code>. (2) في SQL Server لا نستخدم <code>LIMIT</code> بل <code>TOP 3</code>.<pre class='db-bk-code'>SELECT TOP 3 * FROM Employees WHERE DeptID IS NULL;</pre></div></details></div>"
+                  },
+                  {
+                        "type": "accordion",
+                        "title": "الامتحان التجريبي الشامل (80 درجة) — محلول بالكامل",
+                        "html": "<p><strong>امتحان تدريبي شامل بنظام كتاب التطبيقات (80 درجة)</strong> — حاول الحل أولاً ثم افتح الإجابة النموذجية.</p><h4>السؤال الأول: صح أم خطأ (20 درجة)</h4><div class=\"db-bk-q\"><strong>1-</strong> المفتاح الأساسي يقبل القيمة NULL مرة واحدة فقط. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> المفتاح الأساسي لا يقبل NULL إطلاقاً (الـ UNIQUE هو الذي يقبل NULL واحدة في SQL Server).</div></details></div><div class=\"db-bk-q\"><strong>2-</strong> علاقة 1:N تُحوَّل بوضع PK جهة الـ 1 كـ FK في جهة الـ N. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>3-</strong> أمر <code>TRUNCATE</code> يحذف بنية الجدول بالكامل. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> يحذف البيانات فقط ويبقي البنية؛ <code>DROP</code> هو الذي يحذف البنية.</div></details></div><div class=\"db-bk-q\"><strong>4-</strong> الشرط <code>HAVING</code> يُستخدم قبل <code>GROUP BY</code>. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> <code>HAVING</code> يُستخدم بعد <code>GROUP BY</code> لفلترة المجموعات.</div></details></div><div class=\"db-bk-q\"><strong>5-</strong> عملية ETL تعني Extract, Transform, Load. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>6-</strong> الكيان الضعيف يظهر بمستطيل مزدوج في مخطط ERD. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>7-</strong> <code>SELECT TOP 5 *</code> هي الصيغة الصحيحة في SQL Server. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>8-</strong> تُوضع السمة الوصفية لعلاقة M:N في الجدول الوسيط. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>9-</strong> يُستخدم <code>DELETE</code> بدون <code>WHERE</code> لحذف جميع الصفوف مع بقاء الجدول. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>صح.</strong></div></details></div><div class=\"db-bk-q\"><strong>10-</strong> في أنظمة الملفات التقليدية تقل احتمالية تكرار البيانات. ( )<details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\"><strong>خطأ.</strong> تزداد جداً مقارنة بـ DBMS.</div></details></div><h4>السؤال الثاني: اختر الإجابة الصحيحة (30 درجة)</h4><div class=\"db-bk-q\"><strong>1- أفضل نظام لتقارير التحليل التاريخية هو:</strong><div class=\"db-bk-opts\"><span>أ) OLTP</span><span>ب) OLAP / BI</span><span>ج) File System</span><span>د) HTML</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) OLAP / BI.</div></details></div><div class=\"db-bk-q\"><strong>2- أي قيد يضمن أن قيمة العمود موجودة في جدول آخر؟</strong><div class=\"db-bk-opts\"><span>أ) CHECK</span><span>ب) UNIQUE</span><span>ج) FOREIGN KEY</span><span>د) DEFAULT</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) FOREIGN KEY.</div></details></div><div class=\"db-bk-q\"><strong>3- أي عبارة تُرجع أسماء الموظفين التي تنتهي بحرف 'd'؟</strong><div class=\"db-bk-opts\"><span>أ) LIKE 'd%'</span><span>ب) LIKE '%d'</span><span>ج) LIKE '_d'</span><span>د) = '%d'</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) LIKE '%d'.</div></details></div><div class=\"db-bk-q\"><strong>4- الفرق بين <code>COUNT(*)</code> و <code>COUNT(col)</code> هو:</strong><div class=\"db-bk-opts\"><span>أ) لا فرق</span><span>ب) COUNT(col) تتجاهل NULL</span><span>ج) COUNT(*) تتجاهل NULL</span><span>د) COUNT(*) تعمل مع أرقام فقط</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ب) COUNT(col) تتجاهل NULL.</div></details></div><div class=\"db-bk-q\"><strong>5- أي مما يلي يُعد من أوامر DQL؟</strong><div class=\"db-bk-opts\"><span>أ) CREATE</span><span>ب) INSERT</span><span>ج) SELECT</span><span>د) DROP</span></div><details class=\"db-bk-ans\"><summary>الإجابة</summary><div class=\"ans-body\">ج) SELECT.</div></details></div><h4>السؤال الثالث: تصميم و SQL (30 درجة)</h4><div class=\"db-bk-q\"><strong>1- نظام مكتبة: كتاب (BookID, Title, Price)، عضو (MemberID, Name)، وعلاقة استعارة M:N تحمل (BorrowDate, ReturnDate). اكتب الجداول الناتجة + استعلام عرض الكتب التي سعرها أكبر من 100 مرتبة تنازلياً.</strong><details class=\"db-bk-ans\"><summary>نموذج الإجابة</summary><div class=\"ans-body\"><ul><li><code>Books(<u>BookID</u>, Title, Price)</code></li><li><code>Members(<u>MemberID</u>, Name)</code></li><li><code>Borrowing(<u>BookID, MemberID</u>, BorrowDate, ReturnDate)</code></li></ul><pre class='db-bk-code'>SELECT Title, Price\nFROM Books\nWHERE Price &gt; 100\nORDER BY Price DESC;</pre></div></details></div>"
+                  }
+            ]
       }
     ];
 
@@ -2789,6 +3781,7 @@ CREATE TABLE Hotel_Complaint (
 
     // ===================== TOAST & COPY =====================
     let toastTimer = null;
+    // [AR] إظهار رسالة تنبيه سريعة مؤقتة للمستخدم (Toast) | [EN] Display a temporary toast notification
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -2797,6 +3790,7 @@ CREATE TABLE Hotel_Complaint (
       toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
+    // [AR] نسخ نص أو كود إلى الحافظة (Clipboard) | [EN] Copy text/code snippet to clipboard
     function copyText(text) {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => showToast('تم نسخ الكود ✓')).catch(() => fallbackCopy(text));
@@ -2804,6 +3798,7 @@ CREATE TABLE Hotel_Complaint (
         fallbackCopy(text);
       }
     }
+    // [AR] طريقة بديلة للنسخ في المتصفحات القديمة | [EN] Fallback clipboard copy method
     function fallbackCopy(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -2820,6 +3815,7 @@ CREATE TABLE Hotel_Complaint (
       document.body.removeChild(ta);
     }
 
+    // [AR] تلوين أوامر وكلمات SQL Server المفتاحية داخل عرض الكود | [EN] Syntax-highlight SQL Server keywords
     function highlightSQL(code) {
       const esc = code
         .replace(/&/g, '&amp;')
@@ -2840,6 +3836,7 @@ CREATE TABLE Hotel_Complaint (
     if (savedPortalTheme === 'dark' || savedPortalTheme === 'light') {
       appState.darkMode = (savedPortalTheme === 'dark');
     }
+    // [AR] تطبيق المظهر الداكن أو الفاتح على الصفحة ومزامنته مع CSS | [EN] Apply dark/light theme to DOM
     function applyTheme() {
       document.body.classList.toggle('dark-mode', !!appState.darkMode);
       try { localStorage.setItem(PORTAL_THEME_KEY, appState.darkMode ? 'dark' : 'light'); } catch (e) {}
@@ -2849,6 +3846,7 @@ CREATE TABLE Hotel_Complaint (
       if (d) d.textContent = icon;
       if (m) m.textContent = icon;
     }
+    // [AR] التبديل بين الوضع الداكن والفاتح وحفظ الاختيار في localStorage | [EN] Toggle dark/light theme and persist to localStorage
     function toggleTheme() {
       appState.darkMode = !appState.darkMode;
       saveState();
@@ -2863,6 +3861,7 @@ CREATE TABLE Hotel_Complaint (
       ext.href = `https://youtu.be/${vid.id}`;
       modal.classList.add('open');
     }
+    // [AR] إغلاق نافذة الفيديو وإيقاف التشغيل | [EN] Close video modal and stop playback
     function closeVideoModal() {
       const modal = document.getElementById('videoModal');
       const frame = document.getElementById('videoModalFrame');
@@ -2898,6 +3897,7 @@ CREATE TABLE Hotel_Complaint (
       document.getElementById('mobileProgressBadge').textContent = `${pct}%`;
     }
 
+    // [AR] بناء قائمة الدروس والتنقل في الشريط الجانبي | [EN] Build sidebar navigation menu
     function renderSidebar() {
       const nav = document.getElementById('sidebarNav');
       const q = searchQuery.trim().toLowerCase();
@@ -3901,5 +4901,343 @@ CREATE TABLE Hotel_Complaint (
     renderSidebar();
     renderMain();
   </script>
+
+<!-- [AR] تفعيل النقر المباشر على مربع الإنجاز في السايد بار (DB) | [EN] Direct Sidebar Checkmark Click Handler -->
+<script>
+document.addEventListener('click', function (e) {
+  const chk = e.target.closest('#sidebarNav .sb-check, #sidebarNav .check-dot, #sidebarNav [data-check], #sidebarNav span.rounded-full, #sidebarNav span.rounded');
+  if (!chk) return;
+  const item = chk.closest('[data-lesson],[data-id],[data-target]');
+  if (!item) return;
+  const id = item.dataset.lesson || item.dataset.id || item.dataset.target;
+  if (!id) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const pageDoneBtn = document.querySelector(`.btn-done[data-done="${id}"], [data-toggle-done="${id}"]`);
+  if (pageDoneBtn) pageDoneBtn.click();
+}, true);
+</script>
+
+<!-- [AR] توحيد أزرار السايد بار (← الرئيسية | 🌓 المظهر | ↺ تصفير) بنفس الترتيب والأسماء في كل المواد | [EN] Uniform Sidebar Controls Bar -->
+<script>
+(function () {
+  function mountUniformSidebarBar() {
+    const sb = document.querySelector('aside#sidebar, aside.sidebar, aside.sidebar-container, aside');
+    if (!sb || sb.querySelector('.uni-sb-bar')) return;
+
+    // Hide original inline home links inside sidebar header so no duplicate "← الرئيسية" remains
+    sb.querySelectorAll('a[href="index.html"]').forEach(a => {
+      if (!a.classList.contains('uni-sb-btn')) a.style.display = 'none';
+    });
+
+    const bar = document.createElement('div');
+    bar.className = 'uni-sb-bar';
+
+    const home = document.createElement('a');
+    home.className = 'uni-sb-btn';
+    home.href = 'index.html';
+    home.textContent = '← الرئيسية';
+
+    const themeBtn = document.createElement('button');
+    themeBtn.type = 'button';
+    themeBtn.className = 'uni-sb-btn';
+    themeBtn.textContent = '🌓 المظهر';
+    themeBtn.addEventListener('click', () => {
+      if (typeof window.toggleTheme === 'function') {
+        window.toggleTheme();
+        return;
+      }
+      const nativeTheme = document.querySelector('#themeToggle, #btnTheme, [id*="theme" i]');
+      if (nativeTheme) {
+        nativeTheme.click();
+      } else {
+        const cur = document.documentElement.getAttribute('data-theme') || (document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        document.body.classList.toggle('dark-mode', next === 'dark');
+        document.body.classList.toggle('light', next === 'light');
+        try { localStorage.setItem('bis_portal_theme_v1', next); } catch (_) {}
+      }
+    });
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'uni-sb-btn';
+    resetBtn.textContent = '↺ إعادة';
+    resetBtn.addEventListener('click', () => {
+      const nativeReset = document.querySelector('#resetProgress, #resetBtn, .reset-btn');
+      if (nativeReset) {
+        nativeReset.click();
+        return;
+      }
+      if (typeof window.resetProgress === 'function') {
+        window.resetProgress();
+        return;
+      }
+      if (confirm('هل أنت متأكد من تصفير تقدمك في هذه المادة؟')) {
+        try { localStorage.removeItem('db_study_hub_redblack_v1'); } catch (_) {}
+        location.reload();
+      }
+    });
+
+    bar.appendChild(home);
+    bar.appendChild(themeBtn);
+    bar.appendChild(resetBtn);
+    sb.prepend(bar);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountUniformSidebarBar);
+  } else {
+    mountUniformSidebarBar();
+  }
+})();
+</script>
+
+<!-- [AR] حقن وتفعيل مربع الإنجاز القابل للنقر لكل درس في السايد بار (databases.html) | [EN] DB Sidebar Checkbox Injector -->
+<script>
+(function () {
+  const DB_KEY = 'db_study_hub_redblack_v1';
+  function getDbState() {
+    try { return JSON.parse(localStorage.getItem(DB_KEY) || '{"completed":{}}'); }
+    catch (_) { return { completed: {} }; }
+  }
+  function saveDbState(st) {
+    try { localStorage.setItem(DB_KEY, JSON.stringify(st)); } catch (_) {}
+  }
+  function injectDbChecks() {
+    const st = getDbState();
+    const completed = st.completed || {};
+    document.querySelectorAll('#sidebarNav button[data-nav]').forEach(btn => {
+      const id = btn.dataset.nav;
+      let chk = btn.querySelector('.db-sb-chk');
+      if (!chk) {
+        chk = document.createElement('span');
+        chk.className = 'db-sb-chk';
+        chk.title = 'تحديد الدرس كمكتمل';
+        chk.setAttribute('role', 'checkbox');
+        btn.appendChild(chk);
+      }
+      const isDone = !!completed[id];
+      chk.classList.toggle('checked', isDone);
+      chk.textContent = isDone ? '✓' : '';
+      chk.setAttribute('aria-checked', String(isDone));
+    });
+  }
+  // Toggle on click without navigating
+  document.addEventListener('click', function (e) {
+    const chk = e.target.closest('.db-sb-chk');
+    if (!chk) return;
+    const btn = chk.closest('button[data-nav]');
+    if (!btn) return;
+    const id = btn.dataset.nav;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    const st = getDbState();
+    st.completed = st.completed || {};
+    st.completed[id] = !st.completed[id];
+    if (!st.completed[id]) delete st.completed[id];
+    saveDbState(st);
+    // Sync native in-memory appState if exposed
+    try {
+      if (typeof appState === 'object' && appState) {
+        appState.completed = st.completed;
+        if (typeof updateProgressUI === 'function') updateProgressUI();
+        if (typeof renderSidebar === 'function') renderSidebar();
+      }
+    } catch (_) {}
+    injectDbChecks();
+  }, true);
+
+  const nav = document.getElementById('sidebarNav');
+  if (nav) {
+    const mo = new MutationObserver(() => injectDbChecks());
+    mo.observe(nav, { childList: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectDbChecks);
+  else injectDbChecks();
+  setTimeout(injectDbChecks, 250);
+})();
+</script>
+
+<!-- [AR] زر «↺ إعادة» الحي بدون reload (يشتغل في المعاينة وGitHub Pages بدون ERR_FILE_NOT_FOUND) | [EN] Live In-Place Reset Engine (Zero reload) -->
+<script>
+(function () {
+  const PROG_KEY = 'db_study_hub_redblack_v1';
+  function resetAllInPlace(btn) {
+    try { ['db_study_hub_redblack_v1'].forEach(k => localStorage.removeItem(k)); } catch (_) {}
+    try { if (typeof doneMap === 'object' && doneMap) Object.keys(doneMap).forEach(k => delete doneMap[k]); } catch (_) {}
+    try { if (typeof doneSet === 'object' && doneSet && doneSet.clear) doneSet.clear(); } catch (_) {}
+    try { if (typeof state === 'object' && state && state.done) state.done = {}; } catch (_) {}
+    try { if (typeof appState === 'object' && appState && appState.completed) appState.completed = {}; } catch (_) {}
+
+    document.querySelectorAll('.done, .is-done, .checked, .completed').forEach(el => {
+      el.classList.remove('done', 'is-done', 'checked');
+    });
+    document.querySelectorAll('.sb-check, .nav-check, .check-dot, .db-sb-chk').forEach(el => {
+      el.textContent = '';
+      el.setAttribute('aria-checked', 'false');
+    });
+    document.querySelectorAll('.btn-done').forEach(b => {
+      b.classList.remove('done', 'is-done');
+      if (b.textContent.includes('مكتمل') || b.textContent.includes('✓')) b.textContent = 'تحديد كمكتمل';
+    });
+    document.querySelectorAll('#progressPct, #progPct, #mobilePct, #mobileProgressBadge').forEach(el => {
+      el.textContent = '0%';
+    });
+    document.querySelectorAll('#progressFill, #progFill, #sbProgFill').forEach(el => {
+      el.style.width = '0%';
+    });
+    document.querySelectorAll('#progressText, #progText, #sbProgText').forEach(el => {
+      el.textContent = (el.textContent || '').replace(/\d+/, '0').replace(/\d+%/, '0%');
+    });
+    try { if (typeof updateProgressUI === 'function') updateProgressUI(); } catch (_) {}
+    try { if (typeof updateProgress === 'function') updateProgress(); } catch (_) {}
+    try { if (typeof renderProgress === 'function') renderProgress(); } catch (_) {}
+    try { if (typeof syncUI === 'function') syncUI(); } catch (_) {}
+
+    if (btn) {
+      btn.textContent = 'تم ✓';
+      btn.style.background = '#2563eb';
+      btn.style.color = '#ffffff';
+      setTimeout(() => {
+        btn.textContent = '↺ إعادة';
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 1100);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('#uniResetBtn, .uni-sb-btn');
+    if (!btn) return;
+    const t = (btn.textContent || '').trim();
+    if (!t.includes('إعادة') && !t.includes('مسح') && !t.includes('تصفير')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    resetAllInPlace(btn);
+  }, true);
+})();
+</script>
+
+<!-- [AR] مزامنة أيقونة النهاري/الليلي (شمس واحدة في الداكن، قمر واحد في الفاتح) | [EN] Unified Theme Icon Sync -->
+<script>
+(function() {
+  function syncThemeIcons() {
+    var root = document.documentElement;
+    var isLight = root.getAttribute('data-theme') === 'light' ||
+                  document.body.classList.contains('light') ||
+                  document.body.classList.contains('light-mode');
+    var icon = isLight ? '🌙' : '☀️';
+    ['mobileThemeBtn', 'mobThemeBtn', 'themeBtn'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && (id === 'mobileThemeBtn' || id === 'mobThemeBtn' || el.textContent.indexOf('☀') !== -1 || el.textContent.indexOf('🌙') !== -1)) {
+        el.textContent = icon;
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', syncThemeIcons);
+  document.addEventListener('click', function() { setTimeout(syncThemeIcons, 40); });
+})();
+</script>
+
+
+<!-- [AR] تحكم موحد ومضمون في فتح وإغلاق السايد بار + الانتقال بين الدروس على الموبايل | [EN] Bulletproof Unified Sidebar Drawer Controller -->
+<script>
+(function() {
+  function getSidebar() {
+    return document.getElementById('sidebar') ||
+           document.querySelector('aside.sidebar, aside.sidebar-container, aside');
+  }
+  function getBackdrops() {
+    return document.querySelectorAll(
+      '#overlay, #backdrop, #sidebarBackdrop, #sbBackdrop, #sidebarOverlay, .overlay, .backdrop, .sidebar-backdrop, .sb-backdrop'
+    );
+  }
+  function openDrawer(ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    var sb = getSidebar();
+    if (!sb) return;
+    sb.classList.add('open');
+    sb.classList.add('show');
+    getBackdrops().forEach(function(bd) {
+      bd.classList.add('open');
+      bd.classList.add('show');
+      bd.style.display = 'block';
+    });
+  }
+  function closeDrawer() {
+    var sb = getSidebar();
+    if (sb) {
+      sb.classList.remove('open');
+      sb.classList.remove('show');
+    }
+    getBackdrops().forEach(function(bd) {
+      bd.classList.remove('open');
+      bd.classList.remove('show');
+      bd.style.display = '';
+    });
+  }
+
+  // Override toggleSidebar safely so inline onclick="toggleSidebar()" always works
+  window.toggleSidebar = function(ev) {
+    var sb = getSidebar();
+    if (!sb) return;
+    if (sb.classList.contains('open') || sb.classList.contains('show')) {
+      closeDrawer();
+    } else {
+      openDrawer(ev);
+    }
+  };
+  window.uniOpenSidebar = openDrawer;
+  window.uniCloseSidebar = closeDrawer;
+
+  // Bind delegated click handlers once DOM is ready
+  document.addEventListener('click', function(e) {
+    var menuBtn = e.target.closest('#mobileMenuBtn, #openMenu, #menuBtn, .uni-mb-menu');
+    if (menuBtn && !menuBtn.hasAttribute('onclick')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.toggleSidebar(e);
+      return;
+    }
+    var bd = e.target.closest('#overlay, #backdrop, #sidebarBackdrop, #sbBackdrop, #sidebarOverlay, .overlay, .backdrop, .sidebar-backdrop, .sb-backdrop');
+    if (bd && e.target === bd) {
+      closeDrawer();
+      return;
+    }
+    // Close drawer automatically after picking a lesson on mobile/tablet
+    var navItem = e.target.closest('aside#sidebar a[href^="#"], aside#sidebar button[data-target], aside#sidebar button[data-sec], aside#sidebar .nav-link, aside#sidebar .sb-link, aside#sidebar .nav-btn');
+    if (navItem && !e.target.closest('.check-dot, .sb-check, .nav-check, .uni-chk')) {
+      if (window.innerWidth <= 960) {
+        setTimeout(closeDrawer, 80);
+      }
+      // Ensure hash links also switch sections cleanly even if a legacy listener missed them
+      var href = navItem.getAttribute('href');
+      var targetId = navItem.getAttribute('data-target') || navItem.getAttribute('data-sec') || (href && href.startsWith('#') ? href.slice(1) : '');
+      if (targetId) {
+        var targetSec = document.getElementById(targetId);
+        if (targetSec && (targetSec.classList.contains('section') || targetSec.classList.contains('lesson'))) {
+          document.querySelectorAll('section.section, section.lesson').forEach(function(sec) {
+            sec.classList.toggle('active', sec === targetSec);
+          });
+          document.querySelectorAll('aside#sidebar .nav-link, aside#sidebar .sb-link, aside#sidebar .nav-btn').forEach(function(b) {
+            b.classList.toggle('active', b === navItem);
+          });
+          setTimeout(function() { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 20);
+        }
+      }
+    }
+  }, true);
+
+  // Close drawer on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+})();
+</script>
+
 </body>
 </html>
