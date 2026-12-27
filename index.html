@@ -783,6 +783,8 @@
         <button type="button" class="modal-close" data-close>✕</button>
       </div>
       <div class="modal-body">
+        <!-- [AR] عرض المستوى والترم الحالي داخل حاسبة الـ GPA | [EN] Active Level/Term GPA Context Hint -->
+        <div id="gpaContextHint" style="font-size:0.84rem;font-weight:800;color:var(--red);margin-bottom:10px;text-align:center;"></div>
         <div class="gpa-stats">
           <div class="gpa-stat"><div class="n" id="semGpaVal">0.00</div><div class="l">فصلي</div></div>
           <div class="gpa-stat"><div class="n" id="cumGpaVal" style="color:#10b981;">0.00</div><div class="l">تراكمي</div></div>
@@ -896,7 +898,10 @@
         el.setAttribute('aria-hidden', 'true');
       });
     }
-    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.open)));
+    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.open === 'gpaModal' && typeof initGpa === 'function') initGpa();
+      openModal(b.dataset.open);
+    }));
     document.querySelectorAll('.modal-backdrop').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg) closeAllModals(); }));
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeAllModals));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
@@ -1405,9 +1410,31 @@
       gpaBody.appendChild(tr);
       calcGpa();
     }
-    function initGpa() {
+    // [AR] تحميل مواد المستوى والترم المفتوح حالياً تلقائياً داخل حاسبة الـ GPA
+    // [EN] Auto-load courses of the currently active Level & Term inside the GPA calculator
+    function getGpaContextKey() {
+      return `${selLvl}_${selTerm}_${selLang}`;
+    }
+    function initGpa(forceFresh) {
       gpaBody.innerHTML = '';
-      ['قواعد البيانات', 'مبادئ الاستثمار', 'تصميم برامج الحاسب الآلي', 'تصميم مواقع إلكترونية'].forEach(n => addRow(n, 3, 3.7));
+      const activeList = getActiveCourses() || [];
+      const lvlNames = { '1': 'الأول', '2': 'الثاني', '3': 'الثالث', '4': 'الرابع' };
+      const termNames = { '1': 'الترم الأول', '2': 'الترم التاني' };
+      const hint = document.getElementById('gpaContextHint');
+      if (hint) {
+        hint.textContent = activeList.length
+          ? `مواد المستوى ${lvlNames[selLvl] || selLvl} — ${termNames[selTerm] || ''} • أدخل تقديراتك (${activeList.length} مادة)`
+          : `لا توجد مواد مسجلة لهذا الاختيار حالياً — يمكنك إضافة موادك يدوياً`;
+      }
+      if (activeList.length) {
+        activeList.forEach(c => {
+          const label = (c.elective || c.dayLabel === 'اختياري') ? `${c.title} (اختياري)` : c.title;
+          addRow(label, 3, 3.7);
+        });
+      } else {
+        addRow('', 3, 3.7);
+      }
+      calcGpa();
     }
     document.getElementById('addGpaRow').addEventListener('click', () => addRow('', 3, 3.7));
     document.getElementById('resetGpa').addEventListener('click', initGpa);
@@ -1521,9 +1548,10 @@
         appendAiBubble('bot', data.reply);
         aiHistory.push({ role: 'assistant', text: data.reply });
         saveAiHistory();
-      } catch (_) {
+      } catch (err) {
         loadingEl.remove();
-        const fb = localAiFallback(q);
+        const reason = (err && err.message) ? ` (${err.message})` : '';
+        const fb = localAiFallback(q) + (reason && !/امتحان|جدول|gpa|برامج|مواقع|استثمار|بيانات/.test(q) ? `\n[السبب التقني: ${err.message}]` : '');
         appendAiBubble('bot', fb);
         aiHistory.push({ role: 'assistant', text: fb });
         saveAiHistory();
