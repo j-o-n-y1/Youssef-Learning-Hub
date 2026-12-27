@@ -784,14 +784,21 @@
       </div>
       <div class="modal-body">
         <!-- [AR] عرض المستوى والترم الحالي داخل حاسبة الـ GPA | [EN] Active Level/Term GPA Context Hint -->
+        <!-- [AR] تبديل وضع حساب الـ GPA: فصلي للترم فقط أو تراكمي مع السابق | [EN] GPA Mode Switch (Term Only vs Cumulative) -->
+        <div style="display:flex;justify-content:center;margin-bottom:10px;">
+          <div class="seg" id="gpaModeTabs">
+            <button type="button" data-mode="cum" class="active">تراكمي + فصلي</button>
+            <button type="button" data-mode="sem">فصلي (الترم ده بس)</button>
+          </div>
+        </div>
         <div id="gpaContextHint" style="font-size:0.84rem;font-weight:800;color:var(--red);margin-bottom:10px;text-align:center;"></div>
-        <div class="gpa-stats">
+        <div class="gpa-stats" id="gpaStatsGrid">
           <div class="gpa-stat"><div class="n" id="semGpaVal">0.00</div><div class="l">فصلي</div></div>
-          <div class="gpa-stat"><div class="n" id="cumGpaVal" style="color:#10b981;">0.00</div><div class="l">تراكمي</div></div>
+          <div class="gpa-stat" id="cumGpaCard"><div class="n" id="cumGpaVal" style="color:#10b981;">0.00</div><div class="l">تراكمي</div></div>
           <div class="gpa-stat"><div class="n" id="totHoursVal" style="color:#f59e0b;">0</div><div class="l">ساعات الترم</div></div>
           <div class="gpa-stat"><div class="n" id="gradeLabelVal" style="font-size:1.1rem;line-height:2;">—</div><div class="l">التقدير</div></div>
         </div>
-        <div class="gpa-prev">
+        <div class="gpa-prev" id="gpaPrevWrap">
           <div>
             <label for="prevGpa">المعدل التراكمي السابق</label>
             <input type="number" class="f-inp" id="prevGpa" step="0.01" min="0" max="4" placeholder="مثلاً 3.20" />
@@ -809,7 +816,8 @@
         </table>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-red" id="addGpaRow" style="padding:8px 18px;font-size:0.84rem;">+ إضافة مادة</button>
-          <button type="button" class="btn-ghost" id="resetGpa" style="padding:7px 14px;font-size:0.82rem;">↺ إعادة الضبط</button>
+          <button type="button" class="btn-ghost" id="clearGpaManual" style="padding:7px 14px;font-size:0.82rem;">🧹 تصفير وكتابة يدوياً</button>
+          <button type="button" class="btn-ghost" id="resetGpa" style="padding:7px 14px;font-size:0.82rem;">↺ تحميل مواد الترم</button>
         </div>
       </div>
     </div>
@@ -1398,10 +1406,10 @@
       document.getElementById('totHoursVal').textContent = hrs;
       document.getElementById('gradeLabelVal').textContent = sem >= 3.7 ? 'ممتاز' : sem >= 3.0 ? 'جيد جداً' : sem >= 2.4 ? 'جيد' : sem >= 1.5 ? 'مقبول' : hrs ? 'ضعيف' : '—';
     }
-    function addRow(name = '', hours = 3, grade = 3.7) {
+    function addRow(name = '', hours = 3, grade = 4.0, placeholder = 'اسم المادة') {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td><input class="f-inp" type="text" value="${name}" placeholder="اسم المادة" /></td>
+        <td><input class="f-inp" type="text" value="${name}" placeholder="${placeholder}" /></td>
         <td><input class="f-inp gh" type="number" min="1" max="6" value="${hours}" /></td>
         <td><select class="f-inp gg">${GRADES.map(([l, v]) => `<option value="${v}" ${v === grade ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
         <td><button type="button" class="goal-del">✕</button></td>`;
@@ -1422,6 +1430,7 @@
       const termNames = { '1': 'الترم الأول', '2': 'الترم التاني' };
       const hint = document.getElementById('gpaContextHint');
       if (hint) {
+        hint.style.display = '';
         hint.textContent = activeList.length
           ? `مواد المستوى ${lvlNames[selLvl] || selLvl} — ${termNames[selTerm] || ''} • أدخل تقديراتك (${activeList.length} مادة)`
           : `لا توجد مواد مسجلة لهذا الاختيار حالياً — يمكنك إضافة موادك يدوياً`;
@@ -1429,15 +1438,52 @@
       if (activeList.length) {
         activeList.forEach(c => {
           const label = (c.elective || c.dayLabel === 'اختياري') ? `${c.title} (اختياري)` : c.title;
-          addRow(label, 3, 3.7);
+          addRow(label, 3, 4.0);
         });
       } else {
         addRow('', 3, 3.7);
       }
       calcGpa();
     }
-    document.getElementById('addGpaRow').addEventListener('click', () => addRow('', 3, 3.7));
-    document.getElementById('resetGpa').addEventListener('click', initGpa);
+    // [AR] زر تصفير الجدول بالكامل لإدخال 6 مواد يدوياً (3 ساعات و A+ افتراضياً)
+    // [EN] Clear GPA table to 6 blank rows (default 3 hours, A+ grade) for manual entry
+    function clearGpaToManual() {
+      gpaBody.innerHTML = '';
+      const hint = document.getElementById('gpaContextHint');
+      if (hint) hint.style.display = 'none';
+      const pGpa = document.getElementById('prevGpa');
+      const pHrs = document.getElementById('prevHours');
+      if (pGpa) pGpa.value = '';
+      if (pHrs) pHrs.value = '';
+      for (let i = 1; i <= 6; i++) addRow('', 3, 4.0, `مادة ${i}`);
+      calcGpa();
+    }
+    // [AR] تفعيل تبديل وضع الـ GPA (فصلي للترم فقط / تراكمي مع السابق)
+    // [EN] GPA mode toggle (Term-only vs Cumulative)
+    document.querySelectorAll('#gpaModeTabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#gpaModeTabs button').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        const semOnly = btn.dataset.mode === 'sem';
+        const prevWrap = document.getElementById('gpaPrevWrap');
+        const cumCard = document.getElementById('cumGpaCard');
+        const statsGrid = document.getElementById('gpaStatsGrid');
+        if (prevWrap) prevWrap.style.display = semOnly ? 'none' : 'grid';
+        if (cumCard) cumCard.style.display = semOnly ? 'none' : '';
+        if (statsGrid) statsGrid.style.gridTemplateColumns = semOnly ? 'repeat(3, 1fr)' : 'repeat(4, 1fr)';
+        calcGpa();
+      });
+    });
+    document.getElementById('addGpaRow').addEventListener('click', () => {
+      const nextNum = gpaBody.querySelectorAll('tr').length + 1;
+      addRow('', 3, 4.0, `مادة ${nextNum}`);
+    });
+    document.getElementById('clearGpaManual').addEventListener('click', clearGpaToManual);
+    document.getElementById('resetGpa').addEventListener('click', () => {
+      const hint = document.getElementById('gpaContextHint');
+      if (hint) hint.style.display = '';
+      initGpa();
+    });
     document.getElementById('prevGpa').addEventListener('input', calcGpa);
     document.getElementById('prevHours').addEventListener('input', calcGpa);
     initGpa();
