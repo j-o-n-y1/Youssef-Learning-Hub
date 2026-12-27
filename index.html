@@ -303,7 +303,7 @@
     /* Courses Grid (2-col matching screenshot) */
     .course-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
     .course-card {
@@ -601,17 +601,7 @@
       padding: 2px 10px;
       font-size: 0.72rem;
     }
-    /* [AR] وضع التركيز الكامل: يخفي كل العناصر عدا المؤقت والأهداف والجملة التحفيزية | [EN] Focus Mode */
-    body.focus-mode .clock-card,
-    body.focus-mode .tools-row,
-    body.focus-mode #overallStrip,
-    body.focus-mode #courseGrid,
-    body.focus-mode .portal-footer,
-    body.focus-mode .ai-fab { display: none !important; }
-    body.focus-mode .top-grid { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
-    body.focus-mode .goals-card,
-    body.focus-mode .quote-strip { max-width: 620px; margin: 0 auto; }
-    #focusModeBtn.active { background: var(--red); color: #fff; border-color: var(--red); }
+
 
     /* [AR] زر تشغيل المؤقت جنب كل هدف | [EN] Goal Play-Timer Button */
     .goal-play {
@@ -667,7 +657,7 @@
       .header-actions {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
       .header-actions .theme-pill {
@@ -761,6 +751,43 @@
       .gpa-prev { grid-template-columns: 1fr; }
       .ai-fab { left: 14px; bottom: 14px; padding: 10px 18px; font-size: 0.86rem; }
     }
+  
+    /* [AR] تنسيق نافذة حساب الطالب والمزامنة مع SQL Server | [EN] Account & SQL Sync modal styles */
+        /* [AR] تمييز زرار حسابي في الهيدر عند تسجيل الدخول بنفس ثيم البوابة | [EN] Logged-in header pill accent */
+    #openAccountBtn.acc-connected { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
+    .acc-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .acc-tabs button {
+      flex: 1; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--muted); font-family: inherit; font-weight: 800; cursor: pointer;
+    }
+    .acc-tabs button.active { background: var(--red); color: #fff; border-color: var(--red); }
+    .acc-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; text-align: right; }
+    .acc-field label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .acc-field input {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 0.9rem;
+    }
+    .acc-field input:focus { outline: none; border-color: var(--red); }
+    .acc-status {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      font-size: 0.83rem; font-weight: 700; line-height: 1.5;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      display: none;
+    }
+    .acc-status.show { display: block; }
+    .acc-status.ok { border-color: #22c55e; color: #22c55e; }
+    .acc-status.err { border-color: var(--red); color: var(--red); }
+    .acc-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .acc-dash-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .acc-stat {
+      padding: 10px; border-radius: 10px; background: var(--surface-2);
+      border: 1px solid var(--border); text-align: center;
+    }
+    .acc-stat strong { display: block; font-size: 1.15rem; color: var(--red); }
+    .acc-stat span { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -774,10 +801,10 @@
         <div class="sub">بوابة المذاكرة والامتحانات</div>
       </div>
     </div>
-    <!-- [AR] أزرار الهيدر السريعة: البحث الشامل، وضع التركيز، وتبديل المظهر | [EN] Header Quick Actions -->
+    <!-- [AR] أزرار الهيدر السريعة: حسابي (مزامنة SQL)، البحث الشامل، وتبديل المظهر | [EN] Header Quick Actions -->
     <div class="header-actions">
+      <button type="button" class="theme-pill" id="openAccountBtn" title="حسابي ومزامنة SQL Server" aria-label="حسابي"><span id="accHdrIcon">👤</span> <span class="hdr-txt" id="accHdrLabel">حسابي</span></button>
       <button type="button" class="theme-pill" id="openSearchBtn" title="بحث سريع في كل المواد (Ctrl+K)" aria-label="بحث سريع">🔍 <span class="hdr-txt">بحث</span></button>
-      <button type="button" class="theme-pill" id="focusModeBtn" title="وضع التركيز الكامل" aria-label="وضع التركيز">🎯 <span class="hdr-txt">تركيز</span></button>
       <button type="button" class="theme-pill" id="themeToggle">
       <span id="themeIcon">☀️</span>
       <span id="themeLabel">نهاري</span>
@@ -877,13 +904,7 @@
   </main>
 
   <footer class="portal-footer">
-    <div>بوابة المذاكرة والامتحانات — كل تقدمك، أهدافك، وملاحظاتك محفوظة تلقائياً على جهازك 🌟</div>
-    <!-- [AR] أزرار خفيفة في الفوتر لحفظ واسترجاع نسخة احتياطية JSON | [EN] Discreet Footer Backup/Restore Links -->
-    <div style="margin-top:8px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:0.76rem;">
-      <button type="button" id="backupExportBtn" style="background:none;border:none;color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer;text-decoration:underline;">💾 حفظ بياناتي (نسخة احتياطية)</button>
-      <button type="button" id="backupImportBtn" style="background:none;border:none;color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer;text-decoration:underline;">📂 استرجاع نسخة</button>
-      <input type="file" id="backupImportFile" accept=".json,application/json" style="display:none;" />
-    </div>
+    <div>بوابة المذاكرة والامتحانات — Youssef Learning Hub</div>
   </footer>
 
   <div class="toast-wrap" id="toastWrap"></div>
@@ -1051,6 +1072,68 @@
           <button type="submit" class="btn-red" style="padding:8px 18px;font-size:0.84rem;flex-shrink:0;">إرسال</button>
         </form>
       </div>
+    </div>
+  </div>
+
+  
+  <!-- [AR] نافذة تسجيل الدخول والمزامنة مع SQL Server API | [EN] SQL Server Account & Sync Modal -->
+  <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 id="accountModalTitle">👤 حسابي</h3>
+        <button type="button" class="icon-btn" id="closeAccountModal" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div id="accGuestView">
+        <div class="acc-tabs">
+          <button type="button" class="active" data-acc-tab="login">دخول</button>
+          <button type="button" data-acc-tab="register">حساب جديد</button>
+        </div>
+        <form id="accAuthForm">
+          <div class="acc-field" id="accNameWrap" style="display:none;">
+            <label for="accNameInp">الاسم</label>
+            <input type="text" id="accNameInp" placeholder="مثلاً: يوسف" autocomplete="name" />
+          </div>
+          <div class="acc-field">
+            <label for="accEmailInp">الإيميل</label>
+            <input type="email" id="accEmailInp" placeholder="name@example.com" dir="ltr" required autocomplete="email" />
+          </div>
+          <div class="acc-field">
+            <label for="accPassInp">الباسورد</label>
+            <input type="password" id="accPassInp" placeholder="6 حروف على الأقل" dir="ltr" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="pill-btn" id="accSubmitBtn" style="width:100%;justify-content:center;padding:11px;margin-top:6px;background:var(--red);color:#fff;border-color:var(--red);font-weight:900;">تسجيل الدخول</button>
+        </form>
+      </div>
+
+      <div id="accUserView" style="display:none;">
+        <div style="padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:10px;text-align:right;">
+          <div style="font-weight:900;font-size:0.98rem;" id="accUserName">—</div>
+          <div style="font-size:0.78rem;color:var(--muted);" dir="ltr" id="accUserEmail">—</div>
+          <div style="font-size:0.76rem;color:#22c55e;font-weight:800;margin-top:4px;">● متصل بحسابك على SQL Server</div>
+          <div style="font-size:0.74rem;color:var(--muted);font-weight:700;margin-top:3px;" id="accLastSync">آخر مزامنة: لسه</div>
+        </div>
+        <div class="acc-dash-grid" id="accDashSummary" style="display:none;">
+          <div class="acc-stat"><strong id="accDashDone">0</strong><span>دروس مكتملة</span></div>
+          <div class="acc-stat"><strong id="accDashStreak">0</strong><span>أيام متتالية</span></div>
+        </div>
+        <div class="acc-actions">
+          <button type="button" class="pill-btn" id="accPushBackupBtn" style="width:100%;justify-content:center;padding:10px;background:var(--red);color:#fff;border-color:var(--red);font-weight:800;">⬆️ رفع بيانات جهازي للداتابيز</button>
+          <button type="button" class="pill-btn" id="accRefreshDashBtn" style="width:100%;justify-content:center;">🔄 مزامنة الآن (تلقائي)</button>
+          <button type="button" class="pill-btn" id="accLogoutBtn" style="width:100%;justify-content:center;color:var(--red);">🚪 تسجيل خروج</button>
+        </div>
+      </div>
+
+      <div class="acc-status" id="accStatus"></div>
+
+      <details style="margin-top:14px;font-size:0.76rem;color:var(--muted);text-align:right;">
+        <summary style="cursor:pointer;font-weight:700;">⚙️ إعدادات رابط الـ API</summary>
+        <div class="acc-field" style="margin-top:8px;margin-bottom:4px;">
+          <label for="accApiBaseInp">رابط السيرفر</label>
+          <input type="url" id="accApiBaseInp" dir="ltr" placeholder="http://localhost:5044" />
+        </div>
+        <button type="button" class="pill-btn" id="accSaveApiBtn" style="margin-top:4px;">حفظ الرابط</button>
+      </details>
     </div>
   </div>
 
@@ -1902,12 +1985,6 @@
         const reply = 'تم إيقاف مؤقت التركيز مؤقتاً ⏸️';
         appendAiBubble('bot', reply); aiHistory.push({ role: 'assistant', text: reply }); saveAiHistory(); return;
       }
-      if (/وضع\s*التركيز|شغل\s*التركيز/.test(q)) {
-        document.body.classList.add('focus-mode');
-        const fb = document.getElementById('focusModeBtn'); if (fb) fb.classList.add('active');
-        const reply = 'فعّلتلك وضع التركيز الكامل 🎯 — اضغط زرار «تركيز» فوق لو حابب ترجع.';
-        appendAiBubble('bot', reply); aiHistory.push({ role: 'assistant', text: reply }); saveAiHistory(); return;
-      }
       const noteMatch = q.match(/^(?:سجل|اكتب)(?:لي)?\s+ملاحظة\s+(.+)/);
       if (noteMatch) {
         const nTxt = noteMatch[1].trim();
@@ -1955,14 +2032,6 @@
       askAi(q);
     });
 
-    // [AR] تفعيل وضع التركيز الكامل وحفظ حالته | [EN] Focus Mode Toggle
-    const focusBtn = document.getElementById('focusModeBtn');
-    if (focusBtn) {
-      focusBtn.addEventListener('click', () => {
-        const on = document.body.classList.toggle('focus-mode');
-        focusBtn.classList.toggle('active', on);
-      });
-    }
 
     // [AR] تفعيل البحث السريع الشامل عبر كل المستويات والترمات (Ctrl+K أو /) | [EN] Global Course Search Modal
     const allCatalogCourses = () => [
@@ -2066,60 +2135,370 @@
     const targetGpaInpEl = document.getElementById('targetGpaInp');
     if (targetGpaInpEl) targetGpaInpEl.addEventListener('input', calcGpa);
 
-    // [AR] تصدير واستيراد نسخة احتياطية كاملة (JSON) من الفوتر بدون إزعاج في الواجهة
-    // [EN] Discreet Footer JSON Backup Export & Import
-    const backupExportBtn = document.getElementById('backupExportBtn');
-    const backupImportBtn = document.getElementById('backupImportBtn');
-    const backupImportFile = document.getElementById('backupImportFile');
-    if (backupExportBtn) {
-      backupExportBtn.addEventListener('click', () => {
+  
+    // [AR] ربط الموقع بـ ASP.NET Core Web API ومزامنة تلقائية ذكية (Delta Sync) مع SQL Server
+    // [EN] Connect Youssef Learning Hub to ASP.NET Core Web API + SQL Server Delta Sync
+    (function initSqlAccountSync() {
+      const AUTH_KEY = 'bis_portal_auth_v1';
+      const API_BASE_KEY = 'bis_portal_api_base_v1';
+      const SYNC_VER_KEY = 'bis_portal_sync_ver_v1';
+      const LAST_SYNC_KEY = 'bis_portal_last_sync_v1';
+      const DEFAULT_API = 'http://localhost:5044';
+
+      const modal = document.getElementById('accountModal');
+      const openBtn = document.getElementById('openAccountBtn');
+      const closeBtn = document.getElementById('closeAccountModal');
+      const guestView = document.getElementById('accGuestView');
+      const userView = document.getElementById('accUserView');
+      const tabs = modal.querySelectorAll('[data-acc-tab]');
+      const form = document.getElementById('accAuthForm');
+      const nameWrap = document.getElementById('accNameWrap');
+      const nameInp = document.getElementById('accNameInp');
+      const emailInp = document.getElementById('accEmailInp');
+      const passInp = document.getElementById('accPassInp');
+      const submitBtn = document.getElementById('accSubmitBtn');
+      const statusEl = document.getElementById('accStatus');
+      const userNameEl = document.getElementById('accUserName');
+      const userEmailEl = document.getElementById('accUserEmail');
+      const lastSyncEl = document.getElementById('accLastSync');
+      const dashSummary = document.getElementById('accDashSummary');
+      const dashDone = document.getElementById('accDashDone');
+      const dashStreak = document.getElementById('accDashStreak');
+      const pushBtn = document.getElementById('accPushBackupBtn');
+      const refreshBtn = document.getElementById('accRefreshDashBtn');
+      const logoutBtn = document.getElementById('accLogoutBtn');
+      const apiBaseInp = document.getElementById('accApiBaseInp');
+      const saveApiBtn = document.getElementById('accSaveApiBtn');
+
+      let mode = 'login';
+      let syncing = false;
+
+      function getApiBase() {
+        return (safeGet(API_BASE_KEY, DEFAULT_API) || DEFAULT_API).replace(/\/+$/, '');
+      }
+      function getAuth() {
+        try { return JSON.parse(safeGet(AUTH_KEY, 'null')); } catch (_) { return null; }
+      }
+      function setStatus(msg, kind) {
+        statusEl.textContent = msg || '';
+        statusEl.className = 'acc-status' + (msg ? ' show' : '') + (kind ? ' ' + kind : '');
+      }
+      function formatLastSync() {
+        const ts = safeGet(LAST_SYNC_KEY, '');
+        if (!ts) return 'آخر مزامنة: لسه';
         try {
-          const payload = {};
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (k && (k.startsWith('bis_portal_') || k.includes('_hub_') || k.includes('_v1'))) {
-              payload[k] = localStorage.getItem(k);
-            }
-          }
-          const blob = new Blob([JSON.stringify({ app: 'Youssef-Learning-Hub', exportedAt: new Date().toISOString(), data: payload }, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `youssef-hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast('تم حفظ النسخة الاحتياطية على جهازك 💾');
+          const d = new Date(ts);
+          return 'آخر مزامنة: ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
         } catch (_) {
-          showToast('تعذّر إنشاء النسخة الاحتياطية.');
+          return 'آخر مزامنة: ' + ts;
+        }
+      }
+      function renderAccountUI() {
+        const auth = getAuth();
+        apiBaseInp.value = getApiBase();
+        const hdrIcon = document.getElementById('accHdrIcon');
+        const hdrLabel = document.getElementById('accHdrLabel');
+        if (auth && auth.token) {
+          guestView.style.display = 'none';
+          userView.style.display = 'block';
+          userNameEl.textContent = auth.displayName || 'طالب BIS';
+          userEmailEl.textContent = auth.email || '';
+          if (lastSyncEl) lastSyncEl.textContent = formatLastSync();
+          openBtn.classList.add('acc-connected');
+          if (hdrIcon) hdrIcon.textContent = '●';
+          if (hdrLabel) hdrLabel.textContent = (auth.displayName || 'حسابي').split(/\s+/)[0];
+        } else {
+          guestView.style.display = 'block';
+          userView.style.display = 'none';
+          dashSummary.style.display = 'none';
+          openBtn.classList.remove('acc-connected');
+          if (hdrIcon) hdrIcon.textContent = '👤';
+          if (hdrLabel) hdrLabel.textContent = 'حسابي';
+        }
+      }
+      function collectLocalBackupJson() {
+        const data = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (
+            k &&
+            k !== AUTH_KEY &&
+            k !== API_BASE_KEY &&
+            k !== SYNC_VER_KEY &&
+            k !== LAST_SYNC_KEY &&
+            (k.startsWith('bis_portal_') || k.includes('_hub_') || k.includes('_v1'))
+          ) {
+            data[k] = localStorage.getItem(k);
+          }
+        }
+        return JSON.stringify({ app: 'Youssef Learning Hub', version: 1, exportedAt: new Date().toISOString(), data });
+      }
+
+      // [AR] تطبيق تغييرات Delta Sync القادمة من SQL Server على التخزين المحلي بدون مسح باقي البيانات
+      // [EN] Apply incoming SQL Server Delta Sync changes cleanly into localStorage
+      function applyDeltaChanges(payload) {
+        let count = 0;
+        let uiDirty = false;
+
+        // 1) Progress
+        (payload.progress || []).forEach(p => {
+          const cKey = p.CourseKey || p.courseKey;
+          const lKey = p.LessonKey || p.lessonKey;
+          const done = Boolean(p.IsCompleted ?? p.isCompleted);
+          if (!cKey || !lKey) return;
+          let obj = {};
+          try {
+            const raw = safeGet(cKey, '{}');
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) obj = parsed;
+          } catch (_) { obj = {}; }
+          if (obj.completed && typeof obj.completed === 'object') {
+            if (done) obj.completed[lKey] = true; else delete obj.completed[lKey];
+          } else {
+            if (done) obj[lKey] = true; else delete obj[lKey];
+          }
+          safeSet(cKey, JSON.stringify(obj));
+          count++;
+          uiDirty = true;
+        });
+
+        // 2) Goals
+        const incGoals = payload.goals || [];
+        if (incGoals.length) {
+          let localGoals = [];
+          try { localGoals = JSON.parse(safeGet(GOALS_KEY, '[]')) || []; } catch (_) { localGoals = []; }
+          incGoals.forEach(g => {
+            const id = String(g.GoalId || g.goalId || '');
+            const text = g.GoalText ?? g.goalText ?? '';
+            const done = Boolean(g.IsDone ?? g.isDone);
+            const del = Boolean(g.IsDeleted ?? g.isDeleted);
+            const idx = localGoals.findIndex(x => (x.id && String(x.id) === id) || x.text === text);
+            if (del) {
+              if (idx !== -1) localGoals.splice(idx, 1);
+            } else if (idx !== -1) {
+              localGoals[idx] = { ...localGoals[idx], id: id || localGoals[idx].id, text, done };
+            } else if (text) {
+              localGoals.push({ id, text, done });
+            }
+            count++;
+          });
+          safeSet(GOALS_KEY, JSON.stringify(localGoals));
+          uiDirty = true;
+        }
+
+        // 3) Day Notes
+        const incNotes = payload.notes || [];
+        if (incNotes.length) {
+          let localNotes = {};
+          try { localNotes = JSON.parse(safeGet(NOTES_KEY, '{}')) || {}; } catch (_) { localNotes = {}; }
+          incNotes.forEach(n => {
+            const rawDate = String(n.NoteDate || n.noteDate || '');
+            const dateKey = rawDate.slice(0, 10);
+            const text = n.NoteText ?? n.noteText ?? '';
+            const del = Boolean(n.IsDeleted ?? n.isDeleted);
+            if (!dateKey) return;
+            if (del || !text) delete localNotes[dateKey];
+            else localNotes[dateKey] = text;
+            count++;
+          });
+          safeSet(NOTES_KEY, JSON.stringify(localNotes));
+        }
+
+        // 4) Settings (Theme)
+        if (payload.settings) {
+          const t = payload.settings.Theme || payload.settings.theme;
+          if (t === 'dark' || t === 'light') {
+            applyTheme(t);
+            count++;
+          }
+        }
+
+        // 5) GPA
+        const gpaProf = payload.gpaProfile;
+        if (gpaProf) {
+          const rows = (payload.gpaRows || []).map(r => ({
+            n: r.CourseName ?? r.courseName ?? '',
+            h: Number(r.CreditHours ?? r.creditHours ?? 3),
+            g: Number(r.GradePoints ?? r.gradePoints ?? 0)
+          }));
+          safeSet(GPA_STORE_KEY, JSON.stringify({
+            ctx: gpaProf.ContextKey || gpaProf.contextKey || 'manual',
+            mode: gpaProf.Mode || gpaProf.mode || 'cum',
+            prevGpa: gpaProf.PrevGpa ?? gpaProf.prevGpa ?? '',
+            prevHours: gpaProf.PrevHours ?? gpaProf.prevHours ?? '',
+            targetGpa: gpaProf.TargetGpa ?? gpaProf.targetGpa ?? '',
+            rows
+          }));
+          count++;
+        }
+
+        // Update UI safely if progress or goals changed
+        if (uiDirty) {
+          try { if (typeof renderCourses === 'function') renderCourses(); } catch (_) {}
+          try { if (typeof renderGoals === 'function') renderGoals(); } catch (_) {}
+        }
+        return count;
+      }
+
+      async function pullDeltaSync(silent) {
+        const auth = getAuth();
+        if (!auth || !auth.token || syncing) return;
+        syncing = true;
+        if (!silent) setStatus('جاري سحب التغييرات الجديدة من SQL Server...', '');
+        try {
+          const sinceVer = Number(safeGet(SYNC_VER_KEY, '0')) || 0;
+          const res = await fetch(getApiBase() + '/api/sync?sinceVersion=' + encodeURIComponent(sinceVer), {
+            headers: { Authorization: 'Bearer ' + auth.token }
+          });
+          if (res.status === 401) {
+            try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
+            renderAccountUI();
+            if (!silent) setStatus('انتهت جلسة الدخول، سجل دخول تاني.', 'err');
+            return;
+          }
+          const delta = await res.json();
+          if (!res.ok) throw new Error('sync_failed');
+
+          const appliedCount = applyDeltaChanges(delta);
+          const nextVer = delta.nextVersion ?? delta.NextVersion;
+          if (nextVer !== undefined && nextVer !== null) safeSet(SYNC_VER_KEY, String(nextVer));
+          safeSet(LAST_SYNC_KEY, new Date().toISOString());
+          if (lastSyncEl) lastSyncEl.textContent = formatLastSync();
+
+          // Refresh live dashboard stats right after delta sync
+          const dRes = await fetch(getApiBase() + '/api/dashboard', {
+            headers: { Authorization: 'Bearer ' + auth.token }
+          });
+          if (dRes.ok) {
+            const d = await dRes.json();
+            const doneTotal = (d.progress || []).reduce((acc, c) => acc + Number(c.DoneLessons || c.doneLessons || 0), 0);
+            dashDone.textContent = String(doneTotal);
+            dashStreak.textContent = String(d.currentStreak || 0);
+            dashSummary.style.display = 'grid';
+          }
+
+          if (!silent) {
+            setStatus(
+              appliedCount > 0
+                ? 'تمت المزامنة الذكية ✓ (اتحدث ' + appliedCount + ' عنصر جديد)'
+                : 'بياناتك محدثة بالكامل ✓ (مفيش تغييرات جديدة)',
+              'ok'
+            );
+          }
+        } catch (_) {
+          if (!silent) setStatus('تعذّر الاتصال بالـ API. تأكد إن dotnet run شغال على ' + getApiBase(), 'err');
+        } finally {
+          syncing = false;
+        }
+      }
+
+      openBtn.addEventListener('click', () => {
+        setStatus('', '');
+        renderAccountUI();
+        modal.classList.add('open');
+        if (getAuth()?.token) pullDeltaSync(false);
+      });
+      closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.accTab;
+          tabs.forEach(t => t.classList.toggle('active', t === btn));
+          nameWrap.style.display = mode === 'register' ? 'flex' : 'none';
+          nameInp.required = mode === 'register';
+          submitBtn.textContent = mode === 'register' ? 'إنشاء الحساب' : 'تسجيل الدخول';
+          setStatus('', '');
+        });
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailInp.value.trim();
+        const password = passInp.value;
+        const displayName = nameInp.value.trim();
+        const endpoint = mode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const body = mode === 'register' ? { email, displayName, password } : { email, password };
+
+        submitBtn.disabled = true;
+        setStatus('جاري الاتصال بـ SQL Server...', '');
+        try {
+          const res = await fetch(getApiBase() + endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            setStatus(data.error || 'تعذّر إتمام الطلب.', 'err');
+            return;
+          }
+          safeSet(AUTH_KEY, JSON.stringify({
+            token: data.token,
+            userId: data.userId,
+            displayName: data.displayName,
+            email
+          }));
+          safeSet(SYNC_VER_KEY, '0');
+          passInp.value = '';
+          renderAccountUI();
+          setStatus('أهلاً يا ' + (data.displayName || '') + ' — جاري سحب بياناتك...', 'ok');
+          await pullDeltaSync(false);
+        } catch (_) {
+          setStatus('تعذّر الاتصال بالـ API. تأكد إن dotnet run شغال على ' + getApiBase(), 'err');
+        } finally {
+          submitBtn.disabled = false;
         }
       });
-    }
-    if (backupImportBtn && backupImportFile) {
-      backupImportBtn.addEventListener('click', () => backupImportFile.click());
-      backupImportFile.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || '{}'));
-            const d = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
-            let count = 0;
-            Object.entries(d).forEach(([k, v]) => {
-              if (typeof k === 'string' && typeof v === 'string') { safeSet(k, v); count++; }
-            });
-            showToast(`تم استرجاع ${count} عنصر بنجاح! ✅`);
-            setTimeout(() => window.location.reload(), 650);
-          } catch (_) {
-            showToast('الملف غير صالح — اختر ملف نسخة احتياطية JSON صحيح.');
-          }
-        };
-        reader.readAsText(file);
-        backupImportFile.value = '';
+
+      pushBtn.addEventListener('click', async () => {
+        const auth = getAuth();
+        if (!auth || !auth.token) return;
+        pushBtn.disabled = true;
+        setStatus('جاري رفع تقدمك وأهدافك وملاحظاتك...', '');
+        try {
+          const res = await fetch(getApiBase() + '/api/backup/import', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + auth.token
+            },
+            body: collectLocalBackupJson()
+          });
+          if (!res.ok) throw new Error('import_failed');
+          showToast('تمت المزامنة مع SQL Server ☁️');
+          await pullDeltaSync(false);
+        } catch (_) {
+          setStatus('فشل الرفع. تأكد إن السيرفر شغال وإنك مسجل دخول.', 'err');
+        } finally {
+          pushBtn.disabled = false;
+        }
       });
-    }
+
+      refreshBtn.addEventListener('click', () => pullDeltaSync(false));
+
+      logoutBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(AUTH_KEY);
+          localStorage.removeItem(SYNC_VER_KEY);
+          localStorage.removeItem(LAST_SYNC_KEY);
+        } catch (_) {}
+        renderAccountUI();
+        setStatus('تم تسجيل الخروج. بياناتك على جهازك لسه محفوظة زي ما هي.', '');
+      });
+
+      saveApiBtn.addEventListener('click', () => {
+        const val = apiBaseInp.value.trim().replace(/\/+$/, '');
+        if (!val) return;
+        safeSet(API_BASE_KEY, val);
+        setStatus('تم حفظ رابط الـ API: ' + val, 'ok');
+      });
+
+      renderAccountUI();
+      // [AR] مزامنة تلقائية هادئة في الخلفية عند فتح الصفحة لو المستخدم مسجل دخول
+      // [EN] Silent background delta sync on page load when logged in
+      if (getAuth()?.token) setTimeout(() => pullDeltaSync(true), 600);
+    })();
   })();
   </script>
 </body>
