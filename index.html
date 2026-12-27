@@ -576,8 +576,19 @@
       .course-grid { grid-template-columns: 1fr; }
       .gpa-stats { grid-template-columns: repeat(2, 1fr); }
     }
+    /* [AR] شارة شعبة نظم معلومات الأعمال (BIS) بنفس روح التصميم القديم | [EN] BIS Track Badge */
+    .bis-badge {
+      display: inline-flex; align-items: center;
+      font-size: 0.76rem; font-weight: 800; color: var(--red);
+      background: var(--red-soft); border: 1px solid var(--red-border);
+      border-radius: 999px; padding: 5px 12px; white-space: nowrap;
+    }
+    /* [AR] تنسيق التفاف أزرار المستوى والترم واللغة على الموبايل | [EN] Clean Mobile Wrap for Filter Pills */
+    .filter-pills { flex-wrap: wrap; gap: 8px; }
     @media (max-width: 520px) {
       .topbar { padding: 14px 14px 10px; }
+      .filter-pills { justify-content: center; }
+      .filter-pills .seg { flex-wrap: wrap; justify-content: center; }
       .container { padding: 6px 14px 0; }
       .goals-form { flex-direction: column; }
       .goals-add { padding: 10px; }
@@ -592,7 +603,8 @@
       <div class="brand-logo"><img src="icon-512.png" alt="Y" onerror="this.remove();this.parentElement.textContent='Y';" style="font-weight:900;color:#fff;font-size:1.35rem;" /></div>
       <div class="brand-text">
         <div class="name">Youssef almohamady</div>
-        <div class="sub">بوابة المذاكرة والامتحانات</div>
+        <!-- [AR] توضيح تخصص نظم معلومات الأعمال (BIS) | [EN] Clear BIS Track Subtitle -->
+        <div class="sub">نظم معلومات الأعمال • BIS</div>
       </div>
     </div>
     <button type="button" class="theme-pill" id="themeToggle">
@@ -652,11 +664,18 @@
         <button type="button" class="tool-pill" data-open="pdfModal">📥 ملفات PDF</button>
       </div>
       <div class="filter-pills">
+        <!-- [AR] شارة التخصص الواضحة: شعبة نظم معلومات الأعمال (BIS) | [EN] Clear BIS Major Pill -->
+        <span class="bis-badge">نظم معلومات الأعمال • BIS</span>
         <div class="seg" id="levelTabs">
           <button type="button" data-lvl="1">الأولى</button>
           <button type="button" data-lvl="2">الثانية</button>
           <button type="button" data-lvl="3" class="active">الثالثة</button>
           <button type="button" data-lvl="4">الرابعة</button>
+        </div>
+        <!-- [AR] اختيار الترم الدراسي (الأول / الثاني) بنفس استايل الأزرار القديم | [EN] Term Selector (Term 1 / Term 2) -->
+        <div class="seg" id="termTabs">
+          <button type="button" data-term="1" class="active">ترم أول</button>
+          <button type="button" data-term="2">ترم تاني</button>
         </div>
         <div class="seg" id="langTabs">
           <button type="button" data-lang="ar" class="active">عربي</button>
@@ -803,6 +822,17 @@
 
   <script>
   (() => {
+    // [AR] دوال آمنة للتخزين المحلي لمنع توقف الصفحة في المتصفحات المقيدة أو المعاينة
+    // [EN] Safe localStorage wrappers to prevent runtime errors in restricted browsers/previews
+    function safeGet(k, fb) {
+      try { const v = localStorage.getItem(k); return v === null ? (fb === undefined ? null : fb) : v; }
+      catch (_) { return fb === undefined ? null : fb; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, v); } catch (_) {}
+    }
+
+    // [AR] مفتاح موحد لمزامنة الوضع الداكن والفاتح بين الرئيسية وكل المواد | [EN] Unified Theme Sync Key
     const THEME_KEY = 'bis_portal_theme_v1';
     const NOTES_KEY = 'bis_portal_daily_notes_v1';
     const POMO_KEY = 'bis_portal_pomo_done_v1';
@@ -815,10 +845,10 @@
       document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
       document.getElementById('themeLabel').textContent = dark ? 'نهاري' : 'ليلي';
     }
-    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    applyTheme(safeGet(THEME_KEY) || 'dark');
     document.getElementById('themeToggle').addEventListener('click', () => {
       const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-      localStorage.setItem(THEME_KEY, next);
+      safeSet(THEME_KEY, next);
       applyTheme(next);
     });
 
@@ -840,18 +870,32 @@
 
     // Courses
     const COURSES_L3_AR = [
-      { id: 'db', title: 'قواعد البيانات', sub: 'Databases', icon: `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>`, date: '2026-12-28', dayLabel: 'الاثنين • 28 ديسمبر', timeLabel: '9:00 – 11:00 AM', href: 'atabases.html', color: '#3b82f6', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.32)', storeKey: 'db_study_hub_redblack_v1', total: 15, ready: true },
+      { id: 'db', title: 'قواعد البيانات', sub: 'Databases', icon: `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>`, date: '2026-12-28', dayLabel: 'الاثنين • 28 ديسمبر', timeLabel: '9:00 – 11:00 AM', href: 'databases.html', color: '#3b82f6', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.32)', storeKey: 'db_study_hub_redblack_v1', total: 15, ready: true },
       { id: 'inv', title: 'مبادئ الاستثمار', sub: 'Principles of Investment', icon: `<svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`, date: '2026-12-30', dayLabel: 'الأربعاء • 30 ديسمبر', timeLabel: '12:00 – 2:00 PM', href: 'investment.html', color: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.32)', storeKey: 'inv_study_hub_v1', total: 15, ready: true },
-      { id: 'pd', title: 'تصميم برامج الحاسب الآلي', sub: 'Computer Program Design', icon: `<svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`, date: '2027-01-10', dayLabel: 'الأحد • 10 يناير', timeLabel: '9:00 – 11:00 AM', href: 'rogramDesign.html', color: '#818cf8', soft: 'rgba(129,140,248,0.14)', border: 'rgba(129,140,248,0.32)', storeKey: 'pd_study_hub_v1', total: 15, ready: true },
-      { id: 'wd', title: 'تصميم مواقع إلكترونية', sub: 'Web Design', icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>`, date: '2027-01-13', dayLabel: 'الأربعاء • 13 يناير', timeLabel: '12:00 – 2:00 PM', href: 'ebdesign.html', color: '#38bdf8', soft: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.32)', storeKey: 'wd_study_hub_v1', total: 16, ready: true },
-      { id: 'it', title: 'البنية التحتية لتكنولوجيا المعلومات', sub: 'IT Infrastructure', icon: `<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><line x1="12" y1="9" x2="12" y2="15"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/></svg>`, date: '2027-01-16', dayLabel: 'السبت • 16 يناير', timeLabel: '9:00 – 11:00 AM', href: 'tinfrastructure.html', color: '#f59e0b', soft: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.3)', storeKey: 'it_study_hub_v1', total: 12, ready: true },
-      { id: 'econ', title: 'مبادئ الاقتصاد الكلي', sub: 'Macroeconomics', icon: `<svg viewBox="0 0 24 24"><line x1="3" y1="21" x2="21" y2="21"/><line x1="4" y1="10" x2="20" y2="10"/><polygon points="12 3 3 8 21 8"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="12" y1="10" x2="12" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg>`, date: '2027-01-23', dayLabel: 'السبت • 23 يناير', timeLabel: '12:00 – 2:00 PM', href: 'acroeconomics.html', color: '#a78bfa', soft: 'rgba(167,139,250,0.14)', border: 'rgba(167,139,250,0.3)', storeKey: 'econ_study_hub_v1', total: 12, ready: true }
+      { id: 'pd', title: 'تصميم برامج الحاسب الآلي', sub: 'Computer Program Design', icon: `<svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`, date: '2027-01-10', dayLabel: 'الأحد • 10 يناير', timeLabel: '9:00 – 11:00 AM', href: 'programdesign.html', color: '#818cf8', soft: 'rgba(129,140,248,0.14)', border: 'rgba(129,140,248,0.32)', storeKey: 'pd_study_hub_v1', total: 15, ready: true },
+      { id: 'wd', title: 'تصميم مواقع إلكترونية', sub: 'Web Design', icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>`, date: '2027-01-13', dayLabel: 'الأربعاء • 13 يناير', timeLabel: '12:00 – 2:00 PM', href: 'webdesign.html', color: '#38bdf8', soft: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.32)', storeKey: 'wd_study_hub_v1', total: 16, ready: true },
+      { id: 'it', title: 'البنية التحتية لتكنولوجيا المعلومات', sub: 'IT Infrastructure', icon: `<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><line x1="12" y1="9" x2="12" y2="15"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/></svg>`, date: '2027-01-16', dayLabel: 'السبت • 16 يناير', timeLabel: '9:00 – 11:00 AM', href: 'itinfrastructure.html', color: '#f59e0b', soft: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.3)', storeKey: 'it_study_hub_v1', total: 12, ready: true },
+      { id: 'econ', title: 'مبادئ الاقتصاد الكلي', sub: 'Macroeconomics', icon: `<svg viewBox="0 0 24 24"><line x1="3" y1="21" x2="21" y2="21"/><line x1="4" y1="10" x2="20" y2="10"/><polygon points="12 3 3 8 21 8"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="12" y1="10" x2="12" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg>`, date: '2027-01-23', dayLabel: 'السبت • 23 يناير', timeLabel: '12:00 – 2:00 PM', href: 'macroeconomics.html', color: '#a78bfa', soft: 'rgba(167,139,250,0.14)', border: 'rgba(167,139,250,0.3)', storeKey: 'econ_study_hub_v1', total: 12, ready: true }
     ];
+    // [AR] مواد المستوى الرابع — الترم الأول (عربي • نظم) | [EN] Level 4 Term 1 Courses (Arabic BIS)
+    const COURSES_L4_AR = [
+      { id: 'iss', title: 'استراتيجية نظم المعلومات', sub: 'Information Systems Strategy', icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`, date: '', dayLabel: 'ترم أول • 6 أقسام', timeLabel: 'مراجعات + بنوك أسئلة', href: 'iss.html', color: '#8b5cf6', soft: 'rgba(139,92,246,0.14)', border: 'rgba(139,92,246,0.32)', storeKey: 'iss_l4t1_hub_v1', total: 6, ready: true },
+      { id: 'eis', title: 'أنظمة معلومات المؤسسات', sub: 'Enterprise Information Systems', icon: `<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M16 10h.01M8 10h.01M12 14h.01M16 14h.01M8 14h.01"/></svg>`, date: '', dayLabel: 'ترم أول • 3 أقسام', timeLabel: 'شيتات + أسئلة', href: 'eis.html', color: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.32)', storeKey: 'eis_l4t1_hub_v1', total: 3, ready: true },
+      { id: 'qmdm', title: 'الأساليب الكمية واتخاذ القرار', sub: 'Quantitative Methods & Decision Making', icon: `<svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`, date: '', dayLabel: 'ترم أول • 5 أقسام', timeLabel: 'محاضرات 1–4 + الأخيرة', href: 'qmdm.html', color: '#f59e0b', soft: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.32)', storeKey: 'qmdm_l4t1_hub_v1', total: 5, ready: true },
+      { id: 'nis', title: 'شبكات وأمن المعلومات', sub: 'Network & Information Security', icon: `<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`, date: '', dayLabel: 'ترم أول • قسمان', timeLabel: 'مراجعة + Routing', href: 'nis.html', color: '#e11d48', soft: 'rgba(225,29,72,0.14)', border: 'rgba(225,29,72,0.32)', storeKey: 'nis_l4t1_hub_v1', total: 2, ready: true },
+      { id: 'badm', title: 'تحليل الأعمال والتنقيب في البيانات', sub: 'Business Analytics & Data Mining', icon: `<svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`, date: '', dayLabel: 'ترم أول • 3 أقسام', timeLabel: 'فصول 1–3', href: 'badm.html', color: '#0ea5e9', soft: 'rgba(14,165,233,0.14)', border: 'rgba(14,165,233,0.32)', storeKey: 'badm_l4t1_hub_v1', total: 3, ready: true }
+    ];
+    // [AR] تحديد قائمة المواد النشطة حسب المستوى والترم واللغة | [EN] Resolve active course list
+    function getActiveCourses() {
+      if (selLvl === '3' && selTerm === '1' && selLang === 'ar') return COURSES_L3_AR;
+      if (selLvl === '4' && selTerm === '1' && selLang === 'ar') return COURSES_L4_AR;
+      return null;
+    }
     const EXAM_DATES = Object.fromEntries(COURSES_L3_AR.map(c => [c.date, c.title]));
 
     function getCourseDone(c) {
       try {
-        const raw = localStorage.getItem(c.storeKey);
+        const raw = safeGet(c.storeKey);
         if (!raw) return 0;
         const p = JSON.parse(raw);
         if (Array.isArray(p)) return Math.min(c.total, p.length);
@@ -870,8 +914,10 @@
     function getCoursePct(c) {
       return c.total ? Math.round((getCourseDone(c) / c.total) * 100) : 0;
     }
+    // [AR] تحديث شريط التقدم الكلي لمواد المستوى والترم المختار | [EN] Update overall progress bar for active selection
     function updateOverallProgress() {
-      const ready = COURSES_L3_AR.filter(c => c.ready);
+      const list = getActiveCourses() || [];
+      const ready = list.filter(c => c.ready);
       const done = ready.reduce((s, c) => s + getCourseDone(c), 0);
       const tot = ready.reduce((s, c) => s + c.total, 0);
       const pct = tot ? Math.round((done / tot) * 100) : 0;
@@ -881,19 +927,23 @@
       if (txt) txt.textContent = `${pct}% (${done}/${tot})`;
     }
 
-    let selLvl = '3', selLang = 'ar';
+    let selLvl = '3', selTerm = '1', selLang = 'ar';
+    // [AR] رسم بطاقات المواد داخل الشبكة بنفس التصميم الأصلي | [EN] Render course cards in original style
     function renderCourses() {
       const grid = document.getElementById('courseGrid');
       grid.innerHTML = '';
-      if (selLvl !== '3' || selLang !== 'ar') {
+      const activeList = getActiveCourses();
+      if (!activeList) {
+        const termTxt = selTerm === '1' ? 'الترم الأول' : 'الترم التاني';
         grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:34px;">
           <div style="font-size:2rem;margin-bottom:6px;">🚧</div>
-          <div style="font-weight:900;font-size:1.05rem;">جاري تجهيز مواد المستوى ${selLvl} (${selLang === 'ar' ? 'عربي' : 'إنجليزي'})</div>
+          <div style="font-weight:900;font-size:1.05rem;">جاري تجهيز مواد المستوى ${selLvl} — ${termTxt} (${selLang === 'ar' ? 'عربي' : 'إنجليزي'})</div>
           <div style="color:var(--muted);font-size:0.86rem;margin-top:4px;">الهيكل جاهز — بمجرد رفع الملفات ستظهر المواد هنا بنفس الشكل.</div>
         </div>`;
+        updateOverallProgress();
         return;
       }
-      COURSES_L3_AR.forEach(c => {
+      activeList.forEach(c => {
         const pct = c.ready ? getCoursePct(c) : 0;
         const el = document.createElement(c.ready ? 'a' : 'div');
         el.className = 'course-card' + (c.ready ? '' : ' disabled');
@@ -926,6 +976,11 @@
     document.querySelectorAll('#levelTabs button').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#levelTabs button').forEach(x => x.classList.remove('active'));
       b.classList.add('active'); selLvl = b.dataset.lvl; renderCourses();
+    }));
+    // [AR] مستمع تبديل الترم الأول / الثاني | [EN] Term selector click listener
+    document.querySelectorAll('#termTabs button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#termTabs button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); selTerm = b.dataset.term; renderCourses();
     }));
     document.querySelectorAll('#langTabs button').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#langTabs button').forEach(x => x.classList.remove('active'));
@@ -973,7 +1028,7 @@
     ];
     let qIdx = 0;
     const qEl = document.getElementById('pomoQuote');
-    let pomoDone = Number(localStorage.getItem(POMO_KEY) || 0);
+    let pomoDone = Number(safeGet(POMO_KEY) || 0);
     function showToast(msg) {
       const wrap = document.getElementById('toastWrap');
       if (!wrap) return;
@@ -1049,7 +1104,7 @@
           if (pomoLeft > 0) { pomoLeft--; drawPomo(); }
           else {
             clearInterval(pomoInt); pomoInt = null; btn.textContent = 'ابدأ';
-            pomoDone++; localStorage.setItem(POMO_KEY, pomoDone);
+            pomoDone++; safeSet(POMO_KEY, pomoDone);
             playChime();
             showToast('⏰ خلصت جلسة التركيز! ' + QUOTES[qIdx]);
             qIdx = (qIdx + 1) % QUOTES.length;
@@ -1062,8 +1117,8 @@
 
     // Daily Goals
     let goals = [];
-    try { goals = JSON.parse(localStorage.getItem(GOALS_KEY) || '[]'); } catch { goals = []; }
-    function saveGoals() { localStorage.setItem(GOALS_KEY, JSON.stringify(goals)); }
+    try { goals = JSON.parse(safeGet(GOALS_KEY) || '[]'); } catch { goals = []; }
+    function saveGoals() { safeSet(GOALS_KEY, JSON.stringify(goals)); }
     function renderGoals() {
       const list = document.getElementById('goalsList');
       list.innerHTML = '';
@@ -1101,7 +1156,7 @@
     let calDate = new Date(2026, 11, 1);
     let selectedIso = new Date().toISOString().slice(0, 10);
     let notes = {};
-    try { notes = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}'); } catch { notes = {}; }
+    try { notes = JSON.parse(safeGet(NOTES_KEY) || '{}'); } catch { notes = {}; }
 
     function fmtIso(y, m, d) {
       return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -1140,13 +1195,13 @@
     document.getElementById('saveDayNote').addEventListener('click', () => {
       const val = document.getElementById('dayNoteInput').value.trim();
       if (val) notes[selectedIso] = val; else delete notes[selectedIso];
-      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+      safeSet(NOTES_KEY, JSON.stringify(notes));
       document.getElementById('noteSavedHint').textContent = '✓ تم الحفظ';
       renderCalendar();
     });
     document.getElementById('clearDayNote').addEventListener('click', () => {
       delete notes[selectedIso];
-      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+      safeSet(NOTES_KEY, JSON.stringify(notes));
       document.getElementById('dayNoteInput').value = '';
       document.getElementById('noteSavedHint').textContent = 'تم المسح';
       renderCalendar();
