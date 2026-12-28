@@ -2340,6 +2340,18 @@
         return count;
       }
 
+      function forceLogout(reasonMsg) {
+        try {
+          localStorage.removeItem(AUTH_KEY);
+          localStorage.removeItem(SYNC_VER_KEY);
+          localStorage.removeItem(LAST_SYNC_KEY);
+        } catch (_) {}
+        renderAccountUI();
+        const msg = reasonMsg || 'تم حذف الحساب أو انتهت الجلسة، تم تسجيل الخروج.';
+        setStatus(msg, 'err');
+        try { showToast(msg); } catch (_) {}
+      }
+
       async function pullDeltaSync(silent) {
         const auth = getAuth();
         if (!auth || !auth.token || syncing) return;
@@ -2351,9 +2363,7 @@
             headers: { Authorization: 'Bearer ' + auth.token }
           });
           if (res.status === 401) {
-            try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
-            renderAccountUI();
-            if (!silent) setStatus('انتهت جلسة الدخول، سجل دخول تاني.', 'err');
+            forceLogout();
             return;
           }
           const delta = await res.json();
@@ -2369,6 +2379,10 @@
           const dRes = await fetch(getApiBase() + '/api/dashboard', {
             headers: { Authorization: 'Bearer ' + auth.token }
           });
+          if (dRes.status === 401) {
+            forceLogout();
+            return;
+          }
           if (dRes.ok) {
             const d = await dRes.json();
             const doneTotal = (d.progress || []).reduce((acc, c) => acc + Number(c.DoneLessons || c.doneLessons || 0), 0);
@@ -2465,6 +2479,10 @@
             },
             body: collectLocalBackupJson()
           });
+          if (res.status === 401) {
+            forceLogout();
+            return;
+          }
           if (!res.ok) throw new Error('import_failed');
           showToast('تمت المزامنة مع SQL Server ☁️');
           await pullDeltaSync(false);
@@ -2497,7 +2515,10 @@
       renderAccountUI();
       // [AR] مزامنة تلقائية هادئة في الخلفية عند فتح الصفحة لو المستخدم مسجل دخول
       // [EN] Silent background delta sync on page load when logged in
-      if (getAuth()?.token) setTimeout(() => pullDeltaSync(true), 600);
+      if (getAuth()?.token) pullDeltaSync(true);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && getAuth()?.token) pullDeltaSync(true);
+      });
     })();
   })();
   </script>
