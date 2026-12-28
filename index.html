@@ -753,7 +753,63 @@
     }
   
     /* [AR] تنسيق نافذة حساب الطالب والمزامنة مع SQL Server (ثنائي اللغة عربي/إنجليزي) | [EN] Bilingual Account & SQL Sync modal styles */
-    #openAccountBtn.acc-connected { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
+    #openAccountBtn.acc-connected {
+      border-color: var(--red-border); background: var(--red-soft); color: var(--ink);
+      padding-inline-start: 6px; padding-inline-end: 12px; gap: 7px; max-width: 240px;
+    }
+    .acc-hdr-avatar {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.66rem; font-weight: 900; line-height: 1;
+    }
+    #openAccountBtn.acc-connected .acc-hdr-avatar {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 2px 8px rgba(239, 35, 60, 0.35);
+    }
+    #accHdrLabel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .acc-name-last { display: inline; }
+    @media (max-width: 640px) {
+      #openAccountBtn.acc-connected { max-width: 145px; padding-inline-end: 9px; }
+      .acc-name-last { display: none; }
+    }
+    .acc-picker-wrap {
+      margin-bottom: 14px; padding: 12px; border-radius: 14px;
+      background: var(--card-2); border: 1px solid var(--border-strong);
+      text-align: right;
+    }
+    .acc-picker-title {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.78rem; font-weight: 800; color: var(--ink); margin-bottom: 9px;
+    }
+    .acc-picker-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px;
+    }
+    @media (max-width: 420px) {
+      .acc-picker-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .acc-pick-btn {
+      padding: 8px 4px; border-radius: 11px;
+      border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--muted);
+      cursor: pointer; font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .acc-pick-btn:hover { border-color: var(--red-border); color: var(--ink); transform: translateY(-1px); }
+    .acc-pick-btn.active {
+      border-color: var(--red); background: var(--red-soft); color: var(--red);
+      box-shadow: 0 0 0 2px var(--red-soft);
+    }
+    .acc-pick-btn .acc-pick-ico {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--pill-bg); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 900;
+    }
+    .acc-pick-btn.active .acc-pick-ico {
+      background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff;
+    }
+    .acc-pick-btn span.acc-pick-lbl { font-size: 0.68rem; font-weight: 800; line-height: 1.1; }
     .acc-modal-box { max-width: 456px; }
     .acc-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
@@ -894,7 +950,7 @@
     </div>
     <!-- [AR] أزرار الهيدر السريعة: حسابي (مزامنة SQL)، البحث الشامل، وتبديل المظهر | [EN] Header Quick Actions -->
     <div class="header-actions">
-      <button type="button" class="theme-pill" id="openAccountBtn" title="حسابي ومزامنة SQL Server" aria-label="حسابي"><span id="accHdrIcon">👤</span> <span class="hdr-txt" id="accHdrLabel">حسابي</span></button>
+      <button type="button" class="theme-pill" id="openAccountBtn" title="حسابي ومزامنة SQL Server" aria-label="حسابي"><span id="accHdrIcon" class="acc-hdr-avatar">👤</span><span class="hdr-txt" id="accHdrLabel">حسابي</span></button>
       <button type="button" class="theme-pill" id="openSearchBtn" title="بحث سريع في كل المواد (Ctrl+K)" aria-label="بحث سريع">🔍 <span class="hdr-txt">بحث</span></button>
       <button type="button" class="theme-pill" id="themeToggle">
       <span id="themeIcon">☀️</span>
@@ -1248,14 +1304,21 @@
             </div>
           </div>
 
+          <div class="acc-picker-wrap">
+            <div class="acc-picker-title">
+              <span>اختار أيقونة حسابك</span>
+              <span class="acc-label-en">Choose Avatar</span>
+            </div>
+            <div class="acc-picker-grid" id="accAvatarPicker" role="group" aria-label="اختيار أيقونة الحساب"></div>
+          </div>
+
           <div class="acc-dash-grid" id="accDashSummary" style="display:none;">
             <div class="acc-stat"><strong id="accDashDone">0</strong><span>دروس مكتملة · Completed</span></div>
             <div class="acc-stat"><strong id="accDashStreak">0</strong><span>أيام متتالية · Streak</span></div>
           </div>
 
           <div class="acc-actions">
-            <button type="button" class="acc-btn-row primary" id="accRefreshDashBtn">🔄 مزامنة الآن · Sync Now</button>
-            <button type="button" class="acc-btn-row" id="accPushBackupBtn">⬆️ رفع بيانات هذا الجهاز · Upload Device Data</button>
+            <button type="button" class="acc-btn-row primary" id="accPushBackupBtn">⬆️ رفع بيانات هذا الجهاز · Upload Device Data</button>
             <div class="acc-action-note">بيرفع تقدمك وأهدافك المحفوظة على الجهاز ده للداتابيز (مفيد أول مرة فقط أو بعد شغل أوفلاين).</div>
             <button type="button" class="acc-btn-row danger" id="accLogoutBtn">🚪 تسجيل خروج · Sign Out</button>
           </div>
@@ -2296,7 +2359,6 @@
       const dashDone = document.getElementById('accDashDone');
       const dashStreak = document.getElementById('accDashStreak');
       const pushBtn = document.getElementById('accPushBackupBtn');
-      const refreshBtn = document.getElementById('accRefreshDashBtn');
       const logoutBtn = document.getElementById('accLogoutBtn');
 
       let mode = 'login';
@@ -2311,6 +2373,81 @@
       function setStatus(msg, kind) {
         statusEl.textContent = msg || '';
         statusEl.className = 'acc-status' + (msg ? ' show' : '') + (kind ? ' ' + kind : '');
+      }
+      // [AR] أيقونات الحساب الجاهزة (خفيفة جداً وتتخزن ككلمة واحدة في SQL Server) | [EN] Preset SVG avatars stored as key in SQL Server
+      const AVATAR_PRESETS = [
+        { key: 'initials', label: 'أحرفك', svg: null },
+        { key: 'grad', label: 'تخرّج', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>' },
+        { key: 'coder', label: 'مبرمج', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+        { key: 'book', label: 'كتاب', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
+        { key: 'star', label: 'تفوّق', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
+        { key: 'coffee', label: 'قهوة', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>' }
+      ];
+      function getAvatarMarkup(key, name, sizePx) {
+        const preset = AVATAR_PRESETS.find(p => p.key === key);
+        if (preset && preset.svg) {
+          return preset.svg.replace('<svg ', '<svg width="' + sizePx + '" height="' + sizePx + '" ');
+        }
+        return getInitials(name);
+      }
+      function renderAvatarPicker(activeKey, name) {
+        const wrap = document.getElementById('accAvatarPicker');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        AVATAR_PRESETS.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'acc-pick-btn' + (p.key === activeKey ? ' active' : '');
+          btn.dataset.avatarKey = p.key;
+          const ico = document.createElement('span');
+          ico.className = 'acc-pick-ico';
+          if (p.svg) ico.innerHTML = p.svg.replace('<svg ', '<svg width="16" height="16" ');
+          else ico.textContent = getInitials(name);
+          const lbl = document.createElement('span');
+          lbl.className = 'acc-pick-lbl';
+          lbl.textContent = p.label;
+          btn.appendChild(ico);
+          btn.appendChild(lbl);
+          btn.addEventListener('click', () => saveAvatarChoice(p.key));
+          wrap.appendChild(btn);
+        });
+      }
+      async function saveAvatarChoice(avatarKey) {
+        const auth = getAuth();
+        if (!auth || !auth.token) return;
+        auth.avatarKey = avatarKey;
+        safeSet(AUTH_KEY, JSON.stringify(auth));
+        renderAccountUI();
+        try {
+          const res = await fetch(getApiBase() + '/api/profile/avatar', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + auth.token
+            },
+            body: JSON.stringify({ avatarKey })
+          });
+          if (res.status === 401) { forceLogout(); return; }
+          if (res.ok) setStatus('تم حفظ أيقونة حسابك ✓ · Avatar updated', 'ok');
+        } catch (_) {
+          setStatus('تم تغيير الأيقونة محلياً — هتتحفظ في الداتابيز أول ما السيرفر يتحدث.', '');
+        }
+      }
+      async function syncAvatarFromServer() {
+        const auth = getAuth();
+        if (!auth || !auth.token) return;
+        try {
+          const res = await fetch(getApiBase() + '/api/profile/avatar', {
+            headers: { Authorization: 'Bearer ' + auth.token }
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.avatarKey && data.avatarKey !== auth.avatarKey) {
+            auth.avatarKey = data.avatarKey;
+            safeSet(AUTH_KEY, JSON.stringify(auth));
+            renderAccountUI();
+          }
+        } catch (_) {}
       }
       // [AR] توليد حروف أولى للأيقونة الدائرية جنب اسم المستخدم (بدون رفع صور تقيلة) | [EN] Auto-generate initials avatar
       function getInitials(name) {
@@ -2340,13 +2477,27 @@
           guestView.style.display = 'none';
           userView.style.display = 'block';
           const displayName = auth.displayName || 'طالب BIS';
+          const avatarKey = auth.avatarKey || 'initials';
+          const nameParts = displayName.trim().split(/\s+/).filter(Boolean);
           userNameEl.textContent = displayName;
           userEmailEl.textContent = auth.email || '';
-          if (userAvatarEl) userAvatarEl.textContent = getInitials(displayName);
+          if (userAvatarEl) userAvatarEl.innerHTML = getAvatarMarkup(avatarKey, displayName, 26);
+          renderAvatarPicker(avatarKey, displayName);
           if (lastSyncEl) lastSyncEl.textContent = formatLastSync();
           openBtn.classList.add('acc-connected');
-          if (hdrIcon) hdrIcon.textContent = '●';
-          if (hdrLabel) hdrLabel.textContent = (auth.displayName || 'حسابي').split(/\s+/)[0];
+          if (hdrIcon) hdrIcon.innerHTML = getAvatarMarkup(avatarKey, displayName, 14);
+          if (hdrLabel) {
+            const first = nameParts[0] || 'حسابي';
+            const second = nameParts[1] ? ' ' + nameParts[1] : '';
+            hdrLabel.textContent = '';
+            hdrLabel.appendChild(document.createTextNode(first));
+            if (second) {
+              const span = document.createElement('span');
+              span.className = 'acc-name-last';
+              span.textContent = second;
+              hdrLabel.appendChild(span);
+            }
+          }
         } else {
           guestView.style.display = 'block';
           userView.style.display = 'none';
@@ -2530,6 +2681,7 @@
             dashSummary.style.display = 'grid';
           }
 
+          syncAvatarFromServer();
           if (!silent) {
             setStatus(
               appliedCount > 0
@@ -2630,7 +2782,8 @@
             token: data.token,
             userId: data.userId,
             displayName: data.displayName,
-            email
+            email,
+            avatarKey: data.avatarKey || 'initials'
           }));
           safeSet(SYNC_VER_KEY, '0');
           passInp.value = '';
@@ -2671,8 +2824,6 @@
           pushBtn.disabled = false;
         }
       });
-
-      refreshBtn.addEventListener('click', () => pullDeltaSync(false));
 
       logoutBtn.addEventListener('click', () => {
         try {
