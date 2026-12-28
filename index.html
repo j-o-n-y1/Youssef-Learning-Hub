@@ -752,42 +752,133 @@
       .ai-fab { left: 14px; bottom: 14px; padding: 10px 18px; font-size: 0.86rem; }
     }
   
-    /* [AR] تنسيق نافذة حساب الطالب والمزامنة مع SQL Server | [EN] Account & SQL Sync modal styles */
-        /* [AR] تمييز زرار حسابي في الهيدر عند تسجيل الدخول بنفس ثيم البوابة | [EN] Logged-in header pill accent */
+    /* [AR] تنسيق نافذة حساب الطالب والمزامنة مع SQL Server (ثنائي اللغة عربي/إنجليزي) | [EN] Bilingual Account & SQL Sync modal styles */
     #openAccountBtn.acc-connected { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
-    .acc-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .acc-modal-box { max-width: 456px; }
+    .acc-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      padding: 5px; margin-bottom: 18px;
+      background: var(--input-bg); border: 1px solid var(--border-strong); border-radius: 14px;
+    }
     .acc-tabs button {
-      flex: 1; padding: 9px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--muted); font-family: inherit; font-weight: 800; cursor: pointer;
+      padding: 10px 10px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.84rem; font-weight: 800; line-height: 1.3;
+      cursor: pointer; transition: all 0.16s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
-    .acc-tabs button.active { background: var(--red); color: #fff; border-color: var(--red); }
-    .acc-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; text-align: right; }
-    .acc-field label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .acc-tabs button .acc-en { font-size: 0.71rem; font-weight: 700; opacity: 0.8; letter-spacing: 0.2px; }
+    .acc-tabs button:hover:not(.active) { color: var(--ink); background: var(--pill-bg); }
+    .acc-tabs button.active {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff; box-shadow: 0 4px 14px rgba(239, 35, 60, 0.28);
+    }
+    .acc-tabs button.active .acc-en { opacity: 0.92; }
+    .acc-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 15px; text-align: right; }
+    .acc-label-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 0 2px;
+    }
+    .acc-label-row label { font-size: 0.84rem; font-weight: 800; color: var(--ink); }
+    .acc-label-en { font-size: 0.74rem; font-weight: 700; color: var(--muted); direction: ltr; }
+    .acc-input-wrap { position: relative; display: flex; align-items: center; }
     .acc-field input {
-      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 0.9rem;
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg); color: var(--ink);
+      font-family: inherit; font-size: 0.92rem; font-weight: 600;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
-    .acc-field input:focus { outline: none; border-color: var(--red); }
+    .acc-field input::placeholder { color: var(--muted); opacity: 0.65; font-weight: 500; }
+    .acc-field input:focus {
+      outline: none; border-color: var(--red);
+      box-shadow: 0 0 0 3px var(--red-soft);
+      background: var(--card-2);
+    }
+    .acc-field input[dir="ltr"] { text-align: left; }
+    .acc-pass-input { padding-right: 44px !important; }
+    .acc-eye-btn {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      width: 32px; height: 32px; border-radius: 8px; border: none;
+      background: transparent; color: var(--muted); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .acc-eye-btn:hover { background: var(--pill-bg); color: var(--ink); }
+    .acc-hint {
+      font-size: 0.73rem; color: var(--muted); font-weight: 600; line-height: 1.45;
+      padding: 0 2px;
+    }
+    .acc-submit-btn {
+      width: 100%; margin-top: 6px; padding: 13px 16px; border-radius: 12px;
+      border: none; cursor: pointer; font-family: inherit;
+      font-size: 0.94rem; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      box-shadow: var(--red-glow);
+      transition: transform 0.14s ease, opacity 0.14s ease, filter 0.14s ease;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .acc-submit-btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .acc-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .acc-status {
-      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      font-size: 0.83rem; font-weight: 700; line-height: 1.5;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      display: none;
+      margin-top: 14px; padding: 11px 14px; border-radius: 12px;
+      font-size: 0.82rem; font-weight: 700; line-height: 1.55;
+      background: var(--card-2); border: 1px solid var(--border-strong); color: var(--ink);
+      display: none; text-align: right;
     }
     .acc-status.show { display: block; }
-    .acc-status.ok { border-color: #22c55e; color: #22c55e; }
-    .acc-status.err { border-color: var(--red); color: var(--red); }
-    .acc-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-    .acc-dash-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    .acc-status.ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.1); color: #22c55e; }
+    .acc-status.err { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
+    .acc-profile-card {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px; border-radius: 14px;
+      background: var(--card-2); border: 1px solid var(--border-strong);
+      margin-bottom: 14px; text-align: right;
     }
+    .acc-avatar {
+      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--red), #991b1b);
+      color: #fff; font-weight: 900; font-size: 1.05rem; letter-spacing: 0.5px;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--red-border);
+      box-shadow: 0 6px 16px rgba(239, 35, 60, 0.25);
+    }
+    .acc-profile-meta { min-width: 0; flex: 1; }
+    .acc-profile-name { font-weight: 900; font-size: 1rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .acc-profile-email { font-size: 0.78rem; color: var(--muted); direction: ltr; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .acc-online-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 6px; padding: 3px 9px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #22c55e; font-size: 0.72rem; font-weight: 800;
+    }
+    .acc-online-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+    .acc-last-sync { font-size: 0.73rem; color: var(--muted); font-weight: 700; margin-top: 5px; }
+    .acc-dash-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .acc-stat {
-      padding: 10px; border-radius: 10px; background: var(--surface-2);
-      border: 1px solid var(--border); text-align: center;
+      padding: 12px 10px; border-radius: 12px; background: var(--card-2);
+      border: 1px solid var(--border-strong); text-align: center;
     }
-    .acc-stat strong { display: block; font-size: 1.15rem; color: var(--red); }
-    .acc-stat span { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .acc-stat strong { display: block; font-size: 1.25rem; font-weight: 900; color: var(--red); line-height: 1.2; }
+    .acc-stat span { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 700; margin-top: 3px; }
+    .acc-actions { display: flex; flex-direction: column; gap: 9px; }
+    .acc-btn-row {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--pill-bg); color: var(--ink);
+      font-family: inherit; font-size: 0.85rem; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .acc-btn-row:hover:not(:disabled) { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
+    .acc-btn-row.primary {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(239, 35, 60, 0.25);
+    }
+    .acc-btn-row.primary:hover:not(:disabled) { filter: brightness(1.06); color: #fff; }
+    .acc-btn-row.danger { color: var(--red); background: transparent; border-color: var(--red-border); }
+    .acc-btn-row.danger:hover:not(:disabled) { background: var(--red-soft); }
+    .acc-btn-row:disabled { opacity: 0.6; cursor: not-allowed; }
+    .acc-action-note { font-size: 0.71rem; color: var(--muted); text-align: center; line-height: 1.4; margin-top: -3px; margin-bottom: 2px; }
   </style>
 </head>
 <body>
@@ -1076,64 +1167,102 @@
   </div>
 
   
-  <!-- [AR] نافذة تسجيل الدخول والمزامنة مع SQL Server API | [EN] SQL Server Account & Sync Modal -->
+  <!-- [AR] نافذة تسجيل الدخول والمزامنة مع SQL Server API (ثنائية اللغة) | [EN] Bilingual SQL Server Account & Sync Modal -->
   <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
-    <div class="modal-box" style="max-width:440px;">
+    <div class="modal-box acc-modal-box">
       <div class="modal-head">
-        <h3 id="accountModalTitle">👤 حسابي</h3>
-        <button type="button" class="icon-btn" id="closeAccountModal" aria-label="إغلاق">✕</button>
+        <h3 id="accountModalTitle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>حسابي</span>
+          <span class="acc-label-en" style="margin-inline-start:2px;">· My Account</span>
+        </h3>
+        <button type="button" class="modal-close" id="closeAccountModal" aria-label="إغلاق / Close">✕</button>
       </div>
 
-      <div id="accGuestView">
-        <div class="acc-tabs">
-          <button type="button" class="active" data-acc-tab="login">دخول</button>
-          <button type="button" data-acc-tab="register">حساب جديد</button>
+      <div class="modal-body">
+        <div id="accGuestView">
+          <div class="acc-tabs" role="tablist">
+            <button type="button" class="active" data-acc-tab="login" role="tab" aria-selected="true">
+              <span>تسجيل الدخول</span>
+              <span class="acc-en">Sign In</span>
+            </button>
+            <button type="button" data-acc-tab="register" role="tab" aria-selected="false">
+              <span>حساب جديد</span>
+              <span class="acc-en">Sign Up</span>
+            </button>
+          </div>
+
+          <form id="accAuthForm" novalidate>
+            <div class="acc-field" id="accNameWrap" style="display:none;">
+              <div class="acc-label-row">
+                <label for="accNameInp">الاسم الكامل</label>
+                <span class="acc-label-en">Full Name</span>
+              </div>
+              <input type="text" id="accNameInp" placeholder="مثلاً: يوسف محمد علي / Youssef Mohamed" autocomplete="name" />
+              <div class="acc-hint">اكتب الاسم ثنائي أو ثلاثي عشان ما يتكررش · First &amp; Last name required</div>
+            </div>
+
+            <div class="acc-field">
+              <div class="acc-label-row">
+                <label for="accEmailInp">البريد الإلكتروني</label>
+                <span class="acc-label-en">Email Address</span>
+              </div>
+              <input type="email" id="accEmailInp" placeholder="name@example.com" dir="ltr" required autocomplete="email" />
+            </div>
+
+            <div class="acc-field">
+              <div class="acc-label-row">
+                <label for="accPassInp">كلمة المرور</label>
+                <span class="acc-label-en">Password</span>
+              </div>
+              <div class="acc-input-wrap">
+                <input type="password" id="accPassInp" class="acc-pass-input" placeholder="At least 6 characters" dir="ltr" required minlength="6" autocomplete="current-password" />
+                <button type="button" class="acc-eye-btn" id="accTogglePassBtn" aria-label="إظهار أو إخفاء كلمة المرور / Toggle password visibility" title="Show / Hide">
+                  <svg id="accEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="acc-hint" id="accPassHint" style="display:none;">6 حروف أو أرقام على الأقل · Minimum 6 characters</div>
+            </div>
+
+            <button type="submit" class="acc-submit-btn" id="accSubmitBtn">تسجيل الدخول · Sign In</button>
+          </form>
         </div>
-        <form id="accAuthForm">
-          <div class="acc-field" id="accNameWrap" style="display:none;">
-            <label for="accNameInp">الاسم</label>
-            <input type="text" id="accNameInp" placeholder="مثلاً: يوسف" autocomplete="name" />
+
+        <div id="accUserView" style="display:none;">
+          <div class="acc-profile-card">
+            <div class="acc-avatar" id="accUserAvatar" aria-hidden="true">ST</div>
+            <div class="acc-profile-meta">
+              <div class="acc-profile-name" id="accUserName">—</div>
+              <div class="acc-profile-email" id="accUserEmail">—</div>
+              <div class="acc-online-badge">
+                <span class="acc-online-dot"></span>
+                <span>متصل · Connected to SQL Server</span>
+              </div>
+              <div class="acc-last-sync" id="accLastSync">آخر مزامنة: لسه · Not synced yet</div>
+            </div>
           </div>
-          <div class="acc-field">
-            <label for="accEmailInp">الإيميل</label>
-            <input type="email" id="accEmailInp" placeholder="name@example.com" dir="ltr" required autocomplete="email" />
+
+          <div class="acc-dash-grid" id="accDashSummary" style="display:none;">
+            <div class="acc-stat"><strong id="accDashDone">0</strong><span>دروس مكتملة · Completed</span></div>
+            <div class="acc-stat"><strong id="accDashStreak">0</strong><span>أيام متتالية · Streak</span></div>
           </div>
-          <div class="acc-field">
-            <label for="accPassInp">الباسورد</label>
-            <input type="password" id="accPassInp" placeholder="6 حروف على الأقل" dir="ltr" required autocomplete="current-password" />
+
+          <div class="acc-actions">
+            <button type="button" class="acc-btn-row primary" id="accRefreshDashBtn">🔄 مزامنة الآن · Sync Now</button>
+            <button type="button" class="acc-btn-row" id="accPushBackupBtn">⬆️ رفع بيانات هذا الجهاز · Upload Device Data</button>
+            <div class="acc-action-note">بيرفع تقدمك وأهدافك المحفوظة على الجهاز ده للداتابيز (مفيد أول مرة فقط أو بعد شغل أوفلاين).</div>
+            <button type="button" class="acc-btn-row danger" id="accLogoutBtn">🚪 تسجيل خروج · Sign Out</button>
           </div>
-          <button type="submit" class="pill-btn" id="accSubmitBtn" style="width:100%;justify-content:center;padding:11px;margin-top:6px;background:var(--red);color:#fff;border-color:var(--red);font-weight:900;">تسجيل الدخول</button>
-        </form>
+        </div>
+
+        <div class="acc-status" id="accStatus" role="status" aria-live="polite"></div>
       </div>
-
-      <div id="accUserView" style="display:none;">
-        <div style="padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:10px;text-align:right;">
-          <div style="font-weight:900;font-size:0.98rem;" id="accUserName">—</div>
-          <div style="font-size:0.78rem;color:var(--muted);" dir="ltr" id="accUserEmail">—</div>
-          <div style="font-size:0.76rem;color:#22c55e;font-weight:800;margin-top:4px;">● متصل بحسابك على SQL Server</div>
-          <div style="font-size:0.74rem;color:var(--muted);font-weight:700;margin-top:3px;" id="accLastSync">آخر مزامنة: لسه</div>
-        </div>
-        <div class="acc-dash-grid" id="accDashSummary" style="display:none;">
-          <div class="acc-stat"><strong id="accDashDone">0</strong><span>دروس مكتملة</span></div>
-          <div class="acc-stat"><strong id="accDashStreak">0</strong><span>أيام متتالية</span></div>
-        </div>
-        <div class="acc-actions">
-          <button type="button" class="pill-btn" id="accPushBackupBtn" style="width:100%;justify-content:center;padding:10px;background:var(--red);color:#fff;border-color:var(--red);font-weight:800;">⬆️ رفع بيانات جهازي للداتابيز</button>
-          <button type="button" class="pill-btn" id="accRefreshDashBtn" style="width:100%;justify-content:center;">🔄 مزامنة الآن (تلقائي)</button>
-          <button type="button" class="pill-btn" id="accLogoutBtn" style="width:100%;justify-content:center;color:var(--red);">🚪 تسجيل خروج</button>
-        </div>
-      </div>
-
-      <div class="acc-status" id="accStatus"></div>
-
-      <details style="margin-top:14px;font-size:0.76rem;color:var(--muted);text-align:right;">
-        <summary style="cursor:pointer;font-weight:700;">⚙️ إعدادات رابط الـ API</summary>
-        <div class="acc-field" style="margin-top:8px;margin-bottom:4px;">
-          <label for="accApiBaseInp">رابط السيرفر</label>
-          <input type="url" id="accApiBaseInp" dir="ltr" placeholder="https://youssefhub.tryasp.net" />
-        </div>
-        <button type="button" class="pill-btn" id="accSaveApiBtn" style="margin-top:4px;">حفظ الرابط</button>
-      </details>
     </div>
   </div>
 
@@ -2140,7 +2269,6 @@
     // [EN] Connect Youssef Learning Hub to ASP.NET Core Web API + SQL Server Delta Sync
     (function initSqlAccountSync() {
       const AUTH_KEY = 'bis_portal_auth_v1';
-      const API_BASE_KEY = 'bis_portal_api_base_v1';
       const SYNC_VER_KEY = 'bis_portal_sync_ver_v1';
       const LAST_SYNC_KEY = 'bis_portal_last_sync_v1';
       const DEFAULT_API = 'https://youssefhub.tryasp.net';
@@ -2158,7 +2286,10 @@
       const passInp = document.getElementById('accPassInp');
       const submitBtn = document.getElementById('accSubmitBtn');
       const statusEl = document.getElementById('accStatus');
+      const userAvatarEl = document.getElementById('accUserAvatar');
       const userNameEl = document.getElementById('accUserName');
+      const passHint = document.getElementById('accPassHint');
+      const togglePassBtn = document.getElementById('accTogglePassBtn');
       const userEmailEl = document.getElementById('accUserEmail');
       const lastSyncEl = document.getElementById('accLastSync');
       const dashSummary = document.getElementById('accDashSummary');
@@ -2167,14 +2298,12 @@
       const pushBtn = document.getElementById('accPushBackupBtn');
       const refreshBtn = document.getElementById('accRefreshDashBtn');
       const logoutBtn = document.getElementById('accLogoutBtn');
-      const apiBaseInp = document.getElementById('accApiBaseInp');
-      const saveApiBtn = document.getElementById('accSaveApiBtn');
 
       let mode = 'login';
       let syncing = false;
 
       function getApiBase() {
-        return (safeGet(API_BASE_KEY, DEFAULT_API) || DEFAULT_API).replace(/\/+$/, '');
+        return DEFAULT_API.replace(/\/+$/, '');
       }
       function getAuth() {
         try { return JSON.parse(safeGet(AUTH_KEY, 'null')); } catch (_) { return null; }
@@ -2183,9 +2312,19 @@
         statusEl.textContent = msg || '';
         statusEl.className = 'acc-status' + (msg ? ' show' : '') + (kind ? ' ' + kind : '');
       }
+      // [AR] توليد حروف أولى للأيقونة الدائرية جنب اسم المستخدم (بدون رفع صور تقيلة) | [EN] Auto-generate initials avatar
+      function getInitials(name) {
+        const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return 'ST';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        const isArabic = /[\u0600-\u06FF]/.test(parts[0] + parts[parts.length - 1]);
+        const first = Array.from(parts[0])[0] || '';
+        const last = Array.from(parts[parts.length - 1])[0] || '';
+        return isArabic ? (first + ' ' + last) : (first + last).toUpperCase();
+      }
       function formatLastSync() {
         const ts = safeGet(LAST_SYNC_KEY, '');
-        if (!ts) return 'آخر مزامنة: لسه';
+        if (!ts) return 'آخر مزامنة: لسه · Not synced yet';
         try {
           const d = new Date(ts);
           return 'آخر مزامنة: ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
@@ -2195,14 +2334,15 @@
       }
       function renderAccountUI() {
         const auth = getAuth();
-        apiBaseInp.value = getApiBase();
         const hdrIcon = document.getElementById('accHdrIcon');
         const hdrLabel = document.getElementById('accHdrLabel');
         if (auth && auth.token) {
           guestView.style.display = 'none';
           userView.style.display = 'block';
-          userNameEl.textContent = auth.displayName || 'طالب BIS';
+          const displayName = auth.displayName || 'طالب BIS';
+          userNameEl.textContent = displayName;
           userEmailEl.textContent = auth.email || '';
+          if (userAvatarEl) userAvatarEl.textContent = getInitials(displayName);
           if (lastSyncEl) lastSyncEl.textContent = formatLastSync();
           openBtn.classList.add('acc-connected');
           if (hdrIcon) hdrIcon.textContent = '●';
@@ -2223,7 +2363,6 @@
           if (
             k &&
             k !== AUTH_KEY &&
-            k !== API_BASE_KEY &&
             k !== SYNC_VER_KEY &&
             k !== LAST_SYNC_KEY &&
             (k.startsWith('bis_portal_') || k.includes('_hub_') || k.includes('_v1'))
@@ -2415,27 +2554,63 @@
       closeBtn.addEventListener('click', () => modal.classList.remove('open'));
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
+      if (togglePassBtn) {
+        togglePassBtn.addEventListener('click', () => {
+          const showing = passInp.type === 'text';
+          passInp.type = showing ? 'password' : 'text';
+          togglePassBtn.style.color = showing ? '' : 'var(--red)';
+        });
+      }
+
       tabs.forEach(btn => {
         btn.addEventListener('click', () => {
           mode = btn.dataset.accTab;
-          tabs.forEach(t => t.classList.toggle('active', t === btn));
-          nameWrap.style.display = mode === 'register' ? 'flex' : 'none';
-          nameInp.required = mode === 'register';
-          submitBtn.textContent = mode === 'register' ? 'إنشاء الحساب' : 'تسجيل الدخول';
+          const isReg = mode === 'register';
+          tabs.forEach(t => {
+            const active = t === btn;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          nameWrap.style.display = isReg ? 'flex' : 'none';
+          nameInp.required = isReg;
+          if (passHint) passHint.style.display = isReg ? 'block' : 'none';
+          passInp.setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
+          submitBtn.textContent = isReg ? 'إنشاء الحساب · Create Account' : 'تسجيل الدخول · Sign In';
           setStatus('', '');
         });
       });
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const email = emailInp.value.trim();
+        const email = emailInp.value.trim().toLowerCase();
         const password = passInp.value;
-        const displayName = nameInp.value.trim();
+        const displayName = nameInp.value.trim().replace(/\s+/g, ' ');
+
+        // [AR] التحقق من الاسم الثنائي أو الثلاثي قبل الإرسال | [EN] Client-side validation for 2+ word full name
+        if (mode === 'register') {
+          const words = displayName.split(' ').filter(w => w.length >= 2);
+          if (words.length < 2) {
+            setStatus('من فضلك اكتب الاسم ثنائي أو ثلاثي (مثلاً: يوسف محمد) · Please enter your full name (first & last).', 'err');
+            nameInp.focus();
+            return;
+          }
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setStatus('من فضلك اكتب إيميل صحيح · Please enter a valid email address.', 'err');
+          emailInp.focus();
+          return;
+        }
+        if (password.length < 6) {
+          setStatus('كلمة المرور لازم تكون 6 حروف على الأقل · Password must be at least 6 characters.', 'err');
+          passInp.focus();
+          return;
+        }
+
         const endpoint = mode === 'register' ? '/api/auth/register' : '/api/auth/login';
         const body = mode === 'register' ? { email, displayName, password } : { email, password };
 
         submitBtn.disabled = true;
-        setStatus('جاري الاتصال بـ SQL Server...', '');
+        setStatus('جاري الاتصال بـ SQL Server · Connecting...', '');
         try {
           const res = await fetch(getApiBase() + endpoint, {
             method: 'POST',
@@ -2444,7 +2619,11 @@
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok) {
-            setStatus(data.error || 'تعذّر إتمام الطلب.', 'err');
+            if (res.status === 409) {
+              setStatus('الإيميل ده مسجل قبل كده · This email is already registered.', 'err');
+            } else {
+              setStatus(data.error || 'تعذّر إتمام الطلب · Request failed.', 'err');
+            }
             return;
           }
           safeSet(AUTH_KEY, JSON.stringify({
@@ -2503,13 +2682,6 @@
         } catch (_) {}
         renderAccountUI();
         setStatus('تم تسجيل الخروج. بياناتك على جهازك لسه محفوظة زي ما هي.', '');
-      });
-
-      saveApiBtn.addEventListener('click', () => {
-        const val = apiBaseInp.value.trim().replace(/\/+$/, '');
-        if (!val) return;
-        safeSet(API_BASE_KEY, val);
-        setStatus('تم حفظ رابط الـ API: ' + val, 'ok');
       });
 
       renderAccountUI();
