@@ -934,6 +934,59 @@
     .acc-btn-row.danger { color: var(--red); background: transparent; border-color: var(--red-border); }
     .acc-btn-row.danger:hover:not(:disabled) { background: var(--red-soft); }
     .acc-btn-row:disabled { opacity: 0.6; cursor: not-allowed; }
+    .acc-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .acc-field select {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--ink);
+      font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    }
+    .acc-field select:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+    .acc-meta-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 5px; margin-inline-start: 6px; padding: 3px 9px; border-radius: 999px;
+      background: var(--red-soft); border: 1px solid var(--red-border);
+      color: var(--red); font-size: 0.71rem; font-weight: 800;
+    }
+    .acc-meta-edit {
+      display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; align-items: end;
+      margin-bottom: 14px; padding: 11px 12px; border-radius: 14px;
+      background: var(--card-2); border: 1px solid var(--border-strong); text-align: right;
+    }
+    .acc-meta-edit label { display: block; font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    .acc-meta-edit select {
+      width: 100%; padding: 8px 9px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--ink);
+      font-family: inherit; font-size: 0.8rem; font-weight: 700;
+    }
+    .acc-meta-save-btn {
+      padding: 8px 12px; border-radius: 10px; border: none; cursor: pointer;
+      background: var(--red); color: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 800;
+      white-space: nowrap; height: 35px;
+    }
+    .acc-meta-save-btn:hover { filter: brightness(1.08); }
+    .adm-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 16px; }
+    @media (min-width: 500px) { .adm-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .adm-kpi {
+      padding: 12px 10px; border-radius: 12px; background: var(--card-2);
+      border: 1px solid var(--border-strong); text-align: center;
+    }
+    .adm-kpi strong { display: block; font-size: 1.35rem; font-weight: 900; color: var(--red); }
+    .adm-kpi span { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .adm-section {
+      padding: 12px 14px; border-radius: 13px; background: var(--card-2);
+      border: 1px solid var(--border-strong); margin-bottom: 12px; text-align: right;
+    }
+    .adm-section h4 { font-size: 0.84rem; font-weight: 900; color: var(--ink); margin-bottom: 10px; }
+    .adm-bar-row { display: grid; grid-template-columns: 95px 1fr 44px; gap: 9px; align-items: center; margin-bottom: 8px; font-size: 0.79rem; font-weight: 700; }
+    .adm-bar-row:last-child { margin-bottom: 0; }
+    .adm-bar-track { height: 9px; border-radius: 999px; background: var(--input-bg); overflow: hidden; border: 1px solid var(--border); }
+    .adm-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--red), var(--red-dark)); }
+    .adm-course-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; font-weight: 700;
+    }
+    .adm-course-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .adm-course-meta { font-size: 0.73rem; color: var(--muted); white-space: nowrap; }
     .acc-action-note { font-size: 0.71rem; color: var(--muted); text-align: center; line-height: 1.4; margin-top: -3px; margin-bottom: 2px; }
   </style>
 </head>
@@ -1261,6 +1314,31 @@
               <div class="acc-hint">اكتب الاسم ثنائي أو ثلاثي عشان ما يتكررش · First &amp; Last name required</div>
             </div>
 
+            <div class="acc-row-2" id="accAcademicWrap" style="display:none;">
+              <div class="acc-field" style="margin-bottom:14px;">
+                <div class="acc-label-row">
+                  <label for="accLevelInp">المستوى</label>
+                  <span class="acc-label-en">Level</span>
+                </div>
+                <select id="accLevelInp">
+                  <option value="1">الأول · Level 1</option>
+                  <option value="2">الثاني · Level 2</option>
+                  <option value="3" selected>الثالث · Level 3</option>
+                  <option value="4">الرابع · Level 4</option>
+                </select>
+              </div>
+              <div class="acc-field" style="margin-bottom:14px;">
+                <div class="acc-label-row">
+                  <label for="accLangInp">الشعبة</label>
+                  <span class="acc-label-en">Track</span>
+                </div>
+                <select id="accLangInp">
+                  <option value="ar" selected>عربي · AR</option>
+                  <option value="en">إنجليزي · EN</option>
+                </select>
+              </div>
+            </div>
+
             <div class="acc-field">
               <div class="acc-label-row">
                 <label for="accEmailInp">البريد الإلكتروني</label>
@@ -1300,8 +1378,29 @@
                 <span class="acc-online-dot"></span>
                 <span>متصل · Connected to SQL Server</span>
               </div>
+              <span class="acc-meta-pill" id="accMetaBadge" style="display:none;">—</span>
               <div class="acc-last-sync" id="accLastSync">آخر مزامنة: لسه · Not synced yet</div>
             </div>
+          </div>
+
+          <div class="acc-meta-edit">
+            <div>
+              <label for="accEditLevel">المستوى · Level</label>
+              <select id="accEditLevel">
+                <option value="1">أولى · Level 1</option>
+                <option value="2">تانية · Level 2</option>
+                <option value="3">تالتة · Level 3</option>
+                <option value="4">رابعة · Level 4</option>
+              </select>
+            </div>
+            <div>
+              <label for="accEditLang">الشعبة · Track</label>
+              <select id="accEditLang">
+                <option value="ar">عربي · AR</option>
+                <option value="en">إنجليزي · EN</option>
+              </select>
+            </div>
+            <button type="button" class="acc-meta-save-btn" id="accSaveMetaBtn">حفظ</button>
           </div>
 
           <div class="acc-picker-wrap">
@@ -1320,11 +1419,48 @@
           <div class="acc-actions">
             <button type="button" class="acc-btn-row primary" id="accPushBackupBtn">⬆️ رفع بيانات هذا الجهاز · Upload Device Data</button>
             <div class="acc-action-note">بيرفع تقدمك وأهدافك المحفوظة على الجهاز ده للداتابيز (مفيد أول مرة فقط أو بعد شغل أوفلاين).</div>
+            <button type="button" class="acc-btn-row" id="accOpenAdminBtn" style="display:none;border-color:var(--red-border);color:var(--red);">📊 لوحة الأدمن · Admin Analytics</button>
             <button type="button" class="acc-btn-row danger" id="accLogoutBtn">🚪 تسجيل خروج · Sign Out</button>
           </div>
         </div>
 
         <div class="acc-status" id="accStatus" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- [AR] لوحة إحصائيات الأدمن — مخفية تماماً لغير الأدمن ومحمية من السيرفر بـ 403 -->
+  <!-- [EN] RBAC-protected Admin Analytics modal (hidden for regular students) -->
+  <div class="modal-backdrop" id="adminAnalyticsModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-box" style="max-width:600px;">
+      <div class="modal-head">
+        <h3 id="adminModalTitle">📊 لوحة تحليلات الطلاب · Admin Analytics</h3>
+        <button type="button" class="modal-close" id="closeAdminModal" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="admStatus" class="acc-status" role="status"></div>
+        <div id="admContent" style="display:none;margin-top:10px;">
+          <div class="adm-kpi-grid">
+            <div class="adm-kpi"><strong id="admTotalUsers">0</strong><span>إجمالي الطلاب</span></div>
+            <div class="adm-kpi"><strong id="admActiveUsers">0</strong><span>نشطين</span></div>
+            <div class="adm-kpi"><strong id="admNew7">0</strong><span>جدد (7 أيام)</span></div>
+            <div class="adm-kpi"><strong id="admLessonsDone">0</strong><span>دروس مكتملة</span></div>
+          </div>
+          <div class="adm-section">
+            <h4>توزيع الدفعات · Students by Level</h4>
+            <div id="admByLevel"></div>
+          </div>
+          <div class="adm-section">
+            <h4>توزيع الشعب · Arabic vs English</h4>
+            <div id="admByLang"></div>
+          </div>
+          <div class="adm-section">
+            <h4>أكتر المواد مذاكرة · Top Courses</h4>
+            <div id="admTopCourses"></div>
+          </div>
+          <button type="button" class="acc-btn-row" id="admRefreshBtn" style="margin-top:8px;">🔄 تحديث الإحصائيات · Refresh</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2349,6 +2485,19 @@
       const passInp = document.getElementById('accPassInp');
       const submitBtn = document.getElementById('accSubmitBtn');
       const statusEl = document.getElementById('accStatus');
+      const academicWrap = document.getElementById('accAcademicWrap');
+      const levelInp = document.getElementById('accLevelInp');
+      const langInp = document.getElementById('accLangInp');
+      const metaBadgeEl = document.getElementById('accMetaBadge');
+      const editLevelEl = document.getElementById('accEditLevel');
+      const editLangEl = document.getElementById('accEditLang');
+      const saveMetaBtn = document.getElementById('accSaveMetaBtn');
+      const openAdminBtn = document.getElementById('accOpenAdminBtn');
+      const adminModal = document.getElementById('adminAnalyticsModal');
+      const closeAdminBtn = document.getElementById('closeAdminModal');
+      const admStatusEl = document.getElementById('admStatus');
+      const admContentEl = document.getElementById('admContent');
+      const admRefreshBtn = document.getElementById('admRefreshBtn');
       const userAvatarEl = document.getElementById('accUserAvatar');
       const userNameEl = document.getElementById('accUserName');
       const passHint = document.getElementById('accPassHint');
@@ -2433,6 +2582,137 @@
           setStatus('تم تغيير الأيقونة محلياً — هتتحفظ في الداتابيز أول ما السيرفر يتحدث.', '');
         }
       }
+      function isAdminUser(auth) {
+        if (!auth || !auth.roles) return false;
+        return String(auth.roles).split(',').map(r => r.trim().toLowerCase()).includes('admin');
+      }
+      function formatLevelLang(level, lang) {
+        const lvlNames = { 1: 'أولى', 2: 'تانية', 3: 'تالتة', 4: 'رابعة' };
+        const lvl = lvlNames[Number(level)] ? 'المستوى ' + Number(level) + ' (' + lvlNames[Number(level)] + ')' : '';
+        const trk = lang === 'en' ? 'إنجليزي' : (lang === 'ar' ? 'عربي' : '');
+        if (lvl && trk) return lvl + ' · ' + trk;
+        return lvl || trk || '';
+      }
+      async function saveAcademicMeta(levelVal, langVal, silent) {
+        const auth = getAuth();
+        if (!auth || !auth.token) return;
+        const studyLevel = Number(levelVal) || null;
+        const lang = langVal === 'en' ? 'en' : 'ar';
+        const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        try {
+          const res = await fetch(getApiBase() + '/api/settings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth.token },
+            body: JSON.stringify({ theme, studyLevel, term: null, lang, showOnLeaderboard: true })
+          });
+          if (res.status === 401) { forceLogout(); return; }
+          if (res.ok) {
+            auth.studyLevel = studyLevel;
+            auth.lang = lang;
+            safeSet(AUTH_KEY, JSON.stringify(auth));
+            renderAccountUI();
+            if (!silent) setStatus('تم حفظ المستوى والشعبة ✓ · Saved', 'ok');
+          }
+        } catch (_) {
+          if (!silent) setStatus('تعذّر حفظ المستوى والشعبة، تأكد من الاتصال بالسيرفر.', 'err');
+        }
+      }
+      async function syncProfileMeta() {
+        const auth = getAuth();
+        if (!auth || !auth.token) return;
+        try {
+          const res = await fetch(getApiBase() + '/api/profile/meta', {
+            headers: { Authorization: 'Bearer ' + auth.token }
+          });
+          if (!res.ok) { syncAvatarFromServer(); return; }
+          const m = await res.json();
+          auth.avatarKey = m.avatarKey || auth.avatarKey || 'initials';
+          auth.studyLevel = m.studyLevel ?? auth.studyLevel ?? null;
+          auth.lang = m.lang || auth.lang || null;
+          auth.roles = m.roles || 'student';
+          safeSet(AUTH_KEY, JSON.stringify(auth));
+          renderAccountUI();
+        } catch (_) { syncAvatarFromServer(); }
+      }
+      function renderBarList(el, rows, total, labelFn) {
+        if (!el) return;
+        el.innerHTML = '';
+        if (!rows || !rows.length) {
+          el.innerHTML = '<div style="font-size:0.78rem;color:var(--muted);">مفيش بيانات لسه.</div>';
+          return;
+        }
+        rows.forEach(r => {
+          const count = Number(r.Students ?? r.students ?? 0);
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+          const row = document.createElement('div');
+          row.className = 'adm-bar-row';
+          row.innerHTML = '<span></span><div class="adm-bar-track"><div class="adm-bar-fill"></div></div><span style="text-align:left;"></span>';
+          row.children[0].textContent = labelFn(r);
+          row.querySelector('.adm-bar-fill').style.width = pct + '%';
+          row.children[2].textContent = count + ' (' + pct + '%)';
+          el.appendChild(row);
+        });
+      }
+      async function loadAdminAnalytics() {
+        const auth = getAuth();
+        if (!auth || !auth.token || !admStatusEl || !admContentEl) return;
+        admStatusEl.textContent = 'جاري تحميل الإحصائيات...';
+        admStatusEl.className = 'acc-status show';
+        admContentEl.style.display = 'none';
+        try {
+          const res = await fetch(getApiBase() + '/api/admin/analytics', {
+            headers: { Authorization: 'Bearer ' + auth.token }
+          });
+          if (res.status === 401) { forceLogout(); adminModal.classList.remove('open'); return; }
+          if (res.status === 403) {
+            admStatusEl.textContent = 'غير مسموح بالدخول (للأدمن فقط).';
+            admStatusEl.className = 'acc-status show err';
+            return;
+          }
+          if (!res.ok) throw new Error('admin_failed');
+          const d = await res.json();
+          const s = d.summary || {};
+          const totalActive = Number(s.ActiveUsers ?? s.activeUsers ?? 0);
+          document.getElementById('admTotalUsers').textContent = String(s.TotalUsers ?? s.totalUsers ?? 0);
+          document.getElementById('admActiveUsers').textContent = String(totalActive);
+          document.getElementById('admNew7').textContent = String(s.NewLast7Days ?? s.newLast7Days ?? 0);
+          document.getElementById('admLessonsDone').textContent = String(s.TotalLessonsDone ?? s.totalLessonsDone ?? 0);
+
+          const lvlMap = { 1: 'الفرقة الأولى', 2: 'الفرقة الثانية', 3: 'الفرقة الثالثة', 4: 'الفرقة الرابعة' };
+          renderBarList(
+            document.getElementById('admByLevel'),
+            d.byLevel || [],
+            totalActive,
+            r => lvlMap[Number(r.StudyLevel ?? r.studyLevel)] || 'غير محدد'
+          );
+          const langMap = { ar: 'عربي (AR)', en: 'إنجليزي (EN)', unset: 'غير محدد' };
+          renderBarList(
+            document.getElementById('admByLang'),
+            d.byLang || [],
+            totalActive,
+            r => langMap[String(r.Lang ?? r.lang ?? 'unset').toLowerCase()] || 'غير محدد'
+          );
+          const cWrap = document.getElementById('admTopCourses');
+          cWrap.innerHTML = '';
+          (d.topCourses || []).forEach(c => {
+            const row = document.createElement('div');
+            row.className = 'adm-course-row';
+            const title = document.createElement('span');
+            title.textContent = c.TitleAr ?? c.titleAr ?? c.CourseKey ?? c.courseKey ?? '';
+            const meta = document.createElement('span');
+            meta.className = 'adm-course-meta';
+            meta.textContent = (c.CompletedLessons ?? c.completedLessons ?? 0) + ' درس · ' + (c.ActiveStudents ?? c.activeStudents ?? 0) + ' طالب';
+            row.appendChild(title);
+            row.appendChild(meta);
+            cWrap.appendChild(row);
+          });
+          admStatusEl.className = 'acc-status';
+          admContentEl.style.display = 'block';
+        } catch (_) {
+          admStatusEl.textContent = 'تعذّر تحميل الإحصائيات من السيرفر.';
+          admStatusEl.className = 'acc-status show err';
+        }
+      }
       async function syncAvatarFromServer() {
         const auth = getAuth();
         if (!auth || !auth.token) return;
@@ -2483,6 +2763,14 @@
           userEmailEl.textContent = auth.email || '';
           if (userAvatarEl) userAvatarEl.innerHTML = getAvatarMarkup(avatarKey, displayName, 26);
           renderAvatarPicker(avatarKey, displayName);
+          const metaTxt = formatLevelLang(auth.studyLevel, auth.lang);
+          if (metaBadgeEl) {
+            metaBadgeEl.textContent = metaTxt;
+            metaBadgeEl.style.display = metaTxt ? 'inline-flex' : 'none';
+          }
+          if (editLevelEl && auth.studyLevel) editLevelEl.value = String(auth.studyLevel);
+          if (editLangEl && auth.lang) editLangEl.value = auth.lang;
+          if (openAdminBtn) openAdminBtn.style.display = isAdminUser(auth) ? 'flex' : 'none';
           if (lastSyncEl) lastSyncEl.textContent = formatLastSync();
           openBtn.classList.add('acc-connected');
           if (hdrIcon) hdrIcon.innerHTML = getAvatarMarkup(avatarKey, displayName, 14);
@@ -2502,6 +2790,7 @@
           guestView.style.display = 'block';
           userView.style.display = 'none';
           dashSummary.style.display = 'none';
+          if (openAdminBtn) openAdminBtn.style.display = 'none';
           openBtn.classList.remove('acc-connected');
           if (hdrIcon) hdrIcon.textContent = '👤';
           if (hdrLabel) hdrLabel.textContent = 'حسابي';
@@ -2681,7 +2970,7 @@
             dashSummary.style.display = 'grid';
           }
 
-          syncAvatarFromServer();
+          syncProfileMeta();
           if (!silent) {
             setStatus(
               appliedCount > 0
@@ -2724,6 +3013,7 @@
             t.setAttribute('aria-selected', String(active));
           });
           nameWrap.style.display = isReg ? 'flex' : 'none';
+          if (academicWrap) academicWrap.style.display = isReg ? 'grid' : 'none';
           nameInp.required = isReg;
           if (passHint) passHint.style.display = isReg ? 'block' : 'none';
           passInp.setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
@@ -2783,8 +3073,14 @@
             userId: data.userId,
             displayName: data.displayName,
             email,
-            avatarKey: data.avatarKey || 'initials'
+            avatarKey: data.avatarKey || 'initials',
+            roles: data.roles || 'student',
+            studyLevel: mode === 'register' ? Number(levelInp.value) : null,
+            lang: mode === 'register' ? langInp.value : null
           }));
+          if (mode === 'register') {
+            await saveAcademicMeta(levelInp.value, langInp.value, true);
+          }
           safeSet(SYNC_VER_KEY, '0');
           passInp.value = '';
           renderAccountUI();
@@ -2824,6 +3120,22 @@
           pushBtn.disabled = false;
         }
       });
+
+      if (saveMetaBtn) {
+        saveMetaBtn.addEventListener('click', () => saveAcademicMeta(editLevelEl.value, editLangEl.value, false));
+      }
+      if (openAdminBtn && adminModal) {
+        openAdminBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          adminModal.classList.add('open');
+          loadAdminAnalytics();
+        });
+      }
+      if (closeAdminBtn && adminModal) {
+        closeAdminBtn.addEventListener('click', () => adminModal.classList.remove('open'));
+        adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.remove('open'); });
+      }
+      if (admRefreshBtn) admRefreshBtn.addEventListener('click', loadAdminAnalytics);
 
       logoutBtn.addEventListener('click', () => {
         try {
