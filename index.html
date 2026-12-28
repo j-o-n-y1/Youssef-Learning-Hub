@@ -1130,7 +1130,7 @@
         <summary style="cursor:pointer;font-weight:700;">⚙️ إعدادات رابط الـ API</summary>
         <div class="acc-field" style="margin-top:8px;margin-bottom:4px;">
           <label for="accApiBaseInp">رابط السيرفر</label>
-          <input type="url" id="accApiBaseInp" dir="ltr" placeholder="http://localhost:5044" />
+          <input type="url" id="accApiBaseInp" dir="ltr" placeholder="https://youssefhub.tryasp.net" />
         </div>
         <button type="button" class="pill-btn" id="accSaveApiBtn" style="margin-top:4px;">حفظ الرابط</button>
       </details>
@@ -2143,7 +2143,7 @@
       const API_BASE_KEY = 'bis_portal_api_base_v1';
       const SYNC_VER_KEY = 'bis_portal_sync_ver_v1';
       const LAST_SYNC_KEY = 'bis_portal_last_sync_v1';
-      const DEFAULT_API = 'http://localhost:5044';
+      const DEFAULT_API = 'https://youssefhub.tryasp.net';
 
       const modal = document.getElementById('accountModal');
       const openBtn = document.getElementById('openAccountBtn');
@@ -2386,7 +2386,7 @@
             );
           }
         } catch (_) {
-          if (!silent) setStatus('تعذّر الاتصال بالـ API. تأكد إن dotnet run شغال على ' + getApiBase(), 'err');
+          if (!silent) setStatus('تعذّر الاتصال بالـ API على ' + getApiBase() + ' — تأكد من اتصال الإنترنت أو حالة السيرفر.', 'err');
         } finally {
           syncing = false;
         }
@@ -2445,7 +2445,7 @@
           setStatus('أهلاً يا ' + (data.displayName || '') + ' — جاري سحب بياناتك...', 'ok');
           await pullDeltaSync(false);
         } catch (_) {
-          setStatus('تعذّر الاتصال بالـ API. تأكد إن dotnet run شغال على ' + getApiBase(), 'err');
+          setStatus('تعذّر الاتصال بالـ API على ' + getApiBase() + ' — تأكد من اتصال الإنترنت أو حالة السيرفر.', 'err');
         } finally {
           submitBtn.disabled = false;
         }
