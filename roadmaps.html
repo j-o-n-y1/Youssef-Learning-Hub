@@ -301,6 +301,278 @@
     #ylhAiFab:hover, .ylh-ai-fab:hover { background:#dc2626 !important; transform:translateY(-2px); }
     #ylhAiFab .ylh-ico, .ylh-ai-fab .ylh-ico { width:18px !important; height:18px !important; stroke:#ffffff !important; }
     @media print { #ylhAiFab, .ylh-ai-fab { display:none !important; } }
+
+    /* =====================================================================
+       [AR] ستايل الدليل الشبكي + خريطة التدفق التفاعلية (Flowchart Canvas)
+       [EN] Classic 3-Column Roadmap Directory & Interactive Node Flowchart
+       ===================================================================== */
+    .hero {
+      background: transparent !important;
+      border: none !important;
+      text-align: center !important;
+      padding: 28px 16px 14px !important;
+      margin-bottom: 10px !important;
+    }
+    .hero::before { display: none !important; }
+    .hero-top { justify-content: center !important; }
+    .hero h1 { font-size: clamp(1.75rem, 3.8vw, 2.65rem) !important; letter-spacing: -0.03em !important; }
+    .hero p { margin: 8px auto 0 !important; max-width: 680px !important; font-size: 0.96rem !important; }
+    .stats-row { max-width: 720px; margin: 18px auto 0 !important; }
+
+    /* Centered pill divider section headers */
+    .section-head {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 14px !important;
+      margin: 34px 0 18px !important;
+      padding: 0 !important;
+      border-bottom: none !important;
+      position: relative;
+    }
+    .section-head::before, .section-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .section-head h2 {
+      margin: 0 !important;
+      padding: 7px 18px !important;
+      border-radius: 999px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--card) !important;
+      font-size: 0.88rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.01em !important;
+      white-space: nowrap !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+    }
+
+    /* Clean 3-column bordered roadmap tiles */
+    .grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 11px !important;
+    }
+    @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+    @media (max-width: 580px) { .grid { grid-template-columns: 1fr !important; } }
+
+    .tcard {
+      background: var(--card) !important;
+      border: 1px solid rgba(255,255,255,0.12) !important;
+      border-radius: 10px !important;
+      padding: 13px 15px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      cursor: pointer !important;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease !important;
+      position: relative !important;
+      box-shadow: none !important;
+    }
+    html:not(.dark) .tcard { border-color: #d1d5db !important; }
+    .tcard:hover {
+      border-color: var(--accent) !important;
+      background: var(--card-2) !important;
+      transform: translateY(-1px) !important;
+    }
+    .tcard.tile-complete { border-color: rgba(239, 35, 60, 0.72) !important; background: rgba(239, 35, 60, 0.06) !important; }
+    .tcard-top { align-items: center !important; gap: 8px !important; }
+    .tcard-title { font-size: 0.94rem !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
+    .tcard-ar { font-size: 0.74rem !important; color: var(--muted) !important; font-weight: 600 !important; margin-top: 1px !important; }
+    .tcard-desc { display: none !important; }
+    .tcard-badges { margin-top: 2px !important; gap: 5px !important; }
+    .tcard-prog { height: 3px !important; margin-top: 4px !important; }
+    .tcard-foot { font-size: 0.7rem !important; margin-top: 1px !important; }
+    .tile-bookmark {
+      width: 22px; height: 22px; border-radius: 999px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); color: var(--muted); font-size: 0.7rem; font-weight: 800;
+    }
+    .tile-bookmark.done { background: #ef233c; color: #ffffff; border-color: #ef233c; }
+    .tile-bookmark.active { background: rgba(239,35,60,0.14); color: #ef233c; border-color: rgba(239,35,60,0.5); }
+
+    /* Full-screen Dot-Grid Interactive Flowchart Modal */
+    .modal-backdrop {
+      position: fixed !important; inset: 0 !important; z-index: 120 !important;
+      background: var(--bg) !important;
+      background-image: radial-gradient(rgba(148,163,184,0.18) 1px, transparent 1px) !important;
+      background-size: 22px 22px !important;
+      display: none !important;
+      justify-content: center !important;
+      align-items: flex-start !important;
+      overflow-y: auto !important;
+      padding: 0 !important;
+      backdrop-filter: none !important;
+    }
+    .modal-backdrop.open { display: flex !important; }
+    .drawer {
+      width: 100% !important;
+      max-width: 1060px !important;
+      height: auto !important;
+      min-height: 100vh !important;
+      background: transparent !important;
+      border: none !important;
+      overflow: visible !important;
+      padding: 0 18px 110px !important;
+      animation: fadeFlow 0.18s ease-out !important;
+    }
+    @keyframes fadeFlow { from { opacity: 0.4; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .drawer-head {
+      position: sticky; top: 0; z-index: 15;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 4px !important;
+      margin: 0 -4px 6px !important;
+      align-items: center !important;
+    }
+    .flow-legend {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; font-size: 0.78rem; font-weight: 700;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+    .leg-dot { width: 11px; height: 11px; border-radius: 3px; border: 2px solid; display: inline-block; }
+
+    /* Visual Spine + Alternating Left/Right Branch Flowchart */
+    .flow-canvas {
+      position: relative;
+      padding: 20px 0 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .flow-canvas::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #ef233c 0%, #b91c1c 100%);
+      border-radius: 99px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .flow-start-node, .flow-end-node {
+      position: relative; z-index: 2;
+      padding: 10px 24px; border-radius: 12px;
+      background: #ef233c; color: #fff;
+      font-weight: 800; font-size: 0.96rem;
+      box-shadow: 0 8px 24px rgba(239, 35, 60, 0.35);
+      margin-bottom: 24px; text-align: center;
+    }
+    .flow-end-node {
+      background: #111318; color: #ffffff; border: 2px solid #ef233c;
+      margin: 18px 0 0;
+      box-shadow: 0 8px 24px rgba(239, 35, 60, 0.28);
+    }
+    html:not(.dark) .flow-end-node { background: #0f172a; }
+    .flow-stage {
+      position: relative; z-index: 2;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 220px 1fr;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 28px;
+    }
+    .flow-spine-node {
+      grid-column: 2;
+      background: #111318;
+      color: #f8fafc;
+      border: 2.5px solid #ef233c;
+      border-radius: 10px;
+      padding: 11px 14px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      position: relative;
+      z-index: 3;
+    }
+    html:not(.dark) .flow-spine-node { background: #0f172a; color: #f8fafc; border-color: #dc2626; }
+    .flow-spine-node.stage-done {
+      background: #ef233c; color: #ffffff; border-color: #ffffff;
+      box-shadow: 0 8px 26px rgba(239, 35, 60, 0.42);
+    }
+    .flow-spine-node .fs-step {
+      display: inline-block; font-size: 0.66rem; font-weight: 900;
+      background: rgba(239,35,60,0.18); color: #ef233c;
+      padding: 1px 8px; border-radius: 999px; margin-bottom: 4px;
+    }
+    .flow-spine-node.stage-done .fs-step { background: rgba(255,255,255,0.22); color: #ffffff; }
+    .flow-spine-node .fs-title { font-size: 0.88rem; font-weight: 900; line-height: 1.25; }
+    .flow-spine-node .fs-ar { font-size: 0.72rem; font-weight: 700; font-family: 'Cairo', sans-serif; opacity: 0.82; margin-top: 2px; }
+    .flow-spine-node .fs-prog { font-size: 0.68rem; font-weight: 800; margin-top: 4px; opacity: 0.9; }
+
+    .flow-branch {
+      display: flex; flex-direction: column; gap: 8px;
+      position: relative;
+    }
+    .flow-branch.left { grid-column: 1; padding-right: 28px; align-items: flex-end; }
+    .flow-branch.right { grid-column: 3; padding-left: 28px; align-items: flex-start; }
+
+    .flow-leaf {
+      position: relative;
+      width: 100%; max-width: 310px;
+      background: #171a21;
+      color: #f8fafc;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      text-align: left;
+      font-weight: 700; font-size: 0.82rem;
+    }
+    html:not(.dark) .flow-leaf { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .flow-leaf:hover { border-color: #ef233c; }
+    .flow-leaf:hover { transform: translateY(-1px) scale(1.015); box-shadow: 0 6px 16px rgba(0,0,0,0.22); }
+
+    /* Dashed branch connectors pointing to center spine */
+    .flow-branch.left .flow-leaf::after {
+      content: ""; position: absolute; right: -28px; top: 50%; width: 28px;
+      border-top: 2px dashed rgba(239, 35, 60, 0.72);
+    }
+    .flow-branch.right .flow-leaf::before {
+      content: ""; position: absolute; left: -28px; top: 50%; width: 28px;
+      border-top: 2px dashed rgba(239, 35, 60, 0.72);
+    }
+
+    /* Node status themes */
+    .flow-leaf.st-done { background: #ef233c; border-color: #ef233c; color: #ffffff; }
+    .flow-leaf.st-done .fl-name { text-decoration: line-through; opacity: 0.92; }
+    .flow-leaf.st-learning { background: rgba(239,35,60,0.16); border-color: #ef233c; color: #ffffff; box-shadow: 0 0 0 3px rgba(239,35,60,0.22); }
+    html:not(.dark) .flow-leaf.st-learning { color: #991b1b; background: rgba(220,38,38,0.09); }
+    .flow-leaf.st-skip { background: var(--card); border-color: rgba(156,163,175,0.45); color: var(--muted); border-style: dashed; opacity: 0.58; }
+    .fl-name { flex: 1; line-height: 1.3; }
+    .fl-badge {
+      width: 22px; height: 22px; border-radius: 999px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 900;
+      background: transparent; border: 1.5px solid rgba(255,255,255,0.35); color: currentColor;
+    }
+    html:not(.dark) .fl-badge { border-color: rgba(15,23,42,0.3); }
+    .flow-leaf.st-done .fl-badge { background: #ffffff; color: #ef233c; border-color: #ffffff; }
+    .flow-leaf.st-learning .fl-badge { background: #ef233c; color: #ffffff; border-color: #ef233c; }
+
+    /* Mobile responsive single-spine flowchart */
+    @media (max-width: 780px) {
+      .flow-canvas::before { left: 16px; transform: none; }
+      .flow-stage { grid-template-columns: 1fr; padding-left: 34px; gap: 10px; }
+      .flow-spine-node { grid-column: 1; text-align: left; }
+      .flow-branch.left, .flow-branch.right { grid-column: 1; padding: 0; align-items: stretch; }
+      .flow-leaf { max-width: 100%; }
+      .flow-branch.left .flow-leaf::after { display: none; }
+      .flow-branch.left .flow-leaf::before, .flow-branch.right .flow-leaf::before {
+        content: ""; position: absolute; left: -18px; top: 50%; width: 18px;
+        border-top: 2px dashed rgba(239,35,60,0.72);
+      }
+      .flow-start-node, .flow-end-node { align-self: flex-start; margin-left: 4px; }
+    }
+
   </style>
   <!-- [AR] أيقونة التبويب الثابتة (مضمنة لضمان عدم اختفائها أبداً) | [EN] Embedded persistent favicon -->
   <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
@@ -554,25 +826,22 @@
           const st = getTrackStats(t);
           const kindLabel = t.kind === 'role' ? 'Role · وظيفة' : (t.kind === 'bp' ? 'Best Practice' : 'Skill · مهارة');
           const kindCls = t.kind === 'role' ? 'badge-kind-role' : (t.kind === 'bp' ? 'badge-kind-bp' : '');
-          html += `<article class="tcard" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="Open ${esc(t.name)} roadmap">
+          const bmCls = st.pct === 100 ? 'done' : (st.done > 0 ? 'active' : '');
+          const bmTxt = st.pct === 100 ? '✓' : (st.done > 0 ? st.pct + '%' : '→');
+          html += `<article class="tcard ${st.pct===100?'tile-complete':''}" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="Open ${esc(t.name)} roadmap">
             <div class="tcard-top">
-              <div>
+              <div style="min-width:0;flex:1;">
                 <div class="tcard-title">${esc(t.name)}</div>
                 <div class="tcard-ar">${esc(t.ar)}</div>
               </div>
-              <span class="badge ${kindCls}">${kindLabel}</span>
+              <span class="tile-bookmark ${bmCls}" title="${st.done}/${st.total} done">${bmTxt}</span>
             </div>
-            <div class="tcard-desc">${esc(t.summary)}</div>
             <div class="tcard-badges">
-              ${t.bis ? '<span class="badge badge-bis">BIS Recommended</span>' : ''}
+              ${t.bis ? '<span class="badge badge-bis">BIS Pick</span>' : ''}
               <span class="badge">${esc(t.time)}</span>
-              <span class="badge">${st.done}/${st.total} Done</span>
+              <span class="badge">${st.done}/${st.total}</span>
             </div>
             <div class="tcard-prog"><i style="width:${st.pct}%"></i></div>
-            <div class="tcard-foot">
-              <span>${st.pct}% مكتمل</span>
-              <span style="color:var(--accent);">Open Roadmap →</span>
-            </div>
           </article>`;
         });
         html += `</div>`;
@@ -614,39 +883,56 @@
         <span class="badge" style="color:var(--accent);border-color:var(--accent-border);">${st.pct}% (${st.done}/${st.total})</span>
       `;
 
-      let stagesHtml = '';
+      const CYCLE = { todo: 'learning', learning: 'done', done: 'skip', skip: 'todo' };
+      const ICON_ST = { todo: '○', learning: '●', done: '✓', skip: '–' };
+      let stagesHtml = `<div class="flow-legend">
+        <span class="leg-item"><i class="leg-dot" style="background:#171a21;border-color:rgba(255,255,255,0.4);"></i> To Learn</span>
+        <span class="leg-item"><i class="leg-dot" style="background:rgba(239,35,60,0.22);border-color:#ef233c;"></i> Learning</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#ef233c;border-color:#ef233c;"></i> Done</span>
+        <span class="leg-item"><i class="leg-dot" style="background:var(--card);border-color:var(--muted);border-style:dashed;"></i> Skip</span>
+        <span style="color:var(--accent);font-family:'Cairo',sans-serif;">· اضغط على أي خطوة لتغيير حالتها</span>
+      </div>`;
+      stagesHtml += `<div class="flow-canvas">`;
+      stagesHtml += `<div class="flow-start-node">Start: ${esc(track.name)}</div>`;
+
       track.stages.forEach((stage, sIdx) => {
-        stagesHtml += `<div class="stage-card" style="margin-bottom:10px;">
-          <div class="stage-head">
-            <div>
-              <span class="stage-num">${sIdx + 1}</span>
-              <span class="stage-title">${esc(stage.title)}</span>
-              <div class="stage-ar" style="margin-left:30px;">${esc(stage.ar)}</div>
-            </div>
-          </div>`;
+        let sDone = 0;
+        const leftItems = [];
+        const rightItems = [];
         stage.topics.forEach((topic, tIdx) => {
           const cur = getTopicStatus(track.id, sIdx, tIdx);
-          stagesHtml += `<div class="topic-row st-${cur}">
-            <div class="topic-name">${esc(topic)}</div>
-            <div class="st-pills">
-              <button class="st-btn ${cur==='todo'?'active':''}" data-st="todo" data-s="${sIdx}" data-t="${tIdx}" type="button">قادم</button>
-              <button class="st-btn ${cur==='learning'?'active':''}" data-st="learning" data-s="${sIdx}" data-t="${tIdx}" type="button">جاري</button>
-              <button class="st-btn ${cur==='done'?'active':''}" data-st="done" data-s="${sIdx}" data-t="${tIdx}" type="button">تم</button>
-              <button class="st-btn ${cur==='skip'?'active':''}" data-st="skip" data-s="${sIdx}" data-t="${tIdx}" type="button">تخطي</button>
-            </div>
-          </div>`;
+          if (cur === 'done') sDone++;
+          const nodeHtml = `<button type="button" class="flow-leaf st-${cur}" data-s="${sIdx}" data-t="${tIdx}" title="Click to update status">
+            <span class="fl-name">${esc(topic)}</span>
+            <span class="fl-badge">${ICON_ST[cur] || '○'}</span>
+          </button>`;
+          if (tIdx % 2 === 0) leftItems.push(nodeHtml);
+          else rightItems.push(nodeHtml);
         });
-        stagesHtml += `</div>`;
+        const allDone = stage.topics.length > 0 && sDone === stage.topics.length;
+        stagesHtml += `<div class="flow-stage">
+          <div class="flow-branch left">${leftItems.join('')}</div>
+          <div class="flow-spine-node ${allDone ? 'stage-done' : ''}">
+            <span class="fs-step">STEP ${sIdx + 1}</span>
+            <div class="fs-title">${esc(stage.title)}</div>
+            <div class="fs-ar">${esc(stage.ar)}</div>
+            <div class="fs-prog">${sDone}/${stage.topics.length} done</div>
+          </div>
+          <div class="flow-branch right">${rightItems.join('')}</div>
+        </div>`;
       });
+
+      stagesHtml += `<div class="flow-end-node">Completed Track · ${st.pct}% Done</div>`;
+      stagesHtml += `</div>`;
 
       const stagesEl = document.getElementById('drawerStages');
       stagesEl.innerHTML = stagesHtml;
-      stagesEl.querySelectorAll('.st-btn').forEach(btn => {
+      stagesEl.querySelectorAll('.flow-leaf').forEach(btn => {
         btn.addEventListener('click', () => {
           const sIdx = btn.getAttribute('data-s');
           const tIdx = btn.getAttribute('data-t');
-          const next = btn.getAttribute('data-st');
-          state.progress[topicKey(track.id, sIdx, tIdx)] = next;
+          const cur = getTopicStatus(track.id, sIdx, tIdx);
+          state.progress[topicKey(track.id, sIdx, tIdx)] = CYCLE[cur] || 'learning';
           saveProgress();
           updateGlobalStats();
           renderDrawer(track);
