@@ -641,3 +641,38 @@ html.dark ::-webkit-scrollbar { width: 8px; height: 8px; }
 html.dark ::-webkit-scrollbar-track { background: #0b0d12; }
 html.dark ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
 html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(239, 35, 60, 0.65); }
+
+/* [AR] توحيد نافذة مساعد AI في كل الصفحات الثانوية بنفس شكل النافذة المركزية في index.html
+   [EN] Centered Dark Glass AI Modal matching index.html #aiModal */
+.ylh-ai-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9998 !important;
+  background: rgba(5, 7, 12, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  display: none !important;
+}
+.ylh-ai-backdrop.open { display: block !important; }
+.ylh-ai-drawer {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  bottom: auto !important;
+  right: auto !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 9999 !important;
+  width: min(740px, calc(100vw - 24px)) !important;
+  height: min(82vh, 640px) !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(15, 17, 24, 0.96) !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65) !important;
+}
+@media (max-width: 640px) {
+  .ylh-ai-drawer {
+    width: calc(100vw - 16px) !important;
+    height: min(86vh, 620px) !important;
+    border-radius: 18px !important;
+  }
+}

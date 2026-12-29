@@ -103,7 +103,11 @@
 
   // [AR] حقن زر المساعد الذكي العائم + مكتبة الـ 16 مهارة تلقائياً في كل صفحة | [EN] Auto-mount global AI widget
   function mountGlobalAI() {
-    if (document.getElementById('ylhAiDrawer') || document.getElementById('aiModal') || document.querySelector('.ai-fab')) return;
+    if (document.getElementById('aiModal') || document.querySelector('.ai-fab')) {
+      ['ylhAiFab', 'ylhAiDrawer', 'ylhAiBackdrop'].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); });
+      return;
+    }
+    if (document.getElementById('ylhAiDrawer')) return;
 
     let history = [];
     try { history = JSON.parse(safeGet(AI_HIST_KEY, '[]')) || []; } catch (_) { history = []; }
