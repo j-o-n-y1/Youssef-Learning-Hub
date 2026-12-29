@@ -85,7 +85,44 @@
       background: var(--accent-soft); border-right: 3px solid var(--accent);
       border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; margin: 10px 0;
     }
-  </style>
+  
+/* [AR] توحيد الألوان الأساسية للمنصة (الأسود والأحمر) متطابقة مع index.html | [EN] Unified Youssef Learning Hub Black & Red brand palette matching index.html */
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --card-2: #f9fafb;
+  --ink: #0f172a;
+  --muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #dc2626;
+  --accent-dark: #b91c1c;
+  --accent-soft: rgba(220, 38, 38, 0.10);
+  --accent-border: rgba(220, 38, 38, 0.32);
+}
+html.dark {
+  --bg: #08090c;
+  --card: #111318;
+  --card-2: #171a21;
+  --ink: #f8fafc;
+  --muted: #9ca3af;
+  --border: rgba(255, 255, 255, 0.09);
+  --accent: #ef233c;
+  --accent-dark: #dc2626;
+  --accent-soft: rgba(239, 35, 60, 0.14);
+  --accent-border: rgba(239, 35, 60, 0.38);
+}
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+.topbar, header, .side, .panel-card, .card, .stage {
+  border-color: var(--border);
+}
+.topbar, .ylh-topbar {
+  border-top: 3px solid var(--accent);
+}
+
+</style>
 <!-- [AR] أيقونات موحدة بصيغة SVG عالية الجودة | [EN] Unified crisp vector SVG icons -->
 </head>
 <body>
