@@ -23,7 +23,8 @@
   <meta name="twitter:title" content="Youssef Learning Hub" />
   <meta name="twitter:description" content="مسارات عملية، مشاريع حقيقية، أدوات CV وLinkedIn وRoadmaps لتأهيلك لسوق العمل." />
   <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png?v=3" />
-  <link rel="icon" href="icon-512.png" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
   <style>
     :root {
       --bg: #08090c;
@@ -820,7 +821,7 @@
     #accHdrLabel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .acc-name-last { display: inline; }
     @media (max-width: 640px) {
-      #openAccountBtn.acc-connected { max-width: 145px; padding-inline-end: 9px; }
+      #openAccountBtn.acc-connected { max-width: 220px; padding-inline-end: 12px; }
       .acc-name-last { display: none; }
     }
     /* [AR] قفل إجباري للموقع حتى يتم تسجيل الدخول | [EN] Mandatory Auth Gate lock overlay */
@@ -1329,6 +1330,10 @@
       gap: 6px;
     }
     .modal-close { width: 34px; height: 34px; padding: 0; }
+
+/* [AR] إظهار الاسم الثنائي دايماً بجانب أيقونة الحساب | [EN] Always show two-word user name in header */
+.acc-name-last { display: inline !important; }
+#openAccountBtn.acc-connected { max-width: 240px !important; }
   </style>
   <link rel="stylesheet" href="shared.css" />
 </head>
@@ -1346,7 +1351,7 @@
     <!-- [AR] أزرار الهيدر السريعة: حسابي (مزامنة SQL)، البحث الشامل، وتبديل المظهر | [EN] Header Quick Actions -->
     <div class="header-actions">
       <button type="button" class="hdr-admin-pill hdr-span-full" id="hdrAdminBtn" hidden aria-label="لوحة الأدمن" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> لوحة الأدمن</button>
-      <button type="button" class="theme-pill" id="openAccountBtn" title="حسابي ومزامنة SQL Server" aria-label="حسابي"><span id="accHdrIcon" class="acc-hdr-avatar">👤</span><span class="hdr-txt" id="accHdrLabel">حسابي</span></button>
+      <button type="button" class="theme-pill" id="openAccountBtn" title="حسابي ومزامنة SQL Server" aria-label="حسابي"><span id="accHdrIcon" class="acc-hdr-avatar"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="hdr-txt" id="accHdrLabel">حسابي</span></button>
       <button type="button" class="theme-pill" id="themeToggle">
         <span id="themeIcon"><svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
         <span id="themeLabel">نهاري</span>

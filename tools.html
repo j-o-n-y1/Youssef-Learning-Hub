@@ -1,397 +1,296 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="dark">
+<html lang="en" class="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Career &amp; Life Tools Hub · Youssef Learning Hub</title>
-<!-- [AR] نظام التصميم الموحد والمساعد الذكي | [EN] Shared Design System -->
-<link rel="stylesheet" href="shared.css" />
-<style>
-/* [AR] ألوان الوضع الفاتح | [EN] Light tokens */
-:root{--bg:#f8fafc;--card:#fff;--card-2:#f1f5f9;--ink:#0f172a;--muted:#475569;--border:#e2e8f0;
-  /* [AR] لون المادة: غيّر التلاتة دول بس | [EN] Course accent: change only these three */
-  --accent:#0f766e;--accent-soft:rgba(45,212,191,.14);--accent-border:rgba(45,212,191,.4)}
-/* [AR] الوضع الداكن | [EN] Dark tokens */
-html.dark{--bg:#0b1120;--card:#111827;--card-2:#1e293b;--ink:#f8fafc;--muted:#94a3b8;--border:#1f2937;--accent:#2dd4bf}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
-a{color:var(--accent)}
-/* [AR] القائمة الجانبية | [EN] Sidebar */
-.side{position:fixed;inset:0 auto 0 0;width:268px;background:var(--card);border-right:1px solid var(--border);padding:18px 14px;overflow-y:auto;z-index:20}
-.side h1{font-size:1rem;margin:0 0 4px}
-.side .home{font-size:.85rem}
-.meter{height:8px;background:var(--card-2);border-radius:99px;margin:14px 0 4px;overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:var(--accent)}
-#count{font-size:.8rem;color:var(--muted)}
-.side nav{display:flex;flex-direction:column;gap:2px;margin:12px 0}
-.side nav a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.9rem;border:1px solid transparent}
-.side nav a.active{background:var(--accent-soft);border-color:var(--accent-border)}
-.tick{visibility:hidden;color:var(--accent)}
-.side nav a.ok .tick{visibility:visible}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-main{margin-left:268px;padding:28px 32px 60px;max-width:1140px}
-.page{max-width:780px;scroll-margin-top:96px}
-h2{line-height:1.3;margin-top:0}
-h3{margin-top:28px}
-.topbar{display:none}
-/* [AR] أقسام اقرا/اتفرج/طبّق/اتأكد | [EN] Read/Watch/Do/Check blocks */
-.stage{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:16px 0}
-.tag{display:inline-block;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:99px;padding:1px 12px;font-size:.8rem;font-weight:700}
-.para p{margin:12px 0 4px}
-.ar-btn{background:none;border:1px solid var(--border);color:var(--muted);border-radius:99px;padding:0 10px;font:inherit;font-size:.78rem;cursor:pointer}
-.ar{background:var(--card-2);border-right:3px solid var(--accent);border-radius:8px;padding:8px 12px;margin:6px 0;line-height:1.9}
-code{background:var(--card-2);border-radius:5px;padding:0 5px;direction:ltr;unicode-bidi:embed}
-.tbl{overflow-x:auto;margin:12px 0}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{border:1px solid var(--border);padding:6px 10px;text-align:left}
-th{background:var(--card-2)}
-.code{position:relative;margin:12px 0}
-pre{background:var(--card-2);border-radius:10px;padding:34px 14px 14px;overflow-x:auto;font-size:.82rem;margin:0;white-space:pre-wrap}
-.copy{position:absolute;top:6px;right:6px;font-size:.72rem;border:1px solid var(--border);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
-.btn{background:var(--accent);color:var(--bg);border:1px solid var(--accent);border-radius:8px;padding:7px 14px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
-.btn.ghost{background:none;color:var(--ink);border-color:var(--border);font-weight:400}
-.done{margin-top:12px}
-.done.on{background:none;color:var(--accent)}
-.check{margin:14px 0;padding-top:10px;border-top:1px dashed var(--border)}
-.check .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
-input,textarea{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:7px 10px}
-.check input{width:160px}
-.unit{color:var(--muted);font-size:.85rem}
-output{display:block;font-size:.9rem;min-height:1.4em}
-.check.right input{border-color:#16a34a}
-.check.wrong input{border-color:#dc2626}
-.links{padding-left:18px}
-.links span{display:block;color:var(--muted);font-size:.85rem}
-.note{color:var(--muted);font-size:.88rem}
-.case label,.cv label{display:block;margin:10px 0;font-size:.9rem}
-.case textarea,.cv input{display:block;width:100%;margin-top:4px}
-details{margin:8px 0}
-summary{cursor:pointer}
-/* [AR] الكويز والكروت والنطق | [EN] Quiz, flashcards, speech */
-#find{width:100%;margin-top:12px;font-size:.85rem}
-fieldset{border:0;padding:0;margin:0 0 6px}
-legend{font-weight:600;margin-bottom:4px}
-.opt{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer}
-.opt input{margin-top:6px;accent-color:var(--accent)}
-.check.right fieldset{border-left:3px solid #16a34a;padding-left:8px}
-.check.wrong fieldset{border-left:3px solid #dc2626;padding-left:8px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.card{text-align:left;background:var(--card-2);color:var(--ink);border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;cursor:pointer;min-height:80px}
-.card .back{display:none;font-size:.88rem;margin-top:6px}
-.card em{display:block;font-style:normal;color:var(--muted);margin-top:4px}
-.card[aria-pressed=true]{border-color:var(--accent)}
-.card[aria-pressed=true] .back{display:block}
-.phrases{list-style:none;padding:0}
-.phrases li{padding:8px 0;border-bottom:1px dashed var(--border)}
-.phrases li>span[dir=rtl]{display:block;color:var(--muted);font-size:.9rem}
-.say{background:none;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:.85rem}
-.score{font-size:.85rem;color:var(--muted)}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career &amp; Tech Tools Hub | Youssef Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- [AR] أيقونة التاب الثابتة ووسوم المشاركة | [EN] Persistent favicon & Open Graph tags -->
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Youssef Learning Hub" />
+  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/tools.html" />
+  <meta property="og:title" content="Career &amp; Tech Tools Hub | Youssef Learning Hub" />
+  <meta property="og:description" content="Curated modern stack: VS Code, Git, SQL Server, Excel, Power BI, Python, Figma, AI & Cloud tools." />
+  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* [AR] توحيد الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Black & Red Brand Palette */
+    :root {
+      --bg: #f4f5f7; --card: #ffffff; --card-2: #f9fafb; --ink: #0f172a; --muted: #4b5563; --border: #e5e7eb;
+      --accent: #dc2626; --accent-dark: #b91c1c; --accent-soft: rgba(220,38,38,0.10); --accent-border: rgba(220,38,38,0.34);
+      --ok: #16a34a; --radius: 14px;
+    }
+    html.dark {
+      --bg: #08090c; --card: #111318; --card-2: #171a21; --ink: #f8fafc; --muted: #9ca3af; --border: rgba(255,255,255,0.09);
+      --accent: #ef233c; --accent-dark: #dc2626; --accent-soft: rgba(239,35,60,0.14); --accent-border: rgba(239,35,60,0.38);
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; background: var(--card);
+      border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border);
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tb-title { font-weight: 800; font-size: 0.98rem; }
+    .tb-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--ink);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .tb-pill:hover { border-color: var(--accent-border); color: var(--accent); }
+    .ylh-ico { display: inline-block; width: 15px; height: 15px; stroke: currentColor; flex-shrink: 0; }
 
-/* [AR] زرار السابق والتالي | [EN] Previous / Next pager */
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px;max-width:780px}
-.pager .next{margin-left:auto}
-/* [AR] الموبايل | [EN] Mobile drawer */
-@media (max-width:860px){
-  .side{transform:translateX(-100%);visibility:hidden;transition:.2s}
-  .side.open{transform:none;visibility:visible}
-  main{margin-left:0;padding:12px 16px 50px}
-  .topbar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--border);z-index:10}
-}
-/* [AR] الطباعة على A4 | [EN] A4 print: current page only */
-@page{size:A4;margin:14mm}
+    .container { max-width: 1320px; margin: 0 auto; padding: 22px 18px 90px; }
+    .hero-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .hero-bar h1 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; }
+    .hero-bar p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .search-inp {
+      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--ink); font-family: inherit; font-size: 0.88rem;
+    }
+    .search-inp:focus { outline: none; border-color: var(--accent); }
+    .cats { display: flex; flex-wrap: wrap; gap: 7px; }
+    .cat-btn {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .cat-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-/* [AR] توحيد الألوان الأساسية للمنصة (الأسود والأحمر) متطابقة مع index.html | [EN] Unified Youssef Learning Hub Black & Red brand palette matching index.html */
-:root {
-  --bg: #f4f5f7;
-  --card: #ffffff;
-  --card-2: #f9fafb;
-  --ink: #0f172a;
-  --muted: #4b5563;
-  --border: #e5e7eb;
-  --accent: #dc2626;
-  --accent-dark: #b91c1c;
-  --accent-soft: rgba(220, 38, 38, 0.10);
-  --accent-border: rgba(220, 38, 38, 0.32);
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .t-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .t-card:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+    .t-card.installed { border-color: rgba(34,197,94,0.48); }
+    .t-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .t-name { font-weight: 800; font-size: 1rem; margin: 0; }
+    .t-cat {
+      padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+      background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); white-space: nowrap;
+    }
+    .t-ar { font-family: 'Cairo', sans-serif; font-size: 0.84rem; color: var(--muted); direction: rtl; text-align: right; margin: 6px 0 0; line-height: 1.65; }
+    .t-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 9px;
+      background: var(--accent); color: #fff; text-decoration: none; font-size: 0.78rem; font-weight: 700;
+    }
+    .btn-link:hover { background: var(--accent-dark); }
+    .chk-btn {
+      padding: 6px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--muted); font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .t-card.installed .chk-btn { border-color: rgba(34,197,94,0.5); color: var(--ok); background: rgba(34,197,94,0.1); }
+    .note-box {
+      margin-top: 22px; padding: 12px 16px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
+    }
+  
+/* [AR] زر Home باللون الأحمر الصريح مع نص وأيقونة بيضاء بارزة | [EN] Unmistakable solid brand-red Home button */
+a.tb-back, a.home {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 7px 15px !important;
+  border-radius: 999px !important;
+  background: #ef233c !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ef233c !important;
+  font-weight: 800 !important;
+  font-size: 0.84rem !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(239, 35, 60, 0.35) !important;
+  transition: background .15s ease, transform .15s ease, box-shadow .15s ease !important;
 }
-html.dark {
-  --bg: #08090c;
-  --card: #111318;
-  --card-2: #171a21;
-  --ink: #f8fafc;
-  --muted: #9ca3af;
-  --border: rgba(255, 255, 255, 0.09);
-  --accent: #ef233c;
-  --accent-dark: #dc2626;
-  --accent-soft: rgba(239, 35, 60, 0.14);
-  --accent-border: rgba(239, 35, 60, 0.38);
+a.tb-back:hover, a.home:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(239, 35, 60, 0.5) !important;
 }
-body {
-  background-color: var(--bg);
-  color: var(--ink);
-}
-.topbar, header, .side, .panel-card, .card, .stage {
-  border-color: var(--border);
-}
-.topbar, .ylh-topbar {
-  border-top: 3px solid var(--accent);
-}
+a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 
-@media print{
-  :root,html.dark{--bg:#fff;--card:#fff;--card-2:#f4f4f5;--ink:#000;--muted:#333;--border:#ccc;--accent:#92400e}
-  .side,.topbar,.pager,.btn,.copy,.ar-btn,.done,.say{display:none!important}
-  .card .back{display:block}
-  main{margin:0;padding:0}
-  textarea{border:0;resize:none;field-sizing:content}
+  
+/* [AR] تأكيد ظهور زرار مساعد AI العائم باللون الأحمر الدائري فوق كل العناصر | [EN] Guaranteed visible floating red AI Assistant FAB */
+#ylhAiFab,
+.ylh-ai-fab {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  z-index: 9999 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 12px 18px !important;
+  border-radius: 999px !important;
+  background: #ef233c !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255,255,255,0.22) !important;
+  font-family: inherit !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 10px 28px rgba(239, 35, 60, 0.48) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
-</style>
-<!-- [AR] أيقونات موحدة بصيغة SVG عالية الجودة | [EN] Unified crisp vector SVG icons -->
+#ylhAiFab:hover {
+  background: #dc2626 !important;
+  transform: translateY(-2px) !important;
+}
+#ylhAiFab svg { stroke: #ffffff !important; }
+@media print { #ylhAiFab, #ylhAiDrawer { display: none !important; } }
+
+  </style>
 </head>
 <body>
-<div class="topbar"><button type="button" class="btn ghost" id="menu" aria-expanded="false"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg> Menu</button><b>Tools Hub</b></div>
-<aside class="side" id="side">
-  <h1>Career &amp; Life Tools Hub</h1>
-  <a class="home" href="index.html">← Learning Hub</a>
-  <div class="meter"><i id="bar"></i></div><div id="count"></div>
-  <input type="search" id="find" placeholder="Search this track…" aria-label="Search this track">
-  <nav><a href="#start" data-nav="start">Start here<span class="tick" aria-hidden="true">✓</span></a><a href="#vscode" data-nav="vscode">1 · VS Code<span class="tick" aria-hidden="true">✓</span></a><a href="#git" data-nav="git">2 · Git & GitHub<span class="tick" aria-hidden="true">✓</span></a><a href="#sql" data-nav="sql">3 · SQL Server<span class="tick" aria-hidden="true">✓</span></a><a href="#excel" data-nav="excel">4 · Excel<span class="tick" aria-hidden="true">✓</span></a><a href="#powerbi" data-nav="powerbi">5 · Power BI<span class="tick" aria-hidden="true">✓</span></a><a href="#notion" data-nav="notion">6 · Notion<span class="tick" aria-hidden="true">✓</span></a><a href="#resources" data-nav="resources">All links<span class="tick" aria-hidden="true">✓</span></a></nav>
-  <div class="tools">
-    <button type="button" class="btn ghost" id="allAr">عربي للكل</button>
-    <button type="button" class="btn ghost" id="theme">Theme</button>
-  </div>
-</aside>
-<main>
-<section id="start" class="page" hidden><h2>Career &amp; Life Tools Hub</h2><div class="para"><p>Six tools that appear in study projects and entry-level jobs. Each page has install links, first steps, shortcuts and a 30-minute exercise.</p><button type="button" class="ar-btn" aria-expanded="false">عربي</button><div class="ar" dir="rtl" lang="ar" hidden>ست أدوات بتقابلك في مشاريع الكلية ووظائف البداية. كل صفحة فيها لينكات التسطيب، وأول خطوات، واختصارات، وتمرين نص ساعة.</div></div><h3>Suggested order</h3><div class="tbl"><table><thead><tr><th>Order</th><th>Tool</th><th>Because</th></tr></thead><tbody><tr><td>1</td><td>VS Code</td><td>You write everything in it</td></tr><tr><td>2</td><td>Git and GitHub</td><td>Saves your history and shows your work</td></tr><tr><td>3</td><td>SQL Server and SSMS</td><td>Your database courses and projects</td></tr><tr><td>4</td><td>Excel</td><td>Asked for in most office jobs</td></tr><tr><td>5</td><td>Power BI</td><td>Dashboards</td></tr><tr><td>6</td><td>Notion</td><td>Organising study and tasks</td></tr></tbody></table></div><div class="para"><p>Download only from the official links, and never paste passwords or connection strings into a public file.</p><button type="button" class="ar-btn" aria-expanded="false">عربي</button><div class="ar" dir="rtl" lang="ar" hidden>نزّل من اللينكات الرسمية بس، وما تحطش أبدًا باسورد أو connection string في ملف عام.</div></div></section><section id="vscode" class="page" hidden><h2>Visual Studio Code</h2><div class="stage"><span class="tag">Read</span><div class="para"><p>A free code editor. Extensions add language support, and the built-in terminal runs your commands.</p><button type="button" class="ar-btn" aria-expanded="false">عربي</button><div class="ar" dir="rtl" lang="ar" hidden>محرر كود مجاني. الإضافات بتضيف دعم للغات، والتيرمنال اللي جواه بيشغّل أوامرك.</div></div></div><div class="stage"><span class="tag">Install / open</span><ul class="links"><li><a href="https://code.visualstudio.com/docs/introvideos/basics" target="_blank" rel="noopener">VS Code: introductory videos</a><span>Official, with the download</span></li><li><a href="https://code.visualstudio.com/docs/getstarted/keybindings" target="_blank" rel="noopener">Keyboard shortcuts reference</a><span>Official list</span></li></ul></div><div class="stage"><span class="tag">First steps</span><ol><li>Open a folder (File → Open Folder), not single files</li><li>Turn on Auto Save</li><li>Install only the extensions you need, from known publishers</li></ol></div><div class="stage"><span class="tag">Shortcuts</span><div class="tbl"><table><thead><tr><th>Keys (Windows)</th><th>Action</th></tr></thead><tbody><tr><td>Ctrl+Shift+P</td><td>Command Palette</td></tr><tr><td>Ctrl+P</td><td>Open a file by name</td></tr><tr><td>Ctrl+`</td><td>Show or hide the terminal</td></tr><tr><td>Ctrl+/</td><td>Comment a line</td></tr><tr><td>Alt+↑ / Alt+↓</td><td>Move a line</td></tr><tr><td>Ctrl+D</td><td>Select the next match</td></tr><tr><td>Ctrl+Shift+F</td><td>Search all files</td></tr><tr><td>Shift+Alt+F</td><td>Format document</td></tr></tbody></table></div></div><div class="stage"><span class="tag">Do · 30 minutes</span><div class="ticks"><label class="opt"><input type="checkbox" data-tick="vscode-0"> <span>Create a folder called practice and open it</span></label><label class="opt"><input type="checkbox" data-tick="vscode-1"> <span>Make index.html with a title and one paragraph</span></label><label class="opt"><input type="checkbox" data-tick="vscode-2"> <span>Use Ctrl+P to switch between two files</span></label><label class="opt"><input type="checkbox" data-tick="vscode-3"> <span>Change five words at once with Ctrl+D</span></label><label class="opt"><input type="checkbox" data-tick="vscode-4"> <span>Open the terminal and list the files</span></label></div></div><div class="stage"><span class="tag">Key terms</span><p class="note">Say the meaning first, then tap the card.</p><div class="cards"><button type="button" class="card" aria-pressed="false"><b>Extension</b><span class="back">Add-on that gives new features<em dir="rtl" lang="ar">إضافة</em></span></button><button type="button" class="card" aria-pressed="false"><b>Terminal</b><span class="back">Text window for commands<em dir="rtl" lang="ar">سطر الأوامر</em></span></button><button type="button" class="card" aria-pressed="false"><b>Workspace</b><span class="back">The folder you are working in<em dir="rtl" lang="ar">مساحة العمل</em></span></button></div></div><div class="stage"><span class="tag">Quiz</span><div class="check" data-q="vscode-1" data-type="mcq" data-ans="0" data-why="Ctrl+Shift+P searches every command."><fieldset><legend>The fastest way to run any editor command:</legend><label class="opt"><input type="radio" name="vscode-1" value="1"> <span>Reinstall</span></label><label class="opt"><input type="radio" name="vscode-1" value="2"> <span>Right-click the desktop</span></label><label class="opt"><input type="radio" name="vscode-1" value="0"> <span>Command Palette</span></label></fieldset><button type="button" class="btn go">Check</button><output aria-live="polite"></output></div></div><button type="button" class="btn done" data-done="vscode">Mark as complete</button></section><section id="git" class="page" hidden><h2>Git and GitHub</h2><div class="stage"><span class="tag">Read</span><div class="para"><p>Git records the history of your files on your computer. GitHub stores a copy online and shows your work to others.</p><button type="button" class="ar-btn" aria-expanded="false">عربي</button><div class="ar" dir="rtl" lang="ar" hidden>Git بيسجل تاريخ ملفاتك على جهازك. و GitHub بيحفظ نسخة أونلاين ويعرض شغلك.</div></div></div><div class="stage"><span class="tag">Install / open</span><ul class="links"><li><a href="https://git-scm.com/install/windows" target="_blank" rel="noopener">Git for Windows</a><span>Download</span></li><li><a href="https://docs.github.com/en/get-started/quickstart/set-up-git" target="_blank" rel="noopener">GitHub: set up Git</a><span>Account and settings</span></li><li><a href="https://docs.github.com/en/get-started/quickstart/hello-world" target="_blank" rel="noopener">GitHub: Hello World</a><span>Your first repository</span></li><li><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git book</a><span>Free reference</span></li></ul></div><div class="stage"><span class="tag">First steps</span><div class="code"><button type="button" class="copy">Copy</button><pre>git config --global user.name &quot;Your Name&quot;
-git config --global user.email &quot;you@example.com&quot;
+  <header class="topbar">
+    <div class="tb-left">
+      <a href="index.html" class="tb-back">
+        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <span class="tb-title">Tools Hub</span>
+    </div>
+    <div class="tb-right">
+      <span id="installedStat" class="tb-pill" style="cursor:default;">0 Installed</span>
+      <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
+    </div>
+  </header>
 
-git init
-git status
-git add .
-git commit -m &quot;First version&quot;
-git branch -M main
-git remote add origin https://github.com/USERNAME/REPO.git
-git push -u origin main</pre></div><div class="para"><p>Add a <b>.gitignore</b> before the first commit. A secret that was committed stays in history, so if it happens, change the password or key at once.</p><button type="button" class="ar-btn" aria-expanded="false">عربي</button><div class="ar" dir="rtl" lang="ar" hidden>اعمل ملف <b>.gitignore</b> قبل أول commit. أي سر اترفع بيفضل في التاريخ، فلو حصل غيّر الباسورد أو المفتاح فورًا.</div></div><div class="code"><button type="button" class="copy">Copy</button><pre># .gitignore
-*.zip
-*.sql
-appsettings*.json
-.env
-bin/
-obj/</pre></div></div><div class="stage"><span class="tag">Do · 30 minutes</span><div class="ticks"><label class="opt"><input type="checkbox" data-tick="git-0"> <span>Create a practice repository on GitHub</span></label><label class="opt"><input type="checkbox" data-tick="git-1"> <span>Make two commits with clear messages</span></label><label class="opt"><input type="checkbox" data-tick="git-2"> <span>Read git log --oneline</span></label><label class="opt"><input type="checkbox" data-tick="git-3"> <span>Create a branch, change a file, and merge it</span></label><label class="opt"><input type="checkbox" data-tick="git-4"> <span>Write a README that says what the project does</span></label></div></div><div class="stage"><span class="tag">Key terms</span><p class="note">Say the meaning first, then tap the card.</p><div class="cards"><button type="button" class="card" aria-pressed="false"><b>Repository</b><span class="back">A project with its history<em dir="rtl" lang="ar">المستودع</em></span></button><button type="button" class="card" aria-pressed="false"><b>Commit</b><span class="back">A saved snapshot with a message<em dir="rtl" lang="ar">لقطة محفوظة</em></span></button><button type="button" class="card" aria-pressed="false"><b>Push</b><span class="back">Send commits to the server<em dir="rtl" lang="ar">رفع</em></span></button></div></div><div class="stage"><span class="tag">Quiz</span><div class="check" data-q="git-1" data-type="mcq" data-ans="0" data-why="status and log only show information."><fieldset><legend>Which command saves a snapshot?</legend><label class="opt"><input type="radio" name="git-1" value="2"> <span>git log</span></label><label class="opt"><input type="radio" name="git-1" value="0"> <span>git commit</span></label><label class="opt"><input type="radio" name="git-1" value="1"> <span>git status</span></label></fieldset><button type="button" class="btn go">Check</button><output aria-live="polite"></output></div><div class="check" data-q="git-2" data-type="mcq" data-ans="0" data-why="Assume it was copied."><fieldset><legend>A password was pushed to a public repository. First:</legend><label class="opt"><input type="radio" name="git-2" value="0"> <span>Change the password</span></label><label class="opt"><input type="radio" name="git-2" value="1"> <span>Delete the file only</span></label><label class="opt"><input type="radio" name="git-2" value="2"> <span>Wait</span></label></fieldset><button type="button" class="btn go">Check</button><output aria-live="polite"></output></div></div><button type="button" class="btn done" data-done="git">Mark as complete</button></section><section id="sql" class="page" hidden><h2>SQL Server and SSMS</h2><div class="stage"><span class="tag">Read</span><div class="para"><p>SQL Server is the database engine. SQL Server Management Studio (SSMS) is the Windows program you use to work with it.</p><button type="button" class="ar-btn" aria-expanded="false">عربي</button><div class="ar" dir="rtl" lang="ar" hidden>SQL Server هو محرك قاعدة البيانات، و SSMS هو برنامج الويندوز اللي بتتعامل بيه معاه.</div></div></div><div class="stage"><span class="tag">Install / open</span><ul class="links"><li><a href="https://www.microsoft.com/en/sql-server/sql-server-downloads" target="_blank" rel="noopener">SQL Server downloads</a><span>Developer or Express edition for learning</span></li><li><a href="https://learn.microsoft.com/en-us/ssms/install/install" target="_blank" rel="noopener">Install SSMS</a><span>Microsoft Learn</span></li></ul></div><div class="stage"><span class="tag">First steps</span><ol><li>Install SQL Server, then SSMS</li><li>Connect with Windows Authentication (server name is often localhost or .\SQLEXPRESS)</li><li>Open New Query and press F5 to run</li></ol><div class="code"><button type="button" class="copy">Copy</button><pre>CREATE DATABASE Practice;
-GO
-USE Practice;
-GO
-CREATE TABLE dbo.Students (
-    Id    INT IDENTITY PRIMARY KEY,
-    Name  NVARCHAR(100) NOT NULL,
-    Grade INT CHECK (Grade BETWEEN 0 AND 100)
-);
-INSERT dbo.Students (Name, Grade) VALUES (N&#x27;منى&#x27;, 88), (N&#x27;علي&#x27;, 72), (N&#x27;سارة&#x27;, 95);
-SELECT Name, Grade FROM dbo.Students WHERE Grade &gt;= 80 ORDER BY Grade DESC;</pre></div></div><div class="stage"><span class="tag">Shortcuts</span><div class="tbl"><table><thead><tr><th>Keys (Windows)</th><th>Action</th></tr></thead><tbody><tr><td>F5</td><td>Run the query or selection</td></tr><tr><td>Ctrl+K, Ctrl+C</td><td>Comment lines</td></tr><tr><td>Ctrl+K, Ctrl+U</td><td>Uncomment lines</td></tr><tr><td>Ctrl+R</td><td>Show or hide results</td></tr><tr><td>Ctrl+L</td><td>Estimated execution plan</td></tr></tbody></table></div></div><div class="stage"><span class="tag">Do · 30 minutes</span><div class="ticks"><label class="opt"><input type="checkbox" data-tick="sql-0"> <span>Run the script above</span></label><label class="opt"><input type="checkbox" data-tick="sql-1"> <span>Add a fourth student</span></label><label class="opt"><input type="checkbox" data-tick="sql-2"> <span>Change one grade with UPDATE and a WHERE</span></label><label class="opt"><input type="checkbox" data-tick="sql-3"> <span>Count students above 80</span></label><label class="opt"><input type="checkbox" data-tick="sql-4"> <span>Back up the database from the right-click menu</span></label></div></div><div class="stage"><span class="tag">Check</span><div class="check" data-q="sql-1" data-type="num" data-ans="2" data-tol="0.01"><label for="sql-1">How many rows does the SELECT in the script return?</label><div class="row"><input id="sql-1" inputmode="decimal" autocomplete="off"><span class="unit">rows</span><button type="button" class="btn go">Check</button></div><output aria-live="polite"></output></div><div class="check" data-q="sql-2" data-type="num" data-ans="85" data-tol="0.01"><label for="sql-2">Average grade of the three students</label><div class="row"><input id="sql-2" inputmode="decimal" autocomplete="off"><span class="unit"></span><button type="button" class="btn go">Check</button></div><output aria-live="polite"></output></div></div><div class="stage"><span class="tag">Key terms</span><p class="note">Say the meaning first, then tap the card.</p><div class="cards"><button type="button" class="card" aria-pressed="false"><b>Primary key</b><span class="back">Uniquely identifies a row<em dir="rtl" lang="ar">المفتاح الأساسي</em></span></button><button type="button" class="card" aria-pressed="false"><b>Foreign key</b><span class="back">Points to a row in another table<em dir="rtl" lang="ar">المفتاح الأجنبي</em></span></button><button type="button" class="card" aria-pressed="false"><b>Query</b><span class="back">A request for data<em dir="rtl" lang="ar">استعلام</em></span></button></div></div><div class="stage"><span class="tag">Quiz</span><div class="check" data-q="sql-3" data-type="mcq" data-ans="0" data-why="Always check the condition first."><fieldset><legend>UPDATE without WHERE changes:</legend><label class="opt"><input type="radio" name="sql-3" value="2"> <span>Nothing</span></label><label class="opt"><input type="radio" name="sql-3" value="0"> <span>Every row</span></label><label class="opt"><input type="radio" name="sql-3" value="1"> <span>Only the first row</span></label></fieldset><button type="button" class="btn go">Check</button><output aria-live="polite"></output></div><div class="check" data-q="sql-4" data-type="mcq" data-ans="0" data-why="It keeps Arabic characters correct."><fieldset><legend>N'...' is used for:</legend><label class="opt"><input type="radio" name="sql-4" value="2"> <span>Comments</span></label><label class="opt"><input type="radio" name="sql-4" value="0"> <span>Unicode text such as Arabic</span></label><label class="opt"><input type="radio" name="sql-4" value="1"> <span>Numbers</span></label></fieldset><button type="button" class="btn go">Check</button><output aria-live="polite"></output></div></div><button type="button" class="btn done" data-done="sql">Mark as complete</button></section><section id="excel" class="page" hidden><h2>Excel</h2><div class="stage"><span class="tag">Read</span><div class="para"><p>Tables, formulas and PivotTables. It runs free in the browser with a Microsoft account.</p><button type="button" class="ar-btn" aria-expanded="false">عربي</button><div class="ar" dir="rtl" lang="ar" hidden>جداول ومعادلات و PivotTables. بيشتغل مجانًا في المتصفح بحساب مايكروسوفت.</div></div></div><div class="stage"><span class="tag">Install / open</span><ul class="links"><li><a href="https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web" target="_blank" rel="noopener">Excel for the web</a><span>Free in the browser</span></li></ul></div><div class="stage"><span class="tag">First steps</span><ol><li>Put one header row and one record per row</li><li>Press Ctrl+T to make a table</li><li>Use absolute references ($A$1) for fixed cells</li></ol><div class="code"><button type="button" class="copy">Copy</button><pre>=SUMPRODUCT(D2:D25, E2:E25)
-=COUNTIFS(B2:B25, &quot;Cairo&quot;)
-=SUMIFS(D2:D25, C2:C25, &quot;Bag&quot;)
-=XLOOKUP(&quot;Bag&quot;, C2:C25, E2:E25)</pre></div><button type="button" class="btn ghost csv" data-csv="excel_sales.csv">⬇ Download excel_sales.csv</button></div><div class="stage"><span class="tag">Shortcuts</span><div class="tbl"><table><thead><tr><th>Keys (Windows)</th><th>Action</th></tr></thead><tbody><tr><td>Ctrl+T</td><td>Create a table</td></tr><tr><td>Alt+=</td><td>AutoSum</td></tr><tr><td>F4</td><td>Toggle absolute reference</td></tr><tr><td>Ctrl+Shift+L</td><td>Filters</td></tr><tr><td>Ctrl+Arrow</td><td>Jump to the end of data</td></tr><tr><td>Ctrl+;</td><td>Today's date</td></tr></tbody></table></div></div><div class="stage"><span class="tag">Do · 30 minutes</span><div class="ticks"><label class="opt"><input type="checkbox" data-tick="excel-0"> <span>Import the CSV</span></label><label class="opt"><input type="checkbox" data-tick="excel-1"> <span>Add an amount column</span></label><label class="opt"><input type="checkbox" data-tick="excel-2"> <span>Build a PivotTable of amount by city</span></label><label class="opt"><input type="checkbox" data-tick="excel-3"> <span>Add one chart with a title</span></label><label class="opt"><input type="checkbox" data-tick="excel-4"> <span>Highlight large orders with conditional formatting</span></label></div></div><div class="stage"><span class="tag">Check</span><div class="check" data-q="excel-1" data-type="num" data-ans="7235" data-tol="0.5"><label for="excel-1">Total sales amount</label><div class="row"><input id="excel-1" inputmode="decimal" autocomplete="off"><span class="unit">EGP</span><button type="button" class="btn go">Check</button></div><output aria-live="polite"></output></div><div class="check" data-q="excel-2" data-type="num" data-ans="8" data-tol="0.01"><label for="excel-2">Number of Cairo rows</label><div class="row"><input id="excel-2" inputmode="decimal" autocomplete="off"><span class="unit">rows</span><button type="button" class="btn go">Check</button></div><output aria-live="polite"></output></div><div class="check" data-q="excel-3" data-type="num" data-ans="21" data-tol="0.01"><label for="excel-3">Total quantity of bags</label><div class="row"><input id="excel-3" inputmode="decimal" autocomplete="off"><span class="unit">units</span><button type="button" class="btn go">Check</button></div><output aria-live="polite"></output></div></div><div class="stage"><span class="tag">Key terms</span><p class="note">Say the meaning first, then tap the card.</p><div class="cards"><button type="button" class="card" aria-pressed="false"><b>Cell reference</b><span class="back">The address of a cell<em dir="rtl" lang="ar">مرجع الخلية</em></span></button><button type="button" class="card" aria-pressed="false"><b>PivotTable</b><span class="back">Summary you build by dragging fields<em dir="rtl" lang="ar">جدول محوري</em></span></button><button type="button" class="card" aria-pressed="false"><b>Filter</b><span class="back">Show only matching rows<em dir="rtl" lang="ar">تصفية</em></span></button></div></div><div class="stage"><span class="tag">Quiz</span><div class="check" data-q="excel-4" data-type="mcq" data-ans="0" data-why="The dollar signs lock column and row."><fieldset><legend>$B$2 in a copied formula:</legend><label class="opt"><input type="radio" name="excel-4" value="2"> <span>Causes an error</span></label><label class="opt"><input type="radio" name="excel-4" value="0"> <span>Stays fixed</span></label><label class="opt"><input type="radio" name="excel-4" value="1"> <span>Moves with the copy</span></label></fieldset><button type="button" class="btn go">Check</button><output aria-live="polite"></output></div></div><button type="button" class="btn done" data-done="excel">Mark as complete</button></section><section id="powerbi" class="page" hidden><h2>Power BI Desktop</h2><div class="stage"><span class="tag">Read</span><div class="para"><p>Turns tables into interactive dashboards. Power BI Desktop is a free Windows application.</p><button type="button" class="ar-btn" aria-expanded="false">عربي</button><div class="ar" dir="rtl" lang="ar" hidden>بيحوّل الجداول لـ Dashboards تفاعلية. Power BI Desktop برنامج مجاني على ويندوز.</div></div></div><div class="stage"><span class="tag">Install / open</span><ul class="links"><li><a href="https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop" target="_blank" rel="noopener">Get Power BI Desktop</a><span>Microsoft Learn</span></li></ul></div><div class="stage"><span class="tag">First steps</span><ol><li>Get data → Text/CSV</li><li>Fix column types in Power Query (Transform data)</li><li>Load, then drag fields onto visuals</li><li>Create a measure for totals</li></ol><div class="code"><button type="button" class="copy">Copy</button><pre>Total Sales = SUMX(Sales, Sales[quantity] * Sales[unit_price])
-Orders = COUNTROWS(Sales)
-Average Order = DIVIDE([Total Sales], [Orders])</pre></div></div><div class="stage"><span class="tag">Do · 30 minutes</span><div class="ticks"><label class="opt"><input type="checkbox" data-tick="powerbi-0"> <span>Load excel_sales.csv from the Excel page and name the table Sales</span></label><label class="opt"><input type="checkbox" data-tick="powerbi-1"> <span>Create the three measures</span></label><label class="opt"><input type="checkbox" data-tick="powerbi-2"> <span>Add two cards, a bar chart by city and a line by date</span></label><label class="opt"><input type="checkbox" data-tick="powerbi-3"> <span>Add a product slicer</span></label><label class="opt"><input type="checkbox" data-tick="powerbi-4"> <span>Write one sentence saying what the page shows</span></label></div></div><div class="stage"><span class="tag">Key terms</span><p class="note">Say the meaning first, then tap the card.</p><div class="cards"><button type="button" class="card" aria-pressed="false"><b>Measure</b><span class="back">A calculation that reacts to filters<em dir="rtl" lang="ar">مقياس محسوب</em></span></button><button type="button" class="card" aria-pressed="false"><b>Slicer</b><span class="back">An on-screen filter<em dir="rtl" lang="ar">فلتر تفاعلي</em></span></button><button type="button" class="card" aria-pressed="false"><b>Power Query</b><span class="back">The tool that cleans and shapes data<em dir="rtl" lang="ar">تنظيف البيانات</em></span></button></div></div><div class="stage"><span class="tag">Quiz</span><div class="check" data-q="powerbi-1" data-type="mcq" data-ans="0" data-why="Clean before you model."><fieldset><legend>Data types and cleaning are best fixed in:</legend><label class="opt"><input type="radio" name="powerbi-1" value="1"> <span>A chart title</span></label><label class="opt"><input type="radio" name="powerbi-1" value="2"> <span>The theme</span></label><label class="opt"><input type="radio" name="powerbi-1" value="0"> <span>Power Query</span></label></fieldset><button type="button" class="btn go">Check</button><output aria-live="polite"></output></div></div><button type="button" class="btn done" data-done="powerbi">Mark as complete</button></section><section id="notion" class="page" hidden><h2>Notion</h2><div class="stage"><span class="tag">Read</span><div class="para"><p>Notes and databases in one place. A database can be shown as a table, board or calendar.</p><button type="button" class="ar-btn" aria-expanded="false">عربي</button><div class="ar" dir="rtl" lang="ar" hidden>ملاحظات وقواعد بيانات في مكان واحد. والـ database ممكن تتعرض كجدول أو لوحة أو تقويم.</div></div></div><div class="stage"><span class="tag">Install / open</span><ul class="links"><li><a href="https://www.notion.com/help/intro-to-databases" target="_blank" rel="noopener">Intro to databases</a><span>Notion help centre</span></li></ul></div><div class="stage"><span class="tag">First steps</span><ol><li>Create a database called Study tasks</li><li>Add properties: Status, Course, Due date, Priority</li><li>Add a board view grouped by Status and a calendar view by Due date</li></ol></div><div class="stage"><span class="tag">Do · 30 minutes</span><div class="ticks"><label class="opt"><input type="checkbox" data-tick="notion-0"> <span>Add all your open tasks</span></label><label class="opt"><input type="checkbox" data-tick="notion-1"> <span>Give each one a due date</span></label><label class="opt"><input type="checkbox" data-tick="notion-2"> <span>Filter a view to this week</span></label><label class="opt"><input type="checkbox" data-tick="notion-3"> <span>Make a template for a lecture note</span></label><label class="opt"><input type="checkbox" data-tick="notion-4"> <span>Review it for five minutes tonight</span></label></div></div><div class="stage"><span class="tag">Key terms</span><p class="note">Say the meaning first, then tap the card.</p><div class="cards"><button type="button" class="card" aria-pressed="false"><b>Property</b><span class="back">A field of every item<em dir="rtl" lang="ar">خاصية</em></span></button><button type="button" class="card" aria-pressed="false"><b>View</b><span class="back">A way of showing the same data<em dir="rtl" lang="ar">طريقة عرض</em></span></button><button type="button" class="card" aria-pressed="false"><b>Template</b><span class="back">A ready-made layout<em dir="rtl" lang="ar">قالب</em></span></button></div></div><div class="stage"><span class="tag">Quiz</span><div class="check" data-q="notion-1" data-type="mcq" data-ans="0" data-why="Views do not copy data."><fieldset><legend>A board and a calendar of one database show:</legend><label class="opt"><input type="radio" name="notion-1" value="0"> <span>The same items in different ways</span></label><label class="opt"><input type="radio" name="notion-1" value="1"> <span>Two separate copies</span></label><label class="opt"><input type="radio" name="notion-1" value="2"> <span>Only finished items</span></label></fieldset><button type="button" class="btn go">Check</button><output aria-live="polite"></output></div></div><button type="button" class="btn done" data-done="notion">Mark as complete</button></section><section id="resources" class="page" hidden><h2>All official links</h2><ul class="links"><li><a href="https://code.visualstudio.com/docs/introvideos/basics" target="_blank" rel="noopener">VS Code videos</a><span>Editor</span></li><li><a href="https://git-scm.com/install/windows" target="_blank" rel="noopener">Git for Windows</a><span>Version control</span></li><li><a href="https://docs.github.com/en/get-started/quickstart/hello-world" target="_blank" rel="noopener">GitHub Hello World</a><span>Hosting</span></li><li><a href="https://www.microsoft.com/en/sql-server/sql-server-downloads" target="_blank" rel="noopener">SQL Server downloads</a><span>Database</span></li><li><a href="https://learn.microsoft.com/en-us/ssms/install/install" target="_blank" rel="noopener">Install SSMS</a><span>Database tool</span></li><li><a href="https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web" target="_blank" rel="noopener">Excel for the web</a><span>Spreadsheets</span></li><li><a href="https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop" target="_blank" rel="noopener">Get Power BI Desktop</a><span>Dashboards</span></li><li><a href="https://www.notion.com/help/intro-to-databases" target="_blank" rel="noopener">Notion databases</a><span>Organising</span></li></ul></section>
-<div class="pager"><a class="btn ghost prev" id="prev">← Previous</a><a class="btn ghost next" id="next">Next →</a></div>
-</main>
-<script>
-/* [AR] مفاتيح الحفظ: نفس شكل الصفحة الرئيسية | [EN] Storage keys: same format the home page reads */
-const KEY = 'bis_portal_tools_v1', THEME = 'bis_portal_theme_v1', TOTAL = 6;
-const CSVS = {"excel_sales.csv": "date,city,product,quantity,unit_price\n2026-12-09,Alex,Notebook,9,40\n2026-11-25,Cairo,Bag,1,250\n2026-10-12,Giza,Pen,7,15\n2026-10-19,Cairo,Pen,4,15\n2026-11-06,Giza,Pen,2,15\n2026-12-20,Giza,Pen,3,15\n2026-10-07,Cairo,Pen,3,15\n2026-11-07,Alex,Bag,4,250\n2026-12-07,Giza,Notebook,1,40\n2026-11-06,Cairo,Notebook,2,40\n2026-11-27,Alex,Bag,1,250\n2026-12-23,Giza,Pen,5,15\n2026-11-16,Alex,Notebook,3,40\n2026-11-23,Cairo,Pen,5,15\n2026-12-12,Giza,Pen,9,15\n2026-11-13,Alex,Pen,8,15\n2026-12-06,Alex,Pen,2,15\n2026-11-12,Alex,Notebook,9,40\n2026-11-04,Alex,Bag,6,250\n2026-10-14,Cairo,Pen,6,15\n2026-12-12,Cairo,Notebook,5,40\n2026-12-03,Giza,Bag,6,250\n2026-10-26,Cairo,Bag,3,250\n2026-12-10,Giza,Pen,1,15"};
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
-const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  <main class="container">
+    <section class="hero-bar">
+      <div>
+        <h1>Essential Tools · أهم برامج الكارير والبيانات والبرمجة</h1>
+        <p>Every tool links directly to its official latest release / download page. Check off tools as you set up your workstation.</p>
+      </div>
+      <div style="font-size:0.78rem;color:var(--accent);font-weight:700;">Live Official Links · Tracked Locally</div>
+    </section>
 
-/* [AR] completed هو اللي الصفحة الرئيسية بتعدّه | [EN] the home page counts "completed" only */
-let state = { completed: {}, passed: {}, notes: {}, last: '' };
-try {
-  const p = JSON.parse(get(KEY));
-  if (p && typeof p === 'object') {
-    if (p.completed) state = Object.assign(state, p);
-    /* [AR] المزامنة على جهاز جديد بتكتب {m1:true} من غير completed
-       [EN] sync on a new device writes {m1:true} without "completed" */
-    Object.keys(p).forEach(k => { if (p[k] === true) state.completed[k] = true; });
-  }
-} catch {}
-const save = () => set(KEY, JSON.stringify(state));
+    <div class="controls">
+      <input type="search" class="search-inp" id="searchInp" placeholder="Search tools · ابحث عن برنامج (SQL, Excel, VS Code, AI)..." />
+      <div class="cats" id="catBar"></div>
+    </div>
 
-/* [AR] التقدم | [EN] Progress */
-function paint() {
-  const n = Object.values(state.completed).filter(Boolean).length;
-  $('#bar').style.width = (n / TOTAL * 100) + '%';
-  $('#count').textContent = n + ' / ' + TOTAL + ' completed';
-  $$('.done').forEach(b => {
-    const on = !!state.completed[b.dataset.done];
-    b.classList.toggle('on', on);
-    b.textContent = on ? '✓ Completed (click to undo)' : 'Mark as complete';
-  });
-  $$('[data-nav]').forEach(a => a.classList.toggle('ok', !!state.completed[a.dataset.nav]));
-  $$('.page').forEach(p => {
-    const boxes = $$('.check', p);
-    if (!boxes.length) return;
-    let s = $('.score', p);
-    if (!s) { s = document.createElement('p'); s.className = 'score'; $('h2', p).after(s); }
-    s.textContent = 'Checks passed: ' + boxes.filter(b => state.passed[b.dataset.q]).length + ' / ' + boxes.length;
-  });
-}
+    <div class="grid" id="toolsGrid"></div>
 
-/* [AR] التنقل بين الأقسام | [EN] Page navigation */
-const pages = $$('.page'), ids = pages.map(p => p.id);
-function show() {
-  let i = ids.indexOf(location.hash.slice(1));
-  if (i < 0) i = 0;
-  if (location.hash) { state.last = ids[i]; save(); }
-  pages.forEach((p, n) => p.hidden = n !== i);
-  $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === ids[i]));
-  const prev = $('#prev'), next = $('#next');
-  prev.hidden = i === 0; next.hidden = i === ids.length - 1;
-  prev.href = '#' + ids[i - 1]; next.href = '#' + ids[i + 1];
-  drawer(false);
-  scrollTo(0, 0);
-}
-function drawer(open) { $('#side').classList.toggle('open', open); $('#menu').setAttribute('aria-expanded', open); }
+    <div class="note-box">
+      <strong>Updating Tip:</strong> Static GitHub Pages sites can't scrape vendor versions automatically in the background, so each button points straight to the official always-current download/release page — and all tools live in one clean <code>TOOLS</code> list inside this file for instant updates.
+    </div>
+  </main>
 
-/* [AR] العربي | [EN] Arabic toggles */
-function setAr(btn, open) { btn.nextElementSibling.hidden = !open; btn.setAttribute('aria-expanded', open); }
+  <script>
+    /* [AR] قائمة موحّدة لكل البرامج الأساسية مرتبة بالتصنيف مع روابط رسمية مباشرة | [EN] Centralized curated tools directory */
+    const STORE_KEY = 'ylh_tools_installed_v2';
+    const CATS = ['All', 'Coding & Git', 'Databases & SQL', 'Data & BI', 'AI & Notes', 'Design', 'Cloud & Deploy'];
+    const TOOLS = [
+      { id: 'vscode', name: 'VS Code', cat: 'Coding & Git', ar: 'أشهر محرر كود خفيف وسريع لكل لغات الويب وبايثون وC#.', url: 'https://code.visualstudio.com/download' },
+      { id: 'git', name: 'Git', cat: 'Coding & Git', ar: 'نظام إدارة النسخ الأساسي لأي مبرمج لرفع مشاريعك على GitHub.', url: 'https://git-scm.com/downloads' },
+      { id: 'github-desktop', name: 'GitHub Desktop', cat: 'Coding & Git', ar: 'واجهة سهلة لإدارة الـ Commits والـ Repos لو لسه بتتعلم Git.', url: 'https://desktop.github.com/' },
+      { id: 'cursor', name: 'Cursor AI Editor', cat: 'Coding & Git', ar: 'محرر كود مبني على VS Code مع مساعد برمجة ذكي مدمج.', url: 'https://www.cursor.com/' },
+      { id: 'postman', name: 'Postman', cat: 'Coding & Git', ar: 'لاختبار الـ REST APIs وتنظيم الطلبات والتوثيق بسهولة.', url: 'https://www.postman.com/downloads/' },
+      { id: 'dotnet', name: '.NET SDK (Official)', cat: 'Coding & Git', ar: 'حزمة تطوير تطبيقات ويب APIs بـ C# و ASP.NET Core.', url: 'https://dotnet.microsoft.com/en-us/download' },
+      { id: 'docker', name: 'Docker Desktop', cat: 'Coding & Git', ar: 'تشغيل المشاريع وقواعد البيانات في Containers موحّدة.', url: 'https://www.docker.com/products/docker-desktop/' },
 
-/* [AR] تصحيح الإجابة | [EN] Answer check */
-const norm = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[.!?,;:]/g, '').replace(/\s+/g, ' ').trim();
-function grade(box) {
-  const out = $('output', box), type = box.dataset.type;
-  let ok, msg;
-  box.classList.remove('right', 'wrong');
-  if (type === 'mcq') {
-    const pick = $('input:checked', box);
-    if (!pick) { out.textContent = 'Choose an answer first.'; return; }
-    ok = pick.value === box.dataset.ans;
-    msg = ok ? '✅ Correct. ' + box.dataset.why : '❌ Not this one. Try again.';
-  } else if (type === 'text') {
-    const v = norm($('input', box).value);
-    if (!v) { out.textContent = 'Type an answer first.'; return; }
-    ok = JSON.parse(box.dataset.ans).some(a => norm(a) === v);
-    msg = ok ? '✅ Correct' : '❌ Not yet. Check the spelling and the form.';
-  } else {
-    const raw = $('input', box).value
-      .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/٫/g, '.')
-      .replace(/−/g, '-').replace(/[,٬%\s]|EGP/gi, '');
-    const v = Number(raw);
-    if (raw === '' || Number.isNaN(v)) { out.textContent = 'Type a number first.'; return; }
-    ok = Math.abs(v - Number(box.dataset.ans)) <= Number(box.dataset.tol) + 1e-9;
-    msg = ok ? '✅ Correct' : '❌ Not yet. Check the formula and rounding.';
-  }
-  box.classList.add(ok ? 'right' : 'wrong');
-  out.textContent = msg;
-  if (ok) { state.passed[box.dataset.q] = true; save(); paint(); }
-}
+      { id: 'ssms', name: 'SQL Server + SSMS', cat: 'Databases & SQL', ar: 'أساس شغل قواعد البيانات في BIS وتطوير أنظمة .NET.', url: 'https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms' },
+      { id: 'dbeaver', name: 'DBeaver Community', cat: 'Databases & SQL', ar: 'أداة مجانية قوية للاتصال بـ SQL Server و PostgreSQL و MySQL.', url: 'https://dbeaver.io/download/' },
+      { id: 'postgres', name: 'PostgreSQL', cat: 'Databases & SQL', ar: 'أقوى قاعدة بيانات علائقية مفتوحة المصدر للمشاريع الحديثة.', url: 'https://www.postgresql.org/download/' },
+      { id: 'sqlite', name: 'DB Browser for SQLite', cat: 'Databases & SQL', ar: 'متصفح خفيف لقواعد البيانات المحلية للتجارب السريعة.', url: 'https://sqlitebrowser.org/dl/' },
 
-async function copy(text, btn) {
-  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
-  catch { btn.textContent = 'Select and copy'; }
-  setTimeout(() => btn.textContent = 'Copy', 1500);
-}
+      { id: 'excel', name: 'Microsoft Excel / 365', cat: 'Data & BI', ar: 'العمود الفقري للمحاسبة والتحليل المالي وبناء التقارير.', url: 'https://www.microsoft.com/en-us/microsoft-365/excel' },
+      { id: 'powerbi', name: 'Power BI Desktop', cat: 'Data & BI', ar: 'لبناء لوحات بيانات تفاعلية (Dashboards) باستخدام DAX.', url: 'https://powerbi.microsoft.com/en-us/desktop/' },
+      { id: 'tableau', name: 'Tableau Public', cat: 'Data & BI', ar: 'نسخة مجانية قوية لعرض مشاريع البيانات في البورتفوليو.', url: 'https://public.tableau.com/' },
+      { id: 'python', name: 'Python (Latest)', cat: 'Data & BI', ar: 'للتحليل باستخدام Pandas و NumPy والأتمتة وتطبيقات AI.', url: 'https://www.python.org/downloads/' },
+      { id: 'anaconda', name: 'Jupyter / Anaconda', cat: 'Data & BI', ar: 'بيئة جاهزة لتشغيل Notebooks وتعلم البيانات والـ ML.', url: 'https://www.anaconda.com/download' },
 
-document.addEventListener('click', e => {
-  const t = e.target.closest('button, a');
-  if (!t) { if (!e.target.closest('#side')) drawer(false); return; }
-  if (t.id === 'menu') drawer(!$('#side').classList.contains('open'));
-  else if (t.classList.contains('ar-btn')) setAr(t, t.getAttribute('aria-expanded') !== 'true');
-  else if (t.id === 'allAr') {
-    const open = t.textContent.startsWith('عربي');
-    $$('.ar-btn').forEach(b => setAr(b, open));
-    t.textContent = open ? 'إخفاء العربي' : 'عربي للكل';
-  }
-  else if (t.id === 'theme') {
-    const dark = !document.documentElement.classList.contains('dark');
-    document.documentElement.classList.toggle('dark', dark);
-    set(THEME, dark ? 'dark' : 'light');
-  }
-  else if (t.classList.contains('go')) grade(t.closest('.check'));
-  else if (t.classList.contains('copy')) copy(t.nextElementSibling.textContent, t);
-  else if (t.classList.contains('print')) window.print();
-  else if (t.classList.contains('card')) t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true');
-  else if (t.classList.contains('say')) {
-    if ('speechSynthesis' in window) {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t.dataset.say);
-      u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.speak(u);
+      { id: 'notebooklm', name: 'NotebookLM', cat: 'AI & Notes', ar: 'لتلخيص المحاضرات والـ PDFs والمذاكرة من مصادرها مباشرة.', url: 'https://notebooklm.google/' },
+      { id: 'gemini', name: 'Google Gemini', cat: 'AI & Notes', ar: 'مساعد ذكي للشرح والبرمجة والتخطيط ومراجعة الكود.', url: 'https://gemini.google.com/' },
+      { id: 'notion', name: 'Notion', cat: 'AI & Notes', ar: 'لتنظيم خطط الدراسة والمشاريع وتتبع التقديم على الوظائف.', url: 'https://www.notion.so/download' },
+      { id: 'obsidian', name: 'Obsidian', cat: 'AI & Notes', ar: 'ملاحظات Markdown سريعة وتشتغل أوفلاين بالكامل.', url: 'https://obsidian.md/download' },
+
+      { id: 'figma', name: 'Figma', cat: 'Design', ar: 'لتصميم الواجهات (UI/UX) وبناء نماذج قبل كتابة الكود.', url: 'https://www.figma.com/downloads/' },
+      { id: 'canva', name: 'Canva', cat: 'Design', ar: 'لتصميم العروض التقديمية والبوستات والـ Portfolio السريع.', url: 'https://www.canva.com/' },
+      { id: 'lucide', name: 'Lucide Icons', cat: 'Design', ar: 'مكتبة أيقونات SVG نظيفة وموحدة زي اللي في المنصة.', url: 'https://lucide.dev/icons/' },
+
+      { id: 'ghpages', name: 'GitHub Pages', cat: 'Cloud & Deploy', ar: 'استضافة مجانية سريعة لمواقع الـ Portfolio والمشاريع الثابتة.', url: 'https://pages.github.com/' },
+      { id: 'cf', name: 'Cloudflare Workers', cat: 'Cloud & Deploy', ar: 'لتشغيل API Proxy وحماية مفاتيحك السرية مجاناً.', url: 'https://workers.cloudflare.com/' },
+      { id: 'vercel', name: 'Vercel', cat: 'Cloud & Deploy', ar: 'نشر فوري لمشاريع React و Next.js والـ Frontend.', url: 'https://vercel.com/' },
+      { id: 'supabase', name: 'Supabase', cat: 'Cloud & Deploy', ar: 'قاعدة بيانات PostgreSQL جاهزة مع Auth و Storage مجاناً.', url: 'https://supabase.com/' },
+    ];
+
+    let installed = (() => {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
+    })();
+    let activeCat = 'All';
+    let q = '';
+
+    function applyTheme(t) {
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      document.getElementById('themeToggleBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
+      try { localStorage.setItem('bis_portal_theme_v1', t); } catch {}
     }
-  }
-  else if (t.classList.contains('done')) {
-    state.completed[t.dataset.done] = !state.completed[t.dataset.done];
-    save(); paint();
-  }
-  else if (t.classList.contains('csv')) {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff' + CSVS[t.dataset.csv]], { type: 'text/csv' }));
-    a.download = t.dataset.csv;
-    document.body.appendChild(a); a.click(); a.remove();
-  }
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.target.closest('.check') && e.target.tagName === 'INPUT') grade(e.target.closest('.check'));
-  if (e.key === 'Escape') drawer(false);
-  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.metaKey && !e.ctrlKey
-      && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
-    const b = $(e.key === 'ArrowRight' ? '#next' : '#prev');
-    if (!b.hidden) location.hash = b.getAttribute('href');
-  }
-});
+    applyTheme(localStorage.getItem('bis_portal_theme_v1') || 'dark');
+    document.getElementById('themeToggleBtn').onclick = () => {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    };
 
-/* [AR] حفظ الملاحظات وعلامات الإنجاز | [EN] Save notes and ticks */
-$$('[data-note]').forEach(el => el.value = state.notes[el.dataset.note] || '');
-$$('[data-tick]').forEach(el => el.checked = !!state.notes[el.dataset.tick]);
-document.addEventListener('change', e => {
-  if (e.target.dataset.tick) { state.notes[e.target.dataset.tick] = e.target.checked; save(); }
-});
+    function renderCats() {
+      const bar = document.getElementById('catBar'); bar.innerHTML = '';
+      CATS.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'cat-btn' + (c === activeCat ? ' active' : '');
+        b.textContent = c;
+        b.onclick = () => { activeCat = c; render(); };
+        bar.appendChild(b);
+      });
+    }
 
-/* [AR] البحث في التراك | [EN] Search the track */
-$('#find').addEventListener('input', e => {
-  const q = e.target.value.trim().toLowerCase();
-  $$('[data-nav]').forEach(a => a.hidden = !!q && !document.getElementById(a.dataset.nav).textContent.toLowerCase().includes(q));
-});
-
-/* [AR] منشئ سطر الـ CV | [EN] CV bullet builder */
-function buildCv() {
-  if (!$('#cvOut')) return;
-  const v = id => $(id).value.trim();
-  const what = v('#cvWhat'), tool = v('#cvTool'), num = v('#cvNum'), why = v('#cvWhy');
-  $('#cvOut').textContent = what
-    ? 'Built ' + what + (tool ? ' in ' + tool : '') + (num ? ' covering ' + num : '') + (why ? ' to ' + why : '') + '.'
-    : 'Fill in the fields above.';
-}
-document.addEventListener('input', e => {
-  if (e.target.dataset.note) { state.notes[e.target.dataset.note] = e.target.value; save(); }
-  if (e.target.closest('.cv')) buildCv();
-});
-buildCv();
-
-document.documentElement.classList.toggle('dark', get(THEME) !== 'light');
-addEventListener('hashchange', show);
-/* [AR] مزامنة فورية لحظية بين التابات للثيم والتقدم والملاحظات | [EN] Instant cross-tab sync for theme, progress & notes */
-addEventListener('storage', e => {
-  if (e.key === THEME) document.documentElement.classList.toggle('dark', e.newValue !== 'light');
-  if (e.key === KEY && e.newValue) {
-    try {
-      const fresh = JSON.parse(e.newValue);
-      if (fresh && typeof fresh === 'object') {
-        state = {
-          completed: fresh.completed || {},
-          passed: fresh.passed || {},
-          notes: fresh.notes || {},
-          last: fresh.last || state.last
+    function render() {
+      renderCats();
+      const count = Object.values(installed).filter(Boolean).length;
+      document.getElementById('installedStat').textContent = `${count} / ${TOOLS.length} Installed`;
+      const grid = document.getElementById('toolsGrid'); grid.innerHTML = '';
+      TOOLS.filter(t => (activeCat === 'All' || t.cat === activeCat) && (!q || (t.name + ' ' + t.ar + ' ' + t.cat).toLowerCase().includes(q))).forEach(t => {
+        const isOn = Boolean(installed[t.id]);
+        const card = document.createElement('article');
+        card.className = 't-card' + (isOn ? ' installed' : '');
+        card.innerHTML = `
+          <div>
+            <div class="t-head"><h3 class="t-name">${t.name}</h3><span class="t-cat">${t.cat}</span></div>
+            <p class="t-ar">${t.ar}</p>
+          </div>
+          <div class="t-foot">
+            <a class="btn-link" href="${t.url}" target="_blank" rel="noopener">Official Latest ↗</a>
+            <button type="button" class="chk-btn">${isOn ? '✓ Installed' : 'Mark Installed'}</button>
+          </div>
+        `;
+        card.querySelector('.chk-btn').onclick = () => {
+          installed[t.id] = !installed[t.id];
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(installed)); } catch {}
+          render();
         };
-        $$('[data-note]').forEach(el => { if (document.activeElement !== el) el.value = state.notes[el.dataset.note] || ''; });
-        $$('[data-tick]').forEach(el => el.checked = !!state.notes[el.dataset.tick]);
-        if (typeof paint === 'function') paint();
-      }
-    } catch (_) {}
-  }
-});
-/* [AR] كمّل من آخر صفحة | [EN] Resume where you stopped */
-if (!location.hash && state.last) history.replaceState(null, '', '#' + state.last);
-show(); paint();
-</script>
-<!-- [AR] محرك المنصة والمساعد الذكي الموحد | [EN] Shared Portal Engine & Global AI Assistant -->
-<script src="shared.js" defer></script>
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('searchInp').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+    render();
+  </script>
+  <script src="shared.js"></script>
 </body>
 </html>

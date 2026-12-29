@@ -1,305 +1,670 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Career Roadmaps (roadmap.sh Style) | Youssef Learning Hub</title>
+  <title>Career Roadmaps | Youssef Learning Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- [AR] ربط ملفات التصميم والمحرك المشترك (تشمل مساعد AI) | [EN] Link shared design system and Global AI Assistant engine -->
   <link rel="stylesheet" href="shared.css" />
   <style>
-    /* [AR] متغيرات التصميم لخرائط التعلم التفاعلية | [EN] Design tokens for roadmap.sh-style interactive roadmaps */
+    /* [AR] هوية الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Youssef Learning Hub Black & Red Palette */
     :root {
-      --bg: #f8fafc; --card: #ffffff; --card-2: #f1f5f9; --ink: #0f172a; --muted: #475569; --border: #e2e8f0;
-      --accent: #7c3aed; --accent-soft: rgba(124, 58, 237, 0.12); --accent-border: rgba(124, 58, 237, 0.35);
-      --done: #10b981; --done-soft: rgba(16, 185, 129, 0.14);
-      --radius: 15px;
+      --bg: #f4f5f7; --card: #ffffff; --card-2: #f9fafb; --ink: #0f172a; --muted: #4b5563; --border: #e5e7eb;
+      --accent: #dc2626; --accent-dark: #b91c1c; --accent-soft: rgba(220,38,38,0.10); --accent-border: rgba(220,38,38,0.34);
+      --ok: #16a34a; --warn: #d97706; --radius: 14px;
     }
     html.dark {
-      --bg: #0b1120; --card: #111827; --card-2: #1e293b; --ink: #f8fafc; --muted: #94a3b8; --border: #1f2937;
-      --accent: #a78bfa; --accent-soft: rgba(167, 139, 250, 0.14); --accent-border: rgba(167, 139, 250, 0.38);
-      --done: #34d399; --done-soft: rgba(52, 211, 153, 0.15);
+      --bg: #08090c; --card: #111318; --card-2: #171a21; --ink: #f8fafc; --muted: #9ca3af; --border: rgba(255,255,255,0.09);
+      --accent: #ef233c; --accent-dark: #dc2626; --accent-soft: rgba(239,35,60,0.14); --accent-border: rgba(239,35,60,0.38);
+      --ok: #22c55e; --warn: #f59e0b;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--bg); color: var(--ink); font-family: 'Inter', 'Cairo', system-ui, sans-serif; line-height: 1.55; }
-    button { font-family: inherit; cursor: pointer; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
     .topbar {
-      position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 40; background: var(--card);
+      border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border);
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .tb-back, .tb-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
-      background: var(--card-2); color: var(--ink); border: 1px solid var(--border);
-      font-size: 0.82rem; font-weight: 700; text-decoration: none;
-    }
     .tb-title { font-weight: 800; font-size: 0.98rem; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
-    .track-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tb-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--ink);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .tb-pill:hover { border-color: var(--accent-border); color: var(--accent); }
+    .ylh-ico { display: inline-block; width: 15px; height: 15px; stroke: currentColor; flex-shrink: 0; }
+
+    .container { max-width: 1380px; margin: 0 auto; padding: 20px 18px 80px; }
+
+    /* [AR] شريط اختيار التراكات (8 مسارات كاملة) | [EN] 8 Role-based roadmap.sh track pills */
+    .tracks-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
     .track-btn {
-      padding: 9px 15px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--muted); font-size: 0.86rem; font-weight: 700;
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+      color: var(--muted); font-weight: 700; font-size: 0.83rem; cursor: pointer; font-family: inherit;
+      transition: all .16s ease;
     }
-    .track-btn.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
-    .prog-card {
+    .track-btn:hover { border-color: var(--accent-border); color: var(--ink); }
+    .track-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 14px rgba(239,35,60,0.32); }
+
+    /* [AR] شريط التقدم والبحث والفلاتر | [EN] Progress summary bar + search */
+    .meta-bar {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 14px 18px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
+    .prog-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .prog-track { width: 220px; max-width: 100%; height: 9px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); overflow: hidden; }
-    .prog-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
-
-    /* [AR] خريطة roadmap.sh العمودية التفاعلية | [EN] Vertical flow map + side detail card */
-    .map-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: 20px; align-items: start; }
-    @media (max-width: 860px) { .map-grid { grid-template-columns: 1fr; } }
-    .map-flow { display: flex; flex-direction: column; align-items: stretch; }
-    .stage-label {
-      text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
-      border-radius: 999px; padding: 4px 12px; margin: 12px auto 10px; width: fit-content;
+    .prog-fill { height: 100%; width: 0%; background: var(--accent); transition: width .25s ease; }
+    .search-inp {
+      min-width: 220px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--ink); font-family: inherit; font-size: 0.84rem;
     }
-    .node-wrap { display: flex; flex-direction: column; align-items: center; }
-    .connector { width: 2px; height: 16px; background: var(--border); }
+    .search-inp:focus { outline: none; border-color: var(--accent); }
+
+    /* [AR] شبكة الخريطة البصرية (roadmap.sh flowchart) + لوحة التفاصيل | [EN] Connected flowchart + sticky detail panel */
+    .layout { display: grid; grid-template-columns: 1fr 390px; gap: 20px; align-items: start; }
+    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+
+    .flow-wrap { display: flex; flex-direction: column; align-items: center; padding: 6px 0; }
+    .stage-box { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; }
+    .stage-pill {
+      padding: 7px 18px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
+      background: var(--accent-soft); border: 1.5px solid var(--accent-border); color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .connector { width: 2px; height: 22px; background: var(--accent-border); }
+    .nodes-grid {
+      width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+      padding: 12px; border-radius: var(--radius); background: rgba(239,35,60,0.03); border: 1px dashed var(--border);
+    }
     .node {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 15px; border-radius: 13px; border: 1.5px solid var(--border);
-      background: var(--card); color: var(--ink); text-align: left; transition: all 0.14s ease;
+      display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 12px;
+      background: var(--card); border: 1.5px solid var(--border); color: var(--ink);
+      cursor: pointer; text-align: left; font-family: inherit; transition: all .15s ease;
     }
-    .node:hover, .node.selected { border-color: var(--accent-border); background: var(--accent-soft); }
-    .node.done { border-color: var(--done); background: var(--done-soft); }
-    .node-chk {
-      width: 24px; height: 24px; flex-shrink: 0; border-radius: 999px;
-      border: 2px solid var(--border); background: var(--card-2); color: transparent;
-      display: grid; place-items: center; font-size: 0.78rem; font-weight: 900; padding: 0;
+    .node:hover, .node.selected { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+    .node.done { border-color: rgba(34,197,94,0.55); }
+    .node.learning { border-color: rgba(245,158,11,0.65); }
+    .node.skip { opacity: 0.5; text-decoration: line-through; }
+    .n-dot {
+      width: 18px; height: 18px; border-radius: 6px; flex-shrink: 0; border: 2px solid var(--muted);
+      display: grid; place-items: center; font-size: 0.7rem; font-weight: 900;
     }
-    .node-chk.done { background: var(--done); border-color: var(--done); color: #0b1120; }
-    .detail-card {
-      position: sticky; top: 76px; background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px;
-    }
-    .detail-card h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--accent); }
-    .ar-note {
-      direction: rtl; text-align: right; font-family: 'Cairo', sans-serif;
-      background: var(--accent-soft); border-right: 3px solid var(--accent);
-      border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; margin: 10px 0;
-    }
-  
-/* [AR] توحيد الألوان الأساسية للمنصة (الأسود والأحمر) متطابقة مع index.html | [EN] Unified Youssef Learning Hub Black & Red brand palette matching index.html */
-:root {
-  --bg: #f4f5f7;
-  --card: #ffffff;
-  --card-2: #f9fafb;
-  --ink: #0f172a;
-  --muted: #4b5563;
-  --border: #e5e7eb;
-  --accent: #dc2626;
-  --accent-dark: #b91c1c;
-  --accent-soft: rgba(220, 38, 38, 0.10);
-  --accent-border: rgba(220, 38, 38, 0.32);
-}
-html.dark {
-  --bg: #08090c;
-  --card: #111318;
-  --card-2: #171a21;
-  --ink: #f8fafc;
-  --muted: #9ca3af;
-  --border: rgba(255, 255, 255, 0.09);
-  --accent: #ef233c;
-  --accent-dark: #dc2626;
-  --accent-soft: rgba(239, 35, 60, 0.14);
-  --accent-border: rgba(239, 35, 60, 0.38);
-}
-body {
-  background-color: var(--bg);
-  color: var(--ink);
-}
-.topbar, header, .side, .panel-card, .card, .stage {
-  border-color: var(--border);
-}
-.topbar, .ylh-topbar {
-  border-top: 3px solid var(--accent);
-}
+    .node.done .n-dot { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .node.learning .n-dot { background: var(--warn); border-color: var(--warn); color: #000; }
+    .n-title { font-weight: 700; font-size: 0.86rem; line-height: 1.25; }
+    .n-meta { font-size: 0.72rem; color: var(--muted); }
 
-</style>
-<!-- [AR] أيقونات موحدة بصيغة SVG عالية الجودة | [EN] Unified crisp vector SVG icons -->
+    /* Sticky Detail Card */
+    .detail-card {
+      position: sticky; top: 74px; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+    }
+    .detail-card h2 { margin: 0 0 6px; font-size: 1.12rem; color: var(--accent); }
+    .d-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .d-badge {
+      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .d-ar {
+      background: var(--accent-soft); border-right: 3px solid var(--accent);
+      padding: 9px 12px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 0.86rem;
+      margin: 10px 0; direction: rtl; text-align: right; line-height: 1.75;
+    }
+    .status-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0; }
+    .st-btn {
+      padding: 6px 4px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-2);
+      color: var(--muted); font-size: 0.74rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .st-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .res-list { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; }
+    .res-list a {
+      display: block; padding: 8px 10px; border-radius: 9px; background: var(--card-2);
+      border: 1px solid var(--border); color: var(--ink); font-size: 0.82rem; font-weight: 600; text-decoration: none;
+    }
+    .res-list a:hover { border-color: var(--accent); color: var(--accent); }
+  
+    /* [AR] دليل كل تراكات roadmap.sh (Role-based + Skill-based + Best Practices) | [EN] Full live roadmap.sh directory grid */
+    .dir-section { margin-top: 28px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .dir-section h2 { margin: 0 0 6px; font-size: 1.04rem; color: var(--accent); }
+    .dir-sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; }
+    .dir-group { margin-top: 14px; }
+    .dir-group h3 { font-size: 0.86rem; font-weight: 800; color: var(--ink); margin: 0 0 8px; }
+    .dir-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .dir-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: var(--card-2); border: 1px solid var(--border); color: var(--ink); text-decoration: none;
+      transition: all .15s ease;
+    }
+    .dir-pill:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  
+/* [AR] زر Home باللون الأحمر الصريح مع نص وأيقونة بيضاء بارزة | [EN] Unmistakable solid brand-red Home button */
+a.tb-back, a.home {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 7px 15px !important;
+  border-radius: 999px !important;
+  background: #ef233c !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ef233c !important;
+  font-weight: 800 !important;
+  font-size: 0.84rem !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(239, 35, 60, 0.35) !important;
+  transition: background .15s ease, transform .15s ease, box-shadow .15s ease !important;
+}
+a.tb-back:hover, a.home:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(239, 35, 60, 0.5) !important;
+}
+a.tb-back svg, a.home svg { stroke: #ffffff !important; }
+
+  
+/* [AR] تأكيد ظهور زرار مساعد AI العائم باللون الأحمر الدائري فوق كل العناصر | [EN] Guaranteed visible floating red AI Assistant FAB */
+#ylhAiFab,
+.ylh-ai-fab {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  z-index: 9999 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 12px 18px !important;
+  border-radius: 999px !important;
+  background: #ef233c !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255,255,255,0.22) !important;
+  font-family: inherit !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 10px 28px rgba(239, 35, 60, 0.48) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#ylhAiFab:hover {
+  background: #dc2626 !important;
+  transform: translateY(-2px) !important;
+}
+#ylhAiFab svg { stroke: #ffffff !important; }
+@media print { #ylhAiFab, #ylhAiDrawer { display: none !important; } }
+
+  </style>
+  <!-- [AR] وسوم مشاركة الروابط الكاملة (WhatsApp/Facebook/LinkedIn) | [EN] Complete Open Graph & Twitter Card tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Youssef Learning Hub" />
+  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/roadmaps.html" />
+  <meta property="og:title" content="Career Roadmaps | Youssef Learning Hub" />
+  <meta property="og:description" content="Complete interactive career & skill roadmaps in Arabic & English with progress tracking." />
+  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <meta property="og:image:secure_url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Career Roadmaps | Youssef Learning Hub" />
+  <meta name="twitter:description" content="Complete interactive career & skill roadmaps in Arabic & English with progress tracking." />
+  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <!-- [AR] أيقونة التاب الثابتة في المتصفح (Favicon) | [EN] Persistent browser tab favicon -->
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
 </head>
 <body>
   <header class="topbar">
     <div class="tb-left">
-      <a href="index.html" class="tb-back">← Home</a>
-      <span class="tb-title">Interactive Career Roadmaps</span>
+      <a href="index.html" class="tb-back">
+        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <span class="tb-title">Career Roadmaps</span>
     </div>
     <div class="tb-right">
-      <button type="button" class="tb-pill" id="themeToggleBtn"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light</button>
+      <button type="button" class="tb-pill" id="resetTrackBtn">Reset Track</button>
+      <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="track-bar" id="trackBar"></div>
+  <main class="container">
+    <div class="tracks-bar" id="tracksBar"></div>
 
-    <section class="prog-card">
+    <div class="meta-bar">
       <div>
-        <h1 style="margin:0;font-size:1.3rem;" id="rmTitle"></h1>
-        <div style="font-size:0.86rem;color:var(--muted);" id="rmSub"></div>
+        <div style="font-weight:800;font-size:1.05rem;" id="trackTitle"></div>
+        <div style="font-size:0.82rem;color:var(--muted);" id="trackDesc"></div>
       </div>
-      <div>
-        <div class="prog-track"><div class="prog-fill" id="rmProgFill"></div></div>
-        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-top:5px;text-align:right;" id="rmProgTxt">0% Complete</div>
+      <div class="prog-wrap">
+        <input type="search" class="search-inp" id="nodeSearch" placeholder="Search topic · ابحث عن موضوع..." />
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        <strong id="progPct" style="color:var(--accent);font-size:0.9rem;">0%</strong>
       </div>
-    </section>
+    </div>
 
-    <div class="map-grid">
-      <div class="map-flow" id="mapFlow"></div>
+    <div class="layout">
+      <div class="flow-wrap" id="flowWrap"></div>
       <aside class="detail-card" id="detailCard"></aside>
     </div>
-  </main>
+
+    </main>
 
   <script>
-    const THEME_KEY = 'bis_portal_theme_v1';
-    const STORE_KEY = 'ylh_roadmaps_v1';
-
-    function applyTheme(t) {
-      document.documentElement.classList.toggle('dark', t === 'dark');
-      localStorage.setItem(THEME_KEY, t);
-      document.getElementById('themeToggleBtn').innerHTML = t === 'dark' ? '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light' : '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Dark';
-    }
-    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
-    document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
-
-    const ROADMAPS = {
-      accounting: {
-        name: 'Financial Accountant & Excel',
-        sub: 'From double-entry basics to job-ready bookkeeping & dashboards',
-        steps: [
-          { id: 'acc1', stage: 'Stage 1 · Foundations', title: 'Accounting Equation & Debits/Credits', en: 'Master Assets = Liabilities + Equity and journal entry logic.', ar: 'افهم معادلة الميزانية وقواعد المدين والدائن بالتطبيق على أمثلة يومية.', link: 'accounting.html', linkLbl: 'Open Accounting Track →' },
-          { id: 'acc2', stage: 'Stage 1 · Foundations', title: 'Journal, Ledger & Trial Balance', en: 'Record transactions, post to accounts, and balance total debits = credits.', ar: 'سجل القيود ورحّلها للأستاذ العام وتأكد من توازن ميزان المراجعة.', link: 'https://openstax.org/books/principles-financial-accounting/pages/1-why-it-matters', linkLbl: 'OpenStax Textbook →' },
-          { id: 'acc3', stage: 'Stage 2 · Core Skills', title: 'Financial Statements (P&L, BS, Cash Flow)', en: 'Prepare monthly Income Statements and Balance Sheets accurately.', ar: 'إعداد قائمة الدخل والميزانية العمومية بشكل شهري.', link: 'https://www.accountingcoach.com/', linkLbl: 'AccountingCoach →' },
-          { id: 'acc4', stage: 'Stage 2 · Core Skills', title: 'Excel Formulas (SUMIFS, XLOOKUP, PivotTables)', en: 'Automate monthly reconciliations and sales dashboards.', ar: 'أتمتة التقارير باستخدام SUMIFS و XLOOKUP و PivotTables.', link: 'https://support.microsoft.com/en-us/excel', linkLbl: 'Excel Support →' },
-          { id: 'acc5', stage: 'Stage 3 · Job Ready', title: 'VAT (14%), Bank Reconciliation & Portfolio', en: 'Publish 1 full EGP bookkeeping workbook + CV & LinkedIn post.', ar: 'راجع ضريبة القيمة المضافة وتسوية البنك وانشر مشروعك الأول.', link: 'https://eta.gov.eg/en/home', linkLbl: 'Egyptian Tax Authority →' }
-        ]
-      },
-      data: {
-        name: 'Data Analyst',
-        sub: 'Excel → SQL Server → Power BI → Portfolio Dashboards',
-        steps: [
-          { id: 'da1', stage: 'Stage 1 · Foundations', title: 'Spreadsheets & Data Cleaning', en: 'Clean messy CSVs, handle duplicates, dates, and lookup formulas.', ar: 'تنضيف البيانات وإزالة التكرار والتعامل مع التواريخ في Excel.', link: 'business-math.html', linkLbl: 'Open Business Math →' },
-          { id: 'da2', stage: 'Stage 1 · Foundations', title: 'Business Statistics & KPIs', en: 'Mean, median, growth %, variance, and telling clear stories with numbers.', ar: 'فهم المتوسطات ونسب النمو واختيار مؤشرات الأداء الصح.', link: 'https://openstax.org/details/books/introductory-business-statistics-2e', linkLbl: 'OpenStax Business Stats →' },
-          { id: 'da3', stage: 'Stage 2 · Core Skills', title: 'SQL Server & Queries (JOIN, GROUP BY)', en: 'Install SSMS and aggregate real tables with CTEs and window functions.', ar: 'تعلم استعلامات SQL والربط بين الجداول داخل SSMS.', link: 'https://learn.microsoft.com/en-us/ssms/install/install', linkLbl: 'Install SSMS →' },
-          { id: 'da4', stage: 'Stage 2 · Core Skills', title: 'Power BI Desktop Dashboards', en: 'Build clean star schemas, basic DAX measures, and executive visuals.', ar: 'بناء لوحات متابعة تفاعلية في Power BI.', link: 'https://www.microsoft.com/en-us/download/details.aspx?id=58494', linkLbl: 'Download Power BI →' },
-          { id: 'da5', stage: 'Stage 3 · Job Ready', title: 'Publish 2 Case Studies & CV', en: 'Share screenshots + business insights on GitHub & LinkedIn.', ar: 'انشر مشروعين كاملين بالنتائج التجارية على GitHub و LinkedIn.', link: 'linkedin-studio.html', linkLbl: 'Open LinkedIn Studio →' }
-        ]
-      },
-      frontend: {
-        name: 'Web Developer (Front-End)',
-        sub: 'HTML → CSS → JavaScript → GitHub Pages Portfolio',
-        steps: [
-          { id: 'fe1', stage: 'Stage 1 · Foundations', title: 'VS Code & Git Basics', en: 'Set up Live Server, Git user config, and your first GitHub repo.', ar: 'جهز VS Code و Git وارفع أول مشروع على GitHub.', link: 'tools.html', linkLbl: 'Open Tools Hub →' },
-          { id: 'fe2', stage: 'Stage 1 · Foundations', title: 'Semantic HTML5 & Accessibility', en: 'Clean headings, forms, labels, landmarks, and mobile-first structure.', ar: 'كتابة HTML منظم ومناسب للموبايل ومحركات البحث.', link: 'https://code.visualstudio.com/download', linkLbl: 'VS Code Download →' },
-          { id: 'fe3', stage: 'Stage 2 · Core Skills', title: 'Modern CSS (Flexbox, Grid & Tokens)', en: 'Responsive layouts, CSS variables, dark/light themes with zero overflow.', ar: 'تصميم متجاوب باستخدام Flexbox و Grid ومتغيرات الألوان.', link: 'https://git-scm.com/install/windows', linkLbl: 'Git for Windows →' },
-          { id: 'fe4', stage: 'Stage 2 · Core Skills', title: 'JavaScript (DOM, Events, Fetch & localStorage)', en: 'Add real interactivity, state persistence, and API calls.', ar: 'إضافة التفاعل وحفظ البيانات والاتصال بالـ APIs.', link: 'index.html', linkLbl: 'See Portal Source →' },
-          { id: 'fe5', stage: 'Stage 3 · Job Ready', title: 'Ship Live Sites on GitHub Pages', en: 'Deploy 3 polished responsive projects and link them on your CV.', ar: 'انشر 3 مواقع شغالة فعلياً وحط روابطها في الـ CV.', link: 'cv-builder.html', linkLbl: 'Open CV Builder →' }
-        ]
-      },
-      ops: {
-        name: 'Business Ops & Coordinator',
-        sub: 'SOPs → RACI → KPI Tracking → Executive Communication',
-        steps: [
-          { id: 'op1', stage: 'Stage 1 · Foundations', title: 'POLC & SMART OKRs', en: 'Convert vague goals into measurable 90-day outcomes.', ar: 'حوّل الأهداف الغامضة إلى OKRs بأرقام ومواعيد واضحة.', link: 'business-admin.html', linkLbl: 'Open Business Admin →' },
-          { id: 'op2', stage: 'Stage 2 · Core Skills', title: 'RACI Matrix & SOP Checklists', en: 'Clarify ownership and document repeatable daily workflows.', ar: 'حدد المسؤوليات بوضوح ووثّق خطوات الشغل اليومي.', link: 'https://openstax.org/details/books/principles-management', linkLbl: 'OpenStax Management →' },
-          { id: 'op3', stage: 'Stage 2 · Core Skills', title: 'Notion / Trello Trackers', en: 'Run visible boards, status updates, and weekly reviews.', ar: 'إدارة المهام والمشاريع في Notion و Trello.', link: 'https://www.notion.com/templates/category/free-projects-templates', linkLbl: 'Notion Templates →' },
-          { id: 'op4', stage: 'Stage 3 · Job Ready', title: 'Clear English Emails & STAR Interviews', en: 'Communicate updates cleanly and prepare 6 behavioral stories.', ar: 'كتابة إيميلات احترافية والتحضير للإنترفيو بالإنجليزي.', link: 'english.html', linkLbl: 'Open English Track →' }
-        ]
-      }
+    /* [AR] 8 مسارات كاملة بأسلوب roadmap.sh بالأسود والأحمر | [EN] Complete 8 role-based career tracks */
+    const STORE_KEY = 'ylh_roadmaps_v2';
+    const RES = {
+      sqlbolt: { t: 'SQLBolt — Interactive SQL Lessons', u: 'https://sqlbolt.com/' },
+      mslearn: { t: 'Microsoft Learn (Free Paths)', u: 'https://learn.microsoft.com/en-us/training/' },
+      fcc: { t: 'freeCodeCamp — Free Certifications', u: 'https://www.freecodecamp.org/' },
+      mdn: { t: 'MDN Web Docs — Official Guide', u: 'https://developer.mozilla.org/' },
+      kaggle: { t: 'Kaggle Learn — Practical Micro-Courses', u: 'https://www.kaggle.com/learn' },
+      rsh: { t: 'MDN Web & Engineering Docs', u: 'https://developer.mozilla.org/' },
+      excel: { t: 'Microsoft Excel Training Center', u: 'https://support.microsoft.com/en-us/excel' },
+      pbi: { t: 'Power BI Guided Learning', u: 'https://learn.microsoft.com/en-us/power-bi/' },
+      git: { t: 'Git Official Documentation & Book', u: 'https://git-scm.com/book/en/v2' },
+      owasp: { t: 'OWASP Top 10 Security Guide', u: 'https://owasp.org/www-project-top-ten/' },
+      thm: { t: 'TryHackMe — Hands-on Security Labs', u: 'https://tryhackme.com/' },
+      cfa: { t: 'Investopedia — Finance & Valuation Guides', u: 'https://www.investopedia.com/' },
     };
 
-    let activeKey = 'accounting';
-    let selectedId = ROADMAPS.accounting.steps[0].id;
-    const loadDone = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } };
-    const saveDone = (s) => localStorage.setItem(STORE_KEY, JSON.stringify(s));
+    const TRACKS = [
+      {
+        id: 'data-analyst', label: 'Data Analyst',
+        desc: 'Excel → SQL → Python → Power BI → Portfolio Projects',
+        stages: [
+          { title: 'Stage 1 · Core Foundations', nodes: [
+            { id: 'da-excel', name: 'Excel & Spreadsheets', time: '2 Weeks', lvl: 'Beginner', ar: 'أتقن XLOOKUP و Pivot Tables والتنظيف السريع للبيانات وبناء لوحات KPI بسيطة.', res: [RES.excel, RES.kaggle], proj: 'Build an interactive Monthly Sales & Expense Dashboard in Excel.' },
+            { id: 'da-stats', name: 'Descriptive Statistics', time: '2 Weeks', lvl: 'Beginner', ar: 'المتوسط، الوسيط، الانحراف المعياري، التوزيع الطبيعي، وفهم الارتباط vs السببية.', res: [RES.kaggle, RES.rsh], proj: 'Summarize a real sales CSV using KPIs and outlier checks.' },
+          ]},
+          { title: 'Stage 2 · Databases & SQL', nodes: [
+            { id: 'da-sql', name: 'SQL Queries & Joins', time: '3 Weeks', lvl: 'Core', ar: 'SELECT و WHERE و GROUP BY و JOINs و CTEs و Window Functions (أهم مهارة في أي إنترفيو).', res: [RES.sqlbolt, RES.mslearn], proj: 'Answer 15 business questions on an e-commerce SQL database.' },
+            { id: 'da-clean', name: 'Data Cleaning & ETL', time: '2 Weeks', lvl: 'Core', ar: 'التعامل مع القيم الناقصة، التكرارات، توحيد التواريخ والعملات، وتجهيز الجداول للتحليل.', res: [RES.kaggle, RES.mslearn], proj: 'Clean a messy 10k-row dataset into an analysis-ready table.' },
+          ]},
+          { title: 'Stage 3 · BI & Visualization', nodes: [
+            { id: 'da-pbi', name: 'Power BI & DAX', time: '3 Weeks', lvl: 'Intermediate', ar: 'تصميم Star Schema وكتابة مقاييس DAX وبناء داشبورد تفاعلي للإدارة.', res: [RES.pbi, RES.mslearn], proj: 'Publish a 3-page Executive Power BI dashboard.' },
+            { id: 'da-py', name: 'Python (Pandas)', time: '3 Weeks', lvl: 'Intermediate', ar: 'أتمتة تنظيف البيانات وتحليلها بسرعة باستخدام Pandas و Matplotlib.', res: [RES.kaggle, RES.fcc], proj: 'Write a Jupyter notebook analyzing customer churn drivers.' },
+          ]},
+          { title: 'Stage 4 · Job Readiness', nodes: [
+            { id: 'da-story', name: 'Data Storytelling', time: '1 Week', lvl: 'Career', ar: 'حوّل الأرقام لتوصيات عملية واضحة يفهمها المدير غير التقني في 3 شرائح.', res: [RES.rsh], proj: 'Record a 2-minute LinkedIn walkthrough of your best dashboard.' },
+            { id: 'da-port', name: 'GitHub & Portfolio', time: '1 Week', lvl: 'Career', ar: 'ارفع 3 مشاريع موثقة بـ README نضيف على GitHub ورابط مباشر على LinkedIn.', res: [RES.git, RES.rsh], proj: 'Publish your complete Data Analyst Portfolio repo.' },
+          ]},
+        ]
+      },
+      {
+        id: 'backend-dotnet', label: 'Backend / .NET',
+        desc: 'C# → ASP.NET Core → SQL Server → REST APIs → Deployment',
+        stages: [
+          { title: 'Stage 1 · Programming Core', nodes: [
+            { id: 'be-cs', name: 'C# & OOP Mastery', time: '3 Weeks', lvl: 'Beginner', ar: 'المتغيرات، الكلاسات، الوراثة، Interfaces، LINQ، والـ Async/Await.', res: [RES.mslearn], proj: 'Build a CLI Task & Inventory Manager in C#.' },
+            { id: 'be-git', name: 'Git & GitHub Flow', time: '1 Week', lvl: 'Beginner', ar: 'Branches و Pull Requests وحل التعارضات وتنظيم الـ commits باحتراف.', res: [RES.git], proj: 'Ship a multi-branch project using clean PRs.' },
+          ]},
+          { title: 'Stage 2 · Databases & APIs', nodes: [
+            { id: 'be-sql', name: 'SQL Server & EF Core', time: '3 Weeks', lvl: 'Core', ar: 'تصميم العلاقات، Indexes، Migrations، وكتابة استعلامات سريعة بدون N+1.', res: [RES.sqlbolt, RES.mslearn], proj: 'Design a normalized Student & Courses DB schema.' },
+            { id: 'be-api', name: 'ASP.NET Core Web API', time: '3 Weeks', lvl: 'Core', ar: 'بناء RESTful APIs، التحقق من المدخلات، معالجة الأخطاء، وتوثيق Swagger/OpenAPI.', res: [RES.mslearn, RES.rsh], proj: 'Build a full CRUD API with filtering and pagination.' },
+          ]},
+          { title: 'Stage 3 · Auth & Production', nodes: [
+            { id: 'be-auth', name: 'JWT Auth & Security', time: '2 Weeks', lvl: 'Intermediate', ar: 'تشفير الباسوردات، صلاحيات الأدمن/الطالب، وحماية الـ endpoints من الثغرات.', res: [RES.owasp, RES.mslearn], proj: 'Add Login, Register & Role-based access to your API.' },
+            { id: 'be-dep', name: 'Docker & Cloud Deploy', time: '2 Weeks', lvl: 'Career', ar: 'رفع المشروع على سيرفر حقيقي بـ HTTPS ومراقبة الأداء واللوجز.', res: [RES.rsh, RES.mslearn], proj: 'Deploy your live API with Swagger documentation.' },
+          ]},
+        ]
+      },
+      {
+        id: 'frontend', label: 'Frontend',
+        desc: 'HTML/CSS → Modern JS → React / TypeScript → Performance',
+        stages: [
+          { title: 'Stage 1 · Web Core', nodes: [
+            { id: 'fe-html', name: 'Semantic HTML & CSS', time: '3 Weeks', lvl: 'Beginner', ar: 'بناء صفحات سريعة ومتجاوبة بـ Flexbox و Grid مع دعم RTL و Dark Mode.', res: [RES.mdn, RES.fcc], proj: 'Build a responsive portfolio landing page.' },
+            { id: 'fe-js', name: 'Modern JavaScript (ES6+)', time: '4 Weeks', lvl: 'Core', ar: 'DOM، Events، Fetch API، Promises، Async/Await، و LocalStorage.', res: [RES.mdn, RES.fcc], proj: 'Build a live search & filter web app using a public API.' },
+          ]},
+          { title: 'Stage 2 · Frameworks', nodes: [
+            { id: 'fe-react', name: 'React & State', time: '4 Weeks', lvl: 'Intermediate', ar: 'Components، Hooks، Routing، وإدارة الحالة بسلاسة.', res: [RES.fcc, RES.rsh], proj: 'Build a full interactive Quiz or Tracker app in React.' },
+            { id: 'fe-ts', name: 'TypeScript Basics', time: '2 Weeks', lvl: 'Intermediate', ar: 'تأمين الكود بأنواع واضحة وتقليل الأخطاء قبل التشغيل.', res: [RES.rsh], proj: 'Convert a JS project to strict TypeScript.' },
+          ]},
+        ]
+      },
+      {
+        id: 'fullstack', label: 'Full Stack',
+        desc: 'Frontend + Backend + Databases + Auth + Live Deployment',
+        stages: [
+          { title: 'Stage 1 · End-to-End Core', nodes: [
+            { id: 'fs-ui', name: 'UI & Responsive CSS', time: '3 Weeks', lvl: 'Beginner', ar: 'تصميم واجهات نظيفة سريعة على الموبايل والكمبيوتر.', res: [RES.mdn], proj: 'Clone a clean dashboard layout.' },
+            { id: 'fs-api', name: 'APIs & Database Design', time: '4 Weeks', lvl: 'Core', ar: 'ربط الواجهة بـ REST API وقاعدة بيانات علاقية حقيقية.', res: [RES.sqlbolt, RES.mslearn], proj: 'Build a full-stack Notes or Expense Tracker.' },
+          ]},
+          { title: 'Stage 2 · Shipping', nodes: [
+            { id: 'fs-auth', name: 'Auth, CORS & Security', time: '2 Weeks', lvl: 'Intermediate', ar: 'حماية البيانات، إدارة الجلسات، ومنع XSS و SQL Injection.', res: [RES.owasp], proj: 'Add secure auth & user roles.' },
+            { id: 'fs-cicd', name: 'GitHub Actions & Hosting', time: '1 Week', lvl: 'Career', ar: 'أتمتة النشر المستمر ومراقبة الأخطاء.', res: [RES.git, RES.rsh], proj: 'Set up auto-deploy on every git push.' },
+          ]},
+        ]
+      },
+      {
+        id: 'cybersecurity', label: 'Cyber Security',
+        desc: 'Networking → Linux → OWASP Web Security → SOC Basics',
+        stages: [
+          { title: 'Stage 1 · Systems & Networks', nodes: [
+            { id: 'cs-net', name: 'Networking (TCP/IP, DNS)', time: '3 Weeks', lvl: 'Beginner', ar: 'فهم البروتوكولات، البورتات، HTTP/HTTPS، وجدران الحماية.', res: [RES.thm, RES.rsh], proj: 'Map out network traffic basics using Wireshark.' },
+            { id: 'cs-linux', name: 'Linux Command Line', time: '2 Weeks', lvl: 'Beginner', ar: 'الصلاحيات، العمليات، SSH، والسكريبتات الأساسية.', res: [RES.thm], proj: 'Complete beginner Linux rooms on TryHackMe.' },
+          ]},
+          { title: 'Stage 2 · Web & Defense', nodes: [
+            { id: 'cs-owasp', name: 'OWASP Top 10', time: '3 Weeks', lvl: 'Core', ar: 'SQL Injection، XSS، CSRF، و Broken Access Control وكيفية سدها.', res: [RES.owasp, RES.thm], proj: 'Audit a sample vulnerable web app and document fixes.' },
+            { id: 'cs-soc', name: 'SIEM & Log Analysis', time: '2 Weeks', lvl: 'Intermediate', ar: 'قراءة اللوجز واكتشاف الأنشطة المشبوهة والتنبيهات الأمنية.', res: [RES.thm, RES.rsh], proj: 'Write a mini incident report from sample logs.' },
+          ]},
+        ]
+      },
+      {
+        id: 'ai-ds', label: 'AI & Data Science',
+        desc: 'Python → Math/Stats → Machine Learning → Applied LLMs',
+        stages: [
+          { title: 'Stage 1 · Data & Python', nodes: [
+            { id: 'ai-py', name: 'Python & NumPy/Pandas', time: '3 Weeks', lvl: 'Beginner', ar: 'أساسيات بايثون والتعامل مع المصفوفات والجداول الكبيرة.', res: [RES.kaggle, RES.fcc], proj: 'Explore and plot an open Kaggle dataset.' },
+            { id: 'ai-ml', name: 'Supervised ML Basics', time: '4 Weeks', lvl: 'Core', ar: 'Regression و Classification وتقييم الموديلز بـ Scikit-Learn.', res: [RES.kaggle, RES.rsh], proj: 'Build a house-price or churn predictor model.' },
+          ]},
+          { title: 'Stage 2 · Modern AI', nodes: [
+            { id: 'ai-llm', name: 'Prompting & LLM APIs', time: '2 Weeks', lvl: 'Intermediate', ar: 'بناء مساعدات ذكية عملية ودمج RAG بأمان بدون تسريب مفاتيح API.', res: [RES.mslearn, RES.rsh], proj: 'Build a domain-specific AI study assistant.' },
+          ]},
+        ]
+      },
+      {
+        id: 'sql-bi', label: 'SQL & BI Engineer',
+        desc: 'Data Modeling → Advanced SQL → ETL → Enterprise Dashboards',
+        stages: [
+          { title: 'Stage 1 · Modeling & SQL', nodes: [
+            { id: 'bi-erd', name: 'ERD & Star Schema', time: '2 Weeks', lvl: 'Core', ar: 'تصميم Fact & Dimension tables لتسريع تقارير الأعمال.', res: [RES.mslearn, RES.sqlbolt], proj: 'Design a retail Star Schema from raw CSVs.' },
+            { id: 'bi-adv', name: 'Advanced T-SQL / Tuning', time: '3 Weeks', lvl: 'Intermediate', ar: 'Window Functions، Views، Stored Procedures، و Execution Plans.', res: [RES.sqlbolt, RES.mslearn], proj: 'Optimize slow queries using proper indexing.' },
+          ]},
+        ]
+      },
+      {
+        id: 'financial-analyst', label: 'Financial Analyst',
+        desc: 'Accounting → Ratios → Financial Modeling → Valuation',
+        stages: [
+          { title: 'Stage 1 · Statements & Excel', nodes: [
+            { id: 'fa-acc', name: '3 Financial Statements', time: '3 Weeks', lvl: 'Beginner', ar: 'قائمة الدخل، الميزانية، والتدفقات النقدية وكيفية ربطهم معاً.', res: [RES.cfa, RES.excel], proj: 'Analyze a real EGX company annual report.' },
+            { id: 'fa-mod', name: 'Excel 3-Statement Model', time: '3 Weeks', lvl: 'Core', ar: 'بناء نموذج مالي ديناميكي وحساب النسب المالية (ROE, Liquidity).', res: [RES.excel, RES.cfa], proj: 'Build a 3-year forecast model with scenarios.' },
+          ]},
+        ]
+      },
+      {
+        id: 'devops', label: 'DevOps',
+        desc: 'Linux → Git → Docker → CI/CD → Cloud → Monitoring',
+        stages: [
+          { title: 'Stage 1 · Core Ops', nodes: [
+            { id: 'do-linux', name: 'Linux & Shell Scripting', time: '3 Weeks', lvl: 'Beginner', ar: 'إدارة السيرفرات، SSH، الصلاحيات، وأتمتة المهام بـ Bash.', res: [RES.rsh], proj: 'Write a backup & log rotation Bash script.' },
+            { id: 'do-docker', name: 'Docker & Containers', time: '3 Weeks', lvl: 'Core', ar: 'Dockerfile و Docker Compose وتشغيل الخدمات المعزولة.', res: [RES.rsh, RES.mslearn], proj: 'Containerize a full Web API + DB stack.' },
+          ]},
+          { title: 'Stage 2 · Automation & Cloud', nodes: [
+            { id: 'do-cicd', name: 'CI/CD (GitHub Actions)', time: '2 Weeks', lvl: 'Intermediate', ar: 'اختبار وبناء ونشر الكود تلقائياً مع كل Push.', res: [RES.git, RES.rsh], proj: 'Build an auto-test + deploy pipeline.' },
+            { id: 'do-k8s', name: 'Kubernetes & Cloud Basics', time: '4 Weeks', lvl: 'Career', ar: 'توزيع الأحمال، Scaling، ومراقبة السيرفرات في الإنتاج.', res: [RES.rsh], proj: 'Deploy a containerized app to cloud free tier.' },
+          ]},
+        ]
+      },
+      {
+        id: 'ai-engineer', label: 'AI Engineer',
+        desc: 'LLM APIs → Prompt Engineering → RAG → Evaluation → Agents',
+        stages: [
+          { title: 'Stage 1 · Applied LLMs', nodes: [
+            { id: 'aie-prompt', name: 'Structured Prompting', time: '2 Weeks', lvl: 'Beginner', ar: 'تصميم Prompts دقيقة ومخرجات JSON موثوقة لتطبيقات حقيقية.', res: [RES.mslearn, RES.rsh], proj: 'Build an automated CV bullet improver.' },
+            { id: 'aie-rag', name: 'Embeddings & RAG', time: '3 Weeks', lvl: 'Core', ar: 'ربط نماذج AI بملفات PDF وقواعد بيانات حقيقية بدون هلوسة.', res: [RES.rsh, RES.kaggle], proj: 'Build a Q&A assistant over your study PDFs.' },
+          ]},
+        ]
+      },
+      {
+        id: 'mobile', label: 'Mobile (Flutter)',
+        desc: 'Dart → Flutter UI → State → REST APIs → Store Release',
+        stages: [
+          { title: 'Stage 1 · Cross-Platform Core', nodes: [
+            { id: 'mb-dart', name: 'Dart & Flutter Widgets', time: '3 Weeks', lvl: 'Beginner', ar: 'بناء واجهات Android و iOS من كود واحد سريع وسلس.', res: [RES.rsh, RES.fcc], proj: 'Build a study timer & habit tracker app.' },
+            { id: 'mb-api', name: 'State & API Integration', time: '3 Weeks', lvl: 'Core', ar: 'الربط مع APIs وحفظ البيانات محلياً ونشر APK.', res: [RES.rsh], proj: 'Ship a mobile client for your portal.' },
+          ]},
+        ]
+      },
+      {
+        id: 'ui-ux', label: 'UI/UX Design',
+        desc: 'UX Research → Wireframes → Figma → Design Systems → Handoff',
+        stages: [
+          { title: 'Stage 1 · Design Foundations', nodes: [
+            { id: 'ux-res', name: 'User Flows & Wireframes', time: '2 Weeks', lvl: 'Beginner', ar: 'تخطيط رحلة المستخدم وتبسيط الشاشات قبل اختيار الألوان.', res: [RES.rsh], proj: 'Wireframe a 5-screen learning app flow.' },
+            { id: 'ux-fig', name: 'Figma & Auto Layout', time: '3 Weeks', lvl: 'Core', ar: 'بناء Components و Design System متكامل (Dark/Light).', res: [RES.rsh], proj: 'Design a complete mobile & web dashboard kit.' },
+          ]},
+        ]
+      },
+      {
+        id: 'qa', label: 'QA & Testing',
+        desc: 'Manual Testing → Bug Reports → API Testing → Playwright',
+        stages: [
+          { title: 'Stage 1 · Testing Core', nodes: [
+            { id: 'qa-man', name: 'Test Cases & Bug Reporting', time: '2 Weeks', lvl: 'Beginner', ar: 'كتابة سيناريوهات اختبار دقيقة وتقارير Bugs واضحة للمبرمجين.', res: [RES.rsh], proj: 'Write a full test plan for a login & checkout flow.' },
+            { id: 'qa-auto', name: 'Automation (Playwright)', time: '3 Weeks', lvl: 'Core', ar: 'أتمتة اختبارات المتصفح والـ APIs مع CI/CD.', res: [RES.rsh, RES.fcc], proj: 'Automate 10 end-to-end tests on a sample site.' },
+          ]},
+        ]
+      },
+      {
+        id: 'pm', label: 'Product Manager',
+        desc: 'Discovery → PRDs → Prioritization → KPIs → Launches',
+        stages: [
+          { title: 'Stage 1 · Product Core', nodes: [
+            { id: 'pm-prd', name: 'Problem Discovery & PRD', time: '2 Weeks', lvl: 'Beginner', ar: 'تحويل مشاكل المستخدمين لمواصفات واضحة وترتيب الأولويات.', res: [RES.rsh], proj: 'Write a 2-page PRD for a new student feature.' },
+            { id: 'pm-kpi', name: 'Product Analytics & KPIs', time: '2 Weeks', lvl: 'Core', ar: 'قياس Retention و Funnel و Activation واتخاذ القرار بالبيانات.', res: [RES.kaggle, RES.rsh], proj: 'Define North Star metric & tracking plan.' },
+          ]},
+        ]
+      },
+      {
+        id: 'marketing', label: 'Digital Marketing',
+        desc: 'Content → SEO → Paid Ads → Analytics → Conversion',
+        stages: [
+          { title: 'Stage 1 · Growth Core', nodes: [
+            { id: 'dm-seo', name: 'Content & SEO Basics', time: '2 Weeks', lvl: 'Beginner', ar: 'كتابة محتوى يجذب الجمهور وتحسين الظهور في بحث جوجل.', res: [RES.rsh], proj: 'Build a 30-day content calendar for a product.' },
+            { id: 'dm-ads', name: 'Analytics & Campaign KPIs', time: '2 Weeks', lvl: 'Core', ar: 'حساب CTR و CPA و ROAS وتحسين الحملات بالأرقام.', res: [RES.kaggle], proj: 'Analyze a mock ad campaign CSV and propose cuts.' },
+          ]},
+        ]
+      },
+      { id: 'data-engineer', label: 'Data Engineer', desc: 'SQL → Python → ETL Pipelines → Warehousing → Orchestration', stages: [
+        { title: 'Stage 1 · Storage & Pipelines', nodes: [
+          { id: 'de-sql', name: 'Advanced SQL & Modeling', time: '3 Weeks', lvl: 'Core', ar: 'تصميم Data Warehouse بـ Star Schema و Snowflake و Window Functions.', res: [RES.sqlbolt, RES.mslearn], proj: 'Design a retail sales Data Warehouse schema.' },
+          { id: 'de-etl', name: 'Python ETL & Airflow Basics', time: '3 Weeks', lvl: 'Intermediate', ar: 'سحب وتنظيف وتحميل البيانات أوتوماتيكياً على جدول زمني.', res: [RES.kaggle, RES.mslearn], proj: 'Build an automated CSV-to-DB ETL pipeline.' }
+        ]}
+      ]},
+      { id: 'ml-eng', label: 'Machine Learning', desc: 'Math → Scikit-Learn → Neural Nets → Deployment', stages: [
+        { title: 'Stage 1 · ML Core', nodes: [
+          { id: 'ml-prep', name: 'Feature Engineering & EDA', time: '3 Weeks', lvl: 'Core', ar: 'تجهيز البيانات واكتشاف الأنماط وبناء Features قوية.', res: [RES.kaggle], proj: 'Run full EDA on a real tabular dataset.' },
+          { id: 'ml-mod', name: 'Supervised & Evaluation', time: '4 Weeks', lvl: 'Intermediate', ar: 'تدريب ومقارنة الموديلز وقياس الدقة والـ Overfitting.', res: [RES.kaggle, RES.fcc], proj: 'Compare 3 ML models on a classification task.' }
+        ]}
+      ]},
+      { id: 'mlops', label: 'MLOps', desc: 'ML Pipelines → Tracking → Docker → Serving → Monitoring', stages: [
+        { title: 'Stage 1 · Production ML', nodes: [
+          { id: 'mlo-track', name: 'Experiment Tracking & APIs', time: '3 Weeks', lvl: 'Intermediate', ar: 'حفظ نسخ الموديلز وتشغيلها كـ REST API.', res: [RES.mslearn], proj: 'Serve a trained model behind FastAPI + Docker.' }
+        ]}
+      ]},
+      { id: 'devsecops', label: 'DevSecOps', desc: 'CI/CD → Security Scans → Secrets → Hardening', stages: [
+        { title: 'Stage 1 · Secure Delivery', nodes: [
+          { id: 'dso-scan', name: 'SAST, Secrets & Containers', time: '3 Weeks', lvl: 'Intermediate', ar: 'فحص الثغرات في الكود والصور قبل النشر وتأمين المفاتيح.', res: [RES.owasp, RES.git], proj: 'Add secret & dependency checks in GitHub Actions.' }
+        ]}
+      ]},
+      { id: 'network-eng', label: 'Network Engineer', desc: 'TCP/IP → Routing → Switching → Firewalls → DNS', stages: [
+        { title: 'Stage 1 · Core Networking', nodes: [
+          { id: 'ne-tcp', name: 'IPv4, Subnets, DNS & HTTP', time: '3 Weeks', lvl: 'Beginner', ar: 'فهم تقسيم الشبكات والبروتوكولات الأساسية ومسار البيانات.', res: [RES.thm], proj: 'Map a home/office LAN subnetting plan.' }
+        ]}
+      ]},
+      { id: 'software-arch', label: 'Software Architect', desc: 'Design Patterns → System Design → Scaling → Trade-offs', stages: [
+        { title: 'Stage 1 · Architecture', nodes: [
+          { id: 'sa-pat', name: 'SOLID & Clean Architecture', time: '3 Weeks', lvl: 'Intermediate', ar: 'كتابة كود قابل للتوسيع والصيانة وفصل الطبقات بوضوح.', res: [RES.mslearn], proj: 'Refactor a monolith API into clean layers.' }
+        ]}
+      ]},
+      { id: 'android', label: 'Android', desc: 'Kotlin → Jetpack Compose → APIs → Room DB → Play Store', stages: [
+        { title: 'Stage 1 · Android Core', nodes: [
+          { id: 'an-kt', name: 'Kotlin & Compose UI', time: '4 Weeks', lvl: 'Beginner', ar: 'بناء شاشات أندرويد حديثة وسريعة باستخدام Jetpack Compose.', res: [RES.fcc], proj: 'Build a daily study checklist app.' }
+        ]}
+      ]},
+      { id: 'ios', label: 'iOS', desc: 'Swift → SwiftUI → Networking → CoreData → App Store', stages: [
+        { title: 'Stage 1 · iOS Core', nodes: [
+          { id: 'ios-sw', name: 'Swift & SwiftUI Basics', time: '4 Weeks', lvl: 'Beginner', ar: 'تطوير تطبيقات آيفون بواجهة حديثة ونظيفة.', res: [RES.fcc], proj: 'Build a simple flashcard app in SwiftUI.' }
+        ]}
+      ]},
+      { id: 'game-dev', label: 'Game Developer', desc: 'Unity / Godot → C# → Physics → Levels → Build', stages: [
+        { title: 'Stage 1 · Game Loop', nodes: [
+          { id: 'gd-uni', name: 'Engine Basics & C# Scripting', time: '4 Weeks', lvl: 'Beginner', ar: 'حركة الشخصيات، التصادمات، وتصميم أول مرحلة لعبة.', res: [RES.mslearn], proj: 'Create a playable 2D platformer demo.' }
+        ]}
+      ]},
+      { id: 'seo', label: 'SEO Specialist', desc: 'Keyword Research → On-Page → Technical SEO → Analytics', stages: [
+        { title: 'Stage 1 · Search Growth', nodes: [
+          { id: 'seo-core', name: 'Keywords & Technical Audits', time: '2 Weeks', lvl: 'Beginner', ar: 'تحليل كلمات البحث وسرعة الموقع وتحسين الظهور العضوي.', res: [RES.kaggle], proj: 'Audit a live website for speed & meta tags.' }
+        ]}
+      ]},
+      { id: 'blockchain', label: 'Blockchain', desc: 'Cryptography → Smart Contracts → Solidity → Security', stages: [
+        { title: 'Stage 1 · Web3 Core', nodes: [
+          { id: 'bc-core', name: 'Ledgers & Smart Contracts', time: '3 Weeks', lvl: 'Intermediate', ar: 'فهم البلوكتشين وكتابة عقود ذكية آمنة وتجربتها على Testnet.', res: [RES.owasp], proj: 'Deploy a simple token contract on a testnet.' }
+        ]}
+      ]},
+      { id: 'tech-writer', label: 'Technical Writer', desc: 'Docs Structure → Markdown → API Guides → Style', stages: [
+        { title: 'Stage 1 · Clear Docs', nodes: [
+          { id: 'tw-md', name: 'Markdown, READMEs & APIs', time: '2 Weeks', lvl: 'Beginner', ar: 'توثيق المشاريع والـ APIs بلغة بسيطة واضحة للمطورين.', res: [RES.git, RES.mdn], proj: 'Write a clean README & quickstart guide for an app.' }
+        ]}
+      ]},
+      { id: 'python-skill', label: 'Python Track', desc: 'Syntax → OOP → Files/APIs → Pandas → Automation', stages: [
+        { title: 'Stage 1 · Python Mastery', nodes: [
+          { id: 'py-1', name: 'Core Syntax & Data Structures', time: '2 Weeks', lvl: 'Beginner', ar: 'القوائم، القواميس، الحلقات، الدوال، وقراءة الملفات.', res: [RES.fcc, RES.kaggle], proj: 'Build a CSV expense report generator.' },
+          { id: 'py-2', name: 'APIs, Automation & Pandas', time: '3 Weeks', lvl: 'Core', ar: 'سحب البيانات من الـ APIs وتحليلها وتنظيفها آلياً.', res: [RES.kaggle], proj: 'Automate a weekly summary Excel export.' }
+        ]}
+      ]},
+      { id: 'sql-skill', label: 'SQL Track', desc: 'SELECT → JOINs → Aggregations → CTEs → Window Functions', stages: [
+        { title: 'Stage 1 · SQL Mastery', nodes: [
+          { id: 'sq-1', name: 'SELECT, WHERE, GROUP BY, JOIN', time: '2 Weeks', lvl: 'Beginner', ar: 'أهم أوامر الاستعلام والربط بين الجداول في أي وظيفة بيانات.', res: [RES.sqlbolt, RES.mslearn], proj: 'Solve all 18 SQLBolt interactive lessons.' },
+          { id: 'sq-2', name: 'CTEs, Subqueries & Indexing', time: '2 Weeks', lvl: 'Intermediate', ar: 'كتابة استعلامات متقدمة وسريعة لتقارير الشركات.', res: [RES.mslearn], proj: 'Write 10 cohort & ranking SQL queries.' }
+        ]}
+      ]},
+      { id: 'git-skill', label: 'Git & GitHub', desc: 'Init → Commits → Branches → Pull Requests → Pages', stages: [
+        { title: 'Stage 1 · Version Control', nodes: [
+          { id: 'gt-1', name: 'Commits, Branches & PRs', time: '1 Week', lvl: 'Beginner', ar: 'حفظ شغلك وإدارة النسخ وحل تعارضات الفريق باحتراف.', res: [RES.git], proj: 'Publish a documented repo on GitHub Pages.' }
+        ]}
+      ]},
+      { id: 'excel-pbi', label: 'Excel & Power BI', desc: 'Formulas → Pivot Tables → Power Query → DAX → Dashboards', stages: [
+        { title: 'Stage 1 · BI Foundations', nodes: [
+          { id: 'ep-1', name: 'XLOOKUP, Pivots & Power Query', time: '2 Weeks', lvl: 'Beginner', ar: 'تنظيف الجداول وبناء تقارير ديناميكية تشتغل بكليك واحدة.', res: [RES.excel, RES.pbi], proj: 'Build an executive KPI dashboard in Excel & Power BI.' }
+        ]}
+      ]}
+    ];
 
-    function renderBar() {
-      const bar = document.getElementById('trackBar');
-      bar.innerHTML = Object.entries(ROADMAPS).map(([k, v]) =>
-        `<button type="button" class="track-btn${k === activeKey ? ' active' : ''}" data-k="${k}">${v.name}</button>`
-      ).join('');
-      bar.querySelectorAll('.track-btn').forEach(b => b.addEventListener('click', () => {
-        activeKey = b.dataset.k;
-        selectedId = ROADMAPS[activeKey].steps[0].id;
-        renderAll();
-      }));
+    let state = (() => {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
+    })();
+    const saveState = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} };
+
+    let activeTrackId = TRACKS[0].id;
+    let activeNodeId = TRACKS[0].stages[0].nodes[0].id;
+    let query = '';
+
+    /* Theme sync */
+    function applyTheme(t) {
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      document.getElementById('themeToggleBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
+      try { localStorage.setItem('bis_portal_theme_v1', t); } catch {}
     }
+    applyTheme(localStorage.getItem('bis_portal_theme_v1') || 'dark');
+    document.getElementById('themeToggleBtn').onclick = () => {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    };
 
-    function renderDetail(step) {
-      const done = !!loadDone()[step.id];
-      document.getElementById('detailCard').innerHTML = `
-        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">${step.stage}</div>
-        <h2>${step.title}</h2>
-        <p style="font-size:0.93rem;margin:0 0 8px;">${step.en}</p>
-        <div class="ar-note">${step.ar}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
-          <button type="button" class="tb-pill" id="detailToggleBtn" style="background:${done ? 'var(--done-soft)' : 'var(--accent-soft)'};color:${done ? 'var(--done)' : 'var(--accent)'};border-color:${done ? 'var(--done)' : 'var(--accent-border)'};">${done ? '✓ Completed' : 'Mark as Done'}</button>
-          <a class="tb-pill" href="${step.link}" ${step.link.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${step.linkLbl}</a>
-        </div>`;
-      document.getElementById('detailToggleBtn').addEventListener('click', () => {
-        const s = loadDone(); s[step.id] = !s[step.id]; saveDone(s); renderAll();
+    function getTrack() { return TRACKS.find(t => t.id === activeTrackId) || TRACKS[0]; }
+    function allNodes(tr) { return tr.stages.flatMap(s => s.nodes); }
+
+    function renderTracksBar() {
+      const bar = document.getElementById('tracksBar'); bar.innerHTML = '';
+      TRACKS.forEach(t => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'track-btn' + (t.id === activeTrackId ? ' active' : '');
+        b.textContent = t.label;
+        b.onclick = () => {
+          activeTrackId = t.id;
+          activeNodeId = t.stages[0].nodes[0].id;
+          renderAll();
+        };
+        bar.appendChild(b);
       });
     }
 
-    function renderAll() {
-      renderBar();
-      const rm = ROADMAPS[activeKey];
-      document.getElementById('rmTitle').textContent = rm.name;
-      document.getElementById('rmSub').textContent = rm.sub;
-      const doneMap = loadDone();
-      const doneCount = rm.steps.filter(s => doneMap[s.id]).length;
-      const pct = Math.round((doneCount / rm.steps.length) * 100);
-      document.getElementById('rmProgFill').style.width = pct + '%';
-      document.getElementById('rmProgTxt').textContent = `${doneCount}/${rm.steps.length} · ${pct}% Complete`;
+    function renderFlow() {
+      const tr = getTrack();
+      document.getElementById('trackTitle').textContent = tr.label + ' Roadmap';
+      document.getElementById('trackDesc').textContent = tr.desc;
+      const nodes = allNodes(tr);
+      const doneCount = nodes.filter(n => state[n.id] === 'done').length;
+      const pct = nodes.length ? Math.round((doneCount / nodes.length) * 100) : 0;
+      document.getElementById('progFill').style.width = pct + '%';
+      document.getElementById('progPct').textContent = `${pct}% (${doneCount}/${nodes.length})`;
 
-      const flow = document.getElementById('mapFlow');
-      flow.innerHTML = '';
-      let lastStage = '';
-      rm.steps.forEach((step, idx) => {
-        if (step.stage !== lastStage) {
-          const sl = document.createElement('div'); sl.className = 'stage-label'; sl.textContent = step.stage;
-          flow.appendChild(sl); lastStage = step.stage;
+      const wrap = document.getElementById('flowWrap'); wrap.innerHTML = '';
+      tr.stages.forEach((st, sIdx) => {
+        const filtered = st.nodes.filter(n => !query || (n.name + ' ' + n.ar).toLowerCase().includes(query));
+        if (!filtered.length) return;
+        if (sIdx > 0) {
+          const c = document.createElement('div'); c.className = 'connector'; wrap.appendChild(c);
         }
-        const wrap = document.createElement('div'); wrap.className = 'node-wrap';
-        if (idx > 0) { const c = document.createElement('div'); c.className = 'connector'; wrap.appendChild(c); }
-        const isDone = !!doneMap[step.id];
-        const btn = document.createElement('div');
-        btn.className = 'node' + (isDone ? ' done' : '') + (step.id === selectedId ? ' selected' : '');
-        btn.style.cursor = 'pointer';
-        btn.innerHTML = `
-          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-            <button type="button" class="node-chk${isDone ? ' done' : ''}" data-chk="${step.id}" title="Toggle done">${isDone ? '✓' : ''}</button>
-            <strong style="font-size:0.9rem;">${step.title}</strong>
-          </div>
-          <span style="font-size:0.8rem;color:var(--muted);">Details →</span>`;
-        btn.addEventListener('click', (e) => {
-          if (e.target.closest('[data-chk]')) {
-            const s = loadDone(); s[step.id] = !s[step.id]; saveDone(s); renderAll(); return;
-          }
-          selectedId = step.id; renderAll();
+        const box = document.createElement('div'); box.className = 'stage-box';
+        box.innerHTML = `<div class="stage-pill">${st.title}</div><div class="connector"></div>`;
+        const grid = document.createElement('div'); grid.className = 'nodes-grid';
+        filtered.forEach(n => {
+          const stVal = state[n.id] || 'todo';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `node ${stVal} ${n.id === activeNodeId ? 'selected' : ''}`;
+          btn.innerHTML = `
+            <span class="n-dot">${stVal === 'done' ? '✓' : (stVal === 'learning' ? '•' : '')}</span>
+            <span><div class="n-title">${n.name}</div><div class="n-meta">${n.lvl} · ${n.time}</div></span>
+          `;
+          btn.onclick = () => { activeNodeId = n.id; renderAll(); };
+          grid.appendChild(btn);
         });
-        wrap.appendChild(btn);
-        flow.appendChild(wrap);
+        box.appendChild(grid);
+        wrap.appendChild(box);
       });
-      const sel = rm.steps.find(s => s.id === selectedId) || rm.steps[0];
-      renderDetail(sel);
     }
+
+    function renderDetail() {
+      const tr = getTrack();
+      const node = allNodes(tr).find(n => n.id === activeNodeId) || allNodes(tr)[0];
+      if (!node) return;
+      const cur = state[node.id] || 'todo';
+      const card = document.getElementById('detailCard');
+      card.innerHTML = `
+        <h2>${node.name}</h2>
+        <div class="d-badges"><span class="d-badge">${node.lvl}</span><span class="d-badge">${node.time}</span><span class="d-badge">${tr.label}</span></div>
+        <div class="d-ar">${node.ar}</div>
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);">Your Progress Status · حالة تقدمك</div>
+        <div class="status-row">
+          ${[['todo','To Learn · قادم'],['learning','Learning · جاري'],['done','Done · تم'],['skip','Skip · تخطي']].map(([k,lbl]) =>
+            `<button type="button" class="st-btn ${cur === k ? 'active' : ''}" data-st="${k}">${lbl}</button>`
+          ).join('')}
+        </div>
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-top:10px;">Portfolio Project Idea · فكرة مشروع للبورتفوليو</div>
+        <p style="margin:4px 0 10px;font-size:0.84rem;">${node.proj}</p>
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);">Free Curated Resources · مصادر مجانية موثوقة</div>
+        <ul class="res-list">${node.res.map(r => `<li><a href="${r.u}" target="_blank" rel="noopener">${r.t} ↗</a></li>`).join('')}</ul>
+      `;
+      card.querySelectorAll('.st-btn').forEach(b => {
+        b.onclick = () => { state[node.id] = b.dataset.st; saveState(); renderAll(); };
+      });
+    }
+
+    function renderAll() { renderTracksBar(); renderFlow(); renderDetail(); }
+
+    document.getElementById('nodeSearch').oninput = e => { query = e.target.value.trim().toLowerCase(); renderFlow(); };
+    document.getElementById('resetTrackBtn').onclick = () => {
+      if (!confirm('Reset progress for this track?')) return;
+      allNodes(getTrack()).forEach(n => delete state[n.id]);
+      saveState(); renderAll();
+    };
 
     renderAll();
-  </script>
-  <script src="shared.js">
-    /* [AR] مزامنة فورية لتقدم خرائط التعلم بين التابات | [EN] Instant cross-tab sync for Roadmaps */
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'ylh_roadmaps_v1' && typeof renderAll === 'function') {
-        try { renderAll(); } catch (_) {}
-      }
-    });
-  </script>
+
+    </script>
+  <script src="shared.js"></script>
 </body>
 </html>

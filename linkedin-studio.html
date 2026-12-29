@@ -1,281 +1,475 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LinkedIn Post Studio | Youssef Learning Hub</title>
+  <title>LinkedIn Studio — Hooks, Preview &amp; Post Scorer | Youssef Learning Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- [AR] ربط ملفات التصميم والمحرك المشترك (تشمل مساعد AI) | [EN] Link shared design system and Global AI Assistant engine -->
   <link rel="stylesheet" href="shared.css" />
   <style>
-    /* [AR] متغيرات التصميم الموحّدة لمولّد بوستات LinkedIn | [EN] Design tokens for LinkedIn Post Studio */
+    /* [AR] هوية الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Youssef Learning Hub Black & Red Palette */
     :root {
-      --bg: #f8fafc; --card: #ffffff; --card-2: #f1f5f9; --ink: #0f172a; --muted: #475569; --border: #e2e8f0;
-      --accent: #0a66c2; --accent-soft: rgba(10, 102, 194, 0.12); --accent-border: rgba(10, 102, 194, 0.35);
-      --radius: 15px;
+      --bg: #f4f5f7; --card: #ffffff; --card-2: #f9fafb; --ink: #0f172a; --muted: #4b5563; --border: #e5e7eb;
+      --accent: #dc2626; --accent-dark: #b91c1c; --accent-soft: rgba(220,38,38,0.10); --accent-border: rgba(220,38,38,0.34);
+      --ok: #16a34a; --warn: #d97706; --radius: 14px;
     }
     html.dark {
-      --bg: #0b1120; --card: #111827; --card-2: #1e293b; --ink: #f8fafc; --muted: #94a3b8; --border: #1f2937;
-      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-border: rgba(56, 189, 248, 0.35);
+      --bg: #08090c; --card: #111318; --card-2: #171a21; --ink: #f8fafc; --muted: #9ca3af; --border: rgba(255,255,255,0.09);
+      --accent: #ef233c; --accent-dark: #dc2626; --accent-soft: rgba(239,35,60,0.14); --accent-border: rgba(239,35,60,0.38);
+      --ok: #22c55e; --warn: #f59e0b;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--bg); color: var(--ink); font-family: 'Inter', 'Cairo', system-ui, sans-serif; line-height: 1.6; }
-    button, input, textarea, select { font-family: inherit; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
     .topbar {
-      position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 40; background: var(--card);
+      border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border);
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .tb-back, .tb-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
-      background: var(--card-2); color: var(--ink); border: 1px solid var(--border);
-      font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer;
-    }
     .tb-title { font-weight: 800; font-size: 0.98rem; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; display: grid; grid-template-columns: minmax(300px, 460px) minmax(0, 1fr); gap: 18px; align-items: start; }
-    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--accent); }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    .field input, .field textarea, .field select {
-      width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--ink); font-size: 0.88rem;
+    .tb-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--ink);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
     }
-    .field textarea { min-height: 78px; resize: vertical; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px;
-      border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent);
-      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    .tb-pill:hover { border-color: var(--accent-border); color: var(--accent); }
+    .tb-pill.solid { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .ylh-ico { display: inline-block; width: 15px; height: 15px; stroke: currentColor; flex-shrink: 0; }
+
+    .container {
+      max-width: 1360px; margin: 0 auto; padding: 18px 18px 90px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start;
     }
-    .btn.solid { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    @media (max-width: 980px) { .container { grid-template-columns: 1fr; } }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+    .card h2 { margin: 0 0 10px; font-size: 0.98rem; font-weight: 800; color: var(--accent); display: flex; align-items: center; justify-content: space-between; }
+
+    /* Toolbar for AuthoredUp-style formatting */
+    .fmt-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .fmt-btn {
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-2);
+      color: var(--ink); font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .fmt-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    textarea, input, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--ink); font-family: inherit; font-size: 0.92rem; line-height: 1.65;
+    }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-2);
+      color: var(--muted); font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .chip:hover, .chip.active { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+
+    /* Viral Hook Library cards */
+    .hook-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+    .hook-item {
+      padding: 9px 12px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--border);
+      font-size: 0.84rem; cursor: pointer; transition: all .15s ease; text-align: left; color: var(--ink); font-family: inherit;
+    }
+    .hook-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .hook-item[dir="rtl"] { font-family: 'Cairo', sans-serif; text-align: right; }
+
+    /* Live LinkedIn Feed Card Preview with "See more" fold */
     .li-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px;
+      position: sticky; top: 74px; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
     }
-    .li-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .li-avatar {
-      width: 44px; height: 44px; border-radius: 999px; background: var(--accent-soft);
-      border: 1px solid var(--accent-border); color: var(--accent); display: grid; place-items: center; font-weight: 800;
+    .li-head { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+    .li-ava {
+      width: 46px; height: 46px; border-radius: 999px; background: var(--accent-soft);
+      border: 1.5px solid var(--accent-border); color: var(--accent);
+      display: grid; place-items: center; font-weight: 900; font-size: 1.05rem;
     }
     .li-body {
-      white-space: pre-wrap; font-size: 0.94rem; line-height: 1.65;
+      font-size: 0.92rem; line-height: 1.62; white-space: pre-wrap; word-break: break-word;
       background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
-      min-height: 190px;
+      min-height: 140px;
     }
-    .li-body.rtl { direction: rtl; text-align: right; font-family: 'Cairo', 'Inter', sans-serif; }
-    .li-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 0.78rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; gap: 8px; }
-    .draft-item {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-      margin-top: 8px; font-size: 0.83rem; display: flex; justify-content: space-between; gap: 10px; align-items: center;
+    .fold-line {
+      display: flex; align-items: center; gap: 8px; margin: 8px 0;
+      font-size: 0.72rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em;
     }
-    .hash-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .hash-chip {
-      padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
-      border: 1px solid var(--border); background: var(--card-2); color: var(--muted); cursor: pointer;
-    }
-    .hash-chip.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
-  
-/* [AR] توحيد الألوان الأساسية للمنصة (الأسود والأحمر) متطابقة مع index.html | [EN] Unified Youssef Learning Hub Black & Red brand palette matching index.html */
-:root {
-  --bg: #f4f5f7;
-  --card: #ffffff;
-  --card-2: #f9fafb;
-  --ink: #0f172a;
-  --muted: #4b5563;
-  --border: #e5e7eb;
-  --accent: #dc2626;
-  --accent-dark: #b91c1c;
-  --accent-soft: rgba(220, 38, 38, 0.10);
-  --accent-border: rgba(220, 38, 38, 0.32);
-}
-html.dark {
-  --bg: #08090c;
-  --card: #111318;
-  --card-2: #171a21;
-  --ink: #f8fafc;
-  --muted: #9ca3af;
-  --border: rgba(255, 255, 255, 0.09);
-  --accent: #ef233c;
-  --accent-dark: #dc2626;
-  --accent-soft: rgba(239, 35, 60, 0.14);
-  --accent-border: rgba(239, 35, 60, 0.38);
-}
-body {
-  background-color: var(--bg);
-  color: var(--ink);
-}
-.topbar, header, .side, .panel-card, .card, .stage {
-  border-color: var(--border);
-}
-.topbar, .ylh-topbar {
-  border-top: 3px solid var(--accent);
-}
+    .fold-line::before, .fold-line::after { content: ''; flex: 1; height: 1px; background: var(--accent-border); }
 
-</style>
-<!-- [AR] أيقونات موحدة بصيغة SVG عالية الجودة | [EN] Unified crisp vector SVG icons -->
+    /* Post Score Meter */
+    .score-row { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 8px; }
+    .score-pill {
+      padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
+      background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);
+    }
+    .checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+    .checks li {
+      font-size: 0.78rem; padding: 6px 9px; border-radius: 8px; background: var(--card-2);
+      border: 1px solid var(--border); display: flex; justify-content: space-between;
+    }
+    .ok { color: var(--ok); font-weight: 800; }
+    .warn { color: var(--warn); font-weight: 800; }
+    .draft-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 9px; background: var(--card-2); border: 1px solid var(--border);
+      font-size: 0.8rem; margin-top: 6px;
+    }
+  
+/* [AR] زر Home باللون الأحمر الصريح مع نص وأيقونة بيضاء بارزة | [EN] Unmistakable solid brand-red Home button */
+a.tb-back, a.home {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 7px 15px !important;
+  border-radius: 999px !important;
+  background: #ef233c !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ef233c !important;
+  font-weight: 800 !important;
+  font-size: 0.84rem !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(239, 35, 60, 0.35) !important;
+  transition: background .15s ease, transform .15s ease, box-shadow .15s ease !important;
+}
+a.tb-back:hover, a.home:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(239, 35, 60, 0.5) !important;
+}
+a.tb-back svg, a.home svg { stroke: #ffffff !important; }
+
+  
+/* [AR] تأكيد ظهور زرار مساعد AI العائم باللون الأحمر الدائري فوق كل العناصر | [EN] Guaranteed visible floating red AI Assistant FAB */
+#ylhAiFab,
+.ylh-ai-fab {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  z-index: 9999 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 12px 18px !important;
+  border-radius: 999px !important;
+  background: #ef233c !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255,255,255,0.22) !important;
+  font-family: inherit !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 10px 28px rgba(239, 35, 60, 0.48) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#ylhAiFab:hover {
+  background: #dc2626 !important;
+  transform: translateY(-2px) !important;
+}
+#ylhAiFab svg { stroke: #ffffff !important; }
+@media print { #ylhAiFab, #ylhAiDrawer { display: none !important; } }
+
+  </style>
+  <!-- [AR] وسوم مشاركة الروابط الكاملة (WhatsApp/Facebook/LinkedIn) | [EN] Complete Open Graph & Twitter Card tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Youssef Learning Hub" />
+  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/linkedin-studio.html" />
+  <meta property="og:title" content="LinkedIn Studio | Youssef Learning Hub" />
+  <meta property="og:description" content="Viral hooks, live See-More fold preview, post score analyzer & Unicode formatter." />
+  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <meta property="og:image:secure_url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LinkedIn Studio | Youssef Learning Hub" />
+  <meta name="twitter:description" content="Viral hooks, live See-More fold preview, post score analyzer & Unicode formatter." />
+  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <!-- [AR] أيقونة التاب الثابتة في المتصفح (Favicon) | [EN] Persistent browser tab favicon -->
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
 </head>
 <body>
   <header class="topbar">
     <div class="tb-left">
-      <a href="index.html" class="tb-back">← Home</a>
-      <span class="tb-title">LinkedIn Post Studio</span>
+      <a href="index.html" class="tb-back">
+        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <span class="tb-title">LinkedIn Studio</span>
     </div>
     <div class="tb-right">
-      <button type="button" class="tb-pill" id="themeToggleBtn"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light</button>
+      <button type="button" class="tb-pill" id="saveDraftBtn">Save Draft</button>
+      <button type="button" class="tb-pill" id="dirBtn">EN / AR</button>
+      <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
+      <button type="button" class="tb-pill solid" id="copyBtn">Copy Post</button>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="card">
-      <h2>Compose Your Post</h2>
-      <div class="field">
-        <label for="pGoal">Post Goal</label>
-        <select id="pGoal">
-          <option value="project">Project Launch / Showcase</option>
-          <option value="learning">Learning Update / Milestone</option>
-          <option value="tip">Quick Value Tip / Lesson</option>
-          <option value="job">Open to Internships / Junior Role</option>
-        </select>
+  <main class="container">
+    <!-- Left: Composer + Formatter + Hook Library + Drafts -->
+    <section>
+      <div class="card">
+        <h2>Post Composer · كتابة المنشور <span id="charMeta" style="font-size:0.78rem;color:var(--muted);">0 / 3000 chars</span></h2>
+        <div class="fmt-bar">
+          <button type="button" class="fmt-btn" id="boldBtn" title="Unicode Bold for LinkedIn"><b>B</b> Bold</button>
+          <button type="button" class="fmt-btn" id="italicBtn" title="Unicode Italic for LinkedIn"><i>I</i> Italic</button>
+          <button type="button" class="fmt-btn" id="bulletBtn">• Bullet</button>
+          <button type="button" class="fmt-btn" id="arrowBtn">→ Step</button>
+          <button type="button" class="fmt-btn" id="ctaBtn">+ CTA Question</button>
+          <button type="button" class="fmt-btn" id="clearBtn" style="color:var(--accent);">Clear</button>
+        </div>
+        <textarea id="postInput" rows="10" placeholder="Write your hook in the first 2 lines (before the 'See more' fold)..."></textarea>
+        <div class="chips" id="hashChips"></div>
       </div>
-      <div class="field">
-        <label for="pLang">Language</label>
-        <select id="pLang">
-          <option value="en">English (Global Reach)</option>
-          <option value="ar">Egyptian Arabic (Local Network)</option>
-        </select>
+
+      <div class="card">
+        <h2>Viral Hook Library · مكتبة الهوكات الجاهزة</h2>
+        <div class="chips" id="hookLangTabs">
+          <button type="button" class="chip active" data-hl="en">English Hooks</button>
+          <button type="button" class="chip" data-hl="ar">هوكات عربية</button>
+        </div>
+        <div class="hook-list" id="hookList"></div>
       </div>
-      <div class="field"><label for="pTopic">Topic / Project Name</label><input id="pTopic" type="text" value="Financial Accounting & Excel Dashboard" /></div>
-      <div class="field"><label for="pTools">Tools / Skills Used</label><input id="pTools" type="text" value="Microsoft Excel, PivotTables, SQL Server" /></div>
-      <div class="field"><label for="pResult">What You Built / Key Result</label><textarea id="pResult">Turned 40 raw EGP transactions into a balanced Trial Balance, Income Statement, and interactive sales dashboard.</textarea></div>
-      <div class="field"><label for="pLink">Link (GitHub / Portfolio — optional)</label><input id="pLink" type="url" placeholder="https://github.com/yourname/project" /></div>
-      <div class="field">
-        <label>Hashtags (click to toggle)</label>
-        <div class="hash-row" id="hashRow"></div>
+
+      <div class="card">
+        <h2>Headline Generator · مولّد عنوان البروفايل</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="hlRole" placeholder="Target Role · الوظيفة (مثال: Data Analyst)" />
+          <input id="hlSkill" placeholder="Top Skills · المهارات (مثال: SQL, Excel)" />
+        </div>
+        <button type="button" class="fmt-btn" id="genHlBtn" style="margin-top:8px;">Generate 3 Headlines</button>
+        <div id="hlOut" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;"></div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn solid" id="copyBtn">Copy Post</button>
-        <button type="button" class="btn" id="saveDraftBtn">Save Draft</button>
-        <span id="statusTxt" style="font-size:0.82rem;color:var(--accent);font-weight:700;align-self:center;"></span>
+
+      <div class="card">
+        <h2>Saved Drafts · المسودات المحفوظة</h2>
+        <div id="draftsList"><span style="font-size:0.8rem;color:var(--muted);">No drafts saved yet.</span></div>
       </div>
     </section>
 
-    <div style="display:flex;flex-direction:column;gap:16px;">
-      <section class="li-card">
-        <div class="li-head">
-          <div class="li-avatar">Y</div>
-          <div>
-            <div style="font-weight:800;font-size:0.95rem;">Youssef Almohamady</div>
-            <div style="font-size:0.78rem;color:var(--muted);">BIS · Youssef Learning Hub · Just now</div>
-          </div>
+    <!-- Right: Live LinkedIn Preview + "See More" Fold + Live Post Scorer -->
+    <aside class="li-card">
+      <div class="li-head">
+        <div class="li-ava">Y</div>
+        <div>
+          <div style="font-weight:800;font-size:0.95rem;">Youssef Almohamady</div>
+          <div style="font-size:0.76rem;color:var(--muted);">BIS · Youssef Learning Hub · Just now</div>
         </div>
-        <div class="li-body" id="postPreview"></div>
-        <div class="li-meta">
-          <span id="charCount">0 characters</span>
-          <span>Sweet spot: 600–1,200 chars</span>
-        </div>
-      </section>
+      </div>
 
-      <section class="card">
-        <h2>Saved Drafts (<span id="draftCount">0</span>)</h2>
-        <div id="draftList"><div style="font-size:0.84rem;color:var(--muted);">No saved drafts yet.</div></div>
-      </section>
-    </div>
+      <div class="li-body" id="previewBefore"></div>
+      <div class="fold-line" id="foldLine">...see more fold (~210 chars)</div>
+      <div class="li-body" id="previewAfter" style="min-height:40px;opacity:0.92;display:none;"></div>
+
+      <div class="score-row">
+        <strong style="font-size:0.92rem;">Post Score · تقييم جودة البوست</strong>
+        <span class="score-pill" id="postScore">0 / 100</span>
+      </div>
+      <ul class="checks" id="scoreChecks"></ul>
+    </aside>
   </main>
 
   <script>
-    const THEME_KEY = 'bis_portal_theme_v1';
-    const DRAFT_KEY = 'ylh_linkedin_drafts_v1';
-    const TAGS = ['#BIS', '#Excel', '#Accounting', '#DataAnalytics', '#SQL', '#WebDevelopment', '#CareerGrowth', '#Egypt'];
-    let activeTags = new Set(['#BIS', '#Excel', '#DataAnalytics']);
+    /* [AR] أدوات LinkedIn بأسلوب AuthoredUp/Taplio مع معاينة الطيّة وقياس جودة المنشور | [EN] AuthoredUp-style LinkedIn Studio */
+    const DRAFT_KEY = 'ylh_linkedin_drafts_v2';
+    const CUR_KEY = 'ylh_linkedin_current_v2';
+    const HOOKS = {
+      en: [
+        'I spent 3 weeks building a tool most students pay $29/mo for — and made it completely free.\n\nHere is what I learned:',
+        'Stop sending the same generic CV to 50 jobs.\n\nDo these 3 quick ATS checks first:',
+        'Most beginners waste 6 months memorizing theory.\n\nHere is the practical roadmap that actually lands interviews:',
+        '3 SQL habits that instantly separate junior analysts from everyone else:'
+      ],
+      ar: [
+        'بنيت أداة كاملة مجانية للطلبة بدل ما يدفعوا فيها اشتراك شهري — ودي أهم 3 دروس اتعلمتها:',
+        'وقف تبعت نفس الـ CV لـ 50 شركة من غير تعديل!\n\nدي 3 خطوات سريعة هتفرق معاك في الـ ATS فوراً:',
+        'أكبر غلطة بنقع فيها في الكلية إننا بنذاكر نظري بس.\n\nدي الخارطة العملية اللي فعلاً بتجهزك لسوق العمل:'
+      ]
+    };
+    const HASHES = ['#DataAnalytics', '#BIS', '#SQL', '#CareerGrowth', '#Excel', '#PowerBI', '#TechEgypt', '#OpenToWork', '#LearningInPublic'];
 
+    const inp = document.getElementById('postInput');
+    inp.value = localStorage.getItem(CUR_KEY) || `I spent 2 weeks rebuilding our career learning hub from scratch.\n\nHere is what I added for students preparing for real jobs:\n→ ATS CV Builder with live score & JD keyword matcher\n→ 8 interactive career roadmaps inspired by roadmap.sh\n→ AI study assistant across every track\n\nWhat is the ONE tool you wish existed when applying for your first role?\n\n#CareerGrowth #BIS #DataAnalytics #LearningInPublic`;
+
+    /* Theme sync */
     function applyTheme(t) {
       document.documentElement.classList.toggle('dark', t === 'dark');
-      localStorage.setItem(THEME_KEY, t);
-      document.getElementById('themeToggleBtn').innerHTML = t === 'dark' ? '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light' : '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Dark';
+      document.getElementById('themeToggleBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
+      try { localStorage.setItem('bis_portal_theme_v1', t); } catch {}
     }
-    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
-    document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+    applyTheme(localStorage.getItem('bis_portal_theme_v1') || 'dark');
+    document.getElementById('themeToggleBtn').onclick = () => {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    };
 
-    const hashRow = document.getElementById('hashRow');
-    function renderTags() {
-      hashRow.innerHTML = '';
-      TAGS.forEach(tag => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'hash-chip' + (activeTags.has(tag) ? ' active' : ''); b.textContent = tag;
-        b.addEventListener('click', () => { activeTags.has(tag) ? activeTags.delete(tag) : activeTags.add(tag); renderTags(); buildPost(); });
-        hashRow.appendChild(b);
-      });
-    }
-
-    function buildPost() {
-      const goal = document.getElementById('pGoal').value;
-      const lang = document.getElementById('pLang').value;
-      const topic = document.getElementById('pTopic').value.trim() || 'my new project';
-      const tools = document.getElementById('pTools').value.trim() || 'Excel';
-      const res = document.getElementById('pResult').value.trim();
-      const link = document.getElementById('pLink').value.trim();
-      const tags = Array.from(activeTags).join(' ');
-
-      let txt = '';
-      if (lang === 'en') {
-        if (goal === 'project') txt = `Just wrapped up a hands-on project: ${topic}.\n\n${res}\n\nTools used: ${tools}.\n\nBuilding real workflows teaches ten times more than memorizing slides.${link ? `\n\nExplore it here: ${link}` : ''}\n\nAlways open to feedback from people in the field!`;
-        if (goal === 'learning') txt = `Quick learning update: I just finished diving into ${topic}.\n\nKey takeaway:\n${res}\n\nPracticing directly with ${tools} made everything click.${link ? `\n\nNotes & files: ${link}` : ''}\n\nWhat's one resource that helped you master this?`;
-        if (goal === 'tip') txt = `A practical lesson I wish I knew earlier about ${topic}:\n\n${res}\n\nTry applying this next time you work with ${tools} — it saves real hours and prevents silent mistakes.${link ? `\n\nFull breakdown: ${link}` : ''}`;
-        if (goal === 'job') txt = `I'm actively looking for a Junior / Internship opportunity where I can put ${tools} to work.\n\nRecent highlight — ${topic}:\n${res}${link ? `\n\nPortfolio: ${link}` : ''}\n\nIf your team is hiring or knows someone who is, I'd love to connect!`;
-      } else {
-        if (goal === 'project') txt = `لسه مخلّص مشروع عملي جديد: ${topic}\n\n${res}\n\nالأدوات اللي استخدمتها: ${tools}\n\nالتطبيق العملي بيفهّمك الشغل الحقيقي أسرع بكتير من الحفظ للامتحان.${link ? `\n\nتقدر تشوف المشروع هنا: ${link}` : ''}\n\nلو عندك أي ملاحظة أو نصيحة أطور بيها الشغل هكون مبسوط بيها جداً!`;
-        if (goal === 'learning') txt = `تحديث سريع في رحلة التعلّم: خلّصت جزء مهم في ${topic}\n\nأهم حاجة طلعت بيها:\n${res}\n\nالتطبيق باستخدام ${tools} فرّق جداً في الفهم.${link ? `\n\nالملفات والشرح: ${link}` : ''}\n\nإيه أكتر مصدر فادكم في الجزء ده؟`;
-        if (goal === 'tip') txt = `غلطة أو نصيحة عملية مهم تعرفها لو بتشتغل على ${topic}:\n\n${res}\n\nجرّبها المرة الجاية مع ${tools} وهتلاحظ الفرق فوراً.${link ? `\n\nالتفاصيل: ${link}` : ''}`;
-        if (goal === 'job') txt = `بدور حالياً على فرصة تدريب أو شغل Junior أطبّق فيها مهاراتي في ${tools}.\n\nآخر حاجة اشتغلت عليها — ${topic}:\n${res}${link ? `\n\nلينك البورتفوليو: ${link}` : ''}\n\nلو تعرف مكان محتاج حد أو حابب نوصّل لبعض، ابعتلي رسالة!`;
+    /* Unicode Bold / Italic mapper (LinkedIn-safe!) */
+    function mapUnicode(str, mode) {
+      const out = [];
+      for (const ch of str) {
+        const c = ch.charCodeAt(0);
+        if (mode === 'bold') {
+          if (c >= 65 && c <= 90) out.push(String.fromCodePoint(0x1D5D4 + (c - 65)));
+          else if (c >= 97 && c <= 122) out.push(String.fromCodePoint(0x1D5EE + (c - 97)));
+          else if (c >= 48 && c <= 57) out.push(String.fromCodePoint(0x1D7EC + (c - 48)));
+          else out.push(ch);
+        } else {
+          if (c >= 65 && c <= 90) out.push(String.fromCodePoint(0x1D608 + (c - 65)));
+          else if (c >= 97 && c <= 122) out.push(String.fromCodePoint(0x1D622 + (c - 97)));
+          else out.push(ch);
+        }
       }
-      if (tags) txt += `\n\n${tags}`;
-      const body = document.getElementById('postPreview');
-      body.textContent = txt;
-      body.classList.toggle('rtl', lang === 'ar');
-      document.getElementById('charCount').textContent = `${txt.length} characters`;
-      return txt;
+      return out.join('');
     }
+    function applyFormat(fn) {
+      const s = inp.selectionStart, e = inp.selectionEnd;
+      if (s === e) { alert('Select some English text inside the post first!'); return; }
+      const before = inp.value.slice(0, s);
+      const sel = inp.value.slice(s, e);
+      const after = inp.value.slice(e);
+      inp.value = before + fn(sel) + after;
+      update();
+    }
+    document.getElementById('boldBtn').onclick = () => applyFormat(t => mapUnicode(t, 'bold'));
+    document.getElementById('italicBtn').onclick = () => applyFormat(t => mapUnicode(t, 'italic'));
+    document.getElementById('bulletBtn').onclick = () => { inp.value += (inp.value.endsWith('\n') || !inp.value ? '' : '\n') + '• '; inp.focus(); update(); };
+    document.getElementById('arrowBtn').onclick = () => { inp.value += (inp.value.endsWith('\n') || !inp.value ? '' : '\n') + '→ '; inp.focus(); update(); };
+    document.getElementById('ctaBtn').onclick = () => { inp.value += '\n\nWhat do you think — which step helped you the most? Drop it below!'; update(); };
+    document.getElementById('clearBtn').onclick = () => { inp.value = ''; update(); };
+    document.getElementById('dirBtn').onclick = () => {
+      inp.dir = inp.dir === 'rtl' ? 'ltr' : 'rtl';
+      document.getElementById('previewBefore').dir = inp.dir;
+      document.getElementById('previewAfter').dir = inp.dir;
+    };
 
-    ['pGoal','pLang','pTopic','pTools','pResult','pLink'].forEach(id => document.getElementById(id).addEventListener('input', buildPost));
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText(document.getElementById('postPreview').textContent).then(() => {
-        const s = document.getElementById('statusTxt'); s.textContent = 'Copied!'; setTimeout(() => s.textContent = '', 1800);
+    /* Hashtags chips */
+    const hWrap = document.getElementById('hashChips');
+    HASHES.forEach(h => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = h;
+      b.onclick = () => {
+        if (!inp.value.includes(h)) inp.value = inp.value.trim() + (inp.value.includes('#') ? ' ' : '\n\n') + h;
+        update();
+      };
+      hWrap.appendChild(b);
+    });
+
+    /* Hook library */
+    function renderHooks(lang) {
+      const list = document.getElementById('hookList'); list.innerHTML = '';
+      HOOKS[lang].forEach(h => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'hook-item';
+        b.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        b.textContent = h.replace(/\n+/g, ' / ');
+        b.onclick = () => { inp.value = h + '\n\n' + inp.value; update(); };
+        list.appendChild(b);
       });
-    });
-
-    function loadDrafts() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); } catch { return []; } }
-    function renderDrafts() {
-      const ds = loadDrafts();
-      document.getElementById('draftCount').textContent = ds.length;
-      const box = document.getElementById('draftList');
-      if (!ds.length) { box.innerHTML = '<div style="font-size:0.84rem;color:var(--muted);">No saved drafts yet.</div>'; return; }
-      box.innerHTML = ds.map((d, i) => `
-        <div class="draft-item">
-          <div style="min-width:0;flex:1;"><strong>${d.topic}</strong><div style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.text.slice(0,90)}...</div></div>
-          <button type="button" class="tb-pill" onclick="navigator.clipboard.writeText(JSON.parse(localStorage.getItem('${DRAFT_KEY}'))[${i}].text)">Copy</button>
-          <button type="button" class="tb-pill" style="color:#ef4444;" onclick="const a=JSON.parse(localStorage.getItem('${DRAFT_KEY}'));a.splice(${i},1);localStorage.setItem('${DRAFT_KEY}',JSON.stringify(a));renderDrafts();">✕</button>
-        </div>`).join('');
     }
-    document.getElementById('saveDraftBtn').addEventListener('click', () => {
-      const ds = loadDrafts();
-      ds.unshift({ topic: document.getElementById('pTopic').value.trim() || 'Draft', text: buildPost() });
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(ds.slice(0, 12)));
-      renderDrafts();
-      const s = document.getElementById('statusTxt'); s.textContent = 'Saved!'; setTimeout(() => s.textContent = '', 1800);
+    document.querySelectorAll('#hookLangTabs .chip').forEach(c => {
+      c.onclick = () => {
+        document.querySelectorAll('#hookLangTabs .chip').forEach(x => x.classList.toggle('active', x === c));
+        renderHooks(c.dataset.hl);
+      };
     });
+    renderHooks('en');
 
-    renderTags();
-    buildPost();
+    /* Headline generator */
+    document.getElementById('genHlBtn').onclick = () => {
+      const role = document.getElementById('hlRole').value.trim() || 'Data & Business Systems Analyst';
+      const skills = document.getElementById('hlSkill').value.trim() || 'SQL • Excel • Power BI';
+      const ideas = [
+        `${role} | ${skills} | Turning raw data into clear business decisions`,
+        `Aspiring ${role} | Building practical projects with ${skills} | BIS @ Benha University`,
+        `${skills} | ${role} helping teams automate reporting & analytics`
+      ];
+      const out = document.getElementById('hlOut'); out.innerHTML = '';
+      ideas.forEach(text => {
+        const d = document.createElement('button'); d.type = 'button'; d.className = 'hook-item';
+        d.textContent = text;
+        d.onclick = () => { navigator.clipboard.writeText(text); d.style.borderColor = 'var(--ok)'; };
+        out.appendChild(d);
+      });
+    };
+
+    /* Live Preview + Fold + Score Analyzer */
+    function update() {
+      const txt = inp.value;
+      localStorage.setItem(CUR_KEY, txt);
+      document.getElementById('charMeta').textContent = `${txt.length} / 3000 chars`;
+
+      const FOLD = 210;
+      const before = txt.slice(0, FOLD);
+      const after = txt.slice(FOLD);
+      document.getElementById('previewBefore').textContent = before || 'Start typing your post to preview how it looks on LinkedIn...';
+      const fold = document.getElementById('foldLine');
+      const aftEl = document.getElementById('previewAfter');
+      if (after.length) {
+        fold.style.display = 'flex'; aftEl.style.display = 'block'; aftEl.textContent = after;
+      } else {
+        fold.style.display = 'none'; aftEl.style.display = 'none';
+      }
+
+      const firstLine = (txt.split('\n')[0] || '').trim();
+      const hashtags = (txt.match(/#\w+/g) || []).length;
+      const hasCta = /\?|comment|share|drop|what do you|شاركنا|رأيك|قولي/i.test(txt);
+      const shortParas = txt.split(/\n\n+/).every(p => p.length < 320);
+
+      const checks = [
+        { t: 'Punchy hook (under 140 chars first line)', ok: firstLine.length >= 15 && firstLine.length <= 140, pts: 25 },
+        { t: 'Sweet-spot length (250–1500 chars)', ok: txt.length >= 250 && txt.length <= 1500, pts: 25 },
+        { t: `Hashtags optimized (${hashtags} found; ideal 3–5)`, ok: hashtags >= 3 && hashtags <= 5, pts: 20 },
+        { t: 'Has engaging CTA / question', ok: hasCta, pts: 15 },
+        { t: 'Readable short paragraphs', ok: shortParas && txt.includes('\n'), pts: 15 },
+      ];
+      let score = 0;
+      const ul = document.getElementById('scoreChecks'); ul.innerHTML = '';
+      checks.forEach(c => {
+        if (c.ok) score += c.pts;
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${c.t}</span><span class="${c.ok ? 'ok' : 'warn'}">${c.ok ? 'PASS' : 'TWEAK'}</span>`;
+        ul.appendChild(li);
+      });
+      document.getElementById('postScore').textContent = `${score} / 100`;
+    }
+    inp.oninput = update;
+    update();
+
+    /* Drafts */
+    function renderDrafts() {
+      const box = document.getElementById('draftsList');
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); } catch {}
+      if (!list.length) { box.innerHTML = '<span style="font-size:0.8rem;color:var(--muted);">No drafts saved yet.</span>'; return; }
+      box.innerHTML = '';
+      list.forEach((d, idx) => {
+        const row = document.createElement('div'); row.className = 'draft-item';
+        row.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${(d || '').slice(0, 65)}...</span>
+          <button type="button" class="fmt-btn" data-load="${idx}">Load</button>
+          <button type="button" class="fmt-btn" data-del="${idx}" style="color:var(--accent);">Del</button>`;
+        row.querySelector('[data-load]').onclick = () => { inp.value = d; update(); };
+        row.querySelector('[data-del]').onclick = () => { list.splice(idx, 1); localStorage.setItem(DRAFT_KEY, JSON.stringify(list)); renderDrafts(); };
+        box.appendChild(row);
+      });
+    }
+    document.getElementById('saveDraftBtn').onclick = () => {
+      if (!inp.value.trim()) return;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); } catch {}
+      list.unshift(inp.value.trim());
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(list.slice(0, 10)));
+      renderDrafts();
+    };
+    document.getElementById('copyBtn').onclick = async () => {
+      try { await navigator.clipboard.writeText(inp.value); const b = document.getElementById('copyBtn'); b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = 'Copy Post', 1600); } catch {}
+    };
     renderDrafts();
   </script>
-  <script src="shared.js">
-    /* [AR] مزامنة فورية لمسودات LinkedIn بين التابات | [EN] Instant cross-tab sync for LinkedIn drafts */
-    window.addEventListener('storage', (e) => {
-      if (e.key && e.key.includes('linkedin') && typeof renderDrafts === 'function') {
-        try { renderDrafts(); } catch (_) {}
-      }
-    });
-  </script>
+  <script src="shared.js"></script>
 </body>
 </html>
