@@ -3496,6 +3496,7 @@
               cachedAdminUsers = cachedAdminUsers.map(x => Number(x.UserId ?? x.userId ?? 0) === uid ? { ...x, IsActive: nextAct, isActive: nextAct } : x);
               renderAdminUsersTable(document.getElementById('admSearchInp')?.value || '');
               setAdmStatus('تم ' + (nextAct ? 'تفعيل' : 'تعطيل') + ' حساب ' + nameStr + ' في الموقع والداتابيز ✓', 'ok');
+              try { localStorage.setItem('ylh_admin_sync_v1', JSON.stringify({ kind: 'admin_change', ts: Date.now() })); } catch (_) {}
               await loadAdminAnalytics(true);
             } catch (_) { setAdmStatus('فشل الاتصال بالسيرفر.', 'err'); }
           });
@@ -3522,6 +3523,7 @@
               if (totEl) totEl.textContent = String(Math.max(0, Number(totEl.textContent || 0) - 1));
               if (actEl && isAct) actEl.textContent = String(Math.max(0, Number(actEl.textContent || 0) - 1));
               setAdmStatus('تم حذف حساب ' + nameStr + ' من الموقع والداتابيز فوراً ✓', 'ok');
+              try { localStorage.setItem('ylh_admin_sync_v1', JSON.stringify({ kind: 'admin_change', ts: Date.now() })); } catch (_) {}
               await loadAdminAnalytics(true);
             } catch (_) { setAdmStatus('فشل الاتصال بالسيرفر.', 'err'); }
           });
@@ -3537,12 +3539,14 @@
         });
       }
 
+      window.ylhRefreshAfterAdminChange = () => { try { pullDeltaSync(); } catch (_) {} try { if (adminModal && adminModal.classList.contains('open')) loadAdminAnalytics(true); } catch (_) {} try { if (typeof renderCourses === 'function') renderCourses(); } catch (_) {} };
       async function loadAdminAnalytics(keepStatus) {
         const auth = getAuth();
         if (!auth || !auth.token || !admStatusEl || !admContentEl) return;
         if (!keepStatus) setAdmStatus('جاري تحميل لوحة الأدمن...', '');
         try {
-          const res = await fetch(getApiBase() + '/api/admin/analytics', {
+          const res = await fetch(getApiBase() + '/api/admin/analytics?_t=' + Date.now(), {
+            cache: 'no-store',
             headers: { Authorization: 'Bearer ' + auth.token }
           });
           if (res.status === 401) { forceLogout(); adminModal.classList.remove('open'); return; }
@@ -3627,7 +3631,8 @@
             if (!res.ok) { setAdmStatus(data.error || 'تعذّر حفظ التعديل.', 'err'); return; }
             document.getElementById('admEditBox').style.display = 'none';
             setAdmStatus('تم تعديل بيانات الطالب بنجاح ✓', 'ok');
-            await loadAdminAnalytics(true);
+            try { localStorage.setItem('ylh_admin_sync_v1', JSON.stringify({ kind: 'admin_change', ts: Date.now() })); } catch (_) {}
+              await loadAdminAnalytics(true);
           } catch (_) { setAdmStatus('فشل الاتصال بالسيرفر.', 'err'); }
         });
 
@@ -3654,7 +3659,8 @@
             if (!res.ok) { setAdmStatus(data.error || 'تعذّر إضافة الطالب.', 'err'); return; }
             createForm.reset();
             setAdmStatus('تم إضافة حساب الطالب بنجاح ✓', 'ok');
-            await loadAdminAnalytics(true);
+            try { localStorage.setItem('ylh_admin_sync_v1', JSON.stringify({ kind: 'admin_change', ts: Date.now() })); } catch (_) {}
+              await loadAdminAnalytics(true);
             switchAdmTab('students');
           } catch (_) {
             setAdmStatus('فشل الاتصال بالسيرفر.', 'err');
@@ -3903,7 +3909,8 @@
         if (!silent) setStatus('جاري سحب التغييرات الجديدة من SQL Server...', '');
         try {
           const sinceVer = Number(safeGet(SYNC_VER_KEY, '0')) || 0;
-          const res = await fetch(getApiBase() + '/api/sync?sinceVersion=' + encodeURIComponent(sinceVer), {
+          const res = await fetch(getApiBase() + '/api/sync?sinceVersion=' + encodeURIComponent(sinceVer) + '&_t=' + Date.now(), {
+            cache: 'no-store',
             headers: { Authorization: 'Bearer ' + auth.token }
           });
           if (res.status === 401) {
@@ -3920,7 +3927,8 @@
           if (lastSyncEl) lastSyncEl.textContent = formatLastSync();
 
           // Refresh live dashboard stats right after delta sync
-          const dRes = await fetch(getApiBase() + '/api/dashboard', {
+          const dRes = await fetch(getApiBase() + '/api/dashboard?_t=' + Date.now(), {
+            cache: 'no-store',
             headers: { Authorization: 'Bearer ' + auth.token }
           });
           if (dRes.status === 401) {
@@ -4270,8 +4278,9 @@
       ).join('');
     })();
 </script>
-  <script src="shared.js?v=3">
-    /* [AR] مزامنة فورية للثيم والتقدم بين كل التابات المفتوحة | [EN] Instant cross-tab sync for theme & course progress */
+  <script src="shared.js?v=3"></script>
+  <script>
+    /* [AR] مزامنة فورية للثيم والتقدم وحذف/تعديل الأدمن بين كل التابات المفتوحة | [EN] Instant cross-tab sync for theme, progress & admin deletions */
     window.addEventListener('storage', (e) => {
       if (!e.key) return;
       if (e.key === 'bis_portal_theme_v1' && window.PortalShared) {
@@ -4279,6 +4288,13 @@
       }
       if (/_v1$/.test(e.key) && typeof renderCourses === 'function') {
         try { renderCourses(); } catch (_) {}
+      }
+      if (e.key === 'ylh_admin_sync_v1') {
+        try {
+          if (typeof window.ylhRefreshAfterAdminChange === 'function') {
+            window.ylhRefreshAfterAdminChange();
+          }
+        } catch (_) {}
       }
     });
   </script>

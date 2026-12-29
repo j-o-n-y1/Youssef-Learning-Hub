@@ -279,7 +279,7 @@
     }
     .sb-btn svg { width: 20px !important; height: 20px !important; flex-shrink: 0 !important; }
   </style>
-  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="shared.css?v=3" />
 <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Youssef Learning Hub" />
   <meta property="og:title" content="Admin Panel | Youssef Learning Hub" />
@@ -634,6 +634,7 @@
 
     let usersCache = [];
     let currentView = 'overview';
+    let activeDetailUserId = 0;
 
     function getAuth() {
       try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (_) { return null; }
@@ -656,11 +657,18 @@
       document.getElementById('gateTitle').textContent = title;
       document.getElementById('gateText').textContent = text;
     }
+    function broadcastAdminSync(kind) {
+      try {
+        localStorage.setItem('ylh_admin_sync_v1', JSON.stringify({ kind: kind || 'change', ts: Date.now() }));
+      } catch (_) {}
+    }
     async function apiFetch(path, opts = {}) {
       const auth = getAuth();
+      const method = String(opts.method || 'GET').toUpperCase();
       const headers = { ...(opts.headers || {}), Authorization: 'Bearer ' + (auth?.token || '') };
       if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
-      const res = await fetch(API_BASE + path, { ...opts, headers });
+      const bustUrl = method === 'GET' ? (path + (path.includes('?') ? '&' : '?') + '_t=' + Date.now()) : path;
+      const res = await fetch(API_BASE + bustUrl, { cache: 'no-store', ...opts, method, headers });
       if (res.status === 401) {
         try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
         showGate('انتهت الجلسة', 'حسابك اتسجّل خروجه أو اتحذف من قاعدة البيانات. ارجع للبوابة وسجّل دخول تاني.');
@@ -806,8 +814,9 @@
               const kAct = document.getElementById('kpiActive');
               if (kAct) kAct.textContent = String(Math.max(0, Number(kAct.textContent || 0) + (nextAct ? 1 : -1)));
               renderStudents();
+              broadcastAdminSync('user_status');
               toast(nextAct ? 'تم تفعيل الحساب فوراً ✓' : 'تم تعطيل الحساب فوراً ✓', 'ok');
-              loadAnalytics().catch(() => {});
+              await loadAnalytics().catch(() => {});
             } else {
               bTog.disabled = false;
               const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر التحديث', 'err');
@@ -827,9 +836,15 @@
               const kAct = document.getElementById('kpiActive');
               if (kTot) kTot.textContent = String(Math.max(0, Number(kTot.textContent || 0) - 1));
               if (act && kAct) kAct.textContent = String(Math.max(0, Number(kAct.textContent || 0) - 1));
+              if (activeDetailUserId === uid) {
+                activeDetailUserId = 0;
+                document.getElementById('detailModal').classList.remove('open');
+              }
               renderStudents();
+              broadcastAdminSync('user_deleted');
               toast('تم حذف الحساب فوراً من الصفحة وقاعدة البيانات ✓', 'ok');
-              loadAnalytics().catch(() => {});
+              await loadAnalytics().catch(() => {});
+              if (currentView === 'audit') loadAudit().catch(() => {});
             } else {
               bDel.disabled = false;
               const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر الحذف', 'err');
@@ -866,8 +881,9 @@
             const r = await apiFetch('/api/admin/announcements/' + id, { method: 'DELETE' });
             if (r.ok) {
               tr.remove();
+              broadcastAdminSync('announcement_deleted');
               toast('تم حذف الإعلان فوراً ✓', 'ok');
-              loadAnnouncements().catch(() => {});
+              await loadAnnouncements().catch(() => {});
             } else {
               del.disabled = false;
               const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر حذف الإعلان', 'err');
@@ -909,8 +925,9 @@
               const dLeft = Math.round((target - today) / 86400000);
               badge.className = 'badge ' + (dLeft < 0 ? 'muted' : (dLeft <= 3 ? 'red' : 'amber'));
               badge.textContent = dLeft < 0 ? 'انتهى' : (dLeft === 0 ? 'اليوم' : dLeft + ' يوم');
+              broadcastAdminSync('exam_updated');
               toast('تم تحديث موعد الامتحان فوراً ✓', 'ok');
-              loadExams().catch(() => {});
+              await loadExams().catch(() => {});
             } else {
               const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر تحديث الموعد', 'err');
             }
@@ -1043,8 +1060,9 @@
       }
       if (r.ok) {
         document.getElementById('userModal').classList.remove('open');
+        broadcastAdminSync(uid ? 'user_updated' : 'user_created');
         toast(uid ? 'تم تعديل الطالب ✓' : 'تم إضافة الطالب ✓', 'ok');
-        loadAnalytics();
+        await loadAnalytics();
       } else {
         const er = await r.json().catch(() => ({}));
         toast(er.error || 'تعذّر الحفظ', 'err');
@@ -1080,8 +1098,9 @@
       });
       if (r.ok) {
         document.getElementById('annForm').reset();
+        broadcastAdminSync('announcement_created');
         toast('تم نشر الإعلان ✓', 'ok');
-        loadAnnouncements();
+        await loadAnnouncements();
       } else {
         toast('تعذّر نشر الإعلان', 'err');
       }
@@ -1124,7 +1143,7 @@
       const tb = document.getElementById('coursesBody'); tb.innerHTML = '';
       (d.courses || []).forEach(c => {
         const id = c.CourseId ?? c.courseId;
-        const pub = Boolean(c.IsPublished ?? c.isPublished ?? true);
+        let pub = Boolean(c.IsPublished ?? c.isPublished ?? true);
         const tr = document.createElement('tr');
         tr.innerHTML = '<td></td><td></td><td></td><td><span class="badge"></span></td><td></td>';
         tr.children[0].textContent = fixMojibake(c.TitleAr ?? c.titleAr ?? '');
@@ -1141,11 +1160,14 @@
             const nextPub = !pub;
             const r = await apiFetch('/api/admin/courses/' + id + '/published', { method: 'PATCH', body: JSON.stringify({ isPublished: nextPub }) });
             if (r.ok) {
+              pub = nextPub;
+              if ('IsPublished' in c) c.IsPublished = nextPub; else c.isPublished = nextPub;
               badge.className = 'badge ' + (nextPub ? 'green' : 'muted');
               badge.textContent = nextPub ? 'منشورة' : 'مخفية';
               btn.textContent = nextPub ? 'إخفاء' : 'نشر';
+              broadcastAdminSync('course_visibility');
               toast(nextPub ? 'تم نشر المادة فوراً ✓' : 'تم إخفاء المادة فوراً ✓', 'ok');
-              loadCoursesAdmin().catch(() => {});
+              await loadCoursesAdmin().catch(() => {});
             } else {
               const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر تحديث حالة المادة', 'err');
             }
@@ -1157,6 +1179,7 @@
     }
 
     async function openStudentDetail(uid) {
+      activeDetailUserId = uid;
       const res = await apiFetch('/api/admin/users/' + uid);
       if (!res.ok) { toast('تعذّر تحميل ملف الطالب', 'err'); return; }
       const d = await res.json();
@@ -1197,7 +1220,18 @@
       }
       document.getElementById('detailModal').classList.add('open');
     }
-    document.getElementById('closeDetailModal').onclick = () => document.getElementById('detailModal').classList.remove('open');
+    document.getElementById('closeDetailModal').onclick = () => { activeDetailUserId = 0; document.getElementById('detailModal').classList.remove('open'); };
+
+    // Cross-tab sync: immediately refresh when another tab deletes/updates data
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'ylh_admin_sync_v1') {
+        loadAnalytics().catch(() => {});
+        if (currentView === 'announcements') loadAnnouncements().catch(() => {});
+        if (currentView === 'exams') loadExams().catch(() => {});
+        if (currentView === 'courses') loadCoursesAdmin().catch(() => {});
+        if (currentView === 'audit') loadAudit().catch(() => {});
+      }
+    });
 
     // Boot check
     const auth = getAuth();
@@ -1211,6 +1245,6 @@
   
   <!-- [AR] زر مساعد الذكاء الاصطناعي الموحّد (ثابت في كل الصفحات) | [EN] Unified Global AI Assistant FAB -->
   <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow:0 10px 28px rgba(239,35,60,0.45);cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
-  <script src="shared.js"></script>
+  <script src="shared.js?v=3"></script>
 </body>
 </html>
