@@ -3,668 +3,723 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Career Roadmaps | Youssef Learning Hub</title>
+  <title>Roadmaps | Youssef Learning Hub</title>
+  <meta name="description" content="98 complete interactive learning roadmaps: 31 career roles, 62 skill tracks, and 5 best practices — built natively in English &amp; Arabic with progress tracking." />
+<!-- [AR] وسوم المشاركة Open Graph | [EN] Open Graph & Twitter Card tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Youssef Learning Hub" />
+  <meta property="og:title" content="98 Roadmaps | Youssef Learning Hub" />
+  <meta property="og:description" content="31 career roles, 62 skill tracks, and 5 best practices — bilingual EN &amp; AR with progress tracking." />
+  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/roadmaps.html" />
+  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- [AR] ربط ملفات التصميم والمحرك المشترك (تشمل مساعد AI) | [EN] Link shared design system and Global AI Assistant engine -->
+  <!-- [AR] ربط التصميم والمحرك المشترك (تشمل مساعد AI) | [EN] Shared design system & Global AI Assistant engine -->
   <link rel="stylesheet" href="shared.css" />
   <style>
     /* [AR] هوية الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Youssef Learning Hub Black & Red Palette */
     :root {
-      --bg: #f4f5f7; --card: #ffffff; --card-2: #f9fafb; --ink: #0f172a; --muted: #4b5563; --border: #e5e7eb;
-      --accent: #dc2626; --accent-dark: #b91c1c; --accent-soft: rgba(220,38,38,0.10); --accent-border: rgba(220,38,38,0.34);
-      --ok: #16a34a; --warn: #d97706; --radius: 14px;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --card-2: #f9fafb;
+      --ink: #0f172a;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #dc2626;
+      --accent-dark: #b91c1c;
+      --accent-soft: rgba(220, 38, 38, 0.10);
+      --accent-border: rgba(220, 38, 38, 0.34);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --skip: #6b7280;
+      --radius: 14px;
     }
     html.dark {
-      --bg: #08090c; --card: #111318; --card-2: #171a21; --ink: #f8fafc; --muted: #9ca3af; --border: rgba(255,255,255,0.09);
-      --accent: #ef233c; --accent-dark: #dc2626; --accent-soft: rgba(239,35,60,0.14); --accent-border: rgba(239,35,60,0.38);
-      --ok: #22c55e; --warn: #f59e0b;
+      --bg: #08090c;
+      --card: #111318;
+      --card-2: #171a21;
+      --ink: #f8fafc;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #ef233c;
+      --accent-dark: #dc2626;
+      --accent-soft: rgba(239, 35, 60, 0.14);
+      --accent-border: rgba(239, 35, 60, 0.38);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --skip: #94a3b8;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Inter', 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .ylh-ico { display: inline-block; width: 15px; height: 15px; stroke: currentColor; flex-shrink: 0; vertical-align: middle; }
+
+    /* [AR] الشريط العلوي الموحّد + زرار الهوم الأحمر الثابت | [EN] Unified Topbar + Solid Brand-Red Home Pill */
     .topbar {
-      position: sticky; top: 0; z-index: 40; background: var(--card);
-      border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border);
-      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 50;
+      background: var(--card);
+      border-top: 3px solid var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .tb-title { font-weight: 800; font-size: 0.98rem; }
+    .tb-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); }
+    .tb-brand img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+    .tb-title { font-weight: 800; font-size: 0.96rem; letter-spacing: -0.01em; }
+    .tb-sub { font-size: 0.74rem; color: var(--muted); font-family: 'Cairo', sans-serif; font-weight: 600; }
     .tb-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--card-2); color: var(--ink);
       font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      text-decoration: none; transition: border-color 0.16s, color 0.16s, transform 0.12s;
     }
     .tb-pill:hover { border-color: var(--accent-border); color: var(--accent); }
-    .ylh-ico { display: inline-block; width: 15px; height: 15px; stroke: currentColor; flex-shrink: 0; }
-
-    .container { max-width: 1380px; margin: 0 auto; padding: 20px 18px 80px; }
-
-    /* [AR] شريط اختيار التراكات (8 مسارات كاملة) | [EN] 8 Role-based roadmap.sh track pills */
-    .tracks-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
-    .track-btn {
-      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--card);
-      color: var(--muted); font-weight: 700; font-size: 0.83rem; cursor: pointer; font-family: inherit;
-      transition: all .16s ease;
+    .tb-home {
+      background: #ef233c !important; color: #ffffff !important;
+      border-color: #ef233c !important;
+      box-shadow: 0 4px 14px rgba(239, 35, 60, 0.35);
     }
-    .track-btn:hover { border-color: var(--accent-border); color: var(--ink); }
-    .track-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 14px rgba(239,35,60,0.32); }
+    .tb-home:hover { background: #dc2626 !important; border-color: #dc2626 !important; color: #ffffff !important; transform: translateY(-1px); }
 
-    /* [AR] شريط التقدم والبحث والفلاتر | [EN] Progress summary bar + search */
-    .meta-bar {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px 18px; margin-bottom: 18px;
+    .container { max-width: 1380px; margin: 0 auto; padding: 22px 18px 96px; }
+
+    /* [AR] الهيرو والإحصائيات | [EN] Hero & Live Progress Stats */
+    .hero {
+      background: linear-gradient(135deg, var(--card) 0%, var(--card-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 24px 20px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), #f59e0b 65%, transparent);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.35rem, 2.5vw, 1.95rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 720px; font-family: 'Cairo', 'Inter', sans-serif; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 10px; margin-top: 18px; }
+    @media (max-width: 680px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; text-align: center;
+    }
+    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
+    .stat-lbl { font-size: 0.74rem; color: var(--muted); margin-top: 3px; font-family: 'Cairo', 'Inter', sans-serif; font-weight: 600; }
+
+    /* [AR] توصية سريعة لطالب BIS | [EN] BIS Student Quick-Start Recommendation */
+    .bis-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      border-radius: 14px; padding: 12px 16px; margin-bottom: 18px;
+      font-family: 'Cairo', 'Inter', sans-serif;
     }
-    .prog-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .prog-track { width: 220px; max-width: 100%; height: 9px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); overflow: hidden; }
-    .prog-fill { height: 100%; width: 0%; background: var(--accent); transition: width .25s ease; }
-    .search-inp {
-      min-width: 220px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--ink); font-family: inherit; font-size: 0.84rem;
+    .bis-banner strong { color: var(--accent); }
+    .bis-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .bis-chip {
+      border: 1px solid var(--accent-border); background: var(--card); color: var(--ink);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
     }
-    .search-inp:focus { outline: none; border-color: var(--accent); }
+    .bis-chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* [AR] شبكة الخريطة البصرية (roadmap.sh flowchart) + لوحة التفاصيل | [EN] Connected flowchart + sticky detail panel */
-    .layout { display: grid; grid-template-columns: 1fr 390px; gap: 20px; align-items: start; }
-    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+    /* [AR] شريط البحث والتصفية | [EN] Search & Category Filter Controls */
+    .controls {
+      display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;
+    }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-wrap { position: relative; flex: 1 1 280px; }
+    .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); width: 16px; height: 16px; }
+    .search-input {
+      width: 100%; padding: 11px 14px 11px 40px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      font-size: 0.9rem; font-family: 'Inter', 'Cairo', sans-serif; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
-    .flow-wrap { display: flex; flex-direction: column; align-items: center; padding: 6px 0; }
-    .stage-box { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; }
-    .stage-pill {
-      padding: 7px 18px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
-      background: var(--accent-soft); border: 1.5px solid var(--accent-border); color: var(--accent);
-      letter-spacing: 0.02em;
+    .tabs-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .tab-btn {
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink); font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; font-family: 'Inter', 'Cairo', sans-serif; transition: all 0.14s;
     }
-    .connector { width: 2px; height: 22px; background: var(--accent-border); }
-    .nodes-grid {
-      width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
-      padding: 12px; border-radius: var(--radius); background: rgba(239,35,60,0.03); border: 1px dashed var(--border);
-    }
-    .node {
-      display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 12px;
-      background: var(--card); border: 1.5px solid var(--border); color: var(--ink);
-      cursor: pointer; text-align: left; font-family: inherit; transition: all .15s ease;
-    }
-    .node:hover, .node.selected { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
-    .node.done { border-color: rgba(34,197,94,0.55); }
-    .node.learning { border-color: rgba(245,158,11,0.65); }
-    .node.skip { opacity: 0.5; text-decoration: line-through; }
-    .n-dot {
-      width: 18px; height: 18px; border-radius: 6px; flex-shrink: 0; border: 2px solid var(--muted);
-      display: grid; place-items: center; font-size: 0.7rem; font-weight: 900;
-    }
-    .node.done .n-dot { background: var(--ok); border-color: var(--ok); color: #fff; }
-    .node.learning .n-dot { background: var(--warn); border-color: var(--warn); color: #000; }
-    .n-title { font-weight: 700; font-size: 0.86rem; line-height: 1.25; }
-    .n-meta { font-size: 0.72rem; color: var(--muted); }
+    .tab-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Sticky Detail Card */
-    .detail-card {
-      position: sticky; top: 74px; background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px;
+    .subgroups-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sg-btn {
+      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--muted); font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; font-family: 'Inter', 'Cairo', sans-serif;
     }
-    .detail-card h2 { margin: 0 0 6px; font-size: 1.12rem; color: var(--accent); }
-    .d-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .d-badge {
-      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
-      background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+    .sg-btn:hover { color: var(--ink); border-color: var(--accent-border); }
+    .sg-btn.active { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+
+    /* [AR] أقسام الكروت | [EN] Grouped Track Sections & Cards Grid */
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 24px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
     }
-    .d-ar {
-      background: var(--accent-soft); border-right: 3px solid var(--accent);
-      padding: 9px 12px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 0.86rem;
-      margin: 10px 0; direction: rtl; text-align: right; line-height: 1.75;
+    .section-head h2 { margin: 0; font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .section-head .sec-count {
+      font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
     }
-    .status-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
+    }
+    .tcard {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 15px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+      transition: border-color 0.16s, transform 0.14s, box-shadow 0.16s;
+      position: relative;
+    }
+    .tcard:hover { border-color: var(--accent-border); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.16); }
+    .tcard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .tcard-title { font-weight: 800; font-size: 0.96rem; line-height: 1.25; }
+    .tcard-ar { font-size: 0.78rem; color: var(--accent); font-weight: 700; font-family: 'Cairo', sans-serif; margin-top: 2px; }
+    .tcard-desc { font-size: 0.8rem; color: var(--muted); font-family: 'Cairo', 'Inter', sans-serif; line-height: 1.45; flex: 1; }
+    .tcard-badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      font-size: 0.67rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--muted);
+    }
+    .badge-bis { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+    .badge-kind-role { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+    .badge-kind-bp { border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.12); color: var(--ok); }
+    .tcard-prog { height: 5px; border-radius: 999px; background: var(--card-2); overflow: hidden; margin-top: 2px; }
+    .tcard-prog > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s; }
+    .tcard-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.73rem; color: var(--muted); font-weight: 700; }
+
+    /* [AR] نافذة تفاصيل التراك (خريطة تفاعلية كاملة) | [EN] Interactive Track Roadmap Drawer/Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px); display: none; justify-content: flex-end;
+    }
+    .modal-backdrop.open { display: flex; }
+    .drawer {
+      width: min(620px, 100vw); height: 100vh; background: var(--card);
+      border-left: 1px solid var(--border); overflow-y: auto;
+      padding: 20px 22px 100px; display: flex; flex-direction: column; gap: 16px;
+      animation: slideIn 0.2s ease-out;
+    }
+    @keyframes slideIn { from { transform: translateX(40px); opacity: 0.5; } to { transform: translateX(0); opacity: 1; } }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .drawer-title { margin: 0; font-size: 1.3rem; font-weight: 800; }
+    .drawer-ar { font-family: 'Cairo', sans-serif; color: var(--accent); font-weight: 700; font-size: 0.92rem; }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--ink); font-size: 1.1rem; cursor: pointer; flex-shrink: 0;
+    }
+    .close-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .drawer-summary { font-size: 0.9rem; color: var(--muted); font-family: 'Cairo', 'Inter', sans-serif; margin: 0; }
+    .drawer-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* [AR] خط المراحل الرأسي (خريطة تعلم) | [EN] Vertical Connected Roadmap Timeline */
+    .stage-card {
+      border: 1px solid var(--border); background: var(--card-2); border-radius: 14px;
+      padding: 14px; position: relative;
+    }
+    .stage-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .stage-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 999px; background: var(--accent); color: #fff;
+      font-size: 0.74rem; font-weight: 800; margin-right: 6px;
+    }
+    .stage-title { font-weight: 800; font-size: 0.92rem; }
+    .stage-ar { font-size: 0.78rem; color: var(--muted); font-family: 'Cairo', sans-serif; }
+    .topic-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 10px; border-radius: 10px; background: var(--card);
+      border: 1px solid var(--border); margin-top: 7px; flex-wrap: wrap;
+    }
+    .topic-name { font-size: 0.84rem; font-weight: 600; flex: 1 1 210px; }
+    .topic-row.st-done { border-color: rgba(34, 197, 94, 0.45); }
+    .topic-row.st-done .topic-name { color: var(--ok); text-decoration: line-through; }
+    .topic-row.st-learning { border-color: rgba(245, 158, 11, 0.5); }
+    .topic-row.st-skip { opacity: 0.55; }
+    .st-pills { display: flex; gap: 4px; }
     .st-btn {
-      padding: 6px 4px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-2);
-      color: var(--muted); font-size: 0.74rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      padding: 3px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
+      cursor: pointer; font-family: 'Cairo', 'Inter', sans-serif;
     }
-    .st-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
-    .res-list { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; }
-    .res-list a {
-      display: block; padding: 8px 10px; border-radius: 9px; background: var(--card-2);
-      border: 1px solid var(--border); color: var(--ink); font-size: 0.82rem; font-weight: 600; text-decoration: none;
+    .st-btn.active[data-st="todo"] { background: var(--card-2); color: var(--ink); border-color: var(--ink); }
+    .st-btn.active[data-st="learning"] { background: rgba(245,158,11,0.16); color: var(--warn); border-color: var(--warn); }
+    .st-btn.active[data-st="done"] { background: rgba(34,197,94,0.16); color: var(--ok); border-color: var(--ok); }
+    .st-btn.active[data-st="skip"] { background: rgba(148,163,184,0.16); color: var(--skip); border-color: var(--skip); }
+
+    .drawer-box {
+      border: 1px solid var(--border); background: var(--bg); border-radius: 12px; padding: 13px 14px;
     }
-    .res-list a:hover { border-color: var(--accent); color: var(--accent); }
-  
-    /* [AR] دليل كل تراكات roadmap.sh (Role-based + Skill-based + Best Practices) | [EN] Full live roadmap.sh directory grid */
-    .dir-section { margin-top: 28px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
-    .dir-section h2 { margin: 0 0 6px; font-size: 1.04rem; color: var(--accent); }
-    .dir-sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; }
-    .dir-group { margin-top: 14px; }
-    .dir-group h3 { font-size: 0.86rem; font-weight: 800; color: var(--ink); margin: 0 0 8px; }
-    .dir-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-    .dir-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      background: var(--card-2); border: 1px solid var(--border); color: var(--ink); text-decoration: none;
-      transition: all .15s ease;
+    .drawer-box h4 { margin: 0 0 6px; font-size: 0.85rem; color: var(--accent); font-family: 'Cairo', 'Inter', sans-serif; }
+    .res-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .res-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      text-decoration: none; font-size: 0.78rem; font-weight: 700;
     }
-    .dir-pill:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .res-link:hover { border-color: var(--accent); color: var(--accent); }
+    .empty-state {
+      text-align: center; padding: 48px 20px; border: 1px dashed var(--border); border-radius: 16px;
+      color: var(--muted); font-family: 'Cairo', 'Inter', sans-serif;
+    }
 
+    /* [AR] ضمان ظهور زر مساعد الـ AI الأحمر الدائري في كل الصفحات | [EN] Guaranteed visible floating red AI Assistant FAB */
+    #ylhAiFab {
+      position: fixed !important; bottom: 20px !important; left: 20px !important;
+      z-index: 9999 !important; display: inline-flex !important; align-items: center !important;
+      gap: 8px !important; background: #ef233c !important; color: #ffffff !important;
+      border: none !important; border-radius: 999px !important; padding: 12px 18px !important;
+      font-weight: 800 !important; font-family: 'Cairo', 'Inter', sans-serif !important;
+      box-shadow: 0 10px 28px rgba(239, 35, 60, 0.45) !important; cursor: pointer !important;
+    }
+    @media print { #ylhAiFab, .topbar, .controls, .bis-banner { display: none !important; } }
   
-/* [AR] زر Home باللون الأحمر الصريح مع نص وأيقونة بيضاء بارزة | [EN] Unmistakable solid brand-red Home button */
-a.tb-back, a.home {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 7px !important;
-  padding: 7px 15px !important;
-  border-radius: 999px !important;
-  background: #ef233c !important;
-  color: #ffffff !important;
-  border: 1.5px solid #ef233c !important;
-  font-weight: 800 !important;
-  font-size: 0.84rem !important;
-  text-decoration: none !important;
-  box-shadow: 0 4px 14px rgba(239, 35, 60, 0.35) !important;
-  transition: background .15s ease, transform .15s ease, box-shadow .15s ease !important;
-}
-a.tb-back:hover, a.home:hover {
-  background: #dc2626 !important;
-  color: #ffffff !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 6px 20px rgba(239, 35, 60, 0.5) !important;
-}
-a.tb-back svg, a.home svg { stroke: #ffffff !important; }
-
-  
-/* [AR] تأكيد ظهور زرار مساعد AI العائم باللون الأحمر الدائري فوق كل العناصر | [EN] Guaranteed visible floating red AI Assistant FAB */
-#ylhAiFab,
-.ylh-ai-fab {
-  position: fixed !important;
-  bottom: 20px !important;
-  left: 20px !important;
-  z-index: 9999 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  padding: 12px 18px !important;
-  border-radius: 999px !important;
-  background: #ef233c !important;
-  color: #ffffff !important;
-  border: 1.5px solid rgba(255,255,255,0.22) !important;
-  font-family: inherit !important;
-  font-weight: 800 !important;
-  font-size: 0.88rem !important;
-  cursor: pointer !important;
-  box-shadow: 0 10px 28px rgba(239, 35, 60, 0.48) !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-#ylhAiFab:hover {
-  background: #dc2626 !important;
-  transform: translateY(-2px) !important;
-}
-#ylhAiFab svg { stroke: #ffffff !important; }
-@media print { #ylhAiFab, #ylhAiDrawer { display: none !important; } }
-
+    #ylhAiFab, .ylh-ai-fab { position:fixed !important; bottom:20px !important; left:20px !important; z-index:9999 !important; display:inline-flex !important; align-items:center !important; gap:8px !important; background:#ef233c !important; color:#ffffff !important; border:none !important; border-radius:999px !important; padding:12px 18px !important; font-size:14px !important; font-weight:800 !important; font-family:'Cairo','Inter',sans-serif !important; box-shadow:0 10px 28px rgba(239,35,60,0.45) !important; cursor:pointer !important; }
+    #ylhAiFab:hover, .ylh-ai-fab:hover { background:#dc2626 !important; transform:translateY(-2px); }
+    #ylhAiFab .ylh-ico, .ylh-ai-fab .ylh-ico { width:18px !important; height:18px !important; stroke:#ffffff !important; }
+    @media print { #ylhAiFab, .ylh-ai-fab { display:none !important; } }
   </style>
-  <!-- [AR] وسوم مشاركة الروابط الكاملة (WhatsApp/Facebook/LinkedIn) | [EN] Complete Open Graph & Twitter Card tags -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Youssef Learning Hub" />
-  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/roadmaps.html" />
-  <meta property="og:title" content="Career Roadmaps | Youssef Learning Hub" />
-  <meta property="og:description" content="Complete interactive career & skill roadmaps in Arabic & English with progress tracking." />
-  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
-  <meta property="og:image:secure_url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Career Roadmaps | Youssef Learning Hub" />
-  <meta name="twitter:description" content="Complete interactive career & skill roadmaps in Arabic & English with progress tracking." />
-  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
-  <!-- [AR] أيقونة التاب الثابتة في المتصفح (Favicon) | [EN] Persistent browser tab favicon -->
-  <link rel="icon" type="image/png" href="icon-512.png" />
+  <!-- [AR] أيقونة التبويب الثابتة (مضمنة لضمان عدم اختفائها أبداً) | [EN] Embedded persistent favicon -->
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAANQElEQVR42t2bbWxc1ZnHf885947H77FNEoeymwIpySYIKc0GWJSSFrpilxYkPtit+FSgn9puu0nVlqBUgEoLqRBkBUp32aVIsEJNUpWKdCtgK6XLS7cRUKJCnBfSJA4viZvEL9ixx3PvOc9+uHfG4/E4cZwZN+xIls6VZ+69v+ec/3Oe5znnCGf5aFeXle3bXeH6zzfeuFLi+CYHa7zqMq+6UEWavGryfQBVtFIb0PT6fNoKSHI9AvQJ7DOqr1qRF1e88cZbhXfd1tVlu0vevdJHpgUH2d7VZbq3b3fvLF+e6ezsvB3v74zhmnpjMk6VvPfEgPe+psDTtQWwIlhARBhzLm9gF6o/fTeXe7a7pye/DWwXeJl4pbMbQMEIeIDjN9xwW6j6QL21yyPvGXEO771TEBURVGWuer5S25M+RlUBm7WWABh1rieGjdf84Q/PAdwL5v6U6YwG0HvvNXL//f7otdfW19fXP1ZvzF157zntnEu/b84KPIejoPAuRXmoelXVrLXWipBz7skjdXX/1P3734+VdmxFAxTgD69d29lizPONQbD61Pi4UxARMToT4L8QfHnbq3pAW4PAjjj3+uj4+K2f6+k5Xm4EKR/2Rz7zmUVNYfjfDcas6I+iSCAsd0AXOnxp26lGLdaGY97vGcjl/v4f9+07VioHU+LwRNeuzdYHwY4GY1YMRFFkPubwmgCGQ3EcZY1Z0ZzJ7Ni5dm12BYimnW8ASL39h6pb5gXBqv4oioBQP+bwxdlCJByKoqg5CFZpf/+WbnDbu7oMgBTm+WPXX39LSybz/FA+H6tI8HHoeQSU9H8K3p/ZEKjGjdYGI97f+tk//nHHtq4uKwqyZ/nysH3Bgj1ZkctHndML3uEJqEI8BuqTtljFZNP38RXgU8dYZ4yMef+nU86t6OrpiQIB/XD+/C/NC4Ilp/J5Z0TshQ7vo6Tn266KaVjsUacMH7IM7bdgFbGJUYojJf2tgMk551qDYAnef0ngmSC1zNci71Uu9GGfwgfNnsvuGGPeihhMGhY7OLEr5OAzdbgIMJXvBRB5rwpfA56R42vWXKVB8IZXDfxMorpyeABjkod4P6G9Wjk8ryz751Far4yJBmVSJBO2KX3/E7Lv3+owdVocBRXuq6Iae5G/NZExX2wwJvTe+3OCVwURNIqIBwdxQ0NoHE8Yo9oOzyhuzNC+ytH6NzHRgCAWxEz8RQPCgmtiWpfGxDkBmfYZPmtM6J37YqAia9xMMrnytjH4kRGCSy6hedUqfBxzetcuohMnME1N4Fz1el4VEUM8NkbDX+dBpDCBT01urNJ8uefUO4qd5hkALhm5awJRXRp5jxcxMsNhTwrf9PnPs3DjRmxra6Kt48f54J57OP3mm5imJtS5qsBjLdHQIG2fvYmLbhbcRz9HTAsVcpvECCZ1gtOn0yZOJLvUoLowSv4rM9W8z+cJPvEJFv3gB9jWVjSO0Tgm7Ozkkk2bCBYswOVys5NDmeYxBpfLEc6/iCsefoi6T/0DPp8DE1RMY1EY7jXpTDCtI5Q4SeEXGhFpTOU/I2+PMbjRURquvhrJZtE4RoIACQLUOYL587lk06bkt84lw3W2Dg+KjvWKR/+FTEcTml2DaV8N+RNgMoBJYoEYwnnKqbctp94xmKxHfeVnkKTRiEijcec41RWv4zi1pZToz6LO0fjpT3Px979PPDSEznQUVAppjSEaHOSyjRtpXX01GkdIXSvmyp8gzVdB7jj4jwibIWxVBt627P2PuskDogJ8gcOrEpxzMcM5pKGBkd/9DjcwgG1rA+/BmElGaL/tNnKHDtH3xBPYjg6I43OClyAgf/IkF991F51f/nI60kJAkYbLMat2oCd2EL3/Msf+6wWGj2b58+sGH4OE6RTI9PCF55lzDnJUIQyJTpzg/e99D83nJ6bFohMyqPdcvH49LTfeSDw4CNbOvOeDgGhwkHnXX8+ld9+Neo9YO5HBqwdTjyzqZu+/Gvb+u+HYayGKToZXppX2RLY4mwjPOUxLCx+98gof/uhHCbArqT2KIKk0PvnQQ9RddhluZCQxwtngrcWdPk128WKWPvIIYm1yrxKpqfOIgf333M3Jl35OdlEjNhtTYDsTvJa1zWzDW41jgo4OTm3dysmnny46wVIjoIptaeGyzZuRhgZ8Pj/hFCvBiyRD3VqWbt5M2N6Oej8ZPnW67z/9NO//57OE8ztx4zHelwDqmYf9VAmUeN1zKkg6h503jw8ffpjhl18u6p+SeEGdo37JEi598EH82BgqMu3LIEI8PMySBx+kacWKxN8YU9LzDgkC+l95hQMPPEDQ1oaP42mldTb4CQnMNmIrFBwyGXo3bGD88OHECN5PmRnm3XADl3z720T9/ZDqeRJ86vT+6utfZ/4XvlAcCUX41A+Mvfcee9avR4JgUmQ3G/jJEpht3O49ZDLEw8McWrcONzKSaLbUKaZGWPTVr7Kgu5vo1CkIgol7BQH5/n4uuvlmFq9bl/R0CXzhXm50lLe/8Q3yg4NIXR3F+GWW8JMlcD5xexxjmpoY27+fIxs2JFr2fsrMgPd88r77aF69mmhoCKxFjCEeHqZx2TI+lQZQYsxk3XuPGMPee+5haPdubHMzPo7PG16LRdFqLFfFMbatjYEXXuD9zZunSKEAZDIZrnj0UTILF+LHx/HOYRobWbZ5M0Fzc9EZTnJ61nL48cc59otfELa346Noqt+aBXwigWqu0kQRtqODY1u2cPK556Z1ipnOTpZu3oyqEg8Ps/Thh2lYsmRap3fipZf40yOPELa1FSPQKTnDLOAB5MB112lVCxgiqHOocyx76imaVq6counC9YfPPEM0MMDib35z6nfSYX/6wAHe6O7GRVFi0IkVoPOG14IBql7AMAafyxG0t7Ni61YyCxdOCpeTCmXJddmwL/iO+KOPeL2ri9EjRzANDYlhqwhfdQkUb+4cks0y3tfHgXXr8BXCZUwhaZ8KX/Ade777XUYOHMA2NtYEvnqzQPkoSI1gW1oY2rWLQ/fdV8wPJlcuJoe4pfI4+OMf0/frXxOWBDvVhq/qLFDp5j6KCDs6OP6zn/HBk09OdYrl9YzU6R3/5S85/JOfEHZ0TER6NYCvrgSmW6WNY4K2Ng5v2kT/zp1Tp8eySG9o9256NmzANjVNVJmnSdjOF756Ejjb+pwqks2y7zvfYWTv3iRSLDWCKiJC7oMPeOdb38KnxtCSSlUt4KsjgZk8SBWTyZDv7+fIY48lkWJZ7yPCkSeeYOTgQWxjI75QUK0hvALBnK3Sep+kzPn89D4gjpEwnJOeP38JnOODivmByBm2bE3kELXu+UI7mAv4imsLTFvVnpOen70EZvvQshD2bEaYC3gK9YCaw5eUyM4GT9m0V0v4c5PAeT50JhKYBD4H8DOXQDVeoGyN/qx+YA7gZyaBKryAlkrgDDLQ8qSqxvDJCCjVX63gKyytzWgk1BheSTZHTltZrSr8TKbBWs3508CLKsarnk72PNe252cyC1DiL+YC3sNpo6p9NtlqoDWDr7D5atppsFqO8AzwqqomyUf6jKrut0l46msKXzoLVAqHC0tjFWp+1YRP294mSdh+4+FVKfyjlj2fZoTDBw7gcrmkQpTuLClUhobefhupq5ucDFUffmLjpMirxqr+aswVdtbVBr640amujtGjR9n3wx8mAyHdWSLG8O7jj9O/eze2vj4phNQQXlRNzrkoY8yvBGDXypX/2xgE15yOY68km6uqCl/yAogQDQ/TsWYNi26+GQlD+n7zG469+CK2oWH2EpghvKq6rDFm1LldXzl69O8KO0S2WLjWp5WZWsEX9vwEzc2cfO01+nbuTL5kbbIqVOOeRxWvik1Et6VQD5Cj4+NbB6PoYNZa45MjJ7WBL9QJvcc2NpJpbydsbydoaZkbePB1xphh5w4eamraqiCGri7T3dOTV5H1QRIQ+FrCl1aIvHNJ1bdCzb/a8Ol7eQviVdff39OT3w7GyPbtbltXl73urbd2DMXxU61hGDjViBrC1zrIqdhWjZpEghHnnrrzvfd2bAPbDU6KR2bArF68OOxra3u13phVQ3EciUg4m4LJhQjfYEw45v2bTmRNY29vVDhLaAr7rvaAXtrbmxvI5W4Z835PcxCE3vvo/wt8zvs9Y3DLHb29uT2ghYOUUhaKGgG/c/nyzmwQPF9v7erBOHbp6p3RjxG8TyJbbRaxY96/Honcekdv7/HyA5ST9lxL8iPzuZ6e4+/1968d8f7JRmttnTHGqzqvhcMoFy68qnoHLiNiGkTsqOqTfd6vrQQ/ZQQUPqVf/O2VV94WGPNAncjyWJXRZLkqOTqb/F6Y4zS2PLEhPTokqrbOGAww7n1PBBu/0tt7bkdnS+Qg28F0g9u2fHlmobW3i8idzvtrMiIZD0SqOO/xf6GeF1WMCCYFGfc+L7BL4afvNjY+e396eLqb4isyYwMUPuVH0H971VUr1fubvGrx+Dxlx+fnoufTfH5EoA/Yh+qrAi/e3ts7cXw+nerOxPd/lIlv+D5Ywr4AAAAASUVORK5CYII=" />
+  <link rel="shortcut icon" type="image/png" href="data:image/png;base64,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" />
   <link rel="apple-touch-icon" href="icon-512.png" />
 </head>
 <body>
+  <!-- [AR] الشريط العلوي الموحد | [EN] Unified Top Header -->
   <header class="topbar">
     <div class="tb-left">
-      <a href="index.html" class="tb-back">
-        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Home
+      <a class="tb-brand" href="index.html" title="Youssef Learning Hub">
+        <img src="icon-512.png" alt="Youssef Learning Hub Icon" />
+        <div>
+          <div class="tb-title">Roadmaps</div>
+          <div class="tb-sub">خرائط تعلّم ومسارات مهنية</div>
+        </div>
       </a>
-      <span class="tb-title">Career Roadmaps</span>
     </div>
     <div class="tb-right">
-      <button type="button" class="tb-pill" id="resetTrackBtn">Reset Track</button>
-      <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
+      <a class="tb-pill tb-home" href="index.html">
+        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Home · الرئيسية</span>
+      </a>
+      <button class="tb-pill" id="bisOnlyBtn" type="button">
+        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>BIS Picks</span>
+      </button>
+      <button class="tb-pill" id="resetProgBtn" type="button" title="Reset progress">
+        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Reset</span>
+      </button>
+      <button class="tb-pill" id="themeBtn" type="button" aria-label="Toggle theme">
+        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>Theme</span>
+      </button>
     </div>
   </header>
 
   <main class="container">
-    <div class="tracks-bar" id="tracksBar"></div>
-
-    <div class="meta-bar">
-      <div>
-        <div style="font-weight:800;font-size:1.05rem;" id="trackTitle"></div>
-        <div style="font-size:0.82rem;color:var(--muted);" id="trackDesc"></div>
+    <!-- [AR] البانر الرئيسي مع إحصائيات حية | [EN] Hero & Live Progress Counters -->
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>Career &amp; Skills Roadmaps</h1>
+          <p>الفهرس الكامل جوه المنصة — 31 مسار وظيفي، 62 مسار مهارة، و5 أفضل ممارسات. اضغط على أي تراك عشان تفتح خطواته بالتفصيل وتتابع تقدمك (قادم / جاري / تم / تخطي) وتحفظه تلقائياً على جهازك.</p>
+        </div>
       </div>
-      <div class="prog-wrap">
-        <input type="search" class="search-inp" id="nodeSearch" placeholder="Search topic · ابحث عن موضوع..." />
-        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
-        <strong id="progPct" style="color:var(--accent);font-size:0.9rem;">0%</strong>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num" id="statRoles">31</div><div class="stat-lbl">Role Tracks · وظائف</div></div>
+        <div class="stat-box"><div class="stat-num" id="statSkills">62</div><div class="stat-lbl">Skill Tracks · مهارات</div></div>
+        <div class="stat-box"><div class="stat-num" id="statBp">5</div><div class="stat-lbl">Best Practices · ممارسات</div></div>
+        <div class="stat-box"><div class="stat-num" id="statDone">0%</div><div class="stat-lbl">Topics Done · نسبة الإنجاز</div></div>
+      </div>
+    </section>
+
+    <!-- [AR] ترشيح بداية سريعة لطالب BIS | [EN] Recommended Starter Path for BIS Students -->
+    <div class="bis-banner">
+      <div><strong>مسار مقترح لطلبة BIS:</strong> ابدأ بـ SQL، وبعدين Power BI، ثم Data Analyst أو BI Analyst — متحاولش تفتح كله مرة واحدة.</div>
+      <div class="bis-chips">
+        <button class="bis-chip" type="button" data-open="skill-sql">1. SQL</button>
+        <button class="bis-chip" type="button" data-open="skill-power-bi">2. Power BI</button>
+        <button class="bis-chip" type="button" data-open="role-data-analyst">3. Data Analyst</button>
+        <button class="bis-chip" type="button" data-open="role-bi-analyst">4. BI Analyst</button>
       </div>
     </div>
 
-    <div class="layout">
-      <div class="flow-wrap" id="flowWrap"></div>
-      <aside class="detail-card" id="detailCard"></aside>
-    </div>
+    <!-- [AR] البحث والتصفية بالتبويبات والمجموعات | [EN] Search, Main Tabs & Sub-group Filters -->
+    <section class="controls">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="search-input" id="searchInput" type="search" placeholder="Search 98 tracks (e.g. SQL, Backend, AI Agents, بيانات, أمان)..." />
+        </div>
+      </div>
+      <div class="tabs-row" id="mainTabs">
+        <button class="tab-btn active" type="button" data-kind="all">All · الكل (98)</button>
+        <button class="tab-btn" type="button" data-kind="role">Role-based · وظائف (31)</button>
+        <button class="tab-btn" type="button" data-kind="skill">Skill-based · مهارات (62)</button>
+        <button class="tab-btn" type="button" data-kind="bp">Best Practices · أفضل الممارسات (5)</button>
+      </div>
+      <div class="subgroups-row" id="subgroupBar"></div>
+    </section>
 
-    </main>
+    <!-- [AR] شبكة عرض جميع المسارات | [EN] Dynamic Track Cards Container -->
+    <div id="catalogRoot"></div>
+  </main>
+
+  <!-- [AR] الدرج الجانبي لعرض خطوات أي تراك بالتفصيل | [EN] Slide-Over Detail Drawer -->
+  <div class="modal-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <aside class="drawer" id="drawerPanel">
+      <div class="drawer-head">
+        <div>
+          <h2 class="drawer-title" id="drawerTitle"></h2>
+          <div class="drawer-ar" id="drawerAr"></div>
+        </div>
+        <button class="close-btn" id="drawerClose" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="drawer-summary" id="drawerSummary"></p>
+      <div class="drawer-meta" id="drawerMeta"></div>
+      <div id="drawerStages"></div>
+      <div class="drawer-box">
+        <h4>Portfolio Project Idea · فكرة مشروع للتطبيق</h4>
+        <div id="drawerProject" style="font-size:0.86rem;font-weight:600;"></div>
+        <div id="drawerProjectAr" style="font-size:0.8rem;color:var(--muted);font-family:'Cairo',sans-serif;margin-top:3px;"></div>
+      </div>
+      <div class="drawer-box">
+        <h4>Free Official Learning Resources · مصادر مجانية رسمية</h4>
+        <div class="res-list" id="drawerResources"></div>
+      </div>
+    </aside>
+  </div>
 
   <script>
-    /* [AR] 8 مسارات كاملة بأسلوب roadmap.sh بالأسود والأحمر | [EN] Complete 8 role-based career tracks */
-    const STORE_KEY = 'ylh_roadmaps_v2';
-    const RES = {
-      sqlbolt: { t: 'SQLBolt — Interactive SQL Lessons', u: 'https://sqlbolt.com/' },
-      mslearn: { t: 'Microsoft Learn (Free Paths)', u: 'https://learn.microsoft.com/en-us/training/' },
-      fcc: { t: 'freeCodeCamp — Free Certifications', u: 'https://www.freecodecamp.org/' },
-      mdn: { t: 'MDN Web Docs — Official Guide', u: 'https://developer.mozilla.org/' },
-      kaggle: { t: 'Kaggle Learn — Practical Micro-Courses', u: 'https://www.kaggle.com/learn' },
-      rsh: { t: 'MDN Web & Engineering Docs', u: 'https://developer.mozilla.org/' },
-      excel: { t: 'Microsoft Excel Training Center', u: 'https://support.microsoft.com/en-us/excel' },
-      pbi: { t: 'Power BI Guided Learning', u: 'https://learn.microsoft.com/en-us/power-bi/' },
-      git: { t: 'Git Official Documentation & Book', u: 'https://git-scm.com/book/en/v2' },
-      owasp: { t: 'OWASP Top 10 Security Guide', u: 'https://owasp.org/www-project-top-ten/' },
-      thm: { t: 'TryHackMe — Hands-on Security Labs', u: 'https://tryhackme.com/' },
-      cfa: { t: 'Investopedia — Finance & Valuation Guides', u: 'https://www.investopedia.com/' },
+    // [AR] قاعدة البيانات الكاملة لـ 98 مساراً (31 وظيفة + 62 مهارة + 5 أفضل ممارسات)
+    // [EN] Complete embedded catalog of 98 tracks (31 roles + 62 skills + 5 best practices)
+    const ROADMAPS_DATA = [{"id":"role-frontend","kind":"role","group":"Programming","groupAr":"برمجة","name":"Frontend","ar":"تطوير الواجهات الأمامية","summary":"HTML، CSS، JavaScript، Git، React، وربط الـ APIs لبناء واجهات سريعة ومتجاوبة.","summaryEn":"Build fast, accessible, responsive web interfaces using HTML, CSS, JS, Git, React, and APIs.","bis":false,"level":"Beginner → Pro","time":"4–6 mo","project":"Responsive Portfolio + E-Commerce Product Explorer consuming a REST API.","projectAr":"بورتفوليو متجاوب + متجر منتجات تجريبي يقرأ البيانات من REST API.","resources":[["MDN Web Docs","https://developer.mozilla.org/"],["web.dev Learn","https://web.dev/learn"],["React Official Docs","https://react.dev/learn"]],"stages":[{"title":"Internet & HTML","ar":"أساسيات الويب وHTML","topics":["How DNS, HTTP & Browsers Work","Semantic HTML5 & Forms","Accessibility (a11y) Basics"]},{"title":"CSS & Responsive Design","ar":"التنسيق والتجاوب","topics":["Box Model, Flexbox & Grid","Responsive Media Queries","Tailwind CSS or Modern CSS"]},{"title":"JavaScript Core","ar":"أساسيات JavaScript","topics":["Variables, Functions, Arrays & DOM","Async/Await, Fetch & JSON","ES6+ Modules & Error Handling"]},{"title":"Version Control & Frameworks","ar":"Git وأطر العمل","topics":["Git & GitHub Workflow","React Components, Hooks & State","Routing, APIs & Deployment"]}]},{"id":"role-backend","kind":"role","group":"Programming","groupAr":"برمجة","name":"Backend","ar":"تطوير الواجهات الخلفية","summary":"لغة برمجة، SQL، APIs، Authentication، Caching، وDocker لبناء السيرفرات وقواعد البيانات.","summaryEn":"Design servers, databases, APIs, auth, caching, and containerized backend systems.","bis":true,"level":"Beginner → Pro","time":"5–8 mo","project":"Auth-enabled Task Manager REST API with PostgreSQL, JWT, Redis & Docker.","projectAr":"REST API لإدارة المهام بتسجيل دخول JWT وقاعدة بيانات PostgreSQL وRedis وDocker.","resources":[["MDN HTTP Guide","https://developer.mozilla.org/en-US/docs/Web/HTTP"],["PostgreSQL Docs","https://www.postgresql.org/docs/"],["Docker Get Started","https://docs.docker.com/get-started/"]],"stages":[{"title":"Programming Language & OS","ar":"لغة برمجة ونظام التشغيل","topics":["Choose Node.js / Python / C# / Go / Java","Terminal, Files & Networking Basics","Git & Branching"]},{"title":"Relational & NoSQL DBs","ar":"قواعد البيانات","topics":["SQL, Joins, Indexes & Transactions","PostgreSQL / SQL Server Design","Caching with Redis"]},{"title":"APIs & Security","ar":"الـ APIs والأمان","topics":["RESTful API Design & OpenAPI","JWT, OAuth2 & Role-Based Auth","Rate Limiting, CORS & OWASP"]},{"title":"Deployment & Scaling","ar":"النشر والتوسع","topics":["Docker Containers & Compose","CI/CD Pipelines & Logging","Message Queues & Cloud Hosting"]}]},{"id":"role-fullstack","kind":"role","group":"Programming","groupAr":"برمجة","name":"Full Stack","ar":"تطوير الويب المتكامل","summary":"الـ Frontend والـ Backend مع بعض، قواعد البيانات، ونشر المشروع كامل على الإنترنت.","summaryEn":"Combine frontend, backend, database design, auth, and full cloud deployment.","bis":true,"level":"Intermediate","time":"6–9 mo","project":"Full SaaS Mini-Dashboard with Login, CRUD, Analytics Charts & Live Deployment.","projectAr":"لوحة تحكم SaaS كاملة بتسجيل دخول وعمليات CRUD ورسوم بيانية ونشر حي.","resources":[["freeCodeCamp","https://www.freecodecamp.org/"],["Next.js Learn","https://nextjs.org/learn"],["GitHub Docs","https://docs.github.com/"]],"stages":[{"title":"Frontend Foundation","ar":"أساسيات الواجهة","topics":["HTML, CSS & Responsive Layouts","Modern JavaScript & TypeScript","React or Next.js UI"]},{"title":"Backend & Database","ar":"الخلفية وقواعد البيانات","topics":["REST APIs & Server Routing","SQL (PostgreSQL) & ORM","Authentication & Sessions"]},{"title":"DevOps & Deployment","ar":"النشر والتشغيل","topics":["Git, GitHub Actions & CI/CD","Docker & Environment Secrets","Monitoring & Performance"]}]},{"id":"role-android","kind":"role","group":"Programming","groupAr":"برمجة","name":"Android","ar":"تطوير تطبيقات أندرويد","summary":"Kotlin، Android Studio، واجهات UI، ربط APIs، وتخزين البيانات محلياً.","summaryEn":"Build native Android apps using Kotlin, Jetpack Compose, APIs, and local storage.","bis":false,"level":"Beginner → Pro","time":"5–7 mo","project":"Offline-first Habit Tracker App with Jetpack Compose, Room DB & Notifications.","projectAr":"تطبيق متابعة عادات بـ Jetpack Compose وRoom DB وإشعارات.","resources":[["Android Developers","https://developer.android.com/courses"],["Kotlin Docs","https://kotlinlang.org/docs/home.html"]],"stages":[{"title":"Kotlin & Android Studio","ar":"لغة Kotlin وبيئة العمل","topics":["Kotlin Syntax, OOP & Coroutines","Android Studio & Project Structure","Activity Lifecycle"]},{"title":"UI & Navigation","ar":"الواجهات والتنقل","topics":["Jetpack Compose Layouts & State","Material Design 3","Navigation Component"]},{"title":"Data, APIs & Publishing","ar":"البيانات والنشر","topics":["Retrofit / Ktor Networking","Room Database & DataStore","Testing & Google Play Release"]}]},{"id":"role-ios","kind":"role","group":"Programming","groupAr":"برمجة","name":"iOS","ar":"تطوير تطبيقات iOS","summary":"Swift، SwiftUI، Xcode، وربط الـ APIs لبناء تطبيقات iPhone وiPad.","summaryEn":"Build native Apple ecosystem apps using Swift, SwiftUI, Xcode, and REST APIs.","bis":false,"level":"Beginner → Pro","time":"5–7 mo","project":"Expense Tracker App using SwiftUI, SwiftData & Charts.","projectAr":"تطبيق متابعة مصاريف بـ SwiftUI وSwiftData ورسوم بيانية.","resources":[["Apple Swift Docs","https://www.swift.org/documentation/"],["SwiftUI Tutorials","https://developer.apple.com/tutorials/swiftui"]],"stages":[{"title":"Swift Language","ar":"لغة Swift","topics":["Optionals, Structs, Classes & Protocols","Async/Await & Error Handling","Xcode & Simulator Basics"]},{"title":"SwiftUI Interfaces","ar":"واجهات SwiftUI","topics":["Views, Stacks, Lists & Forms","State, Binding & Observable","NavigationStack & Dark Mode"]},{"title":"Networking & App Store","ar":"الشبكات والنشر","topics":["URLSession & Codable JSON","Core Data / SwiftData Storage","Unit Testing & TestFlight"]}]},{"id":"role-game-dev","kind":"role","group":"Programming","groupAr":"برمجة","name":"Game Developer","ar":"تطوير الألعاب","summary":"رياضيات الألعاب، C++ أو C#، ومحركات Unity أو Unreal لبناء ألعاب 2D و3D.","summaryEn":"Create 2D/3D interactive games with math, physics, C#/C++, and Unity or Unreal.","bis":false,"level":"Intermediate","time":"6–12 mo","project":"Playable 2D Platformer with Score, Audio, Enemies & WebGL Build.","projectAr":"لعبة منصات 2D كاملة بنظام نقاط وصوت وأعداء ونسخة ويب.","resources":[["Unity Learn","https://learn.unity.com/"],["Unreal Docs","https://dev.epicgames.com/documentation/en-us/unreal-engine"],["Godot Docs","https://docs.godotengine.org/"]],"stages":[{"title":"Game Math & Logic","ar":"رياضيات ومنطق الألعاب","topics":["Vectors, Matrices & Collisions","Game Loop & Delta Time","OOP in C# or C++"]},{"title":"Game Engine Mastery","ar":"محرك الألعاب","topics":["Unity / Godot / Unreal Scenes","Physics, Input & Camera","UI, Audio & Animations"]},{"title":"Polish & Shipping","ar":"التحسين والنشر","topics":["AI Pathfinding & State Machines","Profiling & Optimization","Publishing Builds & Porting"]}]},{"id":"role-server-game","kind":"role","group":"Programming","groupAr":"برمجة","name":"Server Side Game Developer","ar":"تطوير سيرفرات الألعاب","summary":"شبكات TCP/UDP، مزامنة اللاعبين، وقواعد بيانات لتحمّل اللعب الجماعي.","summaryEn":"Build low-latency multiplayer game backends, matchmaking, and real-time sync.","bis":false,"level":"Advanced","time":"6–10 mo","project":"Real-time Multiplayer Lobby & Chat Server using WebSockets/Redis.","projectAr":"سيرفر غرف لعب جماعية لحظية باستخدام WebSockets وRedis.","resources":[["MDN WebSockets","https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"],["Redis Docs","https://redis.io/docs/"]],"stages":[{"title":"Networking Fundamentals","ar":"أساسيات الشبكات","topics":["TCP vs UDP & WebSockets","Serialization (Protobuf/FlatBuffers)","Latency & Packet Loss"]},{"title":"Multiplayer Architecture","ar":"معمارية اللعب الجماعي","topics":["Authoritative Game Servers","Client Prediction & Lag Compensation","Matchmaking & Lobbies"]},{"title":"Scaling & Anti-Cheat","ar":"التوسع والحماية","topics":["Redis Pub/Sub & Sharding","Persistent Player DBs","Rate Limits & Server Validation"]}]},{"id":"role-blockchain","kind":"role","group":"Programming","groupAr":"برمجة","name":"Blockchain","ar":"تطوير البلوكتشين وWeb3","summary":"أساسيات البلوكتشين، التشفير، Solidity، والعقود الذكية Smart Contracts.","summaryEn":"Understand decentralized ledgers, cryptography, Solidity, and smart contract security.","bis":false,"level":"Intermediate","time":"5–8 mo","project":"Audited Voting Smart Contract + Simple React Frontend on a Testnet.","projectAr":"عقد ذكي للتصويت مع واجهة ويب بسيطة على شبكة تجريبية Testnet.","resources":[["Ethereum Developer Docs","https://ethereum.org/en/developers/docs/"],["Solidity Docs","https://docs.soliditylang.org/"]],"stages":[{"title":"Blockchain Basics","ar":"الأساسيات","topics":["Hashing, Keys & Digital Signatures","Blocks, Consensus (PoW/PoS)","Wallets & Gas Fees"]},{"title":"Smart Contracts","ar":"العقود الذكية","topics":["Solidity Syntax & Storage","ERC-20 / ERC-721 Standards","Hardhat / Foundry Testing"]},{"title":"Security & dApps","ar":"الأمان والتطبيقات","topics":["Reentrancy & Common Exploits","Connecting via ethers.js / viem","Testnet & Auditing Basics"]}]},{"id":"role-data-analyst","kind":"role","group":"Data & AI","groupAr":"داتا و AI","name":"Data Analyst","ar":"محلل بيانات","summary":"Excel، SQL، إحصاء، Python، وVisualization لتحويل البيانات لقرارات بيزنس واضحة.","summaryEn":"Clean, analyze, and visualize business data with Excel, SQL, stats, Python & BI.","bis":true,"level":"Beginner → Job Ready","time":"3–5 mo","project":"End-to-End Sales KPI Dashboard using SQL, Excel/Power BI & Executive Summary.","projectAr":"لوحة مؤشرات مبيعات كاملة باستخدام SQL وPower BI وتقرير تنفيذي.","resources":[["SQLBolt","https://sqlbolt.com/"],["Microsoft Learn Power BI","https://learn.microsoft.com/en-us/training/powerplatform/power-bi/"],["Kaggle Learn","https://www.kaggle.com/learn"]],"stages":[{"title":"Spreadsheets & Stats","ar":"الإكسل والإحصاء","topics":["Excel Formulas, XLOOKUP & Pivot Tables","Mean, Median, Variance & Distributions","A/B Testing & Correlation"]},{"title":"SQL for Analytics","ar":"SQL للتحليل","topics":["SELECT, WHERE, GROUP BY & HAVING","JOINs, Subqueries & CTEs","Window Functions (RANK, LAG, SUM OVER)"]},{"title":"Visualization & Storytelling","ar":"التصوير البياني","topics":["Power BI / Tableau Dashboards","Choosing the Right Chart","Business KPI Storytelling"]},{"title":"Python for Data","ar":"Python للبيانات","topics":["Pandas Data Cleaning","NumPy & Matplotlib/Seaborn","Portfolio Case Studies"]}]},{"id":"role-bi-analyst","kind":"role","group":"Data & AI","groupAr":"داتا و AI","name":"BI Analyst","ar":"محلل ذكاء الأعمال","summary":"SQL، Data Modeling، Power BI، DAX، وفهم البيزنس لبناء تقارير إدارية دقيقة.","summaryEn":"Turn enterprise data into reliable KPIs, star schemas, and executive BI dashboards.","bis":true,"level":"Beginner → Job Ready","time":"3–5 mo","project":"Star-Schema Retail Warehouse + Interactive Power BI Executive Report.","projectAr":"نموذج بيانات Star Schema لمتجر مع تقرير Power BI تفاعلي للإدارة.","resources":[["Microsoft Power BI Docs","https://learn.microsoft.com/en-us/power-bi/"],["SQL Server Tutorial","https://learn.microsoft.com/en-us/sql/"]],"stages":[{"title":"Business & KPI Literacy","ar":"فهم البيزنس والمؤشرات","topics":["Revenue, Margin, Churn & Cohort KPIs","Stakeholder Requirements","Data Quality Auditing"]},{"title":"SQL & Data Modeling","ar":"SQL ونمذجة البيانات","topics":["Joins, Views & Stored Procedures","Star Schema & Fact/Dimension Tables","Power Query ETL"]},{"title":"Power BI & DAX","ar":"Power BI ولغة DAX","topics":["CALCULATE, Filter Context & Time Intelligence","Interactive Slicers & Drill-through","Row-Level Security & Sharing"]}]},{"id":"role-data-engineer","kind":"role","group":"Data & AI","groupAr":"داتا و AI","name":"Data Engineer","ar":"مهندس بيانات","summary":"SQL، Python، ETL/ELT، Data Warehouse، وCloud لبناء خطوط البيانات.","summaryEn":"Build reliable data pipelines, warehouses, orchestration, and cloud data platforms.","bis":true,"level":"Intermediate","time":"5–8 mo","project":"Automated Daily ETL Pipeline pulling API data → PostgreSQL/DuckDB + dbt.","projectAr":"خط ETL تلقائي يومي يسحب بيانات من API ويجهزها داخل قاعدة بيانات وdbt.","resources":[["dbt Docs","https://docs.getdbt.com/"],["PostgreSQL Tutorial","https://www.postgresql.org/docs/current/tutorial.html"],["Apache Airflow Docs","https://airflow.apache.org/docs/"]],"stages":[{"title":"Programming & SQL Depth","ar":"البرمجة وSQL المتقدم","topics":["Python Scripting & Virtual Envs","Advanced SQL & Query Tuning","Linux & Git"]},{"title":"Pipelines & Warehousing","ar":"خطوط البيانات والمستودعات","topics":["Batch vs Streaming ETL/ELT","Data Modeling (Star/Snowflake)","dbt Transformations & Testing"]},{"title":"Orchestration & Cloud","ar":"الأتمتة والسحابة","topics":["Airflow / Prefect Scheduling","Cloud Storage (S3/Azure Blob)","Spark & Data Quality Monitoring"]}]},{"id":"role-postgresql","kind":"role","group":"Data & AI","groupAr":"داتا و AI","name":"PostgreSQL","ar":"متخصص قواعد بيانات PostgreSQL","summary":"إدارة القاعدة، Indexing، Backup، Transactions، وتحسين الأداء والاستعلامات.","summaryEn":"Master administration, indexing, query plans, backups, and high availability in PostgreSQL.","bis":true,"level":"Intermediate","time":"3–5 mo","project":"Benchmark & Optimize a 1M-row SQL database with EXPLAIN ANALYZE & B-Tree/GIN indexes.","projectAr":"قياس وتحسين أداء قاعدة بيانات مليون صف باستخدام EXPLAIN ANALYZE والفهارس.","resources":[["PostgreSQL Official Manual","https://www.postgresql.org/docs/current/"],["Use The Index, Luke","https://use-the-index-luke.com/"]],"stages":[{"title":"Core SQL & Schema Design","ar":"التصميم وSQL","topics":["Data Types, Constraints & Keys","Normalization & Views","JSONB & Arrays"]},{"title":"Performance & Indexing","ar":"الأداء والفهارس","topics":["B-Tree, Hash, GIN & Partial Indexes","EXPLAIN ANALYZE Execution Plans","VACUUM, Locks & Transactions"]},{"title":"Administration & Ops","ar":"الإدارة والأمان","topics":["Roles, Privileges & Row-Level Security","pg_dump, WAL & Backups","Replication & Connection Pooling"]}]},{"id":"role-ai-ds","kind":"role","group":"Data & AI","groupAr":"داتا و AI","name":"AI and Data Scientist","ar":"عالم بيانات وذكاء اصطناعي","summary":"رياضيات، إحصاء، Python، Machine Learning، وبناء نماذج تنبؤ وتحليل.","summaryEn":"Combine statistics, math, Python, EDA, and ML modeling to solve predictive problems.","bis":true,"level":"Intermediate → Pro","time":"6–10 mo","project":"Customer Churn Prediction Model with EDA, Feature Engineering & FastAPI Demo.","projectAr":"نموذج التنبؤ بترك العملاء مع تحليل بيانات وهندسة خصائص وواجهة FastAPI.","resources":[["Kaggle Courses","https://www.kaggle.com/learn"],["scikit-learn Guide","https://scikit-learn.org/stable/user_guide.html"]],"stages":[{"title":"Math & Statistics","ar":"الرياضيات والإحصاء","topics":["Linear Algebra & Calculus Basics","Probability & Hypothesis Testing","Bayesian Thinking"]},{"title":"Data Wrangling & EDA","ar":"تجهيز واستكشاف البيانات","topics":["Python, NumPy & Pandas","Exploratory Data Analysis","Feature Engineering"]},{"title":"Machine Learning","ar":"تعلم الآلة","topics":["Regression, Trees & Ensembles","Clustering & Dimensionality Reduction","Model Evaluation & Cross-Validation"]}]},{"id":"role-ml","kind":"role","group":"Data & AI","groupAr":"داتا و AI","name":"Machine Learning","ar":"تعلم الآلة","summary":"رياضيات، Python، خوارزميات Supervised/Unsupervised، وDeep Learning.","summaryEn":"Master classical ML algorithms, evaluation metrics, and deep learning architectures.","bis":false,"level":"Intermediate → Advanced","time":"6–9 mo","project":"Image or Sentiment Classifier trained with PyTorch and deployed as a simple API.","projectAr":"مصنف صور أو مشاعر مدرب بـ PyTorch ومنشور كـ API بسيط.","resources":[["PyTorch Tutorials","https://pytorch.org/tutorials/"],["scikit-learn Docs","https://scikit-learn.org/stable/"]],"stages":[{"title":"Foundations","ar":"الأساسيات","topics":["Linear Algebra, Gradients & Optimization","Python, NumPy & Jupyter","Data Splits & Overfitting"]},{"title":"Classical Algorithms","ar":"الخوارزميات الكلاسيكية","topics":["Linear/Logistic Regression & SVM","Decision Trees, Random Forest & XGBoost","K-Means & PCA"]},{"title":"Deep Learning","ar":"التعلم العميق","topics":["Neural Networks & Backpropagation","CNNs, RNNs & Transformers","PyTorch Training Loops"]}]},{"id":"role-ai-engineer","kind":"role","group":"Data & AI","groupAr":"داتا و AI","name":"AI Engineer","ar":"مهندس ذكاء اصطناعي تطبيقي","summary":"LLM APIs، Prompting، RAG، Vector DBs، وAI Agents لبناء منتجات ذكية.","summaryEn":"Build production AI applications using LLM APIs, RAG pipelines, embeddings, and agents.","bis":true,"level":"Intermediate","time":"4–6 mo","project":"PDF Q&A Assistant using Embeddings, Vector Search, Citations & Guardrails.","projectAr":"مساعد أسئلة لملفات PDF باستخدام Embeddings وVector Search ومراجع.","resources":[["Google AI for Developers","https://ai.google.dev/docs"],["Hugging Face Learn","https://huggingface.co/learn"]],"stages":[{"title":"LLM Foundations & APIs","ar":"أساسيات النماذج والـ APIs","topics":["Tokens, Context Windows & Temperature","Structured JSON Outputs","Function / Tool Calling"]},{"title":"Prompting & RAG","ar":"هندسة الأوامر وRAG","topics":["System Prompts & Few-Shot Examples","Chunking, Embeddings & Vector DBs","Hybrid Search & Citation Grounding"]},{"title":"Agents, Evals & Safety","ar":"الوكلاء والتقييم","topics":["Agent Loops & Memory Patterns","Evaluation Datasets & Latency/Cost","Prompt Injection Defense"]}]},{"id":"role-mlops","kind":"role","group":"Data & AI","groupAr":"داتا و AI","name":"MLOps","ar":"عمليات تعلم الآلة","summary":"Docker، CI/CD، تتبع التجارب، ونشر ومراقبة موديلات الـ ML في الإنتاج.","summaryEn":"Automate ML training pipelines, model registries, deployment, and drift monitoring.","bis":false,"level":"Advanced","time":"5–8 mo","project":"Containerized ML API with Experiment Tracking (MLflow) & Automated CI/CD.","projectAr":"نموذج ML داخل Docker مع تتبع تجارب MLflow وتشغيل CI/CD تلقائي.","resources":[["MLflow Docs","https://mlflow.org/docs/latest/"],["Docker Docs","https://docs.docker.com/"]],"stages":[{"title":"Reproducibility & Versioning","ar":"إدارة الإصدارات","topics":["Git, DVC & Dataset Versioning","Experiment Tracking (MLflow/W&B)","Model Registries"]},{"title":"Serving & Pipelines","ar":"النشر والأنابيب","topics":["FastAPI + Docker Packaging","CI/CD for Training & Deployment","Kubernetes Basics"]},{"title":"Monitoring","ar":"المراقبة","topics":["Data Drift & Concept Drift","Latency, Throughput & Cost","Retraining Triggers"]}]},{"id":"role-inference","kind":"role","group":"Data & AI","groupAr":"داتا و AI","name":"Inference Engineering","ar":"هندسة تشغيل النماذج","summary":"تشغيل موديلات الـ AI بسرعة وتكلفة أقل باستخدام Quantization وGPUs.","summaryEn":"Optimize LLM/ML inference latency, throughput, memory, and GPU cost in production.","bis":false,"level":"Advanced","time":"5–8 mo","project":"Benchmark quantized vs FP16 local model latency and tokens/sec.","projectAr":"مقارنة سرعة واستهلاك ذاكرة نموذج محلي قبل وبعد Quantization.","resources":[["Hugging Face Inference","https://huggingface.co/docs/text-generation-inference/"],["NVIDIA Developer","https://developer.nvidia.com/"]],"stages":[{"title":"Hardware & Memory","ar":"العتاد والذاكرة","topics":["GPU VRAM, Compute & Bandwidth","Batching & KV Cache Basics","TTFT vs Tokens/sec"]},{"title":"Model Optimization","ar":"تحسين النماذج","topics":["FP16, INT8 & 4-bit Quantization","Pruning & Distillation","Speculative Decoding"]},{"title":"Serving Engines","ar":"محركات التشغيل","topics":["vLLM / llama.cpp / ONNX Runtime","Autoscaling & Load Balancing","Cost-per-Token Monitoring"]}]},{"id":"role-devops","kind":"role","group":"Infra & Security","groupAr":"بنية وأمان","name":"DevOps","ar":"عمليات التطوير والنشر","summary":"Linux، Git، Docker، Kubernetes، CI/CD، وCloud لتسريع النشر والاستقرار.","summaryEn":"Automate builds, infrastructure, containers, CI/CD pipelines, and observability.","bis":false,"level":"Intermediate","time":"5–8 mo","project":"CI/CD Pipeline deploying a Dockerized web app with logs & health checks.","projectAr":"خط CI/CD ينشر تطبيق داخل Docker مع سجلات وفحص حالة تلقائي.","resources":[["Linux Journey","https://linuxjourney.com/"],["GitHub Actions Docs","https://docs.github.com/en/actions"],["Kubernetes Docs","https://kubernetes.io/docs/home/"]],"stages":[{"title":"Linux & Networking","ar":"لينكس والشبكات","topics":["Shell Scripting, Permissions & Processes","DNS, HTTP, TLS & Firewalls","SSH & Server Hardening"]},{"title":"Containers & CI/CD","ar":"الحاويات والأتمتة","topics":["Docker Images & Compose","GitHub Actions / GitLab CI","Artifact Registries"]},{"title":"Cloud, IaC & Monitoring","ar":"السحابة والمراقبة","topics":["AWS / Azure Core Services","Terraform Infrastructure as Code","Prometheus & Grafana"]}]},{"id":"role-devsecops","kind":"role","group":"Infra & Security","groupAr":"بنية وأمان","name":"DevSecOps","ar":"تطوير وعمليات آمنة","summary":"DevOps ومعاه فحص الأمان التلقائي في كل مرحلة من كتابة الكود للنشر.","summaryEn":"Embed security scanning, secret management, and compliance directly into CI/CD.","bis":false,"level":"Advanced","time":"6–9 mo","project":"Hardened CI/CD Workflow with Secret Scan, SAST & Container Image Scan.","projectAr":"خط CI/CD محصّن بفحص الأسرار وSAST وفحص صور Docker تلقائياً.","resources":[["OWASP DevSecOps","https://owasp.org/www-project-devsecops-guideline/"],["CIS Benchmarks","https://www.cisecurity.org/cis-benchmarks"]],"stages":[{"title":"Shift-Left Security","ar":"أمان الكود المبكر","topics":["SAST, DAST & Dependency Scanning","Secret Detection in Git","Code Review Checklists"]},{"title":"Container & Cloud Security","ar":"أمان الحاويات والسحابة","topics":["Least-Privilege IAM","Minimal Base Images & Trivy Scan","Network Policies"]},{"title":"Compliance & Response","ar":"الامتثال والاستجابة","topics":["SBOM & Supply Chain Security","Audit Logs & SIEM","Incident Runbooks"]}]},{"id":"role-cyber","kind":"role","group":"Infra & Security","groupAr":"بنية وأمان","name":"Cyber Security","ar":"الأمن السيبراني","summary":"شبكات، Linux، فهم التهديدات، اختبار الاختراق الأساسي، وأدوات الدفاع.","summaryEn":"Protect networks, applications, and systems across defensive and offensive fundamentals.","bis":true,"level":"Beginner → Pro","time":"5–9 mo","project":"Home Lab Report analyzing traffic in Wireshark + OWASP Top 10 checklist.","projectAr":"تقرير معمل منزلي لتحليل الترافيك بـ Wireshark وقائمة OWASP Top 10.","resources":[["OWASP Top 10","https://owasp.org/www-project-top-ten/"],["TryHackMe","https://tryhackme.com/"],["PortSwigger Academy","https://portswigger.net/web-security"]],"stages":[{"title":"IT & Networking Core","ar":"الشبكات والأنظمة","topics":["OSI Model, TCP/IP, DNS & HTTP","Linux & Windows Admin Basics","Cryptography Essentials"]},{"title":"Threats & Web Security","ar":"التهديدات وأمان الويب","topics":["OWASP Top 10 (XSS, SQLi, CSRF)","Identity, MFA & Zero Trust","Social Engineering & Phishing"]},{"title":"Defense & Operations","ar":"الدفاع والعمليات","topics":["SIEM, Logs & Packet Analysis","Incident Response Lifecycle","Vulnerability Assessment"]}]},{"id":"role-network","kind":"role","group":"Infra & Security","groupAr":"بنية وأمان","name":"Network Engineer","ar":"مهندس شبكات","summary":"IP Addressing، Subnetting، Routing، Switching، وFirewalls.","summaryEn":"Design, configure, troubleshoot, and secure enterprise LAN/WAN and cloud networks.","bis":true,"level":"Beginner → Pro","time":"4–7 mo","project":"Multi-VLAN Office Network Topology & Subnet Plan (Packet Tracer).","projectAr":"تصميم شبكة مكتب متعددة الـ VLAN مع خطة عناوين IP.","resources":[["Cisco Networking Basics","https://www.netacad.com/"],["Cloudflare Learning Center","https://www.cloudflare.com/learning/"]],"stages":[{"title":"Fundamentals","ar":"الأساسيات","topics":["OSI & TCP/IP Models","IPv4/IPv6 Subnetting & CIDR","Ethernet, ARP & DNS/DHCP"]},{"title":"Routing & Switching","ar":"التوجيه والتبديل","topics":["VLANs, Trunking & STP","Static Routing & OSPF/BGP","NAT & Load Balancing"]},{"title":"Security & Operations","ar":"الأمان والتشغيل","topics":["Firewalls, ACLs & VPNs","TLS/SSL & Packet Capture","Cloud VPC Networking"]}]},{"id":"role-architect","kind":"role","group":"Infra & Security","groupAr":"بنية وأمان","name":"Software Architect","ar":"مهندس معماري برمجيات","summary":"تصميم الأنظمة، Design Patterns، قابلية التوسع، وقرارات التقنية طويلة المدى.","summaryEn":"Make high-impact architectural trade-offs across scalability, reliability, and teams.","bis":false,"level":"Advanced","time":"Ongoing","project":"Architecture Decision Record (ADR) + C4 Diagram for an E-Commerce Platform.","projectAr":"مستند قرارات معمارية ADR ومخطط C4 لمنصة تجارة إلكترونية.","resources":[["Microsoft Architecture Guide","https://learn.microsoft.com/en-us/azure/architecture/"],["AWS Well-Architected","https://aws.amazon.com/architecture/well-architected/"]],"stages":[{"title":"Design Principles","ar":"مبادئ التصميم","topics":["SOLID, Clean Architecture & Modularity","Monolith vs Microservices","Domain-Driven Design"]},{"title":"Distributed Systems","ar":"الأنظمة الموزعة","topics":["Caching, Sharding & Replication","Async Queues & Event-Driven","CAP Theorem & Consistency"]},{"title":"Governance & Trade-offs","ar":"الحوكمة والقرارات","topics":["C4 Diagrams & ADRs","Security, Cost & Reliability SLAs","Cross-team Communication"]}]},{"id":"role-qa","kind":"role","group":"Infra & Security","groupAr":"بنية وأمان","name":"QA","ar":"ضمان الجودة واختبار البرمجيات","summary":"الاختبار اليدوي، كتابة Test Cases، Automation، واختبار الـ APIs.","summaryEn":"Ensure software quality with manual test plans, API testing, and browser automation.","bis":true,"level":"Beginner → Job Ready","time":"3–5 mo","project":"Test Plan + Automated Playwright E2E Suite & Postman API Collection.","projectAr":"خطة اختبار + اختبارات أتمتة Playwright ومجموعة اختبارات Postman API.","resources":[["Playwright Docs","https://playwright.dev/docs/intro"],["Postman Learning Center","https://learning.postman.com/"]],"stages":[{"title":"Manual Testing Core","ar":"الاختبار اليدوي","topics":["SDLC / STLC & Bug Lifecycle","Test Plans, Cases & Boundary Values","Regression & Smoke Testing"]},{"title":"API & Performance","ar":"اختبار الـ APIs والأداء","topics":["Postman Collections & Assertions","Status Codes & Auth Checks","Basic Load Testing (k6)"]},{"title":"Test Automation","ar":"أتمتة الاختبارات","topics":["Playwright or Cypress E2E","CI Integration & Flaky Test Control","Reporting & Quality Metrics"]}]},{"id":"role-pm","kind":"role","group":"Product, Design & More","groupAr":"إدارة وتصميم وغيره","name":"Product Manager","ar":"مدير منتج","summary":"فهم المستخدم، ترتيب الأولويات، كتابة المتطلبات، وقياس نجاح المنتج.","summaryEn":"Define product strategy, prioritize backlogs, write specs, and track outcomes.","bis":true,"level":"Beginner → Pro","time":"4–6 mo","project":"Full 1-Page PRD + Prioritization Matrix & KPI Tree for a Campus App.","projectAr":"مستند متطلبات منتج PRD ومصفوفة أولويات ومؤشرات أداء لتطبيق طلابي.","resources":[["Atlassian Agile Guide","https://www.atlassian.com/agile"],["Google Analytics Docs","https://support.google.com/analytics/"]],"stages":[{"title":"Discovery & Strategy","ar":"الاكتشاف والاستراتيجية","topics":["User Interviews & Pain Points","Market Sizing & Positioning","Vision & North-Star Metrics"]},{"title":"Execution & Delivery","ar":"التنفيذ والمتابعة","topics":["PRDs, User Stories & Acceptance Criteria","RICE / MoSCoW Prioritization","Working with Design & Eng"]},{"title":"Growth & Measurement","ar":"النمو والقياس","topics":["Funnels, Retention & Cohort Analysis","A/B Testing & Launches","Stakeholder Alignment"]}]},{"id":"role-em","kind":"role","group":"Product, Design & More","groupAr":"إدارة وتصميم وغيره","name":"Engineering Manager","ar":"مدير فرق هندسية","summary":"قيادة الفرق التقنية، التخطيط، التوظيف، والتوفيق بين الجودة ومواعيد التسليم.","summaryEn":"Lead engineering teams through coaching, delivery planning, hiring, and architecture alignment.","bis":false,"level":"Advanced","time":"Ongoing","project":"Draft a Quarterly Engineering Roadmap, Hiring Rubric & 1:1 Template.","projectAr":"إعداد خطة ربع سنوية لفريق برمجي ومعايير تقييم توظيف وقالب 1:1.","resources":[["GitLab Handbook","https://handbook.gitlab.com/"],["Google re:Work","https://rework.withgoogle.com/"]],"stages":[{"title":"People Leadership","ar":"قيادة الأفراد","topics":["1:1s, Feedback & Career Growth","Psychological Safety & Conflict Resolution","Hiring & Onboarding"]},{"title":"Delivery & Process","ar":"إدارة التسليم","topics":["Agile Estimation & Sprint Health","Managing Tech Debt vs Features","Incident Culture & Postmortems"]},{"title":"Strategy & Org","ar":"الاستراتيجية","topics":["Cross-functional Roadmaps","Engineering Metrics (DORA)","Budgeting & Stakeholder Reporting"]}]},{"id":"role-ux","kind":"role","group":"Product, Design & More","groupAr":"إدارة وتصميم وغيره","name":"UX Design","ar":"تصميم تجربة المستخدم","summary":"بحث المستخدم، خرائط الرحلة، Wireframes، والنماذج الأولية Prototypes.","summaryEn":"Research users, map flows, wireframe interfaces, and validate prototypes through testing.","bis":true,"level":"Beginner → Job Ready","time":"4–6 mo","project":"UX Case Study redesigning a checkout flow with wireframes & usability notes.","projectAr":"دراسة حالة UX لإعادة تصميم صفحة دفع مع Wireframes ونتائج اختبار.","resources":[["Nielsen Norman Articles","https://www.nngroup.com/articles/"],["Google Material Design","https://m3.material.io/"]],"stages":[{"title":"User Research","ar":"بحث المستخدم","topics":["Interviews, Surveys & Personas","Jobs-to-be-Done & Empathy Maps","Competitive Audits"]},{"title":"Structure & Flows","ar":"الهيكلة والتدفق","topics":["Information Architecture","User Flows & Sitemaps","Low-Fidelity Wireframing"]},{"title":"Prototyping & Testing","ar":"النماذج والاختبار","topics":["Interactive Prototypes","Usability Testing Scripts","Accessibility (WCAG) Basics"]}]},{"id":"role-product-design","kind":"role","group":"Product, Design & More","groupAr":"إدارة وتصميم وغيره","name":"Product Design","ar":"تصميم المنتجات الرقمية","summary":"جمع الـ UX والـ UI معاً، Figma، وأنظمة التصميم Design Systems.","summaryEn":"Combine UX strategy, crisp visual UI, Figma systems, and developer handoff.","bis":false,"level":"Beginner → Pro","time":"5–7 mo","project":"Mobile Banking App UI Kit + Mini Design System in Figma.","projectAr":"واجهة تطبيق بنكي + نظام تصميم مصغّر Design System على Figma.","resources":[["Figma Learn","https://help.figma.com/hc/en-us/categories/360002051613"],["Material Design 3","https://m3.material.io/"]],"stages":[{"title":"Visual UI Foundations","ar":"أساسيات التصميم البصري","topics":["Typography, Spacing & Grid Systems","Color Contrast & Hierarchy","Responsive Breakpoints"]},{"title":"Figma & Design Systems","ar":"Figma وأنظمة التصميم","topics":["Auto Layout, Components & Variants","Design Tokens (Light/Dark)","Interactive Micro-flows"]},{"title":"Product Thinking & Handoff","ar":"التسليم للمطورين","topics":["Dev Mode Specs & Redlines","Measuring UX Impact","Case Study Storytelling"]}]},{"id":"role-seo","kind":"role","group":"Product, Design & More","groupAr":"إدارة وتصميم وغيره","name":"SEO","ar":"تحسين محركات البحث","summary":"بحث الكلمات المفتاحية، تحسين المحتوى والسرعة، وGoogle Search Console.","summaryEn":"Grow organic search traffic through keyword research, on-page, technical SEO & analytics.","bis":true,"level":"Beginner → Job Ready","time":"2–4 mo","project":"Full SEO Audit of a live site with keyword map & meta tag upgrades.","projectAr":"تقرير تدقيق SEO كامل لموقع حقيقي مع خطة كلمات مفتاحية وعناوين.","resources":[["Google SEO Starter Guide","https://developers.google.com/search/docs/fundamentals/seo-starter-guide"],["Google Search Console","https://search.google.com/search-console/about"]],"stages":[{"title":"Keyword & Intent","ar":"الكلمات ونية البحث","topics":["Search Intent (Info/Transactional)","Long-Tail Keywords & Clusters","Competitor Gap Analysis"]},{"title":"On-Page & Content","ar":"تحسين الصفحة والمحتوى","topics":["Titles, Meta Descriptions & Headings","Internal Linking & E-E-A-T","Open Graph & Rich Snippets"]},{"title":"Technical SEO & Analytics","ar":"التقني والقياس","topics":["Core Web Vitals & Mobile Friendliness","Sitemaps, Robots.txt & Canonicals","Search Console & GA4 Tracking"]}]},{"id":"role-tech-writer","kind":"role","group":"Product, Design & More","groupAr":"إدارة وتصميم وغيره","name":"Technical Writer","ar":"كاتب محتوى تقني وتوثيق","summary":"كتابة Documentation واضحة، شرح APIs، وأدلة استخدام سهلة للمطورين والمستخدمين.","summaryEn":"Author clear developer docs, API references, onboarding guides, and tutorials.","bis":false,"level":"Beginner → Pro","time":"3–5 mo","project":"Clean Markdown README + OpenAPI Endpoint Guide for a public repo.","projectAr":"ملف README احترافي مع دليل توثيق OpenAPI لمشروع برمجي.","resources":[["Google Technical Writing","https://developers.google.com/tech-writing"],["Diátaxis Framework","https://diataxis.fr/"]],"stages":[{"title":"Clear Writing","ar":"الكتابة التقنية الواضحة","topics":["Active Voice & Audience Scoping","Diátaxis (Tutorials/Guides/Ref)","Diagrams & Visual Callouts"]},{"title":"Docs-as-Code","ar":"التوثيق ككود","topics":["Markdown, Git & Pull Requests","Static Doc Sites (Docusaurus/MkDocs)","Style Guides"]},{"title":"API Documentation","ar":"توثيق الـ APIs","topics":["OpenAPI / Swagger Specs","Code Samples & Curl Snippets","Error Code Tables"]}]},{"id":"role-devrel","kind":"role","group":"Product, Design & More","groupAr":"إدارة وتصميم وغيره","name":"Developer Relations","ar":"علاقات المطورين","summary":"صناعة محتوى تقني، بناء المجتمعات، الورش، وPublic Speaking.","summaryEn":"Bridge developer products and communities via demos, talks, content, and feedback loops.","bis":false,"level":"Intermediate","time":"Ongoing","project":"Publish 1 Technical Blog Post + 1 Short Demo Video + Starter Repo.","projectAr":"نشر مقال تقني واحد + فيديو ديمو قصير + مشروع بداية على GitHub.","resources":[["GitHub Community Docs","https://docs.github.com/en/communities"],["Google Tech Writing","https://developers.google.com/tech-writing"]],"stages":[{"title":"Content & Demos","ar":"المحتوى والتجارب","topics":["Tutorials, Sample Apps & Starters","Video Walkthroughs & Threads","Docs Feedback"]},{"title":"Community & Speaking","ar":"المجتمع والإلقاء","topics":["Workshops, Meetups & Talks","Q&A Moderation & Discord/GitHub","Advocacy Metrics"]},{"title":"Product Feedback","ar":"تحسين المنتج","topics":["Collecting Developer Friction","Partnering with Product & Eng","Launch Storytelling"]}]},{"id":"role-fde","kind":"role","group":"Product, Design & More","groupAr":"إدارة وتصميم وغيره","name":"Forward Deployed Engineer","ar":"مهندس حلول ميدانية للعملاء","summary":"برمجة وتكامل بيانات وحل مشاكل العملاء مباشرة على أرض الواقع.","summaryEn":"Embed directly with customers to ship custom integrations, data pipelines, and quick wins.","bis":true,"level":"Intermediate → Pro","time":"5–8 mo","project":"Custom API Integration & Reporting Bridge connecting two mock client tools.","projectAr":"أداة ربط وتكامل بيانات بين نظامين مختلفين مع لوحة تقارير لعميل افتراضي.","resources":[["Python Docs","https://docs.python.org/3/"],["SQLBolt","https://sqlbolt.com/"]],"stages":[{"title":"Fast Full-Stack Execution","ar":"التنفيذ السريع","topics":["Python/TS Scripting & APIs","SQL & Data Cleaning on the Fly","Debugging Production Issues"]},{"title":"Customer Integration","ar":"التكامل مع العميل","topics":["Translating Business Problems to Code","ETL Bridges & Webhooks","Security & Auth Compliance"]},{"title":"Communication","ar":"التواصل","topics":["Rapid Prototypes & Demos","Managing Expectations","Feeding Learnings Back to Product"]}]},{"id":"skill-python","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"Python","ar":"لغة بايثون","summary":"اللغة الأساسية للبيانات والذكاء الاصطناعي والأتمتة والـ Backend.","summaryEn":"Focused skill roadmap covering Python fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Python end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Python من البداية للنهاية.","resources":[["Python Tutorial","https://docs.python.org/3/tutorial/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Syntax, Variables & Loops","Functions, Lists & Dicts"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["OOP, Files & Error Handling","Virtual Envs & pip"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Testing, Type Hints & Async","Popular Frameworks (FastAPI/Pandas)"]}]},{"id":"skill-java","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"Java","ar":"لغة جافا","summary":"لغة قوية للأنظمة الكبيرة وتطبيقات المؤسسات وSpring Boot.","summaryEn":"Focused skill roadmap covering Java fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Java end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Java من البداية للنهاية.","resources":[["dev.java Learn","https://dev.java/learn/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["JVM, Types & Control Flow","Classes, OOP & Interfaces"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Collections, Streams & Exceptions","Maven / Gradle"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Concurrency & Unit Testing","Spring Boot Intro"]}]},{"id":"skill-javascript","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"JavaScript","ar":"جافاسكربت","summary":"لغة الويب الأساسية لتشغيل الواجهات والتفاعل وNode.js.","summaryEn":"Focused skill roadmap covering JavaScript fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying JavaScript end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة JavaScript من البداية للنهاية.","resources":[["javascript.info","https://javascript.info/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Variables, Types & Functions","Arrays, Objects & Scope"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["DOM Events & Fetch API","Promises & Async/Await"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["ES6 Modules & Closures","Debugging & Performance"]}]},{"id":"skill-typescript","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"TypeScript","ar":"تايب سكربت","summary":"نسخة من JavaScript بأنواع بيانات ثابتة تمنع الأخطاء في المشاريع الكبيرة.","summaryEn":"Focused skill roadmap covering TypeScript fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying TypeScript end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة TypeScript من البداية للنهاية.","resources":[["TypeScript Docs","https://www.typescriptlang.org/docs/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Basic Types & Interfaces","Type Inference & Unions"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Generics & Utility Types","Strict tsconfig Setup"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Typing React/Node APIs","Refactoring JS → TS"]}]},{"id":"skill-sql","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"SQL","ar":"لغة قواعد البيانات SQL","summary":"أهم مهارة لطالب BIS للتحليل والاستعلام من قواعد البيانات.","summaryEn":"Focused skill roadmap covering SQL fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying SQL end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة SQL من البداية للنهاية.","resources":[["SQLBolt","https://sqlbolt.com/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["SELECT, WHERE, ORDER BY","INSERT, UPDATE, DELETE"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["JOINs, GROUP BY & HAVING","Subqueries & CTEs"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Window Functions & Views","Indexes & Query Tuning"]}]},{"id":"skill-c","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"C","ar":"لغة C","summary":"لغة أساسية لفهم الذاكرة وأنظمة التشغيل وهياكل البيانات من الداخل.","summaryEn":"Focused skill roadmap covering C fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying C end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة C من البداية للنهاية.","resources":[["C Reference","https://en.cppreference.com/w/c"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Syntax, Loops & Functions","Pointers & Addresses"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Arrays, Strings & Structs","Dynamic Memory (malloc/free)"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["File I/O & Makefiles","Debugging Memory Leaks"]}]},{"id":"skill-cpp","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"C++","ar":"لغة C++","summary":"لغة عالية الأداء للألعاب، المسابقات، والأنظمة الثقيلة.","summaryEn":"Focused skill roadmap covering C++ fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying C++ end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة C++ من البداية للنهاية.","resources":[["learncpp.com","https://www.learncpp.com/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Core Syntax & References","OOP & Classes"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["STL Containers & Algorithms","Smart Pointers & RAII"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Templates & Move Semantics","Performance Profiling"]}]},{"id":"skill-go","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"Go","ar":"لغة Go","summary":"لغة سريعة وبسيطة لبناء سيرفرات وخدمات السحابة وDevOps.","summaryEn":"Focused skill roadmap covering Go fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Go end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Go من البداية للنهاية.","resources":[["Go Learn","https://go.dev/learn/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Syntax, Slices & Maps","Structs & Interfaces"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Error Handling & Modules","Goroutines & Channels"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["HTTP Servers & Testing","Production Profiling"]}]},{"id":"skill-rust","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"Rust","ar":"لغة Rust","summary":"لغة أنظمة حديثة تجمع بين سرعة C++ وأمان الذاكرة.","summaryEn":"Focused skill roadmap covering Rust fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Rust end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Rust من البداية للنهاية.","resources":[["The Rust Book","https://doc.rust-lang.org/book/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Ownership, Borrowing & Lifetimes","Structs, Enums & Match"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Traits, Generics & Errors","Cargo & Crates"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Async Tokio & Testing","CLI / WebAssembly Intro"]}]},{"id":"skill-php","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"PHP","ar":"لغة PHP","summary":"لغة واسعة الانتشار للويب وWordPress وإطار العمل Laravel.","summaryEn":"Focused skill roadmap covering PHP fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying PHP end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة PHP من البداية للنهاية.","resources":[["PHP Manual","https://www.php.net/manual/en/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Syntax, Arrays & Forms","OOP & Namespaces"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Composer & PSR Standards","PDO & SQL Security"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["REST APIs & Sessions","Laravel Basics"]}]},{"id":"skill-ruby","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"Ruby","ar":"لغة Ruby","summary":"لغة مقروءة وأنيقة تشتهر ببناء تطبيقات الويب عبر Ruby on Rails.","summaryEn":"Focused skill roadmap covering Ruby fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Ruby end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Ruby من البداية للنهاية.","resources":[["Ruby Docs","https://www.ruby-lang.org/en/documentation/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Syntax, Blocks & Enumerables","Classes & Modules"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Gems & Bundler","RSpec Testing Basics"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Metaprogramming Intro","Rails Integration"]}]},{"id":"skill-kotlin","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"Kotlin","ar":"لغة Kotlin","summary":"اللغة الرسمية لتطوير تطبيقات Android وخدمات Backend الحديثة.","summaryEn":"Focused skill roadmap covering Kotlin fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Kotlin end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Kotlin من البداية للنهاية.","resources":[["Kotlin Docs","https://kotlinlang.org/docs/home.html"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Null Safety & Data Classes","Functions & Lambdas"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["OOP & Sealed Classes","Coroutines & Flow"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Gradle & Testing","Android / Ktor Basics"]}]},{"id":"skill-scala","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"Scala","ar":"لغة Scala","summary":"لغة تجمع OOP والـ Functional Programming وتستخدم كثيراً مع Apache Spark.","summaryEn":"Focused skill roadmap covering Scala fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Scala end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Scala من البداية للنهاية.","resources":[["Scala Docs","https://docs.scala-lang.org/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Syntax, Case Classes & Match","Immutability & Collections"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Functional Patterns & Futures","sbt Build Tool"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Spark Data Processing","Testing"]}]},{"id":"skill-r","kind":"skill","group":"Languages","groupAr":"لغات البرمجة","name":"R","ar":"لغة R للإحصاء","summary":"لغة قوية للتحليل الإحصائي والبحوث والرسوم البيانية.","summaryEn":"Focused skill roadmap covering R fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying R end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة R من البداية للنهاية.","resources":[["R for Data Science","https://r4ds.hadley.nz/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Vectors, Data Frames & Factors","Basic Stats in R"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["tidyverse (dplyr/tidyr)","ggplot2 Visualizations"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["R Markdown Reports","Regression & Modeling"]}]},{"id":"skill-html","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"HTML","ar":"هيكلة صفحات الويب HTML","summary":"لغة بناء هيكل أي صفحة ويب، النماذج، والوسوم الدلالية.","summaryEn":"Focused skill roadmap covering HTML fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying HTML end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة HTML من البداية للنهاية.","resources":[["MDN HTML","https://developer.mozilla.org/en-US/docs/Web/HTML"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Tags, Headings, Links & Media","Tables & Lists"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Semantic HTML5 Elements","Forms & Input Validation"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["SEO Meta Tags & Open Graph","Accessibility (ARIA)"]}]},{"id":"skill-css","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"CSS","ar":"تنسيق صفحات الويب CSS","summary":"التحكم في الألوان، الخطوط، التخطيط المتجاوب، والحركات.","summaryEn":"Focused skill roadmap covering CSS fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying CSS end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة CSS من البداية للنهاية.","resources":[["MDN CSS","https://developer.mozilla.org/en-US/docs/Web/CSS"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Selectors, Box Model & Colors","Typography & Units"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Flexbox & CSS Grid","Media Queries & Mobile-first"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["CSS Variables & Dark Mode","Animations & Performance"]}]},{"id":"skill-react","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"React","ar":"مكتبة React","summary":"أشهر مكتبة لبناء واجهات ويب تفاعلية بنظام المكونات Components.","summaryEn":"Focused skill roadmap covering React fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying React end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة React من البداية للنهاية.","resources":[["React Docs","https://react.dev/learn"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["JSX, Props & Components","useState & useEffect"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Forms, Lists & Keys","Context & Custom Hooks"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Routing, Data Fetching","Performance & Testing"]}]},{"id":"skill-vue","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"Vue","ar":"إطار عمل Vue.js","summary":"إطار واجهات مرن وسهل التعلم لبناء تطبيقات ويب حديثة.","summaryEn":"Focused skill roadmap covering Vue fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Vue end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Vue من البداية للنهاية.","resources":[["Vue Guide","https://vuejs.org/guide/introduction.html"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Template Syntax & Directives","Reactivity & ref/reactive"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Components, Props & Emits","Vue Router & Pinia"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Composition API","Build & Optimization"]}]},{"id":"skill-angular","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"Angular","ar":"إطار عمل Angular","summary":"إطار عمل متكامل بـ TypeScript مناسب لتطبيقات الشركات الكبيرة.","summaryEn":"Focused skill roadmap covering Angular fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Angular end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Angular من البداية للنهاية.","resources":[["Angular Docs","https://angular.dev/tutorials"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Components, Templates & Signals","Services & Dependency Injection"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Routing & Reactive Forms","RxJS Observables"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["HTTP Client & Guards","Testing & Lazy Loading"]}]},{"id":"skill-nextjs","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"Next.js","ar":"إطار Next.js","summary":"إطار React للإنتاج مع Server Rendering وتحسين SEO.","summaryEn":"Focused skill roadmap covering Next.js fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Next.js end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Next.js من البداية للنهاية.","resources":[["Next.js Learn","https://nextjs.org/learn"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["App Router & File Routing","Server vs Client Components"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Data Fetching & Caching","API Routes & Middleware"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Auth, SEO & Metadata","Edge / Cloud Deployment"]}]},{"id":"skill-nodejs","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"Node.js","ar":"بيئة Node.js","summary":"تشغيل JavaScript على السيرفر لبناء REST APIs سريعة.","summaryEn":"Focused skill roadmap covering Node.js fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Node.js end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Node.js من البداية للنهاية.","resources":[["Node.js Learn","https://nodejs.org/en/learn"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Event Loop, Modules & fs","npm & package.json"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Express / Fastify APIs","Middleware & Auth"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Streams, Error Handling","Docker & Production"]}]},{"id":"skill-django","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"Django","ar":"إطار Django","summary":"إطار Python سريع ومتكامل لبناء مواقع وAPIs بقاعدة بيانات ولوحة Admin.","summaryEn":"Focused skill roadmap covering Django fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Django end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Django من البداية للنهاية.","resources":[["Django Docs","https://docs.djangoproject.com/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Models, Migrations & ORM","Views, URLs & Templates"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Django Admin & Auth","Django REST Framework"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Security & Caching","Deployment"]}]},{"id":"skill-laravel","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"Laravel","ar":"إطار Laravel","summary":"أشهر إطار PHP لبناء تطبيقات ويب كاملة بسرعة وتنظيم.","summaryEn":"Focused skill roadmap covering Laravel fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Laravel end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Laravel من البداية للنهاية.","resources":[["Laravel Docs","https://laravel.com/docs"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Routing, Controllers & Blade","Eloquent ORM & Migrations"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Auth, Validation & Policies","Queues & Events"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["REST API Resources","Testing & Caching"]}]},{"id":"skill-spring-boot","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"Spring Boot","ar":"إطار Spring Boot","summary":"الإطار القياسي لبناء خدمات Java Backend للشركات.","summaryEn":"Focused skill roadmap covering Spring Boot fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Spring Boot end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Spring Boot من البداية للنهاية.","resources":[["Spring Guides","https://spring.io/guides"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Auto-config & Beans","REST Controllers & DTOs"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Spring Data JPA & SQL","Spring Security & JWT"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Actuator, Profiles & Testing","Dockerizing"]}]},{"id":"skill-aspnet","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"ASP.NET Core","ar":"إطار ASP.NET Core","summary":"إطار Microsoft لبناء Web APIs وتطبيقات ويب سريعة بـ C#.","summaryEn":"Focused skill roadmap covering ASP.NET Core fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying ASP.NET Core end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة ASP.NET Core من البداية للنهاية.","resources":[["ASP.NET Core Docs","https://learn.microsoft.com/en-us/aspnet/core/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["C# Basics & DI Container","Minimal APIs & Controllers"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Entity Framework Core & SQL","Authentication & Identity"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Middleware & Logging","Azure / Docker Hosting"]}]},{"id":"skill-flutter","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"Flutter","ar":"إطار Flutter","summary":"تطوير تطبيقات Android وiOS من كود Dart واحد.","summaryEn":"Focused skill roadmap covering Flutter fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Flutter end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Flutter من البداية للنهاية.","resources":[["Flutter Docs","https://docs.flutter.dev/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Dart Language Essentials","Widgets, Row/Column & Layout"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["State Management (Provider/Riverpod)","Navigation & Forms"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["REST APIs & Local DB","Store Builds"]}]},{"id":"skill-react-native","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"React Native","ar":"إطار React Native","summary":"بناء تطبيقات موبايل حقيقية باستخدام React وJavaScript.","summaryEn":"Focused skill roadmap covering React Native fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying React Native end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة React Native من البداية للنهاية.","resources":[["React Native Docs","https://reactnative.dev/docs/getting-started"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Core Components & StyleSheet","Expo Workflow"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Navigation & Gesture Handling","APIs & AsyncStorage"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Native Modules & Perf","App Store / Play Release"]}]},{"id":"skill-swift-swiftui","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"Swift & SwiftUI","ar":"لغة Swift وSwiftUI","summary":"بناء واجهات تطبيقات Apple الحديثة بطريقة declarative.","summaryEn":"Focused skill roadmap covering Swift & SwiftUI fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Swift & SwiftUI end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Swift & SwiftUI من البداية للنهاية.","resources":[["SwiftUI Tutorials","https://developer.apple.com/tutorials/swiftui"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Swift Types & Optionals","SwiftUI Views & Modifiers"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["State, Binding & Lists","Networking & Codable"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Animations & Dark Mode","SwiftData & Testing"]}]},{"id":"skill-rails","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"Ruby on Rails","ar":"إطار Ruby on Rails","summary":"إطار MVC سريع لبناء منتجات SaaS من الصفر للإطلاق.","summaryEn":"Focused skill roadmap covering Ruby on Rails fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Ruby on Rails end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Ruby on Rails من البداية للنهاية.","resources":[["Rails Guides","https://guides.rubyonrails.org/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["MVC, Routes & Controllers","Active Record & Migrations"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Views, Turbo & Forms","Auth & Background Jobs"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["API Mode & Testing","Production Deploy"]}]},{"id":"skill-wordpress","kind":"skill","group":"Web & Mobile","groupAr":"ويب وموبايل","name":"WordPress","ar":"نظام ووردبريس","summary":"بناء مواقع الأعمال والمدونات والمتاجر بسرعة وتخصيص القوالب.","summaryEn":"Focused skill roadmap covering WordPress fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying WordPress end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة WordPress من البداية للنهاية.","resources":[["WordPress Learn","https://learn.wordpress.org/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Dashboard, Themes & Plugins","Pages, Blocks & Menus"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["WooCommerce & Forms","SEO, Backups & Caching"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Security Hardening","Custom Theme Basics"]}]},{"id":"skill-git","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Git and GitHub","ar":"Git وGitHub","summary":"حفظ نسخ الكود، التعاون في فرق، وإدارة المشاريع والمستودعات.","summaryEn":"Focused skill roadmap covering Git and GitHub fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Git and GitHub end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Git and GitHub من البداية للنهاية.","resources":[["Git Docs","https://git-scm.com/doc"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["init, add, commit & status","Branches & Merging"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Remote Push/Pull & PRs","Resolving Merge Conflicts"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Rebase, Stash & Tags","GitHub Actions & Pages"]}]},{"id":"skill-linux","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Linux","ar":"نظام Linux","summary":"إدارة السيرفرات، الطرفية Terminal، الصلاحيات، والخدمات.","summaryEn":"Focused skill roadmap covering Linux fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Linux end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Linux من البداية للنهاية.","resources":[["Linux Journey","https://linuxjourney.com/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["File System & Core Commands","Users, Groups & Permissions"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Processes, Systemd & Logs","SSH & Networking Tools"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Package Managers & Cron","Security Hardening"]}]},{"id":"skill-bash","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Shell/Bash","ar":"برمجة أوامر Shell/Bash","summary":"كتابة سكريبتات لأتمتة المهام اليومية على Linux وmacOS.","summaryEn":"Focused skill roadmap covering Shell/Bash fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Shell/Bash end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Shell/Bash من البداية للنهاية.","resources":[["Bash Manual","https://www.gnu.org/software/bash/manual/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Variables, Pipes & Redirection","grep, sed & awk"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Loops, Conditionals & Functions","Exit Codes & Args"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Cron Automation","Safe Script Practices"]}]},{"id":"skill-docker","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Docker","ar":"الحاويات Docker","summary":"تغليف التطبيقات بكل اعتمادياتها لتعمل بنفس الشكل على أي جهاز.","summaryEn":"Focused skill roadmap covering Docker fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Docker end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Docker من البداية للنهاية.","resources":[["Docker Docs","https://docs.docker.com/get-started/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Images, Containers & Volumes","Writing Dockerfiles"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Docker Compose Multi-Service","Networks & Env Vars"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Multi-stage Builds","Security Scanning"]}]},{"id":"skill-kubernetes","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Kubernetes","ar":"إدارة الحاويات Kubernetes","summary":"تشغيل وإدارة وتوسيع حاويات Docker على نطاق واسع.","summaryEn":"Focused skill roadmap covering Kubernetes fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Kubernetes end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Kubernetes من البداية للنهاية.","resources":[["Kubernetes Docs","https://kubernetes.io/docs/tutorials/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Pods, ReplicaSets & Deployments","Services & Ingress"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["ConfigMaps, Secrets & Volumes","Helm Charts"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Autoscaling & Probes","RBAC & Monitoring"]}]},{"id":"skill-aws","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"AWS","ar":"سحابة Amazon AWS","summary":"أشهر منصة سحابية للاستضافة والتخزين وقواعد البيانات.","summaryEn":"Focused skill roadmap covering AWS fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying AWS end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة AWS من البداية للنهاية.","resources":[["AWS Docs","https://docs.aws.amazon.com/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["IAM, Regions & Billing Alerts","EC2, S3 & VPC Basics"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["RDS, Lambda & API Gateway","CloudFront & Route 53"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["CloudWatch & Cost Control","Well-Architected Basics"]}]},{"id":"skill-terraform","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Terraform","ar":"البنية ككود Terraform","summary":"تعريف السيرفرات والشبكات السحابية عبر ملفات كود قابلة لإعادة الاستخدام.","summaryEn":"Focused skill roadmap covering Terraform fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Terraform end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Terraform من البداية للنهاية.","resources":[["Terraform Learn","https://developer.hashicorp.com/terraform/tutorials"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Providers, Resources & State","Variables & Outputs"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Modules & Remote State","plan / apply Workflow"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Workspaces & Secrets","CI/CD Automation"]}]},{"id":"skill-cloudflare","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Cloudflare","ar":"خدمات Cloudflare","summary":"DNS سريع، حماية DDoS، SSL مجاني، وWorkers على الـ Edge.","summaryEn":"Focused skill roadmap covering Cloudflare fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Cloudflare end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Cloudflare من البداية للنهاية.","resources":[["Cloudflare Docs","https://developers.cloudflare.com/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["DNS, Proxy & SSL/TLS","Caching & Page Rules"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["WAF, Rate Limits & DDoS","Cloudflare Workers & KV"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Zero Trust Tunnels","Analytics & Logs"]}]},{"id":"skill-cloud-computing","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Cloud Computing","ar":"مبادئ الحوسبة السحابية","summary":"فهم IaaS / PaaS / SaaS والفرق بين AWS وAzure وGCP.","summaryEn":"Focused skill roadmap covering Cloud Computing fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Cloud Computing end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Cloud Computing من البداية للنهاية.","resources":[["Cloud Concepts","https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["IaaS, PaaS & SaaS Models","Regions & Availability Zones"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Compute, Storage & Networking","IAM & Shared Responsibility"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Cost Optimization (FinOps)","Serverless vs Containers"]}]},{"id":"skill-mongodb","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"MongoDB","ar":"قاعدة بيانات MongoDB","summary":"قاعدة بيانات NoSQL مرنة تعتمد على المستندات JSON/BSON.","summaryEn":"Focused skill roadmap covering MongoDB fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying MongoDB end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة MongoDB من البداية للنهاية.","resources":[["MongoDB Docs","https://www.mongodb.com/docs/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Collections, Documents & CRUD","Schema Design Patterns"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Indexes & Aggregation Pipeline","Transactions & Validation"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Atlas Cloud & Backups","Performance Profiling"]}]},{"id":"skill-redis","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Redis","ar":"ذاكرة التخزين السريع Redis","summary":"تخزين مؤقت Cache فائق السرعة وطوابير وجلسات المستخدمين.","summaryEn":"Focused skill roadmap covering Redis fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Redis end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Redis من البداية للنهاية.","resources":[["Redis Docs","https://redis.io/docs/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Strings, Hashes, Lists & Sets","TTL & Expiration"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Caching Patterns & Pub/Sub","Rate Limiting"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Persistence (RDB/AOF)","Replication & Security"]}]},{"id":"skill-elasticsearch","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Elasticsearch","ar":"محرك البحث Elasticsearch","summary":"البحث النصي السريع وتحليل السجلات Logs بكميات ضخمة.","summaryEn":"Focused skill roadmap covering Elasticsearch fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Elasticsearch end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Elasticsearch من البداية للنهاية.","resources":[["Elastic Docs","https://www.elastic.co/guide/index.html"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Indices, Documents & Mappings","Full-Text Queries & Filters"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Aggregations & Scoring","Kibana Dashboards"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Sharding & Lifecycle","ELK Log Pipelines"]}]},{"id":"skill-power-bi","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Power BI","ar":"تحليل البيانات Power BI","summary":"الأداة الأساسية لبناء لوحات مؤشرات تفاعلية وتقارير بيزنس.","summaryEn":"Focused skill roadmap covering Power BI fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Power BI end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Power BI من البداية للنهاية.","resources":[["Microsoft Learn","https://learn.microsoft.com/en-us/training/powerplatform/power-bi/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Connecting Data & Power Query","Cleaning & Transforming"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Star Schema & Relationships","DAX Measures & Time Intel"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Dashboards & Storytelling","Service Publishing & RLS"]}]},{"id":"skill-python-data","kind":"skill","group":"Tools, Cloud & Data","groupAr":"أدوات وسحابة وبيانات","name":"Python for Data Analysis","ar":"تحليل البيانات بـ Python","summary":"استخدام NumPy وPandas وMatplotlib لاستكشاف وتنظيف البيانات.","summaryEn":"Focused skill roadmap covering Python for Data Analysis fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Python for Data Analysis end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Python for Data Analysis من البداية للنهاية.","resources":[["Pandas Docs","https://pandas.pydata.org/docs/getting_started/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Jupyter Notebooks & NumPy","Pandas Series & DataFrames"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Cleaning Missing/Dirty Data","GroupBy, Merge & Pivot"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Matplotlib & Seaborn Charts","EDA Case Study"]}]},{"id":"skill-ai-agents","kind":"skill","group":"AI","groupAr":"الذكاء الاصطناعي","name":"AI Agents","ar":"وكلاء الذكاء الاصطناعي","summary":"بناء أنظمة AI قادرة على التخطيط واستخدام الأدوات وتنفيذ مهام متعددة.","summaryEn":"Focused skill roadmap covering AI Agents fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying AI Agents end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة AI Agents من البداية للنهاية.","resources":[["Google AI Docs","https://ai.google.dev/docs"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Single-Prompt vs Agent Loops","Tool / Function Calling"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Memory, State & Planning","Multi-Agent Orchestration"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Guardrails, Budgets & Evals","Human-in-the-Loop"]}]},{"id":"skill-prompt-context","kind":"skill","group":"AI","groupAr":"الذكاء الاصطناعي","name":"Prompt & Context Engineering","ar":"هندسة الأوامر والسياق","summary":"صياغة تعليمات دقيقة وتنظيم السياق للحصول على مخرجات موثوقة.","summaryEn":"Focused skill roadmap covering Prompt & Context Engineering fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Prompt & Context Engineering end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Prompt & Context Engineering من البداية للنهاية.","resources":[["Prompting Guide","https://ai.google.dev/gemini-api/docs/prompting-strategies"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Clear Roles, Rules & Output Format","Few-Shot Prompting"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Context Window Management","Grounding & Citation Rules"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Structured JSON Schemas","Testing & Reducing Hallucinations"]}]},{"id":"skill-claude-code","kind":"skill","group":"AI","groupAr":"الذكاء الاصطناعي","name":"Claude Code","ar":"العمل بـ Claude Code","summary":"استخدام وكيل البرمجة داخل الطرفية لقراءة المشاريع وتنفيذ التعديلات بأمان.","summaryEn":"Focused skill roadmap covering Claude Code fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Claude Code end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Claude Code من البداية للنهاية.","resources":[["Official Docs","https://docs.anthropic.com/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Project Context & Instructions","Reading & Navigating Repos"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Scoped Edits & Diff Reviews","Running Tests & Verifying"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Safety Checks & Git Hygiene","Reusable Workflows"]}]},{"id":"skill-vibe-coding","kind":"skill","group":"AI","groupAr":"الذكاء الاصطناعي","name":"Vibe Coding","ar":"البرمجة الموجهة بالـ AI","summary":"تحويل الأفكار لمشاريع شغالة بسرعة باستخدام مساعدين الذكاء الاصطناعي.","summaryEn":"Focused skill roadmap covering Vibe Coding fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Vibe Coding end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Vibe Coding من البداية للنهاية.","resources":[["Web Fundamentals","https://developer.mozilla.org/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Scoping Clear MVP Specs","Iterative Prompt → Build → Test"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Reading Generated Code Critically","Debugging Errors Fast"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Security & Secret Hygiene","Shipping Live Demos"]}]},{"id":"skill-ai-product-builders","kind":"skill","group":"AI","groupAr":"الذكاء الاصطناعي","name":"AI Product Builders","ar":"بناء منتجات الذكاء الاصطناعي","summary":"تصميم ميزات AI حقيقية تحل مشكلة مستخدم بوضوح وتكلفة مناسبة.","summaryEn":"Focused skill roadmap covering AI Product Builders fundamentals through real usage.","bis":true,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying AI Product Builders end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة AI Product Builders من البداية للنهاية.","resources":[["Google PAIR Guide","https://pair.withgoogle.com/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Choosing When AI Adds Value","UX for Uncertainty & Streaming"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Latency, Cost & Model Selection","Feedback Loops & Eval Metrics"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Privacy, Safety & Trust","Iterating from Real Usage"]}]},{"id":"skill-ai-red-teaming","kind":"skill","group":"AI","groupAr":"الذكاء الاصطناعي","name":"AI Red Teaming","ar":"اختبار أمان نماذج AI","summary":"اكتشاف ثغرات الـ Prompt Injection والتسريبات والمخاطر قبل الإطلاق.","summaryEn":"Focused skill roadmap covering AI Red Teaming fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying AI Red Teaming end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة AI Red Teaming من البداية للنهاية.","resources":[["OWASP LLM Top 10","https://owasp.org/www-project-top-10-for-large-language-model-applications/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Threat Modeling for LLMs","Direct & Indirect Prompt Injection"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Data Leakage & Tool Misuse","Bias & Jailbreak Testing"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Automated Eval Suites","Mitigations & Guardrails"]}]},{"id":"skill-codex","kind":"skill","group":"AI","groupAr":"الذكاء الاصطناعي","name":"Codex","ar":"وكيل البرمجة Codex","summary":"استخدام وكلاء البرمجة السحابية والمحلية لتنفيذ المهام ومراجعة التعديلات.","summaryEn":"Focused skill roadmap covering Codex fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Codex end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Codex من البداية للنهاية.","resources":[["Developer Docs","https://developers.openai.com/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Task Scoping & Constraints","Working with Repositories"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Test-Driven Verification","Code Review & Security"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Parallel Task Patterns","Integrating with CI"]}]},{"id":"skill-grok-build","kind":"skill","group":"AI","groupAr":"الذكاء الاصطناعي","name":"Grok Build","ar":"بناء تطبيقات بـ Grok","summary":"تجربة بناء النماذج والتكاملات والواجهات باستخدام Grok APIs.","summaryEn":"Focused skill roadmap covering Grok Build fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Grok Build end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Grok Build من البداية للنهاية.","resources":[["xAI Docs","https://docs.x.ai/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["API Keys & Safe Proxies","Prompting & Tool Calling"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Streaming Chat UIs","Evaluating Output Quality"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Cost & Rate Limits","Production Hardening"]}]},{"id":"skill-system-design","kind":"skill","group":"Core CS & Eng","groupAr":"أساسيات وهندسة برمجيات","name":"System Design","ar":"تصميم الأنظمة الكبيرة","summary":"كيف تُبنى التطبيقات التي تخدم ملايين المستخدمين بسرعة وثبات.","summaryEn":"Focused skill roadmap covering System Design fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying System Design end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة System Design من البداية للنهاية.","resources":[["System Design Primer","https://github.com/donnemartin/system-design-primer"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Load Balancers & Caching","SQL vs NoSQL & Sharding"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Queues, CDN & Rate Limiting","CAP Theorem & Replication"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Designing Real Systems (Chat/Feed)","Trade-offs & Bottlenecks"]}]},{"id":"skill-dsa","kind":"skill","group":"Core CS & Eng","groupAr":"أساسيات وهندسة برمجيات","name":"Data Structures & Algorithms","ar":"هياكل البيانات والخوارزميات","summary":"أساس حل المشكلات البرمجية وكفاءة الوقت والذاكرة ومقابلات العمل.","summaryEn":"Focused skill roadmap covering Data Structures & Algorithms fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Data Structures & Algorithms end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Data Structures & Algorithms من البداية للنهاية.","resources":[["Algorithms Ref","https://cp-algorithms.com/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Big-O Complexity & Arrays","Hash Maps, Stacks & Queues"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Linked Lists, Trees & Graphs","Sorting & Binary Search"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Recursion & Dynamic Programming","Problem-Solving Patterns"]}]},{"id":"skill-computer-science","kind":"skill","group":"Core CS & Eng","groupAr":"أساسيات وهندسة برمجيات","name":"Computer Science","ar":"علوم الحاسب الأساسية","summary":"مفاهيم أساسية من داخل الكمبيوتر: الذاكرة، المعالج، الشبكات، والتشفير.","summaryEn":"Focused skill roadmap covering Computer Science fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Computer Science end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Computer Science من البداية للنهاية.","resources":[["Harvard CS50x","https://cs50.harvard.edu/x/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Binary, Logic & CPU Basics","Memory & OS Processes"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Data Structures & Big-O","Databases & Networking"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Compilers & Security Basics","Concurrency"]}]},{"id":"skill-leetcode","kind":"skill","group":"Core CS & Eng","groupAr":"أساسيات وهندسة برمجيات","name":"LeetCode","ar":"التدريب على LeetCode","summary":"منهجية عملية للتدرب على مسائل المقابلات التقنية بدون تشتيت.","summaryEn":"Focused skill roadmap covering LeetCode fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying LeetCode end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة LeetCode من البداية للنهاية.","resources":[["LeetCode Explore","https://leetcode.com/explore/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Two Pointers & Sliding Window","Hash Maps & Prefix Sums"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Binary Search & Stack","Trees (BFS/DFS) & Heaps"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Graphs & Backtracking","1D/2D Dynamic Programming"]}]},{"id":"skill-software-design-arch","kind":"skill","group":"Core CS & Eng","groupAr":"أساسيات وهندسة برمجيات","name":"Software Design and Architecture","ar":"تصميم ومعمارية البرمجيات","summary":"كتابة كود نظيف وقابل للتطوير عبر المبادئ وأنماط التصميم.","summaryEn":"Focused skill roadmap covering Software Design and Architecture fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Software Design and Architecture end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Software Design and Architecture من البداية للنهاية.","resources":[["Refactoring.Guru","https://refactoring.guru/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["SOLID, DRY & KISS","Clean Code & Refactoring"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Design Patterns (Factory/Observer)","Layered & Hexagonal Arch"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Domain Modeling","Testing & Maintainability"]}]},{"id":"skill-api-design","kind":"skill","group":"Core CS & Eng","groupAr":"أساسيات وهندسة برمجيات","name":"API Design","ar":"تصميم الـ APIs","summary":"بناء واجهات برمجية واضحة وسهلة الاستخدام وآمنة للمطورين.","summaryEn":"Focused skill roadmap covering API Design fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying API Design end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة API Design من البداية للنهاية.","resources":[["OpenAPI Guide","https://swagger.io/resources/articles/best-practices-in-api-design/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["REST Nouns, Methods & Statuses","Pagination, Filtering & Errors"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Versioning & OpenAPI Specs","Auth, Rate Limits & Idempotency"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Webhooks & Caching","DX & Documentation"]}]},{"id":"skill-design-system","kind":"skill","group":"Core CS & Eng","groupAr":"أساسيات وهندسة برمجيات","name":"Design System","ar":"أنظمة التصميم","summary":"توحيد الألوان والخطوط والمكونات عبر كل صفحات ومنتجات المنصة.","summaryEn":"Focused skill roadmap covering Design System fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Design System end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Design System من البداية للنهاية.","resources":[["Material Design 3","https://m3.material.io/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Design Tokens (Color/Space/Type)","Accessibility & Contrast"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Reusable UI Components","States, Variants & Docs"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Light/Dark Themes","Governance & Versioning"]}]},{"id":"skill-graphql","kind":"skill","group":"Core CS & Eng","groupAr":"أساسيات وهندسة برمجيات","name":"GraphQL","ar":"لغة استعلام APIs - GraphQL","summary":"استعلام البيانات التي تحتاجها الواجهة فقط من endpoint واحد.","summaryEn":"Focused skill roadmap covering GraphQL fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying GraphQL end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة GraphQL من البداية للنهاية.","resources":[["GraphQL Learn","https://graphql.org/learn/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Schema, Types & Queries","Mutations & Subscriptions"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Resolvers & N+1 Problem","Caching & Pagination"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Auth & Query Depth Limits","Federation Intro"]}]},{"id":"skill-code-review-skill","kind":"skill","group":"Core CS & Eng","groupAr":"أساسيات وهندسة برمجيات","name":"Code Review","ar":"مراجعة الكود","summary":"كيف تراجع الكود باحترافية لاكتشاف الأخطاء وتحسين جودة الفريق.","summaryEn":"Focused skill roadmap covering Code Review fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying Code Review end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة Code Review من البداية للنهاية.","resources":[["Google Review Guide","https://google.github.io/eng-practices/review/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Correctness & Edge Cases","Readability & Naming"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Security & Performance Checks","Small, Clear Pull Requests"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Constructive Feedback Tone","Automated Linting & CI"]}]},{"id":"skill-openclaw","kind":"skill","group":"Core CS & Eng","groupAr":"أساسيات وهندسة برمجيات","name":"OpenClaw","ar":"الأتمتة بـ OpenClaw","summary":"مهارة عملية لفهم وتشغيل وكلاء الأتمتة وربط الأدوات الشخصية بأمان.","summaryEn":"Focused skill roadmap covering OpenClaw fundamentals through real usage.","bis":false,"level":"Skill Track","time":"2–6 wk","project":"Build one focused mini-project applying OpenClaw end-to-end.","projectAr":"نفّذ مشروع مصغّر عملي يطبّق مهارة OpenClaw من البداية للنهاية.","resources":[["Security Basics","https://owasp.org/"]],"stages":[{"title":"Core Basics","ar":"الأساسيات","topics":["Setup & Permissions Basics","Connecting Tools Safely"]},{"title":"Practical Usage","ar":"التطبيق العملي","topics":["Task Workflows & Scheduling","Prompting & Guardrails"]},{"title":"Best Practices & Next Steps","ar":"الاحتراف وأفضل الممارسات","topics":["Monitoring & Logs","Security Isolation"]}]},{"id":"bp-aws","kind":"bp","group":"Best Practices","groupAr":"أفضل الممارسات","name":"AWS","ar":"أفضل ممارسات AWS","summary":"أمان IAM، تقليل التكلفة، النسخ الاحتياطي، والموثوقية على سحابة AWS.","summaryEn":"Apply least-privilege IAM, cost controls, resilience, and security on AWS.","bis":false,"level":"Best Practice","time":"Checklist","project":"Audit a demo AWS architecture against the 6 Well-Architected pillars.","projectAr":"راجع معمارية AWS تجريبية على ركائز Well-Architected الستة.","resources":[["AWS Well-Architected","https://aws.amazon.com/architecture/well-architected/"]],"stages":[{"title":"Security & IAM","ar":"الأمان والصلاحيات","topics":["Enable MFA on Root Account","Least-Privilege IAM Roles","Encrypt S3 & RDS at Rest"]},{"title":"Cost & Reliability","ar":"التكلفة والموثوقية","topics":["Billing Alarms & Budgets","Multi-AZ for Critical DBs","Automated Backups & Tagging"]}]},{"id":"bp-api-security","kind":"bp","group":"Best Practices","groupAr":"أفضل الممارسات","name":"API Security","ar":"أمان الـ APIs","summary":"حماية نقاط النهاية من الاختراق، التحقق من الهوية، وتحديد معدل الطلبات.","summaryEn":"Protect endpoints with strong auth, validation, rate limiting, and audit logs.","bis":true,"level":"Best Practice","time":"Checklist","project":"Harden a sample REST API against OWASP API Top 10.","projectAr":"حصّن REST API تجريبي ضد أهم 10 ثغرات في OWASP API.","resources":[["OWASP API Security","https://owasp.org/www-project-api-security/"]],"stages":[{"title":"Auth & Authorization","ar":"الهوية والصلاحيات","topics":["Short-Lived JWTs & Refresh Rotation","Check Object-Level Permissions (BOLA)","Never Expose API Keys in Client JS"]},{"title":"Validation & Abuse Defense","ar":"التحقق والحماية","topics":["Strict Input Schema Validation","Rate Limiting & CORS Allowlist","HTTPS Only & Structured Logs"]}]},{"id":"bp-backend-perf","kind":"bp","group":"Best Practices","groupAr":"أفضل الممارسات","name":"Backend Performance","ar":"أداء الـ Backend","summary":"تحسين الاستعلامات، استخدام Caching، تقليل زمن الاستجابة، والضغط.","summaryEn":"Speed up APIs with indexing, caching, pagination, async queues, and profiling.","bis":false,"level":"Best Practice","time":"Checklist","project":"Profile a slow endpoint and cut response time using indexes & caching.","projectAr":"قِس أداء endpoint بطيء وحسّنه بالفهارس والتخزين المؤقت.","resources":[["web.dev Performance","https://web.dev/learn/performance"]],"stages":[{"title":"Database & Queries","ar":"قواعد البيانات","topics":["Eliminate N+1 Queries","Add Proper SQL Indexes","Paginate Large Lists"]},{"title":"Caching & Network","ar":"التخزين المؤقت والشبكة","topics":["Redis / HTTP Cache Headers","Gzip / Brotli Compression","Connection Pooling & Profiling"]}]},{"id":"bp-code-review","kind":"bp","group":"Best Practices","groupAr":"أفضل الممارسات","name":"Code Review","ar":"أفضل ممارسات مراجعة الكود","summary":"جعل الـ Pull Requests صغيرة وواضحة ومراجعة الجودة والأمان باحترام.","summaryEn":"Keep PRs small, focus on correctness/security, and give kind, actionable feedback.","bis":false,"level":"Best Practice","time":"Checklist","project":"Adopt a crisp 5-point PR template across your team repository.","projectAr":"طبّق قالب Pull Request من 5 نقاط واضحة داخل مشروعك.","resources":[["Google Eng Practices","https://google.github.io/eng-practices/review/"]],"stages":[{"title":"Author Habits","ar":"عادات كاتب الكود","topics":["Keep PRs Small & Focused","Add Clear Context & Screenshots","Run Linter & Tests First"]},{"title":"Reviewer Habits","ar":"عادات المراجع","topics":["Check Logic, Edge Cases & Security","Distinguish Blocker vs Nit","Explain Why Clearly"]}]},{"id":"bp-frontend-perf","kind":"bp","group":"Best Practices","groupAr":"أفضل الممارسات","name":"Frontend Performance","ar":"أداء الـ Frontend","summary":"تسريع تحميل الصفحات، ضغط الصور، وتقليل حجم JavaScript وCore Web Vitals.","summaryEn":"Optimize LCP, INP, CLS, images, fonts, bundles, and rendering speed.","bis":true,"level":"Best Practice","time":"Checklist","project":"Audit your portfolio page and push Core Web Vitals into the green.","projectAr":"افحص سرعة صفحة البورتفوليو وحسّن مؤشرات Core Web Vitals.","resources":[["web.dev Vitals","https://web.dev/articles/vitals"]],"stages":[{"title":"Assets & Loading","ar":"الأصول والتحميل","topics":["Compress Images (WebP/AVIF)","Lazy Load Below-the-Fold Media","Preload Critical Fonts"]},{"title":"JS & Rendering","ar":"JavaScript والعرض","topics":["Code Splitting & Minification","Avoid Layout Shifts (CLS)","Measure with Lighthouse"]}]}];
+
+    const STORAGE_KEY = 'ylh_roadmaps_progress_v2';
+    const THEME_KEY = 'ylh_theme';
+
+    let state = {
+      kind: 'all',
+      group: 'all',
+      bisOnly: false,
+      query: '',
+      activeId: null,
+      progress: {}
     };
 
-    const TRACKS = [
-      {
-        id: 'data-analyst', label: 'Data Analyst',
-        desc: 'Excel → SQL → Python → Power BI → Portfolio Projects',
-        stages: [
-          { title: 'Stage 1 · Core Foundations', nodes: [
-            { id: 'da-excel', name: 'Excel & Spreadsheets', time: '2 Weeks', lvl: 'Beginner', ar: 'أتقن XLOOKUP و Pivot Tables والتنظيف السريع للبيانات وبناء لوحات KPI بسيطة.', res: [RES.excel, RES.kaggle], proj: 'Build an interactive Monthly Sales & Expense Dashboard in Excel.' },
-            { id: 'da-stats', name: 'Descriptive Statistics', time: '2 Weeks', lvl: 'Beginner', ar: 'المتوسط، الوسيط، الانحراف المعياري، التوزيع الطبيعي، وفهم الارتباط vs السببية.', res: [RES.kaggle, RES.rsh], proj: 'Summarize a real sales CSV using KPIs and outlier checks.' },
-          ]},
-          { title: 'Stage 2 · Databases & SQL', nodes: [
-            { id: 'da-sql', name: 'SQL Queries & Joins', time: '3 Weeks', lvl: 'Core', ar: 'SELECT و WHERE و GROUP BY و JOINs و CTEs و Window Functions (أهم مهارة في أي إنترفيو).', res: [RES.sqlbolt, RES.mslearn], proj: 'Answer 15 business questions on an e-commerce SQL database.' },
-            { id: 'da-clean', name: 'Data Cleaning & ETL', time: '2 Weeks', lvl: 'Core', ar: 'التعامل مع القيم الناقصة، التكرارات، توحيد التواريخ والعملات، وتجهيز الجداول للتحليل.', res: [RES.kaggle, RES.mslearn], proj: 'Clean a messy 10k-row dataset into an analysis-ready table.' },
-          ]},
-          { title: 'Stage 3 · BI & Visualization', nodes: [
-            { id: 'da-pbi', name: 'Power BI & DAX', time: '3 Weeks', lvl: 'Intermediate', ar: 'تصميم Star Schema وكتابة مقاييس DAX وبناء داشبورد تفاعلي للإدارة.', res: [RES.pbi, RES.mslearn], proj: 'Publish a 3-page Executive Power BI dashboard.' },
-            { id: 'da-py', name: 'Python (Pandas)', time: '3 Weeks', lvl: 'Intermediate', ar: 'أتمتة تنظيف البيانات وتحليلها بسرعة باستخدام Pandas و Matplotlib.', res: [RES.kaggle, RES.fcc], proj: 'Write a Jupyter notebook analyzing customer churn drivers.' },
-          ]},
-          { title: 'Stage 4 · Job Readiness', nodes: [
-            { id: 'da-story', name: 'Data Storytelling', time: '1 Week', lvl: 'Career', ar: 'حوّل الأرقام لتوصيات عملية واضحة يفهمها المدير غير التقني في 3 شرائح.', res: [RES.rsh], proj: 'Record a 2-minute LinkedIn walkthrough of your best dashboard.' },
-            { id: 'da-port', name: 'GitHub & Portfolio', time: '1 Week', lvl: 'Career', ar: 'ارفع 3 مشاريع موثقة بـ README نضيف على GitHub ورابط مباشر على LinkedIn.', res: [RES.git, RES.rsh], proj: 'Publish your complete Data Analyst Portfolio repo.' },
-          ]},
-        ]
-      },
-      {
-        id: 'backend-dotnet', label: 'Backend / .NET',
-        desc: 'C# → ASP.NET Core → SQL Server → REST APIs → Deployment',
-        stages: [
-          { title: 'Stage 1 · Programming Core', nodes: [
-            { id: 'be-cs', name: 'C# & OOP Mastery', time: '3 Weeks', lvl: 'Beginner', ar: 'المتغيرات، الكلاسات، الوراثة، Interfaces، LINQ، والـ Async/Await.', res: [RES.mslearn], proj: 'Build a CLI Task & Inventory Manager in C#.' },
-            { id: 'be-git', name: 'Git & GitHub Flow', time: '1 Week', lvl: 'Beginner', ar: 'Branches و Pull Requests وحل التعارضات وتنظيم الـ commits باحتراف.', res: [RES.git], proj: 'Ship a multi-branch project using clean PRs.' },
-          ]},
-          { title: 'Stage 2 · Databases & APIs', nodes: [
-            { id: 'be-sql', name: 'SQL Server & EF Core', time: '3 Weeks', lvl: 'Core', ar: 'تصميم العلاقات، Indexes، Migrations، وكتابة استعلامات سريعة بدون N+1.', res: [RES.sqlbolt, RES.mslearn], proj: 'Design a normalized Student & Courses DB schema.' },
-            { id: 'be-api', name: 'ASP.NET Core Web API', time: '3 Weeks', lvl: 'Core', ar: 'بناء RESTful APIs، التحقق من المدخلات، معالجة الأخطاء، وتوثيق Swagger/OpenAPI.', res: [RES.mslearn, RES.rsh], proj: 'Build a full CRUD API with filtering and pagination.' },
-          ]},
-          { title: 'Stage 3 · Auth & Production', nodes: [
-            { id: 'be-auth', name: 'JWT Auth & Security', time: '2 Weeks', lvl: 'Intermediate', ar: 'تشفير الباسوردات، صلاحيات الأدمن/الطالب، وحماية الـ endpoints من الثغرات.', res: [RES.owasp, RES.mslearn], proj: 'Add Login, Register & Role-based access to your API.' },
-            { id: 'be-dep', name: 'Docker & Cloud Deploy', time: '2 Weeks', lvl: 'Career', ar: 'رفع المشروع على سيرفر حقيقي بـ HTTPS ومراقبة الأداء واللوجز.', res: [RES.rsh, RES.mslearn], proj: 'Deploy your live API with Swagger documentation.' },
-          ]},
-        ]
-      },
-      {
-        id: 'frontend', label: 'Frontend',
-        desc: 'HTML/CSS → Modern JS → React / TypeScript → Performance',
-        stages: [
-          { title: 'Stage 1 · Web Core', nodes: [
-            { id: 'fe-html', name: 'Semantic HTML & CSS', time: '3 Weeks', lvl: 'Beginner', ar: 'بناء صفحات سريعة ومتجاوبة بـ Flexbox و Grid مع دعم RTL و Dark Mode.', res: [RES.mdn, RES.fcc], proj: 'Build a responsive portfolio landing page.' },
-            { id: 'fe-js', name: 'Modern JavaScript (ES6+)', time: '4 Weeks', lvl: 'Core', ar: 'DOM، Events، Fetch API، Promises، Async/Await، و LocalStorage.', res: [RES.mdn, RES.fcc], proj: 'Build a live search & filter web app using a public API.' },
-          ]},
-          { title: 'Stage 2 · Frameworks', nodes: [
-            { id: 'fe-react', name: 'React & State', time: '4 Weeks', lvl: 'Intermediate', ar: 'Components، Hooks، Routing، وإدارة الحالة بسلاسة.', res: [RES.fcc, RES.rsh], proj: 'Build a full interactive Quiz or Tracker app in React.' },
-            { id: 'fe-ts', name: 'TypeScript Basics', time: '2 Weeks', lvl: 'Intermediate', ar: 'تأمين الكود بأنواع واضحة وتقليل الأخطاء قبل التشغيل.', res: [RES.rsh], proj: 'Convert a JS project to strict TypeScript.' },
-          ]},
-        ]
-      },
-      {
-        id: 'fullstack', label: 'Full Stack',
-        desc: 'Frontend + Backend + Databases + Auth + Live Deployment',
-        stages: [
-          { title: 'Stage 1 · End-to-End Core', nodes: [
-            { id: 'fs-ui', name: 'UI & Responsive CSS', time: '3 Weeks', lvl: 'Beginner', ar: 'تصميم واجهات نظيفة سريعة على الموبايل والكمبيوتر.', res: [RES.mdn], proj: 'Clone a clean dashboard layout.' },
-            { id: 'fs-api', name: 'APIs & Database Design', time: '4 Weeks', lvl: 'Core', ar: 'ربط الواجهة بـ REST API وقاعدة بيانات علاقية حقيقية.', res: [RES.sqlbolt, RES.mslearn], proj: 'Build a full-stack Notes or Expense Tracker.' },
-          ]},
-          { title: 'Stage 2 · Shipping', nodes: [
-            { id: 'fs-auth', name: 'Auth, CORS & Security', time: '2 Weeks', lvl: 'Intermediate', ar: 'حماية البيانات، إدارة الجلسات، ومنع XSS و SQL Injection.', res: [RES.owasp], proj: 'Add secure auth & user roles.' },
-            { id: 'fs-cicd', name: 'GitHub Actions & Hosting', time: '1 Week', lvl: 'Career', ar: 'أتمتة النشر المستمر ومراقبة الأخطاء.', res: [RES.git, RES.rsh], proj: 'Set up auto-deploy on every git push.' },
-          ]},
-        ]
-      },
-      {
-        id: 'cybersecurity', label: 'Cyber Security',
-        desc: 'Networking → Linux → OWASP Web Security → SOC Basics',
-        stages: [
-          { title: 'Stage 1 · Systems & Networks', nodes: [
-            { id: 'cs-net', name: 'Networking (TCP/IP, DNS)', time: '3 Weeks', lvl: 'Beginner', ar: 'فهم البروتوكولات، البورتات، HTTP/HTTPS، وجدران الحماية.', res: [RES.thm, RES.rsh], proj: 'Map out network traffic basics using Wireshark.' },
-            { id: 'cs-linux', name: 'Linux Command Line', time: '2 Weeks', lvl: 'Beginner', ar: 'الصلاحيات، العمليات، SSH، والسكريبتات الأساسية.', res: [RES.thm], proj: 'Complete beginner Linux rooms on TryHackMe.' },
-          ]},
-          { title: 'Stage 2 · Web & Defense', nodes: [
-            { id: 'cs-owasp', name: 'OWASP Top 10', time: '3 Weeks', lvl: 'Core', ar: 'SQL Injection، XSS، CSRF، و Broken Access Control وكيفية سدها.', res: [RES.owasp, RES.thm], proj: 'Audit a sample vulnerable web app and document fixes.' },
-            { id: 'cs-soc', name: 'SIEM & Log Analysis', time: '2 Weeks', lvl: 'Intermediate', ar: 'قراءة اللوجز واكتشاف الأنشطة المشبوهة والتنبيهات الأمنية.', res: [RES.thm, RES.rsh], proj: 'Write a mini incident report from sample logs.' },
-          ]},
-        ]
-      },
-      {
-        id: 'ai-ds', label: 'AI & Data Science',
-        desc: 'Python → Math/Stats → Machine Learning → Applied LLMs',
-        stages: [
-          { title: 'Stage 1 · Data & Python', nodes: [
-            { id: 'ai-py', name: 'Python & NumPy/Pandas', time: '3 Weeks', lvl: 'Beginner', ar: 'أساسيات بايثون والتعامل مع المصفوفات والجداول الكبيرة.', res: [RES.kaggle, RES.fcc], proj: 'Explore and plot an open Kaggle dataset.' },
-            { id: 'ai-ml', name: 'Supervised ML Basics', time: '4 Weeks', lvl: 'Core', ar: 'Regression و Classification وتقييم الموديلز بـ Scikit-Learn.', res: [RES.kaggle, RES.rsh], proj: 'Build a house-price or churn predictor model.' },
-          ]},
-          { title: 'Stage 2 · Modern AI', nodes: [
-            { id: 'ai-llm', name: 'Prompting & LLM APIs', time: '2 Weeks', lvl: 'Intermediate', ar: 'بناء مساعدات ذكية عملية ودمج RAG بأمان بدون تسريب مفاتيح API.', res: [RES.mslearn, RES.rsh], proj: 'Build a domain-specific AI study assistant.' },
-          ]},
-        ]
-      },
-      {
-        id: 'sql-bi', label: 'SQL & BI Engineer',
-        desc: 'Data Modeling → Advanced SQL → ETL → Enterprise Dashboards',
-        stages: [
-          { title: 'Stage 1 · Modeling & SQL', nodes: [
-            { id: 'bi-erd', name: 'ERD & Star Schema', time: '2 Weeks', lvl: 'Core', ar: 'تصميم Fact & Dimension tables لتسريع تقارير الأعمال.', res: [RES.mslearn, RES.sqlbolt], proj: 'Design a retail Star Schema from raw CSVs.' },
-            { id: 'bi-adv', name: 'Advanced T-SQL / Tuning', time: '3 Weeks', lvl: 'Intermediate', ar: 'Window Functions، Views، Stored Procedures، و Execution Plans.', res: [RES.sqlbolt, RES.mslearn], proj: 'Optimize slow queries using proper indexing.' },
-          ]},
-        ]
-      },
-      {
-        id: 'financial-analyst', label: 'Financial Analyst',
-        desc: 'Accounting → Ratios → Financial Modeling → Valuation',
-        stages: [
-          { title: 'Stage 1 · Statements & Excel', nodes: [
-            { id: 'fa-acc', name: '3 Financial Statements', time: '3 Weeks', lvl: 'Beginner', ar: 'قائمة الدخل، الميزانية، والتدفقات النقدية وكيفية ربطهم معاً.', res: [RES.cfa, RES.excel], proj: 'Analyze a real EGX company annual report.' },
-            { id: 'fa-mod', name: 'Excel 3-Statement Model', time: '3 Weeks', lvl: 'Core', ar: 'بناء نموذج مالي ديناميكي وحساب النسب المالية (ROE, Liquidity).', res: [RES.excel, RES.cfa], proj: 'Build a 3-year forecast model with scenarios.' },
-          ]},
-        ]
-      },
-      {
-        id: 'devops', label: 'DevOps',
-        desc: 'Linux → Git → Docker → CI/CD → Cloud → Monitoring',
-        stages: [
-          { title: 'Stage 1 · Core Ops', nodes: [
-            { id: 'do-linux', name: 'Linux & Shell Scripting', time: '3 Weeks', lvl: 'Beginner', ar: 'إدارة السيرفرات، SSH، الصلاحيات، وأتمتة المهام بـ Bash.', res: [RES.rsh], proj: 'Write a backup & log rotation Bash script.' },
-            { id: 'do-docker', name: 'Docker & Containers', time: '3 Weeks', lvl: 'Core', ar: 'Dockerfile و Docker Compose وتشغيل الخدمات المعزولة.', res: [RES.rsh, RES.mslearn], proj: 'Containerize a full Web API + DB stack.' },
-          ]},
-          { title: 'Stage 2 · Automation & Cloud', nodes: [
-            { id: 'do-cicd', name: 'CI/CD (GitHub Actions)', time: '2 Weeks', lvl: 'Intermediate', ar: 'اختبار وبناء ونشر الكود تلقائياً مع كل Push.', res: [RES.git, RES.rsh], proj: 'Build an auto-test + deploy pipeline.' },
-            { id: 'do-k8s', name: 'Kubernetes & Cloud Basics', time: '4 Weeks', lvl: 'Career', ar: 'توزيع الأحمال، Scaling، ومراقبة السيرفرات في الإنتاج.', res: [RES.rsh], proj: 'Deploy a containerized app to cloud free tier.' },
-          ]},
-        ]
-      },
-      {
-        id: 'ai-engineer', label: 'AI Engineer',
-        desc: 'LLM APIs → Prompt Engineering → RAG → Evaluation → Agents',
-        stages: [
-          { title: 'Stage 1 · Applied LLMs', nodes: [
-            { id: 'aie-prompt', name: 'Structured Prompting', time: '2 Weeks', lvl: 'Beginner', ar: 'تصميم Prompts دقيقة ومخرجات JSON موثوقة لتطبيقات حقيقية.', res: [RES.mslearn, RES.rsh], proj: 'Build an automated CV bullet improver.' },
-            { id: 'aie-rag', name: 'Embeddings & RAG', time: '3 Weeks', lvl: 'Core', ar: 'ربط نماذج AI بملفات PDF وقواعد بيانات حقيقية بدون هلوسة.', res: [RES.rsh, RES.kaggle], proj: 'Build a Q&A assistant over your study PDFs.' },
-          ]},
-        ]
-      },
-      {
-        id: 'mobile', label: 'Mobile (Flutter)',
-        desc: 'Dart → Flutter UI → State → REST APIs → Store Release',
-        stages: [
-          { title: 'Stage 1 · Cross-Platform Core', nodes: [
-            { id: 'mb-dart', name: 'Dart & Flutter Widgets', time: '3 Weeks', lvl: 'Beginner', ar: 'بناء واجهات Android و iOS من كود واحد سريع وسلس.', res: [RES.rsh, RES.fcc], proj: 'Build a study timer & habit tracker app.' },
-            { id: 'mb-api', name: 'State & API Integration', time: '3 Weeks', lvl: 'Core', ar: 'الربط مع APIs وحفظ البيانات محلياً ونشر APK.', res: [RES.rsh], proj: 'Ship a mobile client for your portal.' },
-          ]},
-        ]
-      },
-      {
-        id: 'ui-ux', label: 'UI/UX Design',
-        desc: 'UX Research → Wireframes → Figma → Design Systems → Handoff',
-        stages: [
-          { title: 'Stage 1 · Design Foundations', nodes: [
-            { id: 'ux-res', name: 'User Flows & Wireframes', time: '2 Weeks', lvl: 'Beginner', ar: 'تخطيط رحلة المستخدم وتبسيط الشاشات قبل اختيار الألوان.', res: [RES.rsh], proj: 'Wireframe a 5-screen learning app flow.' },
-            { id: 'ux-fig', name: 'Figma & Auto Layout', time: '3 Weeks', lvl: 'Core', ar: 'بناء Components و Design System متكامل (Dark/Light).', res: [RES.rsh], proj: 'Design a complete mobile & web dashboard kit.' },
-          ]},
-        ]
-      },
-      {
-        id: 'qa', label: 'QA & Testing',
-        desc: 'Manual Testing → Bug Reports → API Testing → Playwright',
-        stages: [
-          { title: 'Stage 1 · Testing Core', nodes: [
-            { id: 'qa-man', name: 'Test Cases & Bug Reporting', time: '2 Weeks', lvl: 'Beginner', ar: 'كتابة سيناريوهات اختبار دقيقة وتقارير Bugs واضحة للمبرمجين.', res: [RES.rsh], proj: 'Write a full test plan for a login & checkout flow.' },
-            { id: 'qa-auto', name: 'Automation (Playwright)', time: '3 Weeks', lvl: 'Core', ar: 'أتمتة اختبارات المتصفح والـ APIs مع CI/CD.', res: [RES.rsh, RES.fcc], proj: 'Automate 10 end-to-end tests on a sample site.' },
-          ]},
-        ]
-      },
-      {
-        id: 'pm', label: 'Product Manager',
-        desc: 'Discovery → PRDs → Prioritization → KPIs → Launches',
-        stages: [
-          { title: 'Stage 1 · Product Core', nodes: [
-            { id: 'pm-prd', name: 'Problem Discovery & PRD', time: '2 Weeks', lvl: 'Beginner', ar: 'تحويل مشاكل المستخدمين لمواصفات واضحة وترتيب الأولويات.', res: [RES.rsh], proj: 'Write a 2-page PRD for a new student feature.' },
-            { id: 'pm-kpi', name: 'Product Analytics & KPIs', time: '2 Weeks', lvl: 'Core', ar: 'قياس Retention و Funnel و Activation واتخاذ القرار بالبيانات.', res: [RES.kaggle, RES.rsh], proj: 'Define North Star metric & tracking plan.' },
-          ]},
-        ]
-      },
-      {
-        id: 'marketing', label: 'Digital Marketing',
-        desc: 'Content → SEO → Paid Ads → Analytics → Conversion',
-        stages: [
-          { title: 'Stage 1 · Growth Core', nodes: [
-            { id: 'dm-seo', name: 'Content & SEO Basics', time: '2 Weeks', lvl: 'Beginner', ar: 'كتابة محتوى يجذب الجمهور وتحسين الظهور في بحث جوجل.', res: [RES.rsh], proj: 'Build a 30-day content calendar for a product.' },
-            { id: 'dm-ads', name: 'Analytics & Campaign KPIs', time: '2 Weeks', lvl: 'Core', ar: 'حساب CTR و CPA و ROAS وتحسين الحملات بالأرقام.', res: [RES.kaggle], proj: 'Analyze a mock ad campaign CSV and propose cuts.' },
-          ]},
-        ]
-      },
-      { id: 'data-engineer', label: 'Data Engineer', desc: 'SQL → Python → ETL Pipelines → Warehousing → Orchestration', stages: [
-        { title: 'Stage 1 · Storage & Pipelines', nodes: [
-          { id: 'de-sql', name: 'Advanced SQL & Modeling', time: '3 Weeks', lvl: 'Core', ar: 'تصميم Data Warehouse بـ Star Schema و Snowflake و Window Functions.', res: [RES.sqlbolt, RES.mslearn], proj: 'Design a retail sales Data Warehouse schema.' },
-          { id: 'de-etl', name: 'Python ETL & Airflow Basics', time: '3 Weeks', lvl: 'Intermediate', ar: 'سحب وتنظيف وتحميل البيانات أوتوماتيكياً على جدول زمني.', res: [RES.kaggle, RES.mslearn], proj: 'Build an automated CSV-to-DB ETL pipeline.' }
-        ]}
-      ]},
-      { id: 'ml-eng', label: 'Machine Learning', desc: 'Math → Scikit-Learn → Neural Nets → Deployment', stages: [
-        { title: 'Stage 1 · ML Core', nodes: [
-          { id: 'ml-prep', name: 'Feature Engineering & EDA', time: '3 Weeks', lvl: 'Core', ar: 'تجهيز البيانات واكتشاف الأنماط وبناء Features قوية.', res: [RES.kaggle], proj: 'Run full EDA on a real tabular dataset.' },
-          { id: 'ml-mod', name: 'Supervised & Evaluation', time: '4 Weeks', lvl: 'Intermediate', ar: 'تدريب ومقارنة الموديلز وقياس الدقة والـ Overfitting.', res: [RES.kaggle, RES.fcc], proj: 'Compare 3 ML models on a classification task.' }
-        ]}
-      ]},
-      { id: 'mlops', label: 'MLOps', desc: 'ML Pipelines → Tracking → Docker → Serving → Monitoring', stages: [
-        { title: 'Stage 1 · Production ML', nodes: [
-          { id: 'mlo-track', name: 'Experiment Tracking & APIs', time: '3 Weeks', lvl: 'Intermediate', ar: 'حفظ نسخ الموديلز وتشغيلها كـ REST API.', res: [RES.mslearn], proj: 'Serve a trained model behind FastAPI + Docker.' }
-        ]}
-      ]},
-      { id: 'devsecops', label: 'DevSecOps', desc: 'CI/CD → Security Scans → Secrets → Hardening', stages: [
-        { title: 'Stage 1 · Secure Delivery', nodes: [
-          { id: 'dso-scan', name: 'SAST, Secrets & Containers', time: '3 Weeks', lvl: 'Intermediate', ar: 'فحص الثغرات في الكود والصور قبل النشر وتأمين المفاتيح.', res: [RES.owasp, RES.git], proj: 'Add secret & dependency checks in GitHub Actions.' }
-        ]}
-      ]},
-      { id: 'network-eng', label: 'Network Engineer', desc: 'TCP/IP → Routing → Switching → Firewalls → DNS', stages: [
-        { title: 'Stage 1 · Core Networking', nodes: [
-          { id: 'ne-tcp', name: 'IPv4, Subnets, DNS & HTTP', time: '3 Weeks', lvl: 'Beginner', ar: 'فهم تقسيم الشبكات والبروتوكولات الأساسية ومسار البيانات.', res: [RES.thm], proj: 'Map a home/office LAN subnetting plan.' }
-        ]}
-      ]},
-      { id: 'software-arch', label: 'Software Architect', desc: 'Design Patterns → System Design → Scaling → Trade-offs', stages: [
-        { title: 'Stage 1 · Architecture', nodes: [
-          { id: 'sa-pat', name: 'SOLID & Clean Architecture', time: '3 Weeks', lvl: 'Intermediate', ar: 'كتابة كود قابل للتوسيع والصيانة وفصل الطبقات بوضوح.', res: [RES.mslearn], proj: 'Refactor a monolith API into clean layers.' }
-        ]}
-      ]},
-      { id: 'android', label: 'Android', desc: 'Kotlin → Jetpack Compose → APIs → Room DB → Play Store', stages: [
-        { title: 'Stage 1 · Android Core', nodes: [
-          { id: 'an-kt', name: 'Kotlin & Compose UI', time: '4 Weeks', lvl: 'Beginner', ar: 'بناء شاشات أندرويد حديثة وسريعة باستخدام Jetpack Compose.', res: [RES.fcc], proj: 'Build a daily study checklist app.' }
-        ]}
-      ]},
-      { id: 'ios', label: 'iOS', desc: 'Swift → SwiftUI → Networking → CoreData → App Store', stages: [
-        { title: 'Stage 1 · iOS Core', nodes: [
-          { id: 'ios-sw', name: 'Swift & SwiftUI Basics', time: '4 Weeks', lvl: 'Beginner', ar: 'تطوير تطبيقات آيفون بواجهة حديثة ونظيفة.', res: [RES.fcc], proj: 'Build a simple flashcard app in SwiftUI.' }
-        ]}
-      ]},
-      { id: 'game-dev', label: 'Game Developer', desc: 'Unity / Godot → C# → Physics → Levels → Build', stages: [
-        { title: 'Stage 1 · Game Loop', nodes: [
-          { id: 'gd-uni', name: 'Engine Basics & C# Scripting', time: '4 Weeks', lvl: 'Beginner', ar: 'حركة الشخصيات، التصادمات، وتصميم أول مرحلة لعبة.', res: [RES.mslearn], proj: 'Create a playable 2D platformer demo.' }
-        ]}
-      ]},
-      { id: 'seo', label: 'SEO Specialist', desc: 'Keyword Research → On-Page → Technical SEO → Analytics', stages: [
-        { title: 'Stage 1 · Search Growth', nodes: [
-          { id: 'seo-core', name: 'Keywords & Technical Audits', time: '2 Weeks', lvl: 'Beginner', ar: 'تحليل كلمات البحث وسرعة الموقع وتحسين الظهور العضوي.', res: [RES.kaggle], proj: 'Audit a live website for speed & meta tags.' }
-        ]}
-      ]},
-      { id: 'blockchain', label: 'Blockchain', desc: 'Cryptography → Smart Contracts → Solidity → Security', stages: [
-        { title: 'Stage 1 · Web3 Core', nodes: [
-          { id: 'bc-core', name: 'Ledgers & Smart Contracts', time: '3 Weeks', lvl: 'Intermediate', ar: 'فهم البلوكتشين وكتابة عقود ذكية آمنة وتجربتها على Testnet.', res: [RES.owasp], proj: 'Deploy a simple token contract on a testnet.' }
-        ]}
-      ]},
-      { id: 'tech-writer', label: 'Technical Writer', desc: 'Docs Structure → Markdown → API Guides → Style', stages: [
-        { title: 'Stage 1 · Clear Docs', nodes: [
-          { id: 'tw-md', name: 'Markdown, READMEs & APIs', time: '2 Weeks', lvl: 'Beginner', ar: 'توثيق المشاريع والـ APIs بلغة بسيطة واضحة للمطورين.', res: [RES.git, RES.mdn], proj: 'Write a clean README & quickstart guide for an app.' }
-        ]}
-      ]},
-      { id: 'python-skill', label: 'Python Track', desc: 'Syntax → OOP → Files/APIs → Pandas → Automation', stages: [
-        { title: 'Stage 1 · Python Mastery', nodes: [
-          { id: 'py-1', name: 'Core Syntax & Data Structures', time: '2 Weeks', lvl: 'Beginner', ar: 'القوائم، القواميس، الحلقات، الدوال، وقراءة الملفات.', res: [RES.fcc, RES.kaggle], proj: 'Build a CSV expense report generator.' },
-          { id: 'py-2', name: 'APIs, Automation & Pandas', time: '3 Weeks', lvl: 'Core', ar: 'سحب البيانات من الـ APIs وتحليلها وتنظيفها آلياً.', res: [RES.kaggle], proj: 'Automate a weekly summary Excel export.' }
-        ]}
-      ]},
-      { id: 'sql-skill', label: 'SQL Track', desc: 'SELECT → JOINs → Aggregations → CTEs → Window Functions', stages: [
-        { title: 'Stage 1 · SQL Mastery', nodes: [
-          { id: 'sq-1', name: 'SELECT, WHERE, GROUP BY, JOIN', time: '2 Weeks', lvl: 'Beginner', ar: 'أهم أوامر الاستعلام والربط بين الجداول في أي وظيفة بيانات.', res: [RES.sqlbolt, RES.mslearn], proj: 'Solve all 18 SQLBolt interactive lessons.' },
-          { id: 'sq-2', name: 'CTEs, Subqueries & Indexing', time: '2 Weeks', lvl: 'Intermediate', ar: 'كتابة استعلامات متقدمة وسريعة لتقارير الشركات.', res: [RES.mslearn], proj: 'Write 10 cohort & ranking SQL queries.' }
-        ]}
-      ]},
-      { id: 'git-skill', label: 'Git & GitHub', desc: 'Init → Commits → Branches → Pull Requests → Pages', stages: [
-        { title: 'Stage 1 · Version Control', nodes: [
-          { id: 'gt-1', name: 'Commits, Branches & PRs', time: '1 Week', lvl: 'Beginner', ar: 'حفظ شغلك وإدارة النسخ وحل تعارضات الفريق باحتراف.', res: [RES.git], proj: 'Publish a documented repo on GitHub Pages.' }
-        ]}
-      ]},
-      { id: 'excel-pbi', label: 'Excel & Power BI', desc: 'Formulas → Pivot Tables → Power Query → DAX → Dashboards', stages: [
-        { title: 'Stage 1 · BI Foundations', nodes: [
-          { id: 'ep-1', name: 'XLOOKUP, Pivots & Power Query', time: '2 Weeks', lvl: 'Beginner', ar: 'تنظيف الجداول وبناء تقارير ديناميكية تشتغل بكليك واحدة.', res: [RES.excel, RES.pbi], proj: 'Build an executive KPI dashboard in Excel & Power BI.' }
-        ]}
-      ]}
-    ];
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved && typeof saved === 'object') state.progress = saved;
+    } catch (e) {}
 
-    let state = (() => {
-      try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
+    // [AR] حفظ وتطبيق الوضع الليلي/النهاري | [EN] Persist & toggle Dark/Light theme
+    (function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
     })();
-    const saveState = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} };
 
-    let activeTrackId = TRACKS[0].id;
-    let activeNodeId = TRACKS[0].stages[0].nodes[0].id;
-    let query = '';
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
 
-    /* Theme sync */
-    function applyTheme(t) {
-      document.documentElement.classList.toggle('dark', t === 'dark');
-      document.getElementById('themeToggleBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
-      try { localStorage.setItem('bis_portal_theme_v1', t); } catch {}
-    }
-    applyTheme(localStorage.getItem('bis_portal_theme_v1') || 'dark');
-    document.getElementById('themeToggleBtn').onclick = () => {
-      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
-    };
-
-    function getTrack() { return TRACKS.find(t => t.id === activeTrackId) || TRACKS[0]; }
-    function allNodes(tr) { return tr.stages.flatMap(s => s.nodes); }
-
-    function renderTracksBar() {
-      const bar = document.getElementById('tracksBar'); bar.innerHTML = '';
-      TRACKS.forEach(t => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'track-btn' + (t.id === activeTrackId ? ' active' : '');
-        b.textContent = t.label;
-        b.onclick = () => {
-          activeTrackId = t.id;
-          activeNodeId = t.stages[0].nodes[0].id;
-          renderAll();
-        };
-        bar.appendChild(b);
-      });
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch (e) {}
     }
 
-    function renderFlow() {
-      const tr = getTrack();
-      document.getElementById('trackTitle').textContent = tr.label + ' Roadmap';
-      document.getElementById('trackDesc').textContent = tr.desc;
-      const nodes = allNodes(tr);
-      const doneCount = nodes.filter(n => state[n.id] === 'done').length;
-      const pct = nodes.length ? Math.round((doneCount / nodes.length) * 100) : 0;
-      document.getElementById('progFill').style.width = pct + '%';
-      document.getElementById('progPct').textContent = `${pct}% (${doneCount}/${nodes.length})`;
+    function topicKey(trackId, sIdx, tIdx) {
+      return trackId + ':' + sIdx + ':' + tIdx;
+    }
 
-      const wrap = document.getElementById('flowWrap'); wrap.innerHTML = '';
-      tr.stages.forEach((st, sIdx) => {
-        const filtered = st.nodes.filter(n => !query || (n.name + ' ' + n.ar).toLowerCase().includes(query));
-        if (!filtered.length) return;
-        if (sIdx > 0) {
-          const c = document.createElement('div'); c.className = 'connector'; wrap.appendChild(c);
-        }
-        const box = document.createElement('div'); box.className = 'stage-box';
-        box.innerHTML = `<div class="stage-pill">${st.title}</div><div class="connector"></div>`;
-        const grid = document.createElement('div'); grid.className = 'nodes-grid';
-        filtered.forEach(n => {
-          const stVal = state[n.id] || 'todo';
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `node ${stVal} ${n.id === activeNodeId ? 'selected' : ''}`;
-          btn.innerHTML = `
-            <span class="n-dot">${stVal === 'done' ? '✓' : (stVal === 'learning' ? '•' : '')}</span>
-            <span><div class="n-title">${n.name}</div><div class="n-meta">${n.lvl} · ${n.time}</div></span>
-          `;
-          btn.onclick = () => { activeNodeId = n.id; renderAll(); };
-          grid.appendChild(btn);
+    function getTopicStatus(trackId, sIdx, tIdx) {
+      return state.progress[topicKey(trackId, sIdx, tIdx)] || 'todo';
+    }
+
+    function getTrackStats(track) {
+      let total = 0, done = 0, learning = 0;
+      track.stages.forEach((st, sIdx) => {
+        st.topics.forEach((_, tIdx) => {
+          total++;
+          const v = getTopicStatus(track.id, sIdx, tIdx);
+          if (v === 'done') done++;
+          else if (v === 'learning') learning++;
         });
-        box.appendChild(grid);
-        wrap.appendChild(box);
+      });
+      return { total, done, learning, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function updateGlobalStats() {
+      let totalTopics = 0, doneTopics = 0;
+      ROADMAPS_DATA.forEach(t => {
+        const s = getTrackStats(t);
+        totalTopics += s.total;
+        doneTopics += s.done;
+      });
+      const pct = totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0;
+      document.getElementById('statDone').textContent = pct + '%';
+    }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function getFilteredTracks() {
+      const q = state.query.trim().toLowerCase();
+      return ROADMAPS_DATA.filter(t => {
+        if (state.kind !== 'all' && t.kind !== state.kind) return false;
+        if (state.group !== 'all' && t.group !== state.group) return false;
+        if (state.bisOnly && !t.bis) return false;
+        if (q) {
+          const hay = [
+            t.name, t.ar, t.group, t.groupAr, t.summary, t.summaryEn,
+            ...t.stages.flatMap(s => [s.title, s.ar, ...s.topics])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
     }
 
-    function renderDetail() {
-      const tr = getTrack();
-      const node = allNodes(tr).find(n => n.id === activeNodeId) || allNodes(tr)[0];
-      if (!node) return;
-      const cur = state[node.id] || 'todo';
-      const card = document.getElementById('detailCard');
-      card.innerHTML = `
-        <h2>${node.name}</h2>
-        <div class="d-badges"><span class="d-badge">${node.lvl}</span><span class="d-badge">${node.time}</span><span class="d-badge">${tr.label}</span></div>
-        <div class="d-ar">${node.ar}</div>
-        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);">Your Progress Status · حالة تقدمك</div>
-        <div class="status-row">
-          ${[['todo','To Learn · قادم'],['learning','Learning · جاري'],['done','Done · تم'],['skip','Skip · تخطي']].map(([k,lbl]) =>
-            `<button type="button" class="st-btn ${cur === k ? 'active' : ''}" data-st="${k}">${lbl}</button>`
-          ).join('')}
-        </div>
-        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-top:10px;">Portfolio Project Idea · فكرة مشروع للبورتفوليو</div>
-        <p style="margin:4px 0 10px;font-size:0.84rem;">${node.proj}</p>
-        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);">Free Curated Resources · مصادر مجانية موثوقة</div>
-        <ul class="res-list">${node.res.map(r => `<li><a href="${r.u}" target="_blank" rel="noopener">${r.t} ↗</a></li>`).join('')}</ul>
+    function renderSubgroups() {
+      const bar = document.getElementById('subgroupBar');
+      const pool = state.kind === 'all' ? ROADMAPS_DATA : ROADMAPS_DATA.filter(t => t.kind === state.kind);
+      const map = new Map();
+      pool.forEach(t => { if (!map.has(t.group)) map.set(t.group, t.groupAr); });
+      if (state.group !== 'all' && !map.has(state.group)) state.group = 'all';
+
+      let html = `<button class="sg-btn ${state.group === 'all' ? 'active' : ''}" type="button" data-group="all">All Groups · كل الأقسام</button>`;
+      map.forEach((ar, g) => {
+        html += `<button class="sg-btn ${state.group === g ? 'active' : ''}" type="button" data-group="${esc(g)}">${esc(g)} · ${esc(ar)}</button>`;
+      });
+      bar.innerHTML = html;
+      bar.querySelectorAll('.sg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.group = btn.getAttribute('data-group');
+          renderSubgroups();
+          renderCatalog();
+        });
+      });
+    }
+
+    function renderCatalog() {
+      const root = document.getElementById('catalogRoot');
+      const items = getFilteredTracks();
+      if (!items.length) {
+        root.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة لبحثك. جرّب كلمة تانية أو امسح البحث.</div>`;
+        return;
+      }
+
+      // Group strictly by subgroup while keeping logical order
+      const groups = [];
+      const idxMap = new Map();
+      items.forEach(item => {
+        if (!idxMap.has(item.group)) {
+          idxMap.set(item.group, groups.length);
+          groups.push({ group: item.group, groupAr: item.groupAr, items: [] });
+        }
+        groups[idxMap.get(item.group)].items.push(item);
+      });
+
+      let html = '';
+      groups.forEach(g => {
+        html += `<div class="section-head">
+          <h2><span>${esc(g.group)}</span> <span style="color:var(--muted);font-weight:700;font-family:'Cairo',sans-serif;">· ${esc(g.groupAr)}</span> <span class="sec-count">${g.items.length}</span></h2>
+        </div>`;
+        html += `<div class="grid">`;
+        g.items.forEach(t => {
+          const st = getTrackStats(t);
+          const kindLabel = t.kind === 'role' ? 'Role · وظيفة' : (t.kind === 'bp' ? 'Best Practice' : 'Skill · مهارة');
+          const kindCls = t.kind === 'role' ? 'badge-kind-role' : (t.kind === 'bp' ? 'badge-kind-bp' : '');
+          html += `<article class="tcard" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="Open ${esc(t.name)} roadmap">
+            <div class="tcard-top">
+              <div>
+                <div class="tcard-title">${esc(t.name)}</div>
+                <div class="tcard-ar">${esc(t.ar)}</div>
+              </div>
+              <span class="badge ${kindCls}">${kindLabel}</span>
+            </div>
+            <div class="tcard-desc">${esc(t.summary)}</div>
+            <div class="tcard-badges">
+              ${t.bis ? '<span class="badge badge-bis">BIS Recommended</span>' : ''}
+              <span class="badge">${esc(t.time)}</span>
+              <span class="badge">${st.done}/${st.total} Done</span>
+            </div>
+            <div class="tcard-prog"><i style="width:${st.pct}%"></i></div>
+            <div class="tcard-foot">
+              <span>${st.pct}% مكتمل</span>
+              <span style="color:var(--accent);">Open Roadmap →</span>
+            </div>
+          </article>`;
+        });
+        html += `</div>`;
+      });
+
+      root.innerHTML = html;
+      root.querySelectorAll('.tcard').forEach(card => {
+        const open = () => openDrawer(card.getAttribute('data-id'));
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+    }
+
+    function openDrawer(trackId) {
+      const track = ROADMAPS_DATA.find(t => t.id === trackId);
+      if (!track) return;
+      state.activeId = trackId;
+      renderDrawer(track);
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+      state.activeId = null;
+    }
+
+    function renderDrawer(track) {
+      const st = getTrackStats(track);
+      document.getElementById('drawerTitle').textContent = track.name;
+      document.getElementById('drawerAr').textContent = track.ar + ' · ' + track.groupAr;
+      document.getElementById('drawerSummary').textContent = track.summary + ' — ' + track.summaryEn;
+      document.getElementById('drawerMeta').innerHTML = `
+        <span class="badge badge-kind-role">${track.kind === 'role' ? 'Role Track' : (track.kind === 'bp' ? 'Best Practice' : 'Skill Track')}</span>
+        ${track.bis ? '<span class="badge badge-bis">BIS Pick</span>' : ''}
+        <span class="badge">${esc(track.level)}</span>
+        <span class="badge">${esc(track.time)}</span>
+        <span class="badge" style="color:var(--accent);border-color:var(--accent-border);">${st.pct}% (${st.done}/${st.total})</span>
       `;
-      card.querySelectorAll('.st-btn').forEach(b => {
-        b.onclick = () => { state[node.id] = b.dataset.st; saveState(); renderAll(); };
+
+      let stagesHtml = '';
+      track.stages.forEach((stage, sIdx) => {
+        stagesHtml += `<div class="stage-card" style="margin-bottom:10px;">
+          <div class="stage-head">
+            <div>
+              <span class="stage-num">${sIdx + 1}</span>
+              <span class="stage-title">${esc(stage.title)}</span>
+              <div class="stage-ar" style="margin-left:30px;">${esc(stage.ar)}</div>
+            </div>
+          </div>`;
+        stage.topics.forEach((topic, tIdx) => {
+          const cur = getTopicStatus(track.id, sIdx, tIdx);
+          stagesHtml += `<div class="topic-row st-${cur}">
+            <div class="topic-name">${esc(topic)}</div>
+            <div class="st-pills">
+              <button class="st-btn ${cur==='todo'?'active':''}" data-st="todo" data-s="${sIdx}" data-t="${tIdx}" type="button">قادم</button>
+              <button class="st-btn ${cur==='learning'?'active':''}" data-st="learning" data-s="${sIdx}" data-t="${tIdx}" type="button">جاري</button>
+              <button class="st-btn ${cur==='done'?'active':''}" data-st="done" data-s="${sIdx}" data-t="${tIdx}" type="button">تم</button>
+              <button class="st-btn ${cur==='skip'?'active':''}" data-st="skip" data-s="${sIdx}" data-t="${tIdx}" type="button">تخطي</button>
+            </div>
+          </div>`;
+        });
+        stagesHtml += `</div>`;
       });
+
+      const stagesEl = document.getElementById('drawerStages');
+      stagesEl.innerHTML = stagesHtml;
+      stagesEl.querySelectorAll('.st-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sIdx = btn.getAttribute('data-s');
+          const tIdx = btn.getAttribute('data-t');
+          const next = btn.getAttribute('data-st');
+          state.progress[topicKey(track.id, sIdx, tIdx)] = next;
+          saveProgress();
+          updateGlobalStats();
+          renderDrawer(track);
+          renderCatalog();
+        });
+      });
+
+      document.getElementById('drawerProject').textContent = track.project;
+      document.getElementById('drawerProjectAr').textContent = track.projectAr;
+      document.getElementById('drawerResources').innerHTML = track.resources
+        .map(([label, url]) => `<a class="res-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`)
+        .join('');
     }
 
-    function renderAll() { renderTracksBar(); renderFlow(); renderDetail(); }
+    // Events
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.query = e.target.value;
+      renderCatalog();
+    });
 
-    document.getElementById('nodeSearch').oninput = e => { query = e.target.value.trim().toLowerCase(); renderFlow(); };
-    document.getElementById('resetTrackBtn').onclick = () => {
-      if (!confirm('Reset progress for this track?')) return;
-      allNodes(getTrack()).forEach(n => delete state[n.id]);
-      saveState(); renderAll();
-    };
+    document.querySelectorAll('#mainTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mainTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.kind = btn.getAttribute('data-kind');
+        state.group = 'all';
+        renderSubgroups();
+        renderCatalog();
+      });
+    });
 
-    renderAll();
+    document.getElementById('bisOnlyBtn').addEventListener('click', e => {
+      state.bisOnly = !state.bisOnly;
+      const btn = e.currentTarget;
+      btn.style.borderColor = state.bisOnly ? 'var(--accent)' : '';
+      btn.style.color = state.bisOnly ? 'var(--accent)' : '';
+      renderCatalog();
+    });
 
-    </script>
+    document.getElementById('resetProgBtn').addEventListener('click', () => {
+      if (confirm('Reset all roadmap topic progress on this browser? | مسح كل تقدم الخرائط؟')) {
+        state.progress = {};
+        saveProgress();
+        updateGlobalStats();
+        renderCatalog();
+        if (state.activeId) {
+          const tr = ROADMAPS_DATA.find(t => t.id === state.activeId);
+          if (tr) renderDrawer(tr);
+        }
+      }
+    });
+
+    document.querySelectorAll('.bis-chip').forEach(ch => {
+      ch.addEventListener('click', () => openDrawer(ch.getAttribute('data-open')));
+    });
+
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'drawerBackdrop') closeDrawer();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && state.activeId) closeDrawer();
+    });
+
+    // Init
+    renderSubgroups();
+    renderCatalog();
+    updateGlobalStats();
+  </script>
+
+  <!-- [AR] محرك مساعد الذكاء الاصطناعي العام (الزر الأحمر الدائري) | [EN] Shared Global AI Assistant Engine -->
+  
+  <!-- [AR] زر مساعد الذكاء الاصطناعي الموحّد (ثابت في كل الصفحات) | [EN] Unified Global AI Assistant FAB -->
+  <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow:0 10px 28px rgba(239,35,60,0.45);cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
   <script src="shared.js"></script>
 </body>
 </html>

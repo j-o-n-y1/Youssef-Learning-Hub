@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Useful Websites | Youssef Learning Hub</title>
+  <meta name="description" content="A curated directory of essential websites for work, study, files, productivity, design, security, and everyday life." />
+<meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Youssef Learning Hub" />
+  <meta property="og:title" content="Useful Websites | Youssef Learning Hub" />
+  <meta property="og:description" content="Essential websites you will actually use across work, study, files, productivity, design, and everyday life." />
+  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/websites.html" />
+  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* [AR] هوية الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Black & Red Brand Palette */
+    :root { --bg:#f4f5f7; --card:#ffffff; --card-2:#f9fafb; --ink:#0f172a; --muted:#4b5563; --border:#e5e7eb; --accent:#dc2626; --accent-soft:rgba(220,38,38,.10); --accent-border:rgba(220,38,38,.34); --ok:#16a34a; --warn:#d97706; }
+    html.dark { --bg:#08090c; --card:#111318; --card-2:#171a21; --ink:#f8fafc; --muted:#9ca3af; --border:rgba(255,255,255,.09); --accent:#ef233c; --accent-soft:rgba(239,35,60,.14); --accent-border:rgba(239,35,60,.38); --ok:#22c55e; --warn:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter','Cairo',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .ylh-ico { width:15px; height:15px; stroke:currentColor; flex-shrink:0; }
+    .topbar { position:sticky; top:0; z-index:50; background:var(--card); border-top:3px solid var(--accent); border-bottom:1px solid var(--border); padding:10px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .tb-brand { display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); }
+    .tb-brand img { width:28px; height:28px; border-radius:7px; }
+    .tb-title { font-weight:800; font-size:.96rem; }
+    .tb-sub { font-size:.74rem; color:var(--muted); font-family:'Cairo',sans-serif; font-weight:600; }
+    .tb-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .tb-pill { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.8rem; font-weight:700; cursor:pointer; font-family:inherit; text-decoration:none; }
+    .tb-pill:hover { border-color:var(--accent-border); color:var(--accent); }
+    .tb-home { background:#ef233c !important; color:#fff !important; border-color:#ef233c !important; box-shadow:0 4px 14px rgba(239,35,60,.35); }
+    .tb-home:hover { background:#dc2626 !important; color:#fff !important; }
+    .container { max-width:1340px; margin:0 auto; padding:22px 18px 96px; }
+    .hero { background:linear-gradient(135deg,var(--card),var(--card-2)); border:1px solid var(--border); border-radius:18px; padding:22px 24px; margin-bottom:18px; position:relative; overflow:hidden; }
+    .hero::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--accent),#f59e0b 65%,transparent); }
+    .hero h1 { margin:0 0 6px; font-size:clamp(1.3rem,2.4vw,1.9rem); font-weight:800; }
+    .hero p { margin:0; color:var(--muted); font-size:.9rem; font-family:'Cairo','Inter',sans-serif; max-width:780px; }
+    .controls { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
+    .search-input { width:100%; padding:11px 16px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-size:.9rem; font-family:'Inter','Cairo',sans-serif; outline:none; }
+    .search-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+    .pills { display:flex; gap:7px; flex-wrap:wrap; }
+    .pill { padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-size:.78rem; font-weight:700; cursor:pointer; font-family:'Inter','Cairo',sans-serif; }
+    .pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .sec-head { display:flex; align-items:center; gap:8px; margin:22px 0 10px; padding-bottom:7px; border-bottom:1px solid var(--border); }
+    .sec-head h2 { margin:0; font-size:1.05rem; font-weight:800; }
+    .sec-cnt { font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(275px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:15px; display:flex; flex-direction:column; gap:8px; transition:border-color .15s, transform .14s; }
+    .card:hover { border-color:var(--accent-border); transform:translateY(-2px); }
+    .c-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .c-name { font-weight:800; font-size:.96rem; line-height:1.25; }
+    .c-ar { font-size:.78rem; color:var(--accent); font-weight:700; font-family:'Cairo',sans-serif; margin-top:2px; }
+    .c-use { font-size:.82rem; color:var(--muted); font-family:'Cairo','Inter',sans-serif; flex:1; }
+    .badge { font-size:.66rem; font-weight:800; padding:2px 8px; border-radius:999px; border:1px solid rgba(34,197,94,.4); background:rgba(34,197,94,.12); color:var(--ok); }
+    .badge-fm { border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.12); color:var(--warn); }
+    .actions { display:flex; gap:7px; margin-top:4px; }
+    .open-btn { flex:1; text-align:center; padding:8px 10px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-size:.79rem; font-weight:800; }
+    .open-btn:hover { background:#dc2626; }
+    .save-btn { padding:8px 11px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.76rem; font-weight:700; cursor:pointer; font-family:'Cairo','Inter',sans-serif; }
+    .save-btn.saved { border-color:var(--ok); color:var(--ok); background:rgba(34,197,94,.12); }
+    #ylhAiFab, .ylh-ai-fab { position:fixed !important; bottom:20px !important; left:20px !important; z-index:9999 !important; display:inline-flex !important; align-items:center !important; gap:8px !important; background:#ef233c !important; color:#ffffff !important; border:none !important; border-radius:999px !important; padding:12px 18px !important; font-size:14px !important; font-weight:800 !important; font-family:'Cairo','Inter',sans-serif !important; box-shadow:0 10px 28px rgba(239,35,60,0.45) !important; cursor:pointer !important; }
+    #ylhAiFab:hover, .ylh-ai-fab:hover { background:#dc2626 !important; transform:translateY(-2px); }
+    #ylhAiFab .ylh-ico, .ylh-ai-fab .ylh-ico { width:18px !important; height:18px !important; stroke:#ffffff !important; }
+    @media print { #ylhAiFab, .ylh-ai-fab { display:none !important; } }
+  </style>
+  <!-- [AR] أيقونة التبويب الثابتة (مضمنة لضمان عدم اختفائها أبداً) | [EN] Embedded persistent favicon -->
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
+  <link rel="shortcut icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="tb-brand" href="index.html">
+      <img src="icon-512.png" alt="Youssef Learning Hub" />
+      <div>
+        <div class="tb-title">Useful Websites</div>
+        <div class="tb-sub">مواقع هتحتاجها في شغلك وحياتك</div>
+      </div>
+    </a>
+    <div class="tb-right">
+      <a class="tb-pill tb-home" href="index.html">
+        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Home · الرئيسية</span>
+      </a>
+      <button class="tb-pill" id="savedOnlyBtn" type="button">Saved · المحفوظة (<span id="savedCnt">0</span>)</button>
+      <button class="tb-pill" id="langBtn" type="button">عربي / EN</button>
+      <button class="tb-pill" id="themeBtn" type="button">Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="heroTitle">Useful Websites for Work, Study &amp; Everyday Life</h1>
+      <p id="heroDesc">مكتبة عامة لمواقع مهمة تستحق ترجعلها كل فترة — مش للمذاكرة بس، لكن للملفات والـ PDF، الإنتاجية اليومية، الشغل والفريلانس، التصميم، والأمان وفحص الروابط. تقدر تحفظ اللي بتستخدمه دايماً عشان توصله فوراً.</p>
+    </section>
+
+    <section class="controls">
+      <input class="search-input" id="searchInput" type="search" placeholder="Search websites (e.g. PDF, ترجمة, وظائف, فحص رابط, صور, بدائل برامج)..." />
+      <div class="pills" id="catPills"></div>
+    </section>
+
+    <div id="sitesRoot"></div>
+  </main>
+
+  <script>
+    const SITES = [{"id":"ilovepdf","cat":"Files & PDF","catAr":"ملفات وPDF يومية","name":"iLovePDF","ar":"دمج وتعديل وضغط PDF","useAr":"دمج، تقسيم، ضغط، وتحويل ملفات PDF لـ Word أو صور بسرعة.","useEn":"Merge, split, compress, and convert PDF files online.","url":"https://www.ilovepdf.com/","tag":"Free"},{"id":"tinypng","cat":"Files & PDF","catAr":"ملفات وPDF يومية","name":"TinyPNG","ar":"ضغط الصور بدون فقدان جودة","useAr":"يصغّر حجم صور PNG وJPG وWebP قبل رفعها على موقعك أو إرسالها.","useEn":"Smart compression for PNG, JPG, and WebP images.","url":"https://tinypng.com/","tag":"Free"},{"id":"removebg","cat":"Files & PDF","catAr":"ملفات وPDF يومية","name":"remove.bg","ar":"إزالة خلفية الصور فوراً","useAr":"تشيل خلفية أي صورة شخصية أو منتج في ثواني لاستخدامها في CV أو بوست.","useEn":"Remove image backgrounds automatically in seconds.","url":"https://www.remove.bg/","tag":"Freemium"},{"id":"cloudconvert","cat":"Files & PDF","catAr":"ملفات وPDF يومية","name":"CloudConvert","ar":"تحويل أي صيغة ملف","useAr":"تحويل الصوت، الفيديو، الصور، والمستندات لأكثر من 200 صيغة.","useEn":"Convert almost any file format safely in the browser.","url":"https://cloudconvert.com/","tag":"Freemium"},{"id":"wormhole","cat":"Files & PDF","catAr":"ملفات وPDF يومية","name":"Wormhole","ar":"إرسال ملفات كبيرة بتشفير","useAr":"ابعت ملفات لحد 10GB برابط مؤقت مشفّر من غير ما تضيع الجودة.","useEn":"Send large encrypted files via a temporary link.","url":"https://wormhole.app/","tag":"Free"},{"id":"pomofocus","cat":"Productivity & Life","catAr":"حياة يومية وإنتاجية","name":"Pomofocus","ar":"مؤقت تركيز Pomodoro","useAr":"يقسّم وقتك لفترات تركيز 25 دقيقة وراحة عشان تنجز من غير تشتيت.","useEn":"Clean Pomodoro timer for focused study and deep work.","url":"https://pomofocus.io/","tag":"Free"},{"id":"alternativeto","cat":"Productivity & Life","catAr":"حياة يومية وإنتاجية","name":"AlternativeTo","ar":"بدائل مجانية لأي برنامج","useAr":"اكتب اسم أي برنامج مدفوع ويطلعلك أقوى البدائل المجانية ليه.","useEn":"Discover free and open-source alternatives to any app.","url":"https://alternativeto.net/","tag":"Free"},{"id":"archive","cat":"Productivity & Life","catAr":"حياة يومية وإنتاجية","name":"Internet Archive","ar":"مكتبة وأرشيف الإنترنت","useAr":"كتب، مراجع قديمة، وصفحات مواقع اتحذفت من قبل عبر Wayback Machine.","useEn":"Free digital library and Wayback Machine web archive.","url":"https://archive.org/","tag":"Free"},{"id":"wolfram","cat":"Productivity & Life","catAr":"حياة يومية وإنتاجية","name":"WolframAlpha","ar":"محرك حسابات ومعرفة دقيقة","useAr":"حل معادلات، تحويل وحدات، إحصائيات، وبيانات علمية خطوة بخطوة.","useEn":"Computational engine for math, stats, units, and facts.","url":"https://www.wolframalpha.com/","tag":"Freemium"},{"id":"deepl","cat":"Productivity & Life","catAr":"حياة يومية وإنتاجية","name":"DeepL","ar":"ترجمة طبيعية ودقيقة","useAr":"ترجمة إنجليزي ومقالات رسمية بصياغة طبيعية وأقوى من الترجمة الحرفية.","useEn":"Natural, context-aware translation for work and study.","url":"https://www.deepl.com/translator","tag":"Freemium"},{"id":"linkedin-jobs","cat":"Work & Freelance","catAr":"شغل وفريلانس","name":"LinkedIn Jobs","ar":"أهم منصة وظائف وتدريب","useAr":"تابع فرص التدريب والوظائف في مصر وبره وابني علاقاتك المهنية.","useEn":"Global jobs, internships, and professional networking.","url":"https://www.linkedin.com/jobs/","tag":"Free"},{"id":"wuzzuf","cat":"Work & Freelance","catAr":"شغل وفريلانس","name":"Wuzzuf","ar":"وظائف الشركات في مصر","useAr":"منصة البحث عن وظائف وتدريبات داخل السوق المصري.","useEn":"Leading Egyptian job board across tech and business.","url":"https://wuzzuf.net/","tag":"Free"},{"id":"upwork","cat":"Work & Freelance","catAr":"شغل وفريلانس","name":"Upwork","ar":"عمل حر عالمي","useAr":"قدّم على مشاريع عملاء من بره بالدولار في البيانات والبرمجة والتصميم.","useEn":"Global freelance marketplace for remote client projects.","url":"https://www.upwork.com/","tag":"Free"},{"id":"mostaql","cat":"Work & Freelance","catAr":"شغل وفريلانس","name":"Mostaql · مستقل","ar":"عمل حر عربي","useAr":"مشاريع عربية يومية في البرمجة، Excel، التحليل، والتصميم.","useEn":"Top Arabic freelance platform for remote projects.","url":"https://mostaql.com/","tag":"Free"},{"id":"glassdoor","cat":"Work & Freelance","catAr":"شغل وفريلانس","name":"Glassdoor","ar":"تقييم الشركات والرواتب وأسئلة الانترفيو","useAr":"اعرف طبيعة الشغل في الشركة والرواتب المتوقعة وأسئلة المقابلات قبل ما تروح.","useEn":"Company reviews, salary ranges, and real interview questions.","url":"https://www.glassdoor.com/","tag":"Freemium"},{"id":"scholar","cat":"Study & Knowledge","catAr":"مذاكرة وتعلّم","name":"Google Scholar","ar":"أبحاث ومراجع أكاديمية","useAr":"دوّر على أبحاث علمية ومصادر موثوقة لمشاريع التخرج والتقارير.","useEn":"Search peer-reviewed papers and academic citations.","url":"https://scholar.google.com/","tag":"Free"},{"id":"khan","cat":"Study & Knowledge","catAr":"مذاكرة وتعلّم","name":"Khan Academy","ar":"شرح رياضيات وإحصاء واقتصاد","useAr":"أسلوب شرح بسيط ومجاني تماماً من الصفر للجامعات.","useEn":"Free visual lessons in math, stats, economics, and CS.","url":"https://www.khanacademy.org/","tag":"Free"},{"id":"coursera","cat":"Study & Knowledge","catAr":"مذاكرة وتعلّم","name":"Coursera","ar":"كورسات جامعات عالمية","useAr":"ممكن تحضر كتير من الكورسات بنظام Audit وتتعلّم من أفضل الدكاترة.","useEn":"University-backed courses across business, data, and tech.","url":"https://www.coursera.org/","tag":"Freemium"},{"id":"freecodecamp","cat":"Study & Knowledge","catAr":"مذاكرة وتعلّم","name":"freeCodeCamp","ar":"تعلّم البرمجة بالمشاريع","useAr":"تدريب عملي مجاني تماماً مع شهادات في الويب والبيانات وPython.","useEn":"Free hands-on coding curriculum and certifications.","url":"https://www.freecodecamp.org/","tag":"Free"},{"id":"kaggle","cat":"Study & Knowledge","catAr":"مذاكرة وتعلّم","name":"Kaggle","ar":"بيانات حقيقية ومشاريع داتا","useAr":"حمّل Datasets جاهزة للتدريب وشارك تحليلاتك ومشاريعك في البورتفوليو.","useEn":"Real-world datasets, notebooks, and data competitions.","url":"https://www.kaggle.com/","tag":"Free"},{"id":"unsplash","cat":"Design & Media","catAr":"تصميم وصور وميديا","name":"Unsplash","ar":"صور مجانية عالية الجودة","useAr":"صور احترافية بدون حقوق ملكية للعروض التقديمية والمواقع والبوستات.","useEn":"High-resolution royalty-free photos for decks and sites.","url":"https://unsplash.com/","tag":"Free"},{"id":"excalidraw","cat":"Design & Media","catAr":"تصميم وصور وميديا","name":"Excalidraw","ar":"سبورة رسم ومخططات","useAr":"ارسم أفكارك وFlowcharts وهيكلة مشاريعك بوضوح ومجاناً.","useEn":"Fast collaborative whiteboard for diagrams and flows.","url":"https://excalidraw.com/","tag":"Free"},{"id":"coolors","cat":"Design & Media","catAr":"تصميم وصور وميديا","name":"Coolors","ar":"تناسق الألوان والتباين","useAr":"اختر ألوان تصميمك وتأكد إن الكتابة واضحة ومريحة للعين.","useEn":"Color palette builder and accessibility contrast checker.","url":"https://coolors.co/","tag":"Freemium"},{"id":"flaticon","cat":"Design & Media","catAr":"تصميم وصور وميديا","name":"Google Fonts","ar":"خطوط عربي وإنجليزي مجانية","useAr":"أفضل الخطوط للويب والعروض مثل Cairo وInter وTajawal.","useEn":"Free high-quality fonts for web and presentations.","url":"https://fonts.google.com/","tag":"Free"},{"id":"virustotal","cat":"Security & Web","catAr":"أمان وفحص المواقع","name":"VirusTotal","ar":"فحص أي ملف أو رابط مشبوه","useAr":"قبل ما تفتح لينك أو تحمل برنامج، افحصه هنا بأكتر من 70 مضاد فيروسات.","useEn":"Scan suspicious links and files with 70+ security engines.","url":"https://www.virustotal.com/","tag":"Free"},{"id":"hibp","cat":"Security & Web","catAr":"أمان وفحص المواقع","name":"Have I Been Pwned","ar":"اعرف هل إيميلك اتسرّب؟","useAr":"تحقق إن إيميلك مش ضمن أي تسريب بيانات قديم وغيّر باسوردك لو ظهر.","useEn":"Check if your email appeared in a public data breach.","url":"https://haveibeenpwned.com/","tag":"Free"},{"id":"fast","cat":"Security & Web","catAr":"أمان وفحص المواقع","name":"Fast.com","ar":"قياس سرعة النت الحقيقية","useAr":"اختبار بسيط وفوري لسرعة التحميل والرفع من Netflix بدون إعلانات.","useEn":"Minimal instant internet speed test with zero clutter.","url":"https://fast.com/","tag":"Free"},{"id":"downdetector","cat":"Security & Web","catAr":"أمان وفحص المواقع","name":"Downdetector","ar":"المشكلة من عندك ولا من الموقع؟","useAr":"اعرف لو واتساب أو إنستجرام أو أي منصة واقعة عند كل الناس.","useEn":"Check live outage reports for popular apps and websites.","url":"https://downdetector.com/","tag":"Free"},{"id":"maharatech","cat":"Study & Knowledge","catAr":"مذاكرة وتعلّم","name":"Mahara-Tech · مهارة تك","ar":"منصة ITI العربية المجانية","useAr":"كورسات عربية مجانية بشهادات في البرمجة والبيانات والأمن السيبراني والفريلانس.","useEn":"Free certified Arabic tech & career courses by ITI Egypt.","url":"https://maharatech.gov.eg/","tag":"Free"},{"id":"yanfaa","cat":"Study & Knowledge","catAr":"مذاكرة وتعلّم","name":"Yanfaa · ينفع","ar":"كورسات عربية في البيزنس والمهارات","useAr":"منصة عربية منظمة لمجالات التسويق، البيزنس، Excel، التصميم، وتطوير الذات.","useEn":"Arabic courses across business, marketing, Excel, and creative skills.","url":"https://yanfaa.com/","tag":"Paid"},{"id":"w3schools","cat":"Study & Knowledge","catAr":"مذاكرة وتعلّم","name":"W3Schools","ar":"تعلّم وجرّب Web وSQL وPython فوراً","useAr":"أسهل موقع مرجعي للمبتدئين مع محرر تجريبي جوه الصفحة نفسها.","useEn":"Beginner-friendly docs and live editor for HTML, CSS, JS, SQL & Python.","url":"https://www.w3schools.com/","tag":"Free"},{"id":"edraak","cat":"Study & Knowledge","catAr":"مذاكرة وتعلّم","name":"Edraak · إدراك","ar":"كورسات عربية مجانية بشهادات","useAr":"مواد عربية مجانية في الإدارة، المحاسبة، الإنجليزي، والتسويق.","useEn":"Free Arabic certified courses in business, management, and English.","url":"https://www.edraak.org/","tag":"Free"},{"id":"almentor","cat":"Business & Finance","catAr":"بيزنس ومالية وإدارة","name":"Almentor · المنتور","ar":"كورسات عربية للإدارة والقيادة والمبيعات","useAr":"شروحات عملية بالعربي لأصحاب المشاريع والإداريين والمبيعات.","useEn":"Arabic business, sales, and leadership courses.","url":"https://www.almentor.net/","tag":"Paid"},{"id":"hubspot-acad","cat":"Business & Finance","catAr":"بيزنس ومالية وإدارة","name":"HubSpot Academy","ar":"تعلم التسويق والمبيعات والـ CRM مجاناً","useAr":"شهادات مجانية قوية تضيفها في الـ CV والـ LinkedIn لمسارات البيزنس والتسويق.","useEn":"Free certifications in marketing, sales, and CRM.","url":"https://academy.hubspot.com/","tag":"Free"},{"id":"investopedia-biz","cat":"Business & Finance","catAr":"بيزنس ومالية وإدارة","name":"Investopedia","ar":"قاموس التمويل والاستثمار والمحاسبة","useAr":"مرجع يومي واضح لكل مصطلحات الاقتصاد، الأسهم، والمحاسبة المالية.","useEn":"Trusted reference for finance, economics, and investing terms.","url":"https://www.investopedia.com/","tag":"Free"},{"id":"tradingview","cat":"Business & Finance","catAr":"بيزنس ومالية وإدارة","name":"TradingView","ar":"رسوم وتحليل الأسواق المالية","useAr":"متابعة البورصة العالمية والأسهم والمؤشرات برسوم بيانية احترافية.","useEn":"Live market charts and financial analysis across stocks and indices.","url":"https://www.tradingview.com/","tag":"Freemium"},{"id":"investing","cat":"Business & Finance","catAr":"بيزنس ومالية وإدارة","name":"Investing.com","ar":"أخبار الأسواق والعملات لحظة بلحظة","useAr":"تابع أسعار العملات، الذهب، البورصة المصرية، والأخبار الاقتصادية.","useEn":"Real-time financial news, FX rates, and market data.","url":"https://www.investing.com/","tag":"Free"}];
+    const SAVE_KEY = 'ylh_saved_websites_v1';
+    const LANG_KEY = 'ylh_ui_lang';
+    const THEME_KEY = 'ylh_theme';
+
+    let saved = new Set();
+    try { saved = new Set(JSON.parse(localStorage.getItem(SAVE_KEY) || '[]')); } catch (e) {}
+    let uiLang = localStorage.getItem(LANG_KEY) || 'both';
+    let filter = { cat: 'all', savedOnly: false, q: '' };
+
+    if (localStorage.getItem(THEME_KEY) === 'light') document.documentElement.classList.remove('dark');
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    function saveSet() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved])); } catch (e) {}
+      document.getElementById('savedCnt').textContent = saved.size;
+    }
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function applyLang() {
+      const ar = uiLang === 'ar';
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      document.getElementById('heroTitle').textContent = ar ? 'مواقع هتحتاجها في شغلك وحياتك' : 'Useful Websites for Work, Study & Everyday Life';
+      document.getElementById('langBtn').textContent = uiLang === 'ar' ? 'EN Mode' : (uiLang === 'en' ? 'عربي + EN' : 'عربي فقط');
+    }
+
+    function renderCats() {
+      const bar = document.getElementById('catPills');
+      const map = new Map();
+      SITES.forEach(s => { if (!map.has(s.cat)) map.set(s.cat, s.catAr); });
+      let html = `<button class="pill ${filter.cat==='all'?'active':''}" data-cat="all" type="button">All · الكل</button>`;
+      map.forEach((ar, en) => {
+        html += `<button class="pill ${filter.cat===en?'active':''}" data-cat="${esc(en)}" type="button">${esc(en)} · ${esc(ar)}</button>`;
+      });
+      bar.innerHTML = html;
+      bar.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => {
+        filter.cat = b.getAttribute('data-cat');
+        renderCats();
+        renderSites();
+      }));
+    }
+
+    function renderSites() {
+      const q = filter.q.trim().toLowerCase();
+      const items = SITES.filter(s => {
+        if (filter.cat !== 'all' && s.cat !== filter.cat) return false;
+        if (filter.savedOnly && !saved.has(s.id)) return false;
+        if (q) {
+          const hay = (s.name + ' ' + s.ar + ' ' + s.cat + ' ' + s.catAr + ' ' + s.useAr + ' ' + s.useEn).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const root = document.getElementById('sitesRoot');
+      if (!items.length) {
+        root.innerHTML = `<div style="text-align:center;padding:42px;color:var(--muted);border:1px dashed var(--border);border-radius:14px;">لا توجد مواقع مطابقة للبحث الحالي.</div>`;
+        return;
+      }
+      const groups = [];
+      const idx = new Map();
+      items.forEach(s => {
+        if (!idx.has(s.cat)) { idx.set(s.cat, groups.length); groups.push({cat:s.cat, catAr:s.catAr, items:[]}); }
+        groups[idx.get(s.cat)].items.push(s);
+      });
+      root.innerHTML = groups.map(g => `
+        <div class="sec-head">
+          <h2>${esc(g.cat)} <span style="color:var(--muted);font-family:'Cairo',sans-serif;font-weight:700;">· ${esc(g.catAr)}</span></h2>
+          <span class="sec-cnt">${g.items.length}</span>
+        </div>
+        <div class="grid">${g.items.map(s => {
+          const isSaved = saved.has(s.id);
+          const desc = uiLang === 'en' ? s.useEn : (uiLang === 'ar' ? s.useAr : s.useAr + ' — ' + s.useEn);
+          return `<article class="card">
+            <div class="c-top">
+              <div>
+                <div class="c-name">${esc(s.name)}</div>
+                <div class="c-ar">${esc(s.ar)}</div>
+              </div>
+              <span class="badge ${s.tag==='Freemium'?'badge-fm':''}">${esc(s.tag)}</span>
+            </div>
+            <div class="c-use">${esc(desc)}</div>
+            <div class="actions">
+              <a class="open-btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Visit Site · افتح الموقع ↗</a>
+              <button class="save-btn ${isSaved?'saved':''}" data-id="${esc(s.id)}" type="button">${isSaved ? 'محفوظ ✓' : 'حفظ'}</button>
+            </div>
+          </article>`;
+        }).join('')}</div>
+      `).join('');
+      root.querySelectorAll('.save-btn').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        if (saved.has(id)) saved.delete(id); else saved.add(id);
+        saveSet();
+        renderSites();
+      }));
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => { filter.q = e.target.value; renderSites(); });
+    document.getElementById('savedOnlyBtn').addEventListener('click', e => {
+      filter.savedOnly = !filter.savedOnly;
+      e.currentTarget.style.borderColor = filter.savedOnly ? 'var(--ok)' : '';
+      e.currentTarget.style.color = filter.savedOnly ? 'var(--ok)' : '';
+      renderSites();
+    });
+    document.getElementById('langBtn').addEventListener('click', () => {
+      uiLang = uiLang === 'both' ? 'ar' : (uiLang === 'ar' ? 'en' : 'both');
+      localStorage.setItem(LANG_KEY, uiLang);
+      applyLang();
+      renderSites();
+    });
+
+    saveSet();
+    applyLang();
+    renderCats();
+    renderSites();
+  </script>
+
+  <!-- [AR] زر مساعد الذكاء الاصطناعي الموحّد (ثابت في كل الصفحات) | [EN] Unified Global AI Assistant FAB -->
+  <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow:0 10px 28px rgba(239,35,60,0.45);cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
+  <script src="shared.js"></script>
+</body>
+</html>

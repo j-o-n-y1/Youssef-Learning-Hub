@@ -3,294 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Career &amp; Tech Tools Hub | Youssef Learning Hub</title>
+  <title>Tools Hub | Youssef Learning Hub</title>
+  <meta name="description" content="56 essential software tools for BIS, Data, BI, Programming, AI, Cloud, Design, Cyber &amp; Study — with official links and bilingual EN/AR use-cases." />
+<meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Youssef Learning Hub" />
+  <meta property="og:title" content="56 Tools Hub | Youssef Learning Hub" />
+  <meta property="og:description" content="All software tools you need for study, data, coding, AI &amp; work — with official links and exact Arabic/English usage." />
+  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/tools.html" />
+  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- [AR] أيقونة التاب الثابتة ووسوم المشاركة | [EN] Persistent favicon & Open Graph tags -->
-  <link rel="icon" type="image/png" href="icon-512.png" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Youssef Learning Hub" />
-  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/tools.html" />
-  <meta property="og:title" content="Career &amp; Tech Tools Hub | Youssef Learning Hub" />
-  <meta property="og:description" content="Curated modern stack: VS Code, Git, SQL Server, Excel, Power BI, Python, Figma, AI & Cloud tools." />
-  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png" />
-  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="shared.css" />
   <style>
-    /* [AR] توحيد الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Black & Red Brand Palette */
-    :root {
-      --bg: #f4f5f7; --card: #ffffff; --card-2: #f9fafb; --ink: #0f172a; --muted: #4b5563; --border: #e5e7eb;
-      --accent: #dc2626; --accent-dark: #b91c1c; --accent-soft: rgba(220,38,38,0.10); --accent-border: rgba(220,38,38,0.34);
-      --ok: #16a34a; --radius: 14px;
-    }
-    html.dark {
-      --bg: #08090c; --card: #111318; --card-2: #171a21; --ink: #f8fafc; --muted: #9ca3af; --border: rgba(255,255,255,0.09);
-      --accent: #ef233c; --accent-dark: #dc2626; --accent-soft: rgba(239,35,60,0.14); --accent-border: rgba(239,35,60,0.38);
-      --ok: #22c55e;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Inter', 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
-    .topbar {
-      position: sticky; top: 0; z-index: 40; background: var(--card);
-      border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border);
-      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
-    .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .tb-title { font-weight: 800; font-size: 0.98rem; }
-    .tb-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card-2); color: var(--ink);
-      font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
-    }
-    .tb-pill:hover { border-color: var(--accent-border); color: var(--accent); }
-    .ylh-ico { display: inline-block; width: 15px; height: 15px; stroke: currentColor; flex-shrink: 0; }
-
-    .container { max-width: 1320px; margin: 0 auto; padding: 22px 18px 90px; }
-    .hero-bar {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px 20px; margin-bottom: 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    }
-    .hero-bar h1 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; }
-    .hero-bar p { margin: 0; font-size: 0.84rem; color: var(--muted); }
-    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-    .search-inp {
-      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card); color: var(--ink); font-family: inherit; font-size: 0.88rem;
-    }
-    .search-inp:focus { outline: none; border-color: var(--accent); }
-    .cats { display: flex; flex-wrap: wrap; gap: 7px; }
-    .cat-btn {
-      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--muted); font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
-    }
-    .cat-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-    .t-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      transition: transform .15s ease, border-color .15s ease;
-    }
-    .t-card:hover { transform: translateY(-2px); border-color: var(--accent-border); }
-    .t-card.installed { border-color: rgba(34,197,94,0.48); }
-    .t-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .t-name { font-weight: 800; font-size: 1rem; margin: 0; }
-    .t-cat {
-      padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
-      background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); white-space: nowrap;
-    }
-    .t-ar { font-family: 'Cairo', sans-serif; font-size: 0.84rem; color: var(--muted); direction: rtl; text-align: right; margin: 6px 0 0; line-height: 1.65; }
-    .t-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .btn-link {
-      display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 9px;
-      background: var(--accent); color: #fff; text-decoration: none; font-size: 0.78rem; font-weight: 700;
-    }
-    .btn-link:hover { background: var(--accent-dark); }
-    .chk-btn {
-      padding: 6px 11px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--muted); font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit;
-    }
-    .t-card.installed .chk-btn { border-color: rgba(34,197,94,0.5); color: var(--ok); background: rgba(34,197,94,0.1); }
-    .note-box {
-      margin-top: 22px; padding: 12px 16px; border-radius: 12px;
-      background: var(--card); border: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
-    }
+    :root { --bg:#f4f5f7; --card:#ffffff; --card-2:#f9fafb; --ink:#0f172a; --muted:#4b5563; --border:#e5e7eb; --accent:#dc2626; --accent-soft:rgba(220,38,38,.10); --accent-border:rgba(220,38,38,.34); --ok:#16a34a; --warn:#d97706; }
+    html.dark { --bg:#08090c; --card:#111318; --card-2:#171a21; --ink:#f8fafc; --muted:#9ca3af; --border:rgba(255,255,255,.09); --accent:#ef233c; --accent-soft:rgba(239,35,60,.14); --accent-border:rgba(239,35,60,.38); --ok:#22c55e; --warn:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter','Cairo',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .ylh-ico { width:15px; height:15px; stroke:currentColor; flex-shrink:0; }
+    .topbar { position:sticky; top:0; z-index:50; background:var(--card); border-top:3px solid var(--accent); border-bottom:1px solid var(--border); padding:10px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .tb-brand { display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); }
+    .tb-brand img { width:28px; height:28px; border-radius:7px; }
+    .tb-title { font-weight:800; font-size:.96rem; }
+    .tb-sub { font-size:.74rem; color:var(--muted); font-family:'Cairo',sans-serif; font-weight:600; }
+    .tb-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .tb-pill { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.8rem; font-weight:700; cursor:pointer; font-family:inherit; text-decoration:none; }
+    .tb-pill:hover { border-color:var(--accent-border); color:var(--accent); }
+    .tb-home { background:#ef233c !important; color:#fff !important; border-color:#ef233c !important; box-shadow:0 4px 14px rgba(239,35,60,.35); }
+    .tb-home:hover { background:#dc2626 !important; color:#fff !important; }
+    .container { max-width:1360px; margin:0 auto; padding:22px 18px 96px; }
+    .hero { background:linear-gradient(135deg,var(--card),var(--card-2)); border:1px solid var(--border); border-radius:18px; padding:22px 24px; margin-bottom:18px; position:relative; overflow:hidden; }
+    .hero::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--accent),#f59e0b 65%,transparent); }
+    .hero h1 { margin:0 0 6px; font-size:clamp(1.3rem,2.4vw,1.9rem); font-weight:800; }
+    .hero p { margin:0; color:var(--muted); font-size:.9rem; font-family:'Cairo','Inter',sans-serif; max-width:780px; }
+    .stats { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .stat-pill { background:var(--bg); border:1px solid var(--border); border-radius:999px; padding:5px 13px; font-size:.78rem; font-weight:700; }
+    .stat-pill b { color:var(--accent); }
+    .controls { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
+    .search-input { width:100%; padding:11px 16px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-size:.9rem; font-family:'Inter','Cairo',sans-serif; outline:none; }
+    .search-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+    .pills { display:flex; gap:7px; flex-wrap:wrap; }
+    .pill { padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-size:.78rem; font-weight:700; cursor:pointer; font-family:'Inter','Cairo',sans-serif; }
+    .pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .sec-head { display:flex; align-items:center; gap:8px; margin:22px 0 10px; padding-bottom:7px; border-bottom:1px solid var(--border); }
+    .sec-head h2 { margin:0; font-size:1.05rem; font-weight:800; }
+    .sec-cnt { font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(275px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:15px; display:flex; flex-direction:column; gap:8px; transition:border-color .15s, transform .14s; }
+    .card:hover { border-color:var(--accent-border); transform:translateY(-2px); }
+    .card.installed { border-color:rgba(34,197,94,.45); }
+    .c-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .c-name { font-weight:800; font-size:.96rem; line-height:1.25; }
+    .c-ar { font-size:.78rem; color:var(--accent); font-weight:700; font-family:'Cairo',sans-serif; margin-top:2px; }
+    .c-use { font-size:.81rem; color:var(--muted); font-family:'Cairo','Inter',sans-serif; flex:1; }
+    .badges { display:flex; gap:5px; flex-wrap:wrap; }
+    .badge { font-size:.66rem; font-weight:800; padding:2px 7px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--muted); }
+    .b-free { border-color:rgba(34,197,94,.4); background:rgba(34,197,94,.12); color:var(--ok); }
+    .b-freemium { border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.12); color:var(--warn); }
+    .actions { display:flex; gap:7px; margin-top:4px; }
+    .dl-btn { flex:1; text-align:center; padding:8px 10px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-size:.79rem; font-weight:800; }
+    .dl-btn:hover { background:#dc2626; }
+    .chk-btn { padding:8px 11px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.76rem; font-weight:700; cursor:pointer; font-family:'Cairo','Inter',sans-serif; }
+    .chk-btn.done { border-color:var(--ok); color:var(--ok); background:rgba(34,197,94,.12); }
+    #ylhAiFab { position:fixed !important; bottom:20px !important; left:20px !important; z-index:9999 !important; display:inline-flex !important; align-items:center !important; gap:8px !important; background:#ef233c !important; color:#fff !important; border:none !important; border-radius:999px !important; padding:12px 18px !important; font-weight:800 !important; font-family:'Cairo','Inter',sans-serif !important; box-shadow:0 10px 28px rgba(239,35,60,.45) !important; cursor:pointer !important; }
   
-/* [AR] زر Home باللون الأحمر الصريح مع نص وأيقونة بيضاء بارزة | [EN] Unmistakable solid brand-red Home button */
-a.tb-back, a.home {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 7px !important;
-  padding: 7px 15px !important;
-  border-radius: 999px !important;
-  background: #ef233c !important;
-  color: #ffffff !important;
-  border: 1.5px solid #ef233c !important;
-  font-weight: 800 !important;
-  font-size: 0.84rem !important;
-  text-decoration: none !important;
-  box-shadow: 0 4px 14px rgba(239, 35, 60, 0.35) !important;
-  transition: background .15s ease, transform .15s ease, box-shadow .15s ease !important;
-}
-a.tb-back:hover, a.home:hover {
-  background: #dc2626 !important;
-  color: #ffffff !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 6px 20px rgba(239, 35, 60, 0.5) !important;
-}
-a.tb-back svg, a.home svg { stroke: #ffffff !important; }
-
-  
-/* [AR] تأكيد ظهور زرار مساعد AI العائم باللون الأحمر الدائري فوق كل العناصر | [EN] Guaranteed visible floating red AI Assistant FAB */
-#ylhAiFab,
-.ylh-ai-fab {
-  position: fixed !important;
-  bottom: 20px !important;
-  left: 20px !important;
-  z-index: 9999 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  padding: 12px 18px !important;
-  border-radius: 999px !important;
-  background: #ef233c !important;
-  color: #ffffff !important;
-  border: 1.5px solid rgba(255,255,255,0.22) !important;
-  font-family: inherit !important;
-  font-weight: 800 !important;
-  font-size: 0.88rem !important;
-  cursor: pointer !important;
-  box-shadow: 0 10px 28px rgba(239, 35, 60, 0.48) !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-#ylhAiFab:hover {
-  background: #dc2626 !important;
-  transform: translateY(-2px) !important;
-}
-#ylhAiFab svg { stroke: #ffffff !important; }
-@media print { #ylhAiFab, #ylhAiDrawer { display: none !important; } }
-
+    #ylhAiFab, .ylh-ai-fab { position:fixed !important; bottom:20px !important; left:20px !important; z-index:9999 !important; display:inline-flex !important; align-items:center !important; gap:8px !important; background:#ef233c !important; color:#ffffff !important; border:none !important; border-radius:999px !important; padding:12px 18px !important; font-size:14px !important; font-weight:800 !important; font-family:'Cairo','Inter',sans-serif !important; box-shadow:0 10px 28px rgba(239,35,60,0.45) !important; cursor:pointer !important; }
+    #ylhAiFab:hover, .ylh-ai-fab:hover { background:#dc2626 !important; transform:translateY(-2px); }
+    #ylhAiFab .ylh-ico, .ylh-ai-fab .ylh-ico { width:18px !important; height:18px !important; stroke:#ffffff !important; }
+    @media print { #ylhAiFab, .ylh-ai-fab { display:none !important; } }
   </style>
+  <!-- [AR] أيقونة التبويب الثابتة (مضمنة لضمان عدم اختفائها أبداً) | [EN] Embedded persistent favicon -->
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
+  <link rel="shortcut icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
 </head>
 <body>
   <header class="topbar">
-    <div class="tb-left">
-      <a href="index.html" class="tb-back">
-        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Home
-      </a>
-      <span class="tb-title">Tools Hub</span>
-    </div>
+    <a class="tb-brand" href="index.html">
+      <img src="icon-512.png" alt="Youssef Learning Hub" />
+      <div>
+        <div class="tb-title">Tools Hub</div>
+        <div class="tb-sub">برامج وأدوات العمل والمذاكرة</div>
+      </div>
+    </a>
     <div class="tb-right">
-      <span id="installedStat" class="tb-pill" style="cursor:default;">0 Installed</span>
-      <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
+      <a class="tb-pill tb-home" href="index.html">
+        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Home · الرئيسية</span>
+      </a>
+      <button class="tb-pill" id="langBtn" type="button">عربي / EN</button>
+      <button class="tb-pill" id="themeBtn" type="button">Theme</button>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero-bar">
-      <div>
-        <h1>Essential Tools · أهم برامج الكارير والبيانات والبرمجة</h1>
-        <p>Every tool links directly to its official latest release / download page. Check off tools as you set up your workstation.</p>
+    <section class="hero">
+      <h1 id="heroTitle">Essential Tools &amp; How to Use Them</h1>
+      <p id="heroDesc">كل البرامج والأدوات اللي هتحتاجها للمذاكرة والبرمجة والداتا وPower BI والسحابة والأمان والتصميم والشغل — بروابط التحميل الرسمية المحدّثة دايماً وشرح بالعربي والإنجليزي بتستخدم كل واحد في إيه.</p>
+      <div class="stats">
+        <div class="stat-pill"><b id="stTotal">56</b> Tools · برنامج</div>
+        <div class="stat-pill"><b id="stFree">0</b> Free · مجاني</div>
+        <div class="stat-pill"><b id="stInst">0</b> Installed · متثبت عندك</div>
       </div>
-      <div style="font-size:0.78rem;color:var(--accent);font-weight:700;">Live Official Links · Tracked Locally</div>
     </section>
 
-    <div class="controls">
-      <input type="search" class="search-inp" id="searchInp" placeholder="Search tools · ابحث عن برنامج (SQL, Excel, VS Code, AI)..." />
-      <div class="cats" id="catBar"></div>
-    </div>
+    <section class="controls">
+      <input class="search-input" id="searchInput" type="search" placeholder="Search tools or use-cases (e.g. SQL, Docker, Power BI, مونتاج, باسوردات)..." />
+      <div class="pills" id="catPills"></div>
+    </section>
 
-    <div class="grid" id="toolsGrid"></div>
-
-    <div class="note-box">
-      <strong>Updating Tip:</strong> Static GitHub Pages sites can't scrape vendor versions automatically in the background, so each button points straight to the official always-current download/release page — and all tools live in one clean <code>TOOLS</code> list inside this file for instant updates.
-    </div>
+    <div id="toolsRoot"></div>
   </main>
 
   <script>
-    /* [AR] قائمة موحّدة لكل البرامج الأساسية مرتبة بالتصنيف مع روابط رسمية مباشرة | [EN] Centralized curated tools directory */
-    const STORE_KEY = 'ylh_tools_installed_v2';
-    const CATS = ['All', 'Coding & Git', 'Databases & SQL', 'Data & BI', 'AI & Notes', 'Design', 'Cloud & Deploy'];
-    const TOOLS = [
-      { id: 'vscode', name: 'VS Code', cat: 'Coding & Git', ar: 'أشهر محرر كود خفيف وسريع لكل لغات الويب وبايثون وC#.', url: 'https://code.visualstudio.com/download' },
-      { id: 'git', name: 'Git', cat: 'Coding & Git', ar: 'نظام إدارة النسخ الأساسي لأي مبرمج لرفع مشاريعك على GitHub.', url: 'https://git-scm.com/downloads' },
-      { id: 'github-desktop', name: 'GitHub Desktop', cat: 'Coding & Git', ar: 'واجهة سهلة لإدارة الـ Commits والـ Repos لو لسه بتتعلم Git.', url: 'https://desktop.github.com/' },
-      { id: 'cursor', name: 'Cursor AI Editor', cat: 'Coding & Git', ar: 'محرر كود مبني على VS Code مع مساعد برمجة ذكي مدمج.', url: 'https://www.cursor.com/' },
-      { id: 'postman', name: 'Postman', cat: 'Coding & Git', ar: 'لاختبار الـ REST APIs وتنظيم الطلبات والتوثيق بسهولة.', url: 'https://www.postman.com/downloads/' },
-      { id: 'dotnet', name: '.NET SDK (Official)', cat: 'Coding & Git', ar: 'حزمة تطوير تطبيقات ويب APIs بـ C# و ASP.NET Core.', url: 'https://dotnet.microsoft.com/en-us/download' },
-      { id: 'docker', name: 'Docker Desktop', cat: 'Coding & Git', ar: 'تشغيل المشاريع وقواعد البيانات في Containers موحّدة.', url: 'https://www.docker.com/products/docker-desktop/' },
+    const TOOLS = [{"id":"vscode","cat":"Dev & IDEs","catAr":"برمجة ومحرر كود","name":"VS Code","ar":"محرر الكود الأشهر","useAr":"تكتب وتعدل كل لغات البرمجة والويب بإضافات ذكية.","useEn":"Primary code editor for web, Python, SQL, and Git.","url":"https://code.visualstudio.com/","price":"Free","os":"Win/Mac/Linux"},{"id":"cursor","cat":"Dev & IDEs","catAr":"برمجة ومحرر كود","name":"Cursor","ar":"محرر كود بالذكاء الاصطناعي","useAr":"بيفهم مشروعك كامل ويساعدك تكتب وتعدل الكود بسرعة.","useEn":"AI-native code editor built for codebase edits.","url":"https://www.cursor.com/","price":"Freemium","os":"Win/Mac/Linux"},{"id":"git","cat":"Dev & IDEs","catAr":"برمجة ومحرر كود","name":"Git","ar":"إدارة نسخ الكود","useAr":"يحفظ تاريخ تعديلات مشروعك ويخليك ترجع لأي نسخة بأمان.","useEn":"Track code history, branches, and team changes.","url":"https://git-scm.com/downloads","price":"Free","os":"Win/Mac/Linux"},{"id":"github-desktop","cat":"Dev & IDEs","catAr":"برمجة ومحرر كود","name":"GitHub Desktop","ar":"واجهة سهلة لـ GitHub","useAr":"ارفع مشاريعك واعمل Commit وPush من غير أوامر طرفية معقدة.","useEn":"Visual app for commits, branches, and GitHub sync.","url":"https://desktop.github.com/","price":"Free","os":"Win/Mac"},{"id":"nodejs","cat":"Dev & IDEs","catAr":"برمجة ومحرر كود","name":"Node.js (LTS)","ar":"تشغيل JavaScript على السيرفر","useAr":"لتشغيل أدوات الويب الحديثة وبناء Backend APIs.","useEn":"JavaScript runtime for backends and build tools.","url":"https://nodejs.org/","price":"Free","os":"Win/Mac/Linux"},{"id":"python","cat":"Dev & IDEs","catAr":"برمجة ومحرر كود","name":"Python","ar":"لغة بايثون","useAr":"الأساسية لتحليل البيانات والـ AI والأتمتة والسكربتات.","useEn":"Core runtime for data, AI, automation, and APIs.","url":"https://www.python.org/downloads/","price":"Free","os":"Win/Mac/Linux"},{"id":"pycharm","cat":"Dev & IDEs","catAr":"برمجة ومحرر كود","name":"PyCharm Community","ar":"بيئة تطوير Python","useAr":"مناسبة جداً لمشاريع بايثون الكبيرة وتنظيم الـ Debug.","useEn":"Dedicated IDE for larger Python projects.","url":"https://www.jetbrains.com/pycharm/download/","price":"Free","os":"Win/Mac/Linux"},{"id":"android-studio","cat":"Dev & IDEs","catAr":"برمجة ومحرر كود","name":"Android Studio","ar":"تطوير تطبيقات أندرويد","useAr":"البرنامج الرسمي من جوجل لبناء تطبيقات Kotlin وFlutter.","useEn":"Official IDE for Android app development.","url":"https://developer.android.com/studio","price":"Free","os":"Win/Mac/Linux"},{"id":"postman","cat":"Dev & IDEs","catAr":"برمجة ومحرر كود","name":"Postman","ar":"اختبار الـ APIs","useAr":"تجرب روابط الـ API وتشوف البيانات الراجعة قبل ربطها بالواجهة.","useEn":"Test, inspect, and automate REST/GraphQL APIs.","url":"https://www.postman.com/downloads/","price":"Freemium","os":"Win/Mac/Linux/Web"},{"id":"powerbi","cat":"Data & BI","catAr":"داتا و BI","name":"Power BI Desktop","ar":"تحليل وعرض البيانات","useAr":"تحوّل ملفات Excel وSQL للوحات مؤشرات Dashboards تفاعلية.","useEn":"Build interactive KPI dashboards and DAX models.","url":"https://powerbi.microsoft.com/desktop/","price":"Free","os":"Win"},{"id":"excel","cat":"Data & BI","catAr":"داتا و BI","name":"Microsoft Excel","ar":"تحليل الجداول والبيزنس","useAr":"أساسي في المحاسبة، التحليل المالي، والجداول المحورية.","useEn":"Essential spreadsheet tool for BIS and analytics.","url":"https://www.microsoft.com/microsoft-365/excel","price":"Paid","os":"Win/Mac/Web"},{"id":"sheets","cat":"Data & BI","catAr":"داتا و BI","name":"Google Sheets","ar":"جداول سحابية مشتركة","useAr":"تشارك الشيت وتشتغل عليه مع فريقك أونلاين مجاناً.","useEn":"Collaborative cloud spreadsheets with live sharing.","url":"https://sheets.google.com/","price":"Free","os":"Web"},{"id":"tableau","cat":"Data & BI","catAr":"داتا و BI","name":"Tableau Public","ar":"تصوير البيانات البصري","useAr":"تصنع رسوم بيانية احترافية وتنشر بورتفوليو بيانات مجاني.","useEn":"Create and share public data visualization portfolios.","url":"https://public.tableau.com/","price":"Free","os":"Win/Mac"},{"id":"looker","cat":"Data & BI","catAr":"داتا و BI","name":"Looker Studio","ar":"لوحات تقارير جوجل","useAr":"اربط Google Sheets أو Analytics واعمل تقارير أونلاين مجاناً.","useEn":"Free web dashboards linked to Sheets and GA4.","url":"https://lookerstudio.google.com/","price":"Free","os":"Web"},{"id":"jupyter","cat":"Data & BI","catAr":"داتا و BI","name":"JupyterLab","ar":"دفتر تحليل بيانات تفاعلي","useAr":"تشغل كود Python خطوة بخطوة وتشوف الرسوم تحت كل خلية.","useEn":"Interactive notebook for Python EDA and ML.","url":"https://jupyter.org/install","price":"Free","os":"Win/Mac/Linux"},{"id":"colab","cat":"Data & BI","catAr":"داتا و BI","name":"Google Colab","ar":"تشغيل Python وGPU أونلاين","useAr":"تدريب نماذج AI وتحليل بيانات من المتصفح من غير ما تنزل حاجة.","useEn":"Run Python notebooks with free cloud GPUs.","url":"https://colab.research.google.com/","price":"Freemium","os":"Web"},{"id":"anaconda","cat":"Data & BI","catAr":"داتا و BI","name":"Anaconda","ar":"حزمة أدوات علم البيانات","useAr":"بتثبت Python وPandas وJupyter وNumPy مع بعض مرة واحدة.","useEn":"All-in-one data science Python distribution.","url":"https://www.anaconda.com/download","price":"Free","os":"Win/Mac/Linux"},{"id":"knime","cat":"Data & BI","catAr":"داتا و BI","name":"KNIME Analytics","ar":"تجهيز البيانات بالسحب والإفلات","useAr":"بناء خطوط تنظيف وتحليل بيانات بصرية من غير كود معقد.","useEn":"Visual drag-and-drop ETL and analytics workflows.","url":"https://www.knime.com/downloads","price":"Free","os":"Win/Mac/Linux"},{"id":"sql-server","cat":"Databases","catAr":"قواعد البيانات","name":"SQL Server Express","ar":"سيرفر قواعد بيانات مايكروسوفت","useAr":"مهم لمادة Databases ومشاريع الـ BIS وتدريب SQL الحقيقي.","useEn":"Free edition of Microsoft SQL Server for learning.","url":"https://www.microsoft.com/en-us/sql-server/sql-server-downloads","price":"Free","os":"Win/Linux"},{"id":"ssms","cat":"Databases","catAr":"قواعد البيانات","name":"SSMS","ar":"واجهة إدارة SQL Server","useAr":"تكتب استعلامات SQL وتصمم الجداول وتشوف الـ Diagrams.","useEn":"Official GUI for managing SQL Server databases.","url":"https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms","price":"Free","os":"Win"},{"id":"postgresql","cat":"Databases","catAr":"قواعد البيانات","name":"PostgreSQL","ar":"قاعدة بيانات احترافية مفتوحة","useAr":"الأشهر للويب الحديث وتحليل البيانات والاستعلامات المعقدة.","useEn":"Powerful open-source relational database.","url":"https://www.postgresql.org/download/","price":"Free","os":"Win/Mac/Linux"},{"id":"dbeaver","cat":"Databases","catAr":"قواعد البيانات","name":"DBeaver Community","ar":"أداة واحدة لكل قواعد البيانات","useAr":"تتصل بـ PostgreSQL وSQL Server وMySQL وSQLite من برنامج واحد.","useEn":"Universal database GUI supporting nearly all DBs.","url":"https://dbeaver.io/download/","price":"Free","os":"Win/Mac/Linux"},{"id":"supabase","cat":"Databases","catAr":"قواعد البيانات","name":"Supabase","ar":"قاعدة بيانات + تسجيل دخول سحابية","useAr":"بديل Firebase مبني على PostgreSQL جاهز لمواقعك.","useEn":"Hosted Postgres, auth, and APIs for web projects.","url":"https://supabase.com/","price":"Freemium","os":"Web"},{"id":"mongodb-compass","cat":"Databases","catAr":"قواعد البيانات","name":"MongoDB Compass","ar":"إدارة بيانات NoSQL بسهولة","useAr":"تتصفح مستندات JSON وتختبر استعلامات MongoDB بواجهة بصرية.","useEn":"Visual explorer for MongoDB document databases.","url":"https://www.mongodb.com/try/download/compass","price":"Free","os":"Win/Mac/Linux"},{"id":"docker","cat":"Cloud & DevOps","catAr":"السحابة وDevOps","name":"Docker Desktop","ar":"تشغيل التطبيقات في حاويات","useAr":"يضمن إن مشروعك يشتغل بنفس الطريقة على أي جهاز وسيرفر.","useEn":"Package apps and DBs into portable containers.","url":"https://www.docker.com/products/docker-desktop/","price":"Freemium","os":"Win/Mac/Linux"},{"id":"github-pages","cat":"Cloud & DevOps","catAr":"السحابة وDevOps","name":"GitHub Pages","ar":"استضافة مجانية لمواقعك","useAr":"اللي مرفوع عليها Youssef Learning Hub مجاناً وبشهادة SSL.","useEn":"Free static website hosting directly from Git repos.","url":"https://pages.github.com/","price":"Free","os":"Web"},{"id":"cloudflare","cat":"Cloud & DevOps","catAr":"السحابة وDevOps","name":"Cloudflare Workers & DNS","ar":"تسريع وحماية المواقع وProxy","useAr":"تشغيل API Proxies آمنة بدون كشف مفاتيحك في الواجهة.","useEn":"Edge DNS, SSL, WAF, and serverless Workers.","url":"https://dash.cloudflare.com/","price":"Freemium","os":"Web"},{"id":"vercel","cat":"Cloud & DevOps","catAr":"السحابة وDevOps","name":"Vercel","ar":"نشر مواقع React وNext.js","useAr":"ترفع مشروعك على GitHub وينشرهولك أوتوماتيك في ثواني.","useEn":"Instant deployment platform for frontend & Next.js.","url":"https://vercel.com/","price":"Freemium","os":"Web"},{"id":"wsl","cat":"Cloud & DevOps","catAr":"السحابة وDevOps","name":"Windows Terminal + WSL2","ar":"طرفية Linux جوه ويندوز","useAr":"تشغّل Ubuntu وأوامر Linux وDocker على ويندوز بسلاسة.","useEn":"Modern terminal running native Linux inside Windows.","url":"https://learn.microsoft.com/en-us/windows/wsl/install","price":"Free","os":"Win"},{"id":"aws-free","cat":"Cloud & DevOps","catAr":"السحابة وDevOps","name":"AWS Free Tier","ar":"تجربة سحابة Amazon مجاناً","useAr":"تتعلّم S3 وEC2 وIAM وتضيف خبرة Cloud في الـ CV.","useEn":"Practice cloud servers, storage, and IAM.","url":"https://aws.amazon.com/free/","price":"Freemium","os":"Web"},{"id":"gemini","cat":"AI Assistants","catAr":"الذكاء الاصطناعي","name":"Google Gemini","ar":"مساعد دراسة وبحث وصور","useAr":"شرح المواد، تلخيص PDFs، توليد أفكار، وتحليل الصور.","useEn":"Multimodal AI for study, coding, and synthesis.","url":"https://gemini.google.com/","price":"Freemium","os":"Web/Mobile"},{"id":"notebooklm","cat":"AI Assistants","catAr":"الذكاء الاصطناعي","name":"NotebookLM","ar":"ذاكر من ملفاتك بس","useAr":"ارفع محاضراتك والـ PDF يجاوبك منها مباشرة بدون هبد.","useEn":"Source-grounded AI notebook for your PDFs & notes.","url":"https://notebooklm.google.com/","price":"Free","os":"Web"},{"id":"chatgpt","cat":"AI Assistants","catAr":"الذكاء الاصطناعي","name":"ChatGPT","ar":"مساعد عام وبرمجة وكتابة","useAr":"صياغة إيميلات، حل مسائل، وتبسيط مفاهيم برمجية.","useEn":"General-purpose AI assistant for writing and code.","url":"https://chatgpt.com/","price":"Freemium","os":"Web/Mobile"},{"id":"claude","cat":"AI Assistants","catAr":"الذكاء الاصطناعي","name":"Claude","ar":"كتابة تقنية ومراجعة كود طويلة","useAr":"ممتاز في قراءة ملفات طويلة ومراجعة الكود بدقة عالية.","useEn":"Strong AI for long-context analysis and coding.","url":"https://claude.ai/","price":"Freemium","os":"Web/Mobile"},{"id":"perplexity","cat":"AI Assistants","catAr":"الذكاء الاصطناعي","name":"Perplexity","ar":"بحث سريع بمصادر مباشرة","useAr":"يعمل بحث إنترنت ويرجعلك إجابة مختصرة بروابط المصادر.","useEn":"AI search engine with cited live web sources.","url":"https://www.perplexity.ai/","price":"Freemium","os":"Web/Mobile"},{"id":"ollama","cat":"AI Assistants","catAr":"الذكاء الاصطناعي","name":"Ollama","ar":"تشغيل موديلات AI محلياً بدون نت","useAr":"تشغل نماذج LLM على جهازك بخصوصية كاملة ومجاناً.","useEn":"Run open-weight LLMs locally on your PC.","url":"https://ollama.com/download","price":"Free","os":"Win/Mac/Linux"},{"id":"figma","cat":"Design & UI/UX","catAr":"التصميم والواجهات","name":"Figma","ar":"تصميم واجهات UI/UX","useAr":"تصمم المواقع والتطبيقات والـ Wireframes وتشاركها مع الفريق.","useEn":"Industry-standard UI/UX and prototyping tool.","url":"https://www.figma.com/downloads/","price":"Freemium","os":"Win/Mac/Web"},{"id":"canva","cat":"Design & UI/UX","catAr":"التصميم والواجهات","name":"Canva","ar":"تصميم سريع للسوشيال والعروض","useAr":"تعمل بوستات LinkedIn، كفرات، وعروض تقديمية في دقائق.","useEn":"Fast graphic design for decks, posts, and banners.","url":"https://www.canva.com/","price":"Freemium","os":"Web/Mobile"},{"id":"excalidraw","cat":"Design & UI/UX","catAr":"التصميم والواجهات","name":"Excalidraw","ar":"رسم المخططات بسهولة","useAr":"ارسم Architecture وFlowcharts بشكل بسيط ومرتب أونلاين.","useEn":"Quick hand-drawn diagrams and system flows.","url":"https://excalidraw.com/","price":"Free","os":"Web"},{"id":"lucide","cat":"Design & UI/UX","catAr":"التصميم والواجهات","name":"Lucide Icons","ar":"أيقونات SVG موحدة ونظيفة","useAr":"الأيقونات الخفيفة المستخدمة في الواجهات الحديثة بدون زحمة.","useEn":"Consistent open-source SVG icon library.","url":"https://lucide.dev/icons/","price":"Free","os":"Web"},{"id":"coolors","cat":"Design & UI/UX","catAr":"التصميم والواجهات","name":"Coolors","ar":"اختيار تناسق الألوان","useAr":"توليد لوحات ألوان وفحص التباين Contrast للقراءة المريحة.","useEn":"Color palette generator and contrast checker.","url":"https://coolors.co/","price":"Freemium","os":"Web"},{"id":"photopea","cat":"Design & UI/UX","catAr":"التصميم والواجهات","name":"Photopea","ar":"بديل فوتوشوب في المتصفح","useAr":"تعديل الصور وملفات PSD مجاناً من غير تثبيت برنامج تقيل.","useEn":"Free browser-based photo and PSD editor.","url":"https://www.photopea.com/","price":"Free","os":"Web"},{"id":"wireshark","cat":"Cyber & Networking","catAr":"الشبكات والأمان","name":"Wireshark","ar":"تحليل حزم البيانات والشبكة","useAr":"تشوف البروتوكولات والاتصالات اللي ماشية على الشبكة خطوة بخطوة.","useEn":"Deep network packet analyzer for troubleshooting.","url":"https://www.wireshark.org/download.html","price":"Free","os":"Win/Mac/Linux"},{"id":"packet-tracer","cat":"Cyber & Networking","catAr":"الشبكات والأمان","name":"Cisco Packet Tracer","ar":"محاكاة الشبكات والراوترات","useAr":"تعمل لابات شبكات وVLANs وتتعلم عملي قبل الشغل.","useEn":"Network topology simulator for CCNA & labs.","url":"https://www.netacad.com/cisco-packet-tracer","price":"Free","os":"Win/Mac/Linux"},{"id":"bitwarden","cat":"Cyber & Networking","catAr":"الشبكات والأمان","name":"Bitwarden","ar":"حفظ الباسوردات بأمان","useAr":"أداة مشفرة لحفظ كل حساباتك بباسورد واحد قوي.","useEn":"Open-source encrypted password manager.","url":"https://bitwarden.com/download/","price":"Freemium","os":"All"},{"id":"nmap","cat":"Cyber & Networking","catAr":"الشبكات والأمان","name":"Nmap","ar":"فحص المنافذ والأجهزة على شبكتك","useAr":"الأداة القياسية لفهم الشبكات واكتشاف الخدمات المفتوحة.","useEn":"Network discovery and security auditing tool.","url":"https://nmap.org/download.html","price":"Free","os":"Win/Mac/Linux"},{"id":"notion","cat":"Office & Study","catAr":"المذاكرة والتنظيم","name":"Notion","ar":"تنظيم الملاحظات والمهام والمشاريع","useAr":"تجمع فيه جدول مذاكرتك، مشاريعك، وبنك أسئلتك.","useEn":"All-in-one workspace for notes, docs, and trackers.","url":"https://www.notion.so/desktop","price":"Freemium","os":"All"},{"id":"obsidian","cat":"Office & Study","catAr":"المذاكرة والتنظيم","name":"Obsidian","ar":"ملاحظات Markdown محلية وسريعة","useAr":"تربط ملخصات المواد ببعض وتحتفظ بكل ملفاتك على جهازك.","useEn":"Local Markdown knowledge base with linked notes.","url":"https://obsidian.md/download","price":"Free","os":"All"},{"id":"anki","cat":"Office & Study","catAr":"المذاكرة والتنظيم","name":"Anki","ar":"بطاقات الحفظ الذكي Flashcards","useAr":"أقوى طريقة لمراجعة المصطلحات الإنجليزية والتعريفات بدون نسيان.","useEn":"Spaced-repetition flashcards for long-term recall.","url":"https://apps.ankiweb.net/","price":"Free","os":"All"},{"id":"zotero","cat":"Office & Study","catAr":"المذاكرة والتنظيم","name":"Zotero","ar":"تنظيم المراجع والأبحاث","useAr":"يحفظ مصادر بحثك وينسّق الـ Citations تلقائياً في مشاريع التخرج.","useEn":"Free reference manager for academic research.","url":"https://www.zotero.org/download/","price":"Free","os":"Win/Mac/Linux"},{"id":"obs","cat":"Office & Study","catAr":"المذاكرة والتنظيم","name":"OBS Studio","ar":"تسجيل الشاشة والشروحات","useAr":"تصوّر بيه ديمو لمشاريعك أو شروحات بجودة عالية مجاناً.","useEn":"Free screen recording and demo capture tool.","url":"https://obsproject.com/download","price":"Free","os":"Win/Mac/Linux"},{"id":"gamma","cat":"Freelance & Productivity","catAr":"الشغل والإنتاجية","name":"Gamma","ar":"تجهيز عروض تقديمية بالـ AI","useAr":"تحوّل أفكارك وملاحظاتك لـ Slides شكلها احترافي في ثواني.","useEn":"AI presentation and brief builder.","url":"https://gamma.app/","price":"Freemium","os":"Web"},{"id":"loom","cat":"Freelance & Productivity","catAr":"الشغل والإنتاجية","name":"Loom","ar":"فيديوهات شرح سريعة برابط","useAr":"تبعت للعميل أو الفريق فيديو دقيقتين يشرح شغلك أو المشكلة.","useEn":"Quick async screen videos with shareable links.","url":"https://www.loom.com/download","price":"Freemium","os":"Win/Mac/Web"},{"id":"grammarly","cat":"Freelance & Productivity","catAr":"الشغل والإنتاجية","name":"Grammarly","ar":"تصحيح الإنجليزي للـ CV والإيميلات","useAr":"يفحص الأخطاء الإملائية ويحسّن نبرة رسائلك المهنية.","useEn":"Writing assistant for resumes and emails.","url":"https://www.grammarly.com/","price":"Freemium","os":"All"},{"id":"overleaf","cat":"Freelance & Productivity","catAr":"الشغل والإنتاجية","name":"Overleaf","ar":"كتابة CV وأبحاث بـ LaTeX","useAr":"أقوى أداة لتنسيق أبحاث التخرج وسير ذاتية أكاديمية دقيقة.","useEn":"Online LaTeX editor for papers and clean CVs.","url":"https://www.overleaf.com/","price":"Freemium","os":"Web"},{"id":"trello","cat":"Freelance & Productivity","catAr":"الشغل والإنتاجية","name":"Trello","ar":"لوحة متابعة مهام Kanban","useAr":"تقسّم شغل المشروع لـ To Do وDoing وDone بوضوح.","useEn":"Simple visual Kanban board for team projects.","url":"https://trello.com/","price":"Freemium","os":"All"},{"id":"odoo","cat":"Business & ERP/CRM","catAr":"أدوات البيزنس وERP/CRM","name":"Odoo","ar":"نظام ERP متكامل للشركات","useAr":"إدارة المبيعات، المخازن، الحسابات، والموارد البشرية في منصة واحدة.","useEn":"Open-source all-in-one ERP for sales, inventory, and accounting.","url":"https://www.odoo.com/","price":"Freemium","os":"Web"},{"id":"erpnext","cat":"Business & ERP/CRM","catAr":"أدوات البيزنس وERP/CRM","name":"ERPNext","ar":"نظام ERP مجاني مفتوح المصدر","useAr":"ممتاز لطلبة BIS لتجربة أنظمة الشركات والمحاسبة وسلاسل الإمداد عملياً.","useEn":"Free open-source ERP ideal for learning business workflows.","url":"https://erpnext.com/","price":"Free","os":"Web"},{"id":"hubspot-crm","cat":"Business & ERP/CRM","catAr":"أدوات البيزنس وERP/CRM","name":"HubSpot CRM","ar":"إدارة العملاء والمبيعات مجاناً","useAr":"تتبع العملاء المحتملين Leads، صفقات المبيعات، وحملات الإيميل.","useEn":"Free CRM for managing leads, pipelines, and customer follow-ups.","url":"https://www.hubspot.com/products/crm","price":"Freemium","os":"Web"},{"id":"salesforce-trail","cat":"Business & ERP/CRM","catAr":"أدوات البيزنس وERP/CRM","name":"Salesforce Trailhead","ar":"تعلّم وتدريب عملي على Salesforce","useAr":"المنصة الرسمية المجانية لتعلّم أشهر نظام CRM في الشركات العالمية.","useEn":"Free hands-on learning platform for Salesforce CRM.","url":"https://trailhead.salesforce.com/","price":"Free","os":"Web"},{"id":"zoho-books","cat":"Business & ERP/CRM","catAr":"أدوات البيزنس وERP/CRM","name":"Zoho Books","ar":"محاسبة سحابية وفواتير للشركات","useAr":"إعداد الفواتير، المصاريف، والتقارير المالية اليومية للشركات الصغيرة.","useEn":"Cloud accounting, invoicing, and expense tracking software.","url":"https://www.zoho.com/books/","price":"Freemium","os":"Web/Mobile"},{"id":"airtable","cat":"Business & ERP/CRM","catAr":"أدوات البيزنس وERP/CRM","name":"Airtable","ar":"قاعدة بيانات بشكل Excel مرن","useAr":"إدارة مشاريع، محتوى، وعمليات البيزنس من غير كتابة كود.","useEn":"Flexible spreadsheet-database hybrid for business operations.","url":"https://airtable.com/","price":"Freemium","os":"Web/Desktop"},{"id":"power-automate","cat":"Business & ERP/CRM","catAr":"أدوات البيزنس وERP/CRM","name":"Power Automate","ar":"أتمتة شغل البيزنس وOffice","useAr":"اربط Excel وOutlook وForms ببعض وخلي التقارير والإيميلات تشتغل تلقائي.","useEn":"Automate repetitive Microsoft 365 and business workflows.","url":"https://powerautomate.microsoft.com/","price":"Freemium","os":"Web/Win"},{"id":"miro","cat":"Business & ERP/CRM","catAr":"أدوات البيزنس وERP/CRM","name":"Miro","ar":"سبورة عصف ذهني وخرائط بيزنس","useAr":"رسم Business Model Canvas وSWOT وتخطيط الفرق أونلاين.","useEn":"Collaborative whiteboard for strategy, flows, and workshops.","url":"https://miro.com/","price":"Freemium","os":"Web/Desktop"}];
+    const INST_KEY = 'ylh_tools_installed_v2';
+    const LANG_KEY = 'ylh_ui_lang';
+    const THEME_KEY = 'ylh_theme';
 
-      { id: 'ssms', name: 'SQL Server + SSMS', cat: 'Databases & SQL', ar: 'أساس شغل قواعد البيانات في BIS وتطوير أنظمة .NET.', url: 'https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms' },
-      { id: 'dbeaver', name: 'DBeaver Community', cat: 'Databases & SQL', ar: 'أداة مجانية قوية للاتصال بـ SQL Server و PostgreSQL و MySQL.', url: 'https://dbeaver.io/download/' },
-      { id: 'postgres', name: 'PostgreSQL', cat: 'Databases & SQL', ar: 'أقوى قاعدة بيانات علائقية مفتوحة المصدر للمشاريع الحديثة.', url: 'https://www.postgresql.org/download/' },
-      { id: 'sqlite', name: 'DB Browser for SQLite', cat: 'Databases & SQL', ar: 'متصفح خفيف لقواعد البيانات المحلية للتجارب السريعة.', url: 'https://sqlitebrowser.org/dl/' },
+    let installed = new Set();
+    try { installed = new Set(JSON.parse(localStorage.getItem(INST_KEY) || '[]')); } catch (e) {}
+    let uiLang = localStorage.getItem(LANG_KEY) || 'both';
+    let filter = { cat: 'all', q: '' };
 
-      { id: 'excel', name: 'Microsoft Excel / 365', cat: 'Data & BI', ar: 'العمود الفقري للمحاسبة والتحليل المالي وبناء التقارير.', url: 'https://www.microsoft.com/en-us/microsoft-365/excel' },
-      { id: 'powerbi', name: 'Power BI Desktop', cat: 'Data & BI', ar: 'لبناء لوحات بيانات تفاعلية (Dashboards) باستخدام DAX.', url: 'https://powerbi.microsoft.com/en-us/desktop/' },
-      { id: 'tableau', name: 'Tableau Public', cat: 'Data & BI', ar: 'نسخة مجانية قوية لعرض مشاريع البيانات في البورتفوليو.', url: 'https://public.tableau.com/' },
-      { id: 'python', name: 'Python (Latest)', cat: 'Data & BI', ar: 'للتحليل باستخدام Pandas و NumPy والأتمتة وتطبيقات AI.', url: 'https://www.python.org/downloads/' },
-      { id: 'anaconda', name: 'Jupyter / Anaconda', cat: 'Data & BI', ar: 'بيئة جاهزة لتشغيل Notebooks وتعلم البيانات والـ ML.', url: 'https://www.anaconda.com/download' },
+    if (localStorage.getItem(THEME_KEY) === 'light') document.documentElement.classList.remove('dark');
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
 
-      { id: 'notebooklm', name: 'NotebookLM', cat: 'AI & Notes', ar: 'لتلخيص المحاضرات والـ PDFs والمذاكرة من مصادرها مباشرة.', url: 'https://notebooklm.google/' },
-      { id: 'gemini', name: 'Google Gemini', cat: 'AI & Notes', ar: 'مساعد ذكي للشرح والبرمجة والتخطيط ومراجعة الكود.', url: 'https://gemini.google.com/' },
-      { id: 'notion', name: 'Notion', cat: 'AI & Notes', ar: 'لتنظيم خطط الدراسة والمشاريع وتتبع التقديم على الوظائف.', url: 'https://www.notion.so/download' },
-      { id: 'obsidian', name: 'Obsidian', cat: 'AI & Notes', ar: 'ملاحظات Markdown سريعة وتشتغل أوفلاين بالكامل.', url: 'https://obsidian.md/download' },
-
-      { id: 'figma', name: 'Figma', cat: 'Design', ar: 'لتصميم الواجهات (UI/UX) وبناء نماذج قبل كتابة الكود.', url: 'https://www.figma.com/downloads/' },
-      { id: 'canva', name: 'Canva', cat: 'Design', ar: 'لتصميم العروض التقديمية والبوستات والـ Portfolio السريع.', url: 'https://www.canva.com/' },
-      { id: 'lucide', name: 'Lucide Icons', cat: 'Design', ar: 'مكتبة أيقونات SVG نظيفة وموحدة زي اللي في المنصة.', url: 'https://lucide.dev/icons/' },
-
-      { id: 'ghpages', name: 'GitHub Pages', cat: 'Cloud & Deploy', ar: 'استضافة مجانية سريعة لمواقع الـ Portfolio والمشاريع الثابتة.', url: 'https://pages.github.com/' },
-      { id: 'cf', name: 'Cloudflare Workers', cat: 'Cloud & Deploy', ar: 'لتشغيل API Proxy وحماية مفاتيحك السرية مجاناً.', url: 'https://workers.cloudflare.com/' },
-      { id: 'vercel', name: 'Vercel', cat: 'Cloud & Deploy', ar: 'نشر فوري لمشاريع React و Next.js والـ Frontend.', url: 'https://vercel.com/' },
-      { id: 'supabase', name: 'Supabase', cat: 'Cloud & Deploy', ar: 'قاعدة بيانات PostgreSQL جاهزة مع Auth و Storage مجاناً.', url: 'https://supabase.com/' },
-    ];
-
-    let installed = (() => {
-      try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
-    })();
-    let activeCat = 'All';
-    let q = '';
-
-    function applyTheme(t) {
-      document.documentElement.classList.toggle('dark', t === 'dark');
-      document.getElementById('themeToggleBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
-      try { localStorage.setItem('bis_portal_theme_v1', t); } catch {}
+    function saveInst() {
+      try { localStorage.setItem(INST_KEY, JSON.stringify([...installed])); } catch (e) {}
+      document.getElementById('stInst').textContent = installed.size;
     }
-    applyTheme(localStorage.getItem('bis_portal_theme_v1') || 'dark');
-    document.getElementById('themeToggleBtn').onclick = () => {
-      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
-    };
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function applyLang() {
+      document.documentElement.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = uiLang === 'ar' ? 'EN Mode' : (uiLang === 'en' ? 'عربي + EN' : 'عربي فقط');
+    }
 
     function renderCats() {
-      const bar = document.getElementById('catBar'); bar.innerHTML = '';
-      CATS.forEach(c => {
-        const b = document.createElement('button'); b.type = 'button';
-        b.className = 'cat-btn' + (c === activeCat ? ' active' : '');
-        b.textContent = c;
-        b.onclick = () => { activeCat = c; render(); };
-        bar.appendChild(b);
+      const bar = document.getElementById('catPills');
+      const map = new Map();
+      TOOLS.forEach(t => { if (!map.has(t.cat)) map.set(t.cat, t.catAr); });
+      let html = `<button class="pill ${filter.cat==='all'?'active':''}" data-cat="all" type="button">All · الكل (${TOOLS.length})</button>`;
+      map.forEach((ar, en) => {
+        const cnt = TOOLS.filter(t => t.cat === en).length;
+        html += `<button class="pill ${filter.cat===en?'active':''}" data-cat="${esc(en)}" type="button">${esc(en)} · ${esc(ar)} (${cnt})</button>`;
       });
+      bar.innerHTML = html;
+      bar.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => {
+        filter.cat = b.getAttribute('data-cat');
+        renderCats();
+        renderTools();
+      }));
     }
 
-    function render() {
-      renderCats();
-      const count = Object.values(installed).filter(Boolean).length;
-      document.getElementById('installedStat').textContent = `${count} / ${TOOLS.length} Installed`;
-      const grid = document.getElementById('toolsGrid'); grid.innerHTML = '';
-      TOOLS.filter(t => (activeCat === 'All' || t.cat === activeCat) && (!q || (t.name + ' ' + t.ar + ' ' + t.cat).toLowerCase().includes(q))).forEach(t => {
-        const isOn = Boolean(installed[t.id]);
-        const card = document.createElement('article');
-        card.className = 't-card' + (isOn ? ' installed' : '');
-        card.innerHTML = `
-          <div>
-            <div class="t-head"><h3 class="t-name">${t.name}</h3><span class="t-cat">${t.cat}</span></div>
-            <p class="t-ar">${t.ar}</p>
-          </div>
-          <div class="t-foot">
-            <a class="btn-link" href="${t.url}" target="_blank" rel="noopener">Official Latest ↗</a>
-            <button type="button" class="chk-btn">${isOn ? '✓ Installed' : 'Mark Installed'}</button>
-          </div>
-        `;
-        card.querySelector('.chk-btn').onclick = () => {
-          installed[t.id] = !installed[t.id];
-          try { localStorage.setItem(STORE_KEY, JSON.stringify(installed)); } catch {}
-          render();
-        };
-        grid.appendChild(card);
+    function renderTools() {
+      const q = filter.q.trim().toLowerCase();
+      const items = TOOLS.filter(t => {
+        if (filter.cat !== 'all' && t.cat !== filter.cat) return false;
+        if (q) {
+          const hay = (t.name + ' ' + t.ar + ' ' + t.cat + ' ' + t.catAr + ' ' + t.useAr + ' ' + t.useEn + ' ' + t.os).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
+      const root = document.getElementById('toolsRoot');
+      if (!items.length) {
+        root.innerHTML = `<div style="text-align:center;padding:42px;color:var(--muted);border:1px dashed var(--border);border-radius:14px;">مفيش برامج مطابقة للبحث ده.</div>`;
+        return;
+      }
+      const groups = [];
+      const idx = new Map();
+      items.forEach(t => {
+        if (!idx.has(t.cat)) { idx.set(t.cat, groups.length); groups.push({cat:t.cat, catAr:t.catAr, items:[]}); }
+        groups[idx.get(t.cat)].items.push(t);
+      });
+      root.innerHTML = groups.map(g => `
+        <div class="sec-head">
+          <h2>${esc(g.cat)} <span style="color:var(--muted);font-family:'Cairo',sans-serif;font-weight:700;">· ${esc(g.catAr)}</span></h2>
+          <span class="sec-cnt">${g.items.length}</span>
+        </div>
+        <div class="grid">${g.items.map(t => {
+          const done = installed.has(t.id);
+          const pCls = t.price === 'Free' ? 'b-free' : (t.price === 'Freemium' ? 'b-freemium' : '');
+          const useText = uiLang === 'en' ? t.useEn : (uiLang === 'ar' ? t.useAr : t.useAr + ' — ' + t.useEn);
+          return `<article class="card ${done?'installed':''}">
+            <div class="c-top">
+              <div>
+                <div class="c-name">${esc(t.name)}</div>
+                <div class="c-ar">${esc(t.ar)}</div>
+              </div>
+              <span class="badge ${pCls}">${esc(t.price)}</span>
+            </div>
+            <div class="c-use">${esc(useText)}</div>
+            <div class="badges"><span class="badge">${esc(t.os)}</span><span class="badge">${esc(t.catAr)}</span></div>
+            <div class="actions">
+              <a class="dl-btn" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Official Site · الرابط الرسمي ↗</a>
+              <button class="chk-btn ${done?'done':''}" data-id="${esc(t.id)}" type="button">${done ? 'تم ✓' : 'تثبيت؟'}</button>
+            </div>
+          </article>`;
+        }).join('')}</div>
+      `).join('');
+      root.querySelectorAll('.chk-btn').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        if (installed.has(id)) installed.delete(id); else installed.add(id);
+        saveInst();
+        renderTools();
+      }));
     }
 
-    document.getElementById('searchInp').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
-    render();
+    document.getElementById('searchInput').addEventListener('input', e => { filter.q = e.target.value; renderTools(); });
+    document.getElementById('langBtn').addEventListener('click', () => {
+      uiLang = uiLang === 'both' ? 'ar' : (uiLang === 'ar' ? 'en' : 'both');
+      localStorage.setItem(LANG_KEY, uiLang);
+      applyLang();
+      renderTools();
+    });
+
+    document.getElementById('stTotal').textContent = TOOLS.length;
+    document.getElementById('stFree').textContent = TOOLS.filter(t => t.price === 'Free').length;
+    saveInst();
+    applyLang();
+    renderCats();
+    renderTools();
   </script>
+  
+  <!-- [AR] زر مساعد الذكاء الاصطناعي الموحّد (ثابت في كل الصفحات) | [EN] Unified Global AI Assistant FAB -->
+  <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow:0 10px 28px rgba(239,35,60,0.45);cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
   <script src="shared.js"></script>
 </body>
 </html>

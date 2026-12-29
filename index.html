@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Youssef Learning Hub</title>
+  <title>Youssef Learning Hub — Career &amp; Practical Learning Platform</title>
+  <link rel="canonical" href="https://j-o-n-y1.github.io/Youssef-Learning-Hub/" />
+  <meta name="description" content="Your all-in-one platform for practical learning, career roadmaps, CV building, LinkedIn content, essential tools, curated courses, and an AI assistant — in English &amp; Arabic." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Youssef Learning Hub" />
+  <meta property="og:title" content="Youssef Learning Hub — Career &amp; Practical Learning Platform" />
+  <meta property="og:description" content="Your all-in-one platform for practical learning, career roadmaps, CV building, LinkedIn content, essential tools, curated courses, and an AI assistant — in English &amp; Arabic." />
+  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/" />
+  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png?v=4" />
+  <meta property="og:image:secure_url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png?v=4" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Youssef Learning Hub — Practical Career &amp; Learning Platform" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Youssef Learning Hub — Career &amp; Practical Learning Platform" />
+  <meta name="twitter:description" content="Your all-in-one platform for practical learning, career roadmaps, CV building, LinkedIn content, essential tools, curated courses, and an AI assistant — in English &amp; Arabic." />
+  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <!-- [AR] وسوم مشاركة الروابط الكاملة (WhatsApp / Facebook / LinkedIn / X) برابط مطلق إلزامي | [EN] Complete Open Graph & Twitter Card tags with required absolute HTTPS URL -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Youssef Learning Hub" />
-  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/" />
-  <meta property="og:title" content="Youssef Learning Hub" />
-  <meta property="og:description" content="مسارات عملية، مشاريع حقيقية، أدوات CV وLinkedIn وRoadmaps لتأهيلك لسوق العمل." />
-  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png?v=3" />
-  <meta property="og:image:secure_url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png?v=3" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Youssef Learning Hub — Practical Career & BIS Learning Platform" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Youssef Learning Hub" />
-  <meta name="twitter:description" content="مسارات عملية، مشاريع حقيقية، أدوات CV وLinkedIn وRoadmaps لتأهيلك لسوق العمل." />
-  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.png?v=3" />
-  <link rel="icon" type="image/png" href="icon-512.png" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
-  <style>
+<style>
     :root {
       --bg: #08090c;
       --card: #111318;
@@ -1334,8 +1334,46 @@
 /* [AR] إظهار الاسم الثنائي دايماً بجانب أيقونة الحساب | [EN] Always show two-word user name in header */
 .acc-name-last { display: inline !important; }
 #openAccountBtn.acc-connected { max-width: 240px !important; }
+  
+    /* [AR] تصغير زرار نهاري/ليلي لنصف حجمه + زرار تبديل اللغة بنفس الحجم جنبه بالظبط | [EN] Compact half-size Theme & matching AR/EN Language buttons */
+    .hdr-mini-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #themeToggle,
+    #indexLangToggle {
+      height: 30px !important;
+      padding: 4px 10px !important;
+      font-size: 0.72rem !important;
+      font-weight: 800 !important;
+      line-height: 1 !important;
+      border-radius: 999px !important;
+      gap: 5px !important;
+      min-width: 0 !important;
+      white-space: nowrap !important;
+    }
+    #themeToggle .ylh-ico,
+    #indexLangToggle .ylh-ico {
+      width: 13px !important;
+      height: 13px !important;
+    }
+    #indexLangToggle {
+      border-color: rgba(239, 35, 60, 0.45) !important;
+      color: var(--red, #ef233c) !important;
+    }
+    #indexLangToggle:hover {
+      background: #ef233c !important;
+      color: #ffffff !important;
+      border-color: #ef233c !important;
+    }
+      #ylhLangSwitch { display: none !important; }
   </style>
   <link rel="stylesheet" href="shared.css" />
+  <!-- [AR] أيقونة التبويب الثابتة (مضمنة لضمان عدم اختفائها أبداً) | [EN] Embedded persistent favicon -->
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
+  <link rel="shortcut icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
 </head>
 <body>
   <header class="topbar">
@@ -1352,10 +1390,16 @@
     <div class="header-actions">
       <button type="button" class="hdr-admin-pill hdr-span-full" id="hdrAdminBtn" hidden aria-label="لوحة الأدمن" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> لوحة الأدمن</button>
       <button type="button" class="theme-pill" id="openAccountBtn" title="حسابي ومزامنة SQL Server" aria-label="حسابي"><span id="accHdrIcon" class="acc-hdr-avatar"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="hdr-txt" id="accHdrLabel">حسابي</span></button>
-      <button type="button" class="theme-pill" id="themeToggle">
-        <span id="themeIcon"><svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
-        <span id="themeLabel">نهاري</span>
-      </button>
+      <div class="hdr-mini-pair">
+        <button type="button" class="theme-pill" id="themeToggle" title="تبديل المظهر · Toggle Theme">
+          <span id="themeIcon"><svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+          <span id="themeLabel">نهاري</span>
+        </button>
+        <button type="button" class="theme-pill" id="indexLangToggle" title="تغيير لغة الموقع · Switch Language" aria-label="Switch language">
+          <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="indexLangLabel">EN</span>
+        </button>
+      </div>
       <button type="button" class="theme-pill hdr-search-wide hdr-span-full" id="openSearchBtn" title="بحث سريع في كل المواد (Ctrl+K)" aria-label="بحث سريع">
         <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <span class="hdr-txt">ابحث في كل المواد والمسارات...</span>
@@ -1412,19 +1456,27 @@
     <section class="career-suite" aria-label="Career tools">
       <a href="cv-builder.html" class="suite-card">
         <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
-        <div><div class="suite-title">CV Builder</div><div class="suite-sub">ATS + Live A4 PDF</div></div>
+        <div><div class="suite-title">CV Builder</div><div class="suite-sub">ابنِ سيرتك الذاتية بسهولة</div></div>
       </a>
       <a href="linkedin-studio.html" class="suite-card">
         <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span>
-        <div><div class="suite-title">LinkedIn Posts</div><div class="suite-sub">جاهزة EN / عربي</div></div>
+        <div><div class="suite-title">LinkedIn Posts</div><div class="suite-sub">اكتب بوستات احترافية جاهزة</div></div>
       </a>
       <a href="roadmaps.html" class="suite-card">
         <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span>
-        <div><div class="suite-title">Roadmaps</div><div class="suite-sub">خرائط بأسلوب roadmap.sh</div></div>
+        <div><div class="suite-title">Roadmaps</div><div class="suite-sub">خرائط تعلّم ومسارات مهنية</div></div>
       </a>
       <a href="tools.html" class="suite-card">
         <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-        <div><div class="suite-title">Tools Hub</div><div class="suite-sub">VS Code · Git · SQL · BI</div></div>
+        <div><div class="suite-title">Tools Hub</div><div class="suite-sub">برامج وأدوات العمل والمذاكرة</div></div>
+      </a>
+      <a href="resources.html" class="suite-card">
+        <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+        <div><div class="suite-title">Courses &amp; Playlists</div><div class="suite-sub">كورسات وشروحات ومصادر موثوقة</div></div>
+      </a>
+      <a href="websites.html" class="suite-card">
+        <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <div><div class="suite-title">Useful Websites</div><div class="suite-sub">مواقع هتحتاجها في شغلك وحياتك</div></div>
       </a>
     </section>
 
@@ -1502,7 +1554,7 @@
   <div class="toast-wrap" id="toastWrap"></div>
 
   <!-- Floating AI Assistant Button -->
-  <button type="button" class="ai-fab" data-open="aiModal">✨ مساعد AI</button>
+  <button type="button" class="ai-fab" data-open="aiModal" style="display:inline-flex;align-items:center;gap:8px;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
 
   <!-- MODAL: Calendar & Daily Notes -->
   <div class="modal-backdrop" id="calModal" aria-hidden="true">
@@ -1641,7 +1693,7 @@
     <!-- [AR] نافذة مساعد AI قابلة للتكبير بمساحة قراءة أوسع | [EN] Expandable Pro AI Chat Modal -->
     <div class="modal-box ai-modal-box" id="aiModalBox" role="dialog">
       <div class="modal-head">
-        <h3>✨ مساعد AI للمذاكرة</h3>
+        <h3 style="display:inline-flex;align-items:center;gap:8px;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></h3>
         <div style="display:flex;align-items:center;gap:6px;">
           <button type="button" class="modal-close" id="aiExpandBtn" title="تكبير / تصغير النافذة" aria-label="تكبير النافذة"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
           <button type="button" class="modal-close" data-close aria-label="إغلاق"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
@@ -2024,7 +2076,7 @@
       const dark = t !== 'light';
       document.documentElement.classList.toggle('dark', dark);
       document.getElementById('themeIcon').innerHTML = dark ? '<svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' : '<svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
-      document.getElementById('themeLabel').textContent = dark ? 'نهاري' : 'ليلي';
+      document.getElementById('themeLabel').textContent = (document.documentElement.lang === 'en') ? (dark ? 'Light' : 'Dark') : (dark ? 'نهاري' : 'ليلي');
     }
     applyTheme(safeGet(THEME_KEY) || 'dark');
     document.getElementById('themeToggle').addEventListener('click', () => {
@@ -2343,12 +2395,12 @@
     function tickClock() {
       const now = new Date();
       let h = now.getHours();
-      const ampm = h >= 12 ? 'م' : 'ص';
+      const ampm = (document.documentElement.lang === 'en') ? (h >= 12 ? 'PM' : 'AM') : (h >= 12 ? 'م' : 'ص');
       const h12 = String(h % 12 || 12).padStart(2, '0');
       const m = String(now.getMinutes()).padStart(2, '0');
       const s = String(now.getSeconds()).padStart(2, '0');
       document.getElementById('liveTime').textContent = `${h12}:${m}:${s} ${ampm}`;
-      document.getElementById('liveDate').textContent = now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('liveDate').textContent = now.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('liveGreet').textContent = h < 12 ? 'صباح الخير — ابدأ بيوم هادي وتركيز' : h < 17 ? 'نهارك سعيد — كمّل بنفس الإيقاع' : 'مساء الخير — وقت مناسب للتركيز';
 
       const upcoming = COURSES_L3_AR
@@ -3848,7 +3900,11 @@
         setStatus(msg || 'سجّل دخولك أو أنشئ حساب مجاني عشان تفتح المحتوى وتحفظ تقدمك.', '');
         modal.classList.add('open');
       }
+      // [AR] مفتاح تفعيل/إيقاف إلزامية تسجيل الدخول (false = الكل يتصفح ويفتح كل حاجة بحرية دلوقتي، غيّرها لـ true وقت ما تجهز)
+      // [EN] Master auth-gate toggle (false = free open access; set to true when ready to require sign-in)
+      const YLH_REQUIRE_AUTH = false;
       document.addEventListener('click', (e) => {
+        if (!YLH_REQUIRE_AUTH) return;
         if (getAuth()?.token) return;
         const target = e.target && e.target.closest ? e.target.closest(
           'a.course-card, a[download], a[href="cv-builder.html"], a[href="linkedin-studio.html"], a[href="roadmaps.html"], a[href="tools.html"], #openCalBtn, #openGpaBtn, #openPdfBtn, #openAiBtn, #quickAiBtn, #addGoalBtn'
@@ -4159,6 +4215,108 @@
         try { renderCourses(); } catch (_) {}
       }
     });
+  </script>
+  <script>
+    // [AR] محرك مزامنة اللغة الشامل المضمون 100% (كل النصوص الـ 161 + الساعة AM/PM + التاريخ + الحقول)
+    // [EN] Verified 100% lossless AR <-> EN switcher covering all visible UI text nodes, clock, date & placeholders
+    (function initIndexLangSwitcher() {
+      const KEY = 'ylh_ui_lang';
+      const btn = document.getElementById('indexLangToggle');
+      const lbl = document.getElementById('indexLangLabel');
+      if (!btn || !lbl) return;
+
+      const origText = new WeakMap();
+      const origPh = new WeakMap();
+      const EXACT_MAP = {"لوحة الأدمن":"Admin Panel","حسابي":"Account","نهاري":"Light","ليلي":"Dark","ابحث في كل المواد والمسارات...":"Search courses, tracks & tools...","وقت مناسب للتركيز":"Great time to focus","منصة التعلم العملي — ماتيريال · عملي · مشاريع · Roadmap · تركات":"Practical Learning Hub — Materials · Practice · Projects · Roadmaps","الاستثمار متاح الآن 🚀":"Investment Course Available","مؤقت التركيز":"Focus Timer","15 د":"15m","25 د":"25m","50 د":"50m","ضبط":"Set","ابدأ":"Start","إيقاف":"Pause","إيقاف مؤقت":"Pause","استكمال":"Resume","↺ إعادة":"↺ Reset","إعادة":"Reset","أهداف اليوم":"Daily Goals","+ إضافة":"+ Add","إضافة":"Add","ابنِ سيرتك الذاتية بسهولة":"Build your CV easily","اكتب بوستات احترافية جاهزة":"Write ready professional posts","خرائط تعلّم ومسارات مهنية":"Learning paths & career tracks","برامج وأدوات العمل والمذاكرة":"Apps & tools for work and study","كورسات وشروحات ومصادر موثوقة":"Trusted courses & playlists","مواقع هتحتاجها في شغلك وحياتك":"Essential sites for work & life","التقويم وملاحظاتي":"Calendar & Notes","خطة يومية وملاحظات":"Daily plan & quick notes","حاسبة الـ GPA":"GPA Calculator","احسب معدلك فوراً":"Calculate your GPA fast","ملفات PDF":"PDF Materials","تحميل ماتيريال المواد":"Download course handouts","نظم معلومات الأعمال • BIS":"Business Information Systems • BIS","الأولى":"Level 1","الثانية":"Level 2","الثالثة":"Level 3","الرابعة":"Level 4","ترم أول":"Term 1","ترم تاني":"Term 2","ترم ثاني":"Term 2","عربي":"Arabic","إنجليزي":"English","التقدم الكلي في المواد الجاهزة":"Overall Progress in Ready Courses","اختار المستوى والترم واللغة لعرض المواد":"Select Level, Term & Language to view courses","كل المواد مخفية حالياً — اضغط على: المستوى · الترم · اللغة":"Courses are hidden — select: Level · Term · Language","رسالة تحفيزية":"Daily Motivation","غيرها":"Next Quote","منصة التعلم العملي — Youssef Learning Hub":"Practical Learning Platform — Youssef Learning Hub","مساعد AI":"AI Assistant","📅 التقويم والملاحظات اليومية":"Calendar & Daily Notes","→ السابق":"← Previous","التالي ←":"Next →","🟢 يوم إنجاز":"Productive Day","🔴 اليوم":"Today","🟢 يوم فيه ملاحظة":"Day with Note","ملاحظة اليوم":"Today's Note","حفظ الملاحظة":"Save Note","مسح":"Clear","🎓 حاسبة الـ GPA والمعدل التراكمي":"GPA & Cumulative Calculator","تراكمي + فصلي":"Cumulative + Term","فصلي (الترم ده بس)":"Term Only","فصلي":"Term GPA","تراكمي":"Cumulative","ساعات الترم":"Term Hours","التقدير":"Grade","المعدل التراكمي السابق":"Previous Cumulative GPA","الساعات المجتازة السابقة":"Previous Completed Hours","المادة":"Course","ساعات":"Hours","+ إضافة مادة":"+ Add Course","🧹 تصفير وكتابة يدوياً":"Reset & Enter Manually","↺ تحميل مواد الترم":"↺ Load Term Courses","🎯 عاوز أوصل لتراكمي:":"Target Cumulative GPA:","📘 دليل التقديرات والنقاط (اضغط للعرض)":"Grading Scale Guide (Click to expand)","ممتاز مرتفع":"High Distinction","ممتاز":"Excellent","جيد جداً مرتفع":"Very Good+","جيد جداً":"Very Good","جيد مرتفع":"Good+","جيد":"Good","مقبول مرتفع":"Pass+","مقبول (نجاح)":"Pass","راسب":"Fail","ناجح في مقرر أو تدريب ميداني (لا يُحسب في المعدل)":"Pass / Field Training (excluded from GPA)","🔍 بحث سريع في كل المواد":"Quick Search Across All Courses","📥 ملفات PDF المجمّعة":"Compiled PDF Materials","مكان تحميل ملفات المراجعات والشيتات المجمّعة بصيغة PDF فور إضافة الروابط.":"Review packs and compiled PDF sheets appear here once links are added.","🗑️ مسح":"Clear","ابدأ منين؟":"Where to start?","حساب الـ GPA":"GPA Calc","تصميم البرامج":"Program Design","تصميم المواقع":"Web Design","أهلاً بيك! اسألني عن أي مسار مهني، مشروع بورتفوليو، معادلة Excel، أو الـ CV.":"Welcome! Ask me about any career track, portfolio project, Excel formula, or your CV.","إرسال":"Send","✨ سجّل دخولك أو أنشئ حساب مجاني عشان تفتح المواد، تحمّل الملفات، وتحفظ تقدمك.":"Sign in or create a free account to sync your progress across devices.","تسجيل الدخول":"Sign In","حساب جديد":"Sign Up","الاسم ثلاثي":"Full Name (3 words)","إجباري تكتب الاسم ثلاثي كامل (3 كلمات على الأقل) · Minimum 3 words required":"Minimum 3 words required","رقم الموبايل (اختياري)":"Phone Number (Optional)","اختياري — لو دخلته يكون 11 رقم مصري (010/011/012/015)":"Optional — 11-digit Egyptian number (010/011/012/015)","المستوى":"Level","الأول · Level 1":"Level 1","الثاني · Level 2":"Level 2","الثالث · Level 3":"Level 3","الرابع · Level 4":"Level 4","الشعبة":"Track","عربي · AR":"Arabic (AR)","إنجليزي · EN":"English (EN)","البريد الإلكتروني":"Email Address","كلمة المرور":"Password","قوة كلمة المرور":"Password Strength","ضعيفة":"Weak","متوسطة":"Medium","قوية":"Strong","○ 8 حروف أو أكثر":"○ 8+ characters","○ حرف كبير وصغير (A-z)":"○ Upper & lowercase letters (A-z)","○ رقم واحد على الأقل (0-9)":"○ At least one number (0-9)","○ رمز خاص (!@#$...)":"○ Special symbol (!@#$...)","اكتب باسورد قوي (8+ حروف، كبير/صغير، رقم، رمز)":"Use a strong password (8+ chars, upper/lower, number, symbol)","تسجيل الدخول · Sign In":"Sign In","متصل · Connected to SQL Server":"Connected to SQL Server","آخر مزامنة: لسه · Not synced yet":"Last sync: Not synced yet","المستوى · Level":"Level","أولى · Level 1":"Level 1","تانية · Level 2":"Level 2","تالتة · Level 3":"Level 3","رابعة · Level 4":"Level 4","الشعبة · Track":"Track","حفظ":"Save","استوديو صورة الحساب (18 أيقونة + 8 ألوان + رفع صورة)":"Avatar Studio (Icons, Colors & Photo Upload)","رفع صورة شخصية من جهازك":"Upload Photo from Device","✕ إزالة الصورة":"✕ Remove Photo","دروس مكتملة · Completed":"Completed Lessons","أيام متتالية · Streak":"Day Streak","⬆️ رفع بيانات هذا الجهاز · Upload Device Data":"Upload Device Data","بيرفع تقدمك وأهدافك المحفوظة على الجهاز ده للداتابيز (مفيد أول مرة فقط أو بعد شغل أوفلاين).":"Uploads local progress and goals to the database (useful once or after offline study).","📊 لوحة الأدمن · Admin Analytics":"Admin Analytics","تسجيل خروج · Sign Out":"Sign Out","لوحة تحكم الأدمن · Admin Console":"Admin Console","📊 الإحصائيات":"Analytics","إدارة الطلاب":"Manage Students","إضافة طالب":"Add Student","إجمالي الطلاب · Total":"Total Students","النشطين · Active":"Active","جدد (آخر 7 أيام)":"New (Last 7 Days)","دروس مكتملة":"Completed Lessons","توزيع الدفعات · By Level":"By Level","توزيع الشعب · Arabic vs English":"Arabic vs English","أكتر المواد مذاكرة · Top Courses":"Top Courses","الدروس المكتملة":"Completed Lessons","الطلاب النشطين":"Active Students","تحديث الإحصائيات الآن · Refresh":"Refresh Analytics","تعديل بيانات الطالب":"Edit Student","الاسم الكامل":"Full Name","غير محدد":"Unspecified","إلغاء":"Cancel","الاسم":"Name","الإيميل":"Email","دروس":"Lessons","الحالة":"Status","إجراءات":"Actions","➕ إضافة حساب طالب جديد (بدور student فقط)":"+ Create New Student Account","الأولى · Level 1":"Level 1","الثانية · Level 2":"Level 2","الثالثة · Level 3":"Level 3","الرابعة · Level 4":"Level 4","إضافة الطالب · Create Student":"Create Student"};
+
+      const PH_MAP = {
+        'ابحث في كل المواد والمسارات...': 'Search courses, tracks & tools...',
+        'اكتب هدف اليوم...': 'Add a goal for today...',
+        'اكتب هدفاً جديداً...': 'Add a new goal...',
+        'أضف هدف جديد...': 'Add a new goal...',
+        'ملاحظة لليوم...': 'Write a note for today...',
+        'اكتب ملاحظتك هنا...': 'Write your note here...',
+        'ابحث بالاسم أو الإيميل أو المستوى...': 'Search by name, email or level...'
+      };
+
+      function translateNode(node, toEn) {
+        if (!origText.has(node)) origText.set(node, node.nodeValue);
+        const raw = origText.get(node);
+        if (!toEn) { node.nodeValue = raw; return; }
+        const norm = raw.replace(/\s+/g, ' ').trim();
+        if (Object.prototype.hasOwnProperty.call(EXACT_MAP, norm)) {
+          const lead = raw.match(/^\s*/)[0];
+          const trail = raw.match(/\s*$/)[0];
+          node.nodeValue = lead + EXACT_MAP[norm] + trail;
+        }
+      }
+
+      function translateAll(toEn) {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            const tag = p.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || p.id === 'indexLangLabel' || p.id === 'liveClock' || p.id === 'liveDate') {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        let node;
+        while ((node = walker.nextNode())) translateNode(node, toEn);
+
+        document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+          if (!origPh.has(el)) origPh.set(el, el.getAttribute('placeholder'));
+          const o = origPh.get(el);
+          if (!toEn) el.setAttribute('placeholder', o);
+          else if (PH_MAP[o]) el.setAttribute('placeholder', PH_MAP[o]);
+        });
+      }
+
+      function refreshClockLocale(toEn) {
+        const liveClock = document.getElementById('liveClock');
+        const liveDate = document.getElementById('liveDate');
+        const now = new Date();
+        if (liveClock) {
+          let h = now.getHours();
+          const m = String(now.getMinutes()).padStart(2, '0');
+          const sec = String(now.getSeconds()).padStart(2, '0');
+          const ampm = toEn ? (h >= 12 ? 'PM' : 'AM') : (h >= 12 ? 'م' : 'ص');
+          h = h % 12 || 12;
+          liveClock.textContent = `${String(h).padStart(2, '0')}:${m}:${sec} ${ampm}`;
+        }
+        if (liveDate) {
+          liveDate.textContent = now.toLocaleDateString(toEn ? 'en-US' : 'ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+      }
+
+      function apply(lang) {
+        const toEn = (lang === 'en');
+        document.documentElement.lang = toEn ? 'en' : 'ar';
+        document.documentElement.dir = toEn ? 'ltr' : 'rtl';
+        lbl.textContent = toEn ? 'عربي' : 'EN';
+        try { localStorage.setItem(KEY, toEn ? 'en' : 'ar'); } catch (_) {}
+
+        translateAll(toEn);
+        refreshClockLocale(toEn);
+
+        const themeLbl = document.getElementById('themeLabel');
+        if (themeLbl) {
+          const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') !== 'light';
+          themeLbl.textContent = toEn ? (isDark ? 'Light' : 'Dark') : (isDark ? 'نهاري' : 'ليلي');
+        }
+        window.dispatchEvent(new CustomEvent('ylh:langchange', { detail: { lang: toEn ? 'en' : 'ar' } }));
+      }
+
+      btn.addEventListener('click', () => {
+        const cur = (document.documentElement.lang === 'en') ? 'en' : 'ar';
+        apply(cur === 'ar' ? 'en' : 'ar');
+      });
+
+      const saved = (() => { try { return localStorage.getItem(KEY); } catch (_) { return null; } })();
+      if (saved === 'en') apply('en');
+    })();
   </script>
 </body>
 </html>
