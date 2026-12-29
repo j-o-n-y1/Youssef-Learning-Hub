@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Career Roadmaps (roadmap.sh Style) | Youssef Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* [AR] متغيرات التصميم لخرائط التعلم التفاعلية | [EN] Design tokens for roadmap.sh-style interactive roadmaps */
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --card-2: #f1f5f9; --ink: #0f172a; --muted: #475569; --border: #e2e8f0;
+      --accent: #7c3aed; --accent-soft: rgba(124, 58, 237, 0.12); --accent-border: rgba(124, 58, 237, 0.35);
+      --done: #10b981; --done-soft: rgba(16, 185, 129, 0.14);
+      --radius: 15px;
+    }
+    html.dark {
+      --bg: #0b1120; --card: #111827; --card-2: #1e293b; --ink: #f8fafc; --muted: #94a3b8; --border: #1f2937;
+      --accent: #a78bfa; --accent-soft: rgba(167, 139, 250, 0.14); --accent-border: rgba(167, 139, 250, 0.38);
+      --done: #34d399; --done-soft: rgba(52, 211, 153, 0.15);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--bg); color: var(--ink); font-family: 'Inter', 'Cairo', system-ui, sans-serif; line-height: 1.55; }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tb-back, .tb-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      background: var(--card-2); color: var(--ink); border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    }
+    .tb-title { font-weight: 800; font-size: 0.98rem; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+    .track-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .track-btn {
+      padding: 9px 15px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 0.86rem; font-weight: 700;
+    }
+    .track-btn.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .prog-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .prog-track { width: 220px; max-width: 100%; height: 9px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* [AR] خريطة roadmap.sh العمودية التفاعلية | [EN] Vertical flow map + side detail card */
+    .map-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .map-grid { grid-template-columns: 1fr; } }
+    .map-flow { display: flex; flex-direction: column; align-items: stretch; }
+    .stage-label {
+      text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+      border-radius: 999px; padding: 4px 12px; margin: 12px auto 10px; width: fit-content;
+    }
+    .node-wrap { display: flex; flex-direction: column; align-items: center; }
+    .connector { width: 2px; height: 16px; background: var(--border); }
+    .node {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 15px; border-radius: 13px; border: 1.5px solid var(--border);
+      background: var(--card); color: var(--ink); text-align: left; transition: all 0.14s ease;
+    }
+    .node:hover, .node.selected { border-color: var(--accent-border); background: var(--accent-soft); }
+    .node.done { border-color: var(--done); background: var(--done-soft); }
+    .node-chk {
+      width: 24px; height: 24px; flex-shrink: 0; border-radius: 999px;
+      border: 2px solid var(--border); background: var(--card-2); color: transparent;
+      display: grid; place-items: center; font-size: 0.78rem; font-weight: 900; padding: 0;
+    }
+    .node-chk.done { background: var(--done); border-color: var(--done); color: #0b1120; }
+    .detail-card {
+      position: sticky; top: 76px; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .detail-card h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--accent); }
+    .ar-note {
+      direction: rtl; text-align: right; font-family: 'Cairo', sans-serif;
+      background: var(--accent-soft); border-right: 3px solid var(--accent);
+      border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; margin: 10px 0;
+    }
+  </style>
+<!-- [AR] أيقونات موحدة بصيغة SVG عالية الجودة | [EN] Unified crisp vector SVG icons -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-left">
+      <a href="index.html" class="tb-back">← Home</a>
+      <span class="tb-title">Interactive Career Roadmaps</span>
+    </div>
+    <div class="tb-right">
+      <button type="button" class="tb-pill" id="themeToggleBtn"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="track-bar" id="trackBar"></div>
+
+    <section class="prog-card">
+      <div>
+        <h1 style="margin:0;font-size:1.3rem;" id="rmTitle"></h1>
+        <div style="font-size:0.86rem;color:var(--muted);" id="rmSub"></div>
+      </div>
+      <div>
+        <div class="prog-track"><div class="prog-fill" id="rmProgFill"></div></div>
+        <div style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-top:5px;text-align:right;" id="rmProgTxt">0% Complete</div>
+      </div>
+    </section>
+
+    <div class="map-grid">
+      <div class="map-flow" id="mapFlow"></div>
+      <aside class="detail-card" id="detailCard"></aside>
+    </div>
+  </main>
+
+  <script>
+    const THEME_KEY = 'bis_portal_theme_v1';
+    const STORE_KEY = 'ylh_roadmaps_v1';
+
+    function applyTheme(t) {
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById('themeToggleBtn').innerHTML = t === 'dark' ? '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light' : '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Dark';
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+
+    const ROADMAPS = {
+      accounting: {
+        name: 'Financial Accountant & Excel',
+        sub: 'From double-entry basics to job-ready bookkeeping & dashboards',
+        steps: [
+          { id: 'acc1', stage: 'Stage 1 · Foundations', title: 'Accounting Equation & Debits/Credits', en: 'Master Assets = Liabilities + Equity and journal entry logic.', ar: 'افهم معادلة الميزانية وقواعد المدين والدائن بالتطبيق على أمثلة يومية.', link: 'accounting.html', linkLbl: 'Open Accounting Track →' },
+          { id: 'acc2', stage: 'Stage 1 · Foundations', title: 'Journal, Ledger & Trial Balance', en: 'Record transactions, post to accounts, and balance total debits = credits.', ar: 'سجل القيود ورحّلها للأستاذ العام وتأكد من توازن ميزان المراجعة.', link: 'https://openstax.org/books/principles-financial-accounting/pages/1-why-it-matters', linkLbl: 'OpenStax Textbook →' },
+          { id: 'acc3', stage: 'Stage 2 · Core Skills', title: 'Financial Statements (P&L, BS, Cash Flow)', en: 'Prepare monthly Income Statements and Balance Sheets accurately.', ar: 'إعداد قائمة الدخل والميزانية العمومية بشكل شهري.', link: 'https://www.accountingcoach.com/', linkLbl: 'AccountingCoach →' },
+          { id: 'acc4', stage: 'Stage 2 · Core Skills', title: 'Excel Formulas (SUMIFS, XLOOKUP, PivotTables)', en: 'Automate monthly reconciliations and sales dashboards.', ar: 'أتمتة التقارير باستخدام SUMIFS و XLOOKUP و PivotTables.', link: 'https://support.microsoft.com/en-us/excel', linkLbl: 'Excel Support →' },
+          { id: 'acc5', stage: 'Stage 3 · Job Ready', title: 'VAT (14%), Bank Reconciliation & Portfolio', en: 'Publish 1 full EGP bookkeeping workbook + CV & LinkedIn post.', ar: 'راجع ضريبة القيمة المضافة وتسوية البنك وانشر مشروعك الأول.', link: 'https://eta.gov.eg/en/home', linkLbl: 'Egyptian Tax Authority →' }
+        ]
+      },
+      data: {
+        name: 'Data Analyst',
+        sub: 'Excel → SQL Server → Power BI → Portfolio Dashboards',
+        steps: [
+          { id: 'da1', stage: 'Stage 1 · Foundations', title: 'Spreadsheets & Data Cleaning', en: 'Clean messy CSVs, handle duplicates, dates, and lookup formulas.', ar: 'تنضيف البيانات وإزالة التكرار والتعامل مع التواريخ في Excel.', link: 'business-math.html', linkLbl: 'Open Business Math →' },
+          { id: 'da2', stage: 'Stage 1 · Foundations', title: 'Business Statistics & KPIs', en: 'Mean, median, growth %, variance, and telling clear stories with numbers.', ar: 'فهم المتوسطات ونسب النمو واختيار مؤشرات الأداء الصح.', link: 'https://openstax.org/details/books/introductory-business-statistics-2e', linkLbl: 'OpenStax Business Stats →' },
+          { id: 'da3', stage: 'Stage 2 · Core Skills', title: 'SQL Server & Queries (JOIN, GROUP BY)', en: 'Install SSMS and aggregate real tables with CTEs and window functions.', ar: 'تعلم استعلامات SQL والربط بين الجداول داخل SSMS.', link: 'https://learn.microsoft.com/en-us/ssms/install/install', linkLbl: 'Install SSMS →' },
+          { id: 'da4', stage: 'Stage 2 · Core Skills', title: 'Power BI Desktop Dashboards', en: 'Build clean star schemas, basic DAX measures, and executive visuals.', ar: 'بناء لوحات متابعة تفاعلية في Power BI.', link: 'https://www.microsoft.com/en-us/download/details.aspx?id=58494', linkLbl: 'Download Power BI →' },
+          { id: 'da5', stage: 'Stage 3 · Job Ready', title: 'Publish 2 Case Studies & CV', en: 'Share screenshots + business insights on GitHub & LinkedIn.', ar: 'انشر مشروعين كاملين بالنتائج التجارية على GitHub و LinkedIn.', link: 'linkedin-studio.html', linkLbl: 'Open LinkedIn Studio →' }
+        ]
+      },
+      frontend: {
+        name: 'Web Developer (Front-End)',
+        sub: 'HTML → CSS → JavaScript → GitHub Pages Portfolio',
+        steps: [
+          { id: 'fe1', stage: 'Stage 1 · Foundations', title: 'VS Code & Git Basics', en: 'Set up Live Server, Git user config, and your first GitHub repo.', ar: 'جهز VS Code و Git وارفع أول مشروع على GitHub.', link: 'tools.html', linkLbl: 'Open Tools Hub →' },
+          { id: 'fe2', stage: 'Stage 1 · Foundations', title: 'Semantic HTML5 & Accessibility', en: 'Clean headings, forms, labels, landmarks, and mobile-first structure.', ar: 'كتابة HTML منظم ومناسب للموبايل ومحركات البحث.', link: 'https://code.visualstudio.com/download', linkLbl: 'VS Code Download →' },
+          { id: 'fe3', stage: 'Stage 2 · Core Skills', title: 'Modern CSS (Flexbox, Grid & Tokens)', en: 'Responsive layouts, CSS variables, dark/light themes with zero overflow.', ar: 'تصميم متجاوب باستخدام Flexbox و Grid ومتغيرات الألوان.', link: 'https://git-scm.com/install/windows', linkLbl: 'Git for Windows →' },
+          { id: 'fe4', stage: 'Stage 2 · Core Skills', title: 'JavaScript (DOM, Events, Fetch & localStorage)', en: 'Add real interactivity, state persistence, and API calls.', ar: 'إضافة التفاعل وحفظ البيانات والاتصال بالـ APIs.', link: 'index.html', linkLbl: 'See Portal Source →' },
+          { id: 'fe5', stage: 'Stage 3 · Job Ready', title: 'Ship Live Sites on GitHub Pages', en: 'Deploy 3 polished responsive projects and link them on your CV.', ar: 'انشر 3 مواقع شغالة فعلياً وحط روابطها في الـ CV.', link: 'cv-builder.html', linkLbl: 'Open CV Builder →' }
+        ]
+      },
+      ops: {
+        name: 'Business Ops & Coordinator',
+        sub: 'SOPs → RACI → KPI Tracking → Executive Communication',
+        steps: [
+          { id: 'op1', stage: 'Stage 1 · Foundations', title: 'POLC & SMART OKRs', en: 'Convert vague goals into measurable 90-day outcomes.', ar: 'حوّل الأهداف الغامضة إلى OKRs بأرقام ومواعيد واضحة.', link: 'business-admin.html', linkLbl: 'Open Business Admin →' },
+          { id: 'op2', stage: 'Stage 2 · Core Skills', title: 'RACI Matrix & SOP Checklists', en: 'Clarify ownership and document repeatable daily workflows.', ar: 'حدد المسؤوليات بوضوح ووثّق خطوات الشغل اليومي.', link: 'https://openstax.org/details/books/principles-management', linkLbl: 'OpenStax Management →' },
+          { id: 'op3', stage: 'Stage 2 · Core Skills', title: 'Notion / Trello Trackers', en: 'Run visible boards, status updates, and weekly reviews.', ar: 'إدارة المهام والمشاريع في Notion و Trello.', link: 'https://www.notion.com/templates/category/free-projects-templates', linkLbl: 'Notion Templates →' },
+          { id: 'op4', stage: 'Stage 3 · Job Ready', title: 'Clear English Emails & STAR Interviews', en: 'Communicate updates cleanly and prepare 6 behavioral stories.', ar: 'كتابة إيميلات احترافية والتحضير للإنترفيو بالإنجليزي.', link: 'english.html', linkLbl: 'Open English Track →' }
+        ]
+      }
+    };
+
+    let activeKey = 'accounting';
+    let selectedId = ROADMAPS.accounting.steps[0].id;
+    const loadDone = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } };
+    const saveDone = (s) => localStorage.setItem(STORE_KEY, JSON.stringify(s));
+
+    function renderBar() {
+      const bar = document.getElementById('trackBar');
+      bar.innerHTML = Object.entries(ROADMAPS).map(([k, v]) =>
+        `<button type="button" class="track-btn${k === activeKey ? ' active' : ''}" data-k="${k}">${v.name}</button>`
+      ).join('');
+      bar.querySelectorAll('.track-btn').forEach(b => b.addEventListener('click', () => {
+        activeKey = b.dataset.k;
+        selectedId = ROADMAPS[activeKey].steps[0].id;
+        renderAll();
+      }));
+    }
+
+    function renderDetail(step) {
+      const done = !!loadDone()[step.id];
+      document.getElementById('detailCard').innerHTML = `
+        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">${step.stage}</div>
+        <h2>${step.title}</h2>
+        <p style="font-size:0.93rem;margin:0 0 8px;">${step.en}</p>
+        <div class="ar-note">${step.ar}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <button type="button" class="tb-pill" id="detailToggleBtn" style="background:${done ? 'var(--done-soft)' : 'var(--accent-soft)'};color:${done ? 'var(--done)' : 'var(--accent)'};border-color:${done ? 'var(--done)' : 'var(--accent-border)'};">${done ? '✓ Completed' : 'Mark as Done'}</button>
+          <a class="tb-pill" href="${step.link}" ${step.link.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${step.linkLbl}</a>
+        </div>`;
+      document.getElementById('detailToggleBtn').addEventListener('click', () => {
+        const s = loadDone(); s[step.id] = !s[step.id]; saveDone(s); renderAll();
+      });
+    }
+
+    function renderAll() {
+      renderBar();
+      const rm = ROADMAPS[activeKey];
+      document.getElementById('rmTitle').textContent = rm.name;
+      document.getElementById('rmSub').textContent = rm.sub;
+      const doneMap = loadDone();
+      const doneCount = rm.steps.filter(s => doneMap[s.id]).length;
+      const pct = Math.round((doneCount / rm.steps.length) * 100);
+      document.getElementById('rmProgFill').style.width = pct + '%';
+      document.getElementById('rmProgTxt').textContent = `${doneCount}/${rm.steps.length} · ${pct}% Complete`;
+
+      const flow = document.getElementById('mapFlow');
+      flow.innerHTML = '';
+      let lastStage = '';
+      rm.steps.forEach((step, idx) => {
+        if (step.stage !== lastStage) {
+          const sl = document.createElement('div'); sl.className = 'stage-label'; sl.textContent = step.stage;
+          flow.appendChild(sl); lastStage = step.stage;
+        }
+        const wrap = document.createElement('div'); wrap.className = 'node-wrap';
+        if (idx > 0) { const c = document.createElement('div'); c.className = 'connector'; wrap.appendChild(c); }
+        const isDone = !!doneMap[step.id];
+        const btn = document.createElement('div');
+        btn.className = 'node' + (isDone ? ' done' : '') + (step.id === selectedId ? ' selected' : '');
+        btn.style.cursor = 'pointer';
+        btn.innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button type="button" class="node-chk${isDone ? ' done' : ''}" data-chk="${step.id}" title="Toggle done">${isDone ? '✓' : ''}</button>
+            <strong style="font-size:0.9rem;">${step.title}</strong>
+          </div>
+          <span style="font-size:0.8rem;color:var(--muted);">Details →</span>`;
+        btn.addEventListener('click', (e) => {
+          if (e.target.closest('[data-chk]')) {
+            const s = loadDone(); s[step.id] = !s[step.id]; saveDone(s); renderAll(); return;
+          }
+          selectedId = step.id; renderAll();
+        });
+        wrap.appendChild(btn);
+        flow.appendChild(wrap);
+      });
+      const sel = rm.steps.find(s => s.id === selectedId) || rm.steps[0];
+      renderDetail(sel);
+    }
+
+    renderAll();
+  </script>
+  <script src="shared.js">
+    /* [AR] مزامنة فورية لتقدم خرائط التعلم بين التابات | [EN] Instant cross-tab sync for Roadmaps */
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'ylh_roadmaps_v1' && typeof renderAll === 'function') {
+        try { renderAll(); } catch (_) {}
+      }
+    });
+  </script>
+</body>
+</html>

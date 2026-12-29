@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Post Studio | Youssef Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* [AR] متغيرات التصميم الموحّدة لمولّد بوستات LinkedIn | [EN] Design tokens for LinkedIn Post Studio */
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --card-2: #f1f5f9; --ink: #0f172a; --muted: #475569; --border: #e2e8f0;
+      --accent: #0a66c2; --accent-soft: rgba(10, 102, 194, 0.12); --accent-border: rgba(10, 102, 194, 0.35);
+      --radius: 15px;
+    }
+    html.dark {
+      --bg: #0b1120; --card: #111827; --card-2: #1e293b; --ink: #f8fafc; --muted: #94a3b8; --border: #1f2937;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-border: rgba(56, 189, 248, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--bg); color: var(--ink); font-family: 'Inter', 'Cairo', system-ui, sans-serif; line-height: 1.6; }
+    button, input, textarea, select { font-family: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tb-back, .tb-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      background: var(--card-2); color: var(--ink); border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+    .tb-title { font-weight: 800; font-size: 0.98rem; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; display: grid; grid-template-columns: minmax(300px, 460px) minmax(0, 1fr); gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--accent); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--ink); font-size: 0.88rem;
+    }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px;
+      border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent);
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .btn.solid { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    .li-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px;
+    }
+    .li-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .li-avatar {
+      width: 44px; height: 44px; border-radius: 999px; background: var(--accent-soft);
+      border: 1px solid var(--accent-border); color: var(--accent); display: grid; place-items: center; font-weight: 800;
+    }
+    .li-body {
+      white-space: pre-wrap; font-size: 0.94rem; line-height: 1.65;
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      min-height: 190px;
+    }
+    .li-body.rtl { direction: rtl; text-align: right; font-family: 'Cairo', 'Inter', sans-serif; }
+    .li-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 0.78rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; gap: 8px; }
+    .draft-item {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      margin-top: 8px; font-size: 0.83rem; display: flex; justify-content: space-between; gap: 10px; align-items: center;
+    }
+    .hash-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .hash-chip {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--muted); cursor: pointer;
+    }
+    .hash-chip.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+  </style>
+<!-- [AR] أيقونات موحدة بصيغة SVG عالية الجودة | [EN] Unified crisp vector SVG icons -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-left">
+      <a href="index.html" class="tb-back">← Home</a>
+      <span class="tb-title">LinkedIn Post Studio</span>
+    </div>
+    <div class="tb-right">
+      <button type="button" class="tb-pill" id="themeToggleBtn"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Compose Your Post</h2>
+      <div class="field">
+        <label for="pGoal">Post Goal</label>
+        <select id="pGoal">
+          <option value="project">Project Launch / Showcase</option>
+          <option value="learning">Learning Update / Milestone</option>
+          <option value="tip">Quick Value Tip / Lesson</option>
+          <option value="job">Open to Internships / Junior Role</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pLang">Language</label>
+        <select id="pLang">
+          <option value="en">English (Global Reach)</option>
+          <option value="ar">Egyptian Arabic (Local Network)</option>
+        </select>
+      </div>
+      <div class="field"><label for="pTopic">Topic / Project Name</label><input id="pTopic" type="text" value="Financial Accounting & Excel Dashboard" /></div>
+      <div class="field"><label for="pTools">Tools / Skills Used</label><input id="pTools" type="text" value="Microsoft Excel, PivotTables, SQL Server" /></div>
+      <div class="field"><label for="pResult">What You Built / Key Result</label><textarea id="pResult">Turned 40 raw EGP transactions into a balanced Trial Balance, Income Statement, and interactive sales dashboard.</textarea></div>
+      <div class="field"><label for="pLink">Link (GitHub / Portfolio — optional)</label><input id="pLink" type="url" placeholder="https://github.com/yourname/project" /></div>
+      <div class="field">
+        <label>Hashtags (click to toggle)</label>
+        <div class="hash-row" id="hashRow"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn solid" id="copyBtn">Copy Post</button>
+        <button type="button" class="btn" id="saveDraftBtn">Save Draft</button>
+        <span id="statusTxt" style="font-size:0.82rem;color:var(--accent);font-weight:700;align-self:center;"></span>
+      </div>
+    </section>
+
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <section class="li-card">
+        <div class="li-head">
+          <div class="li-avatar">Y</div>
+          <div>
+            <div style="font-weight:800;font-size:0.95rem;">Youssef Almohamady</div>
+            <div style="font-size:0.78rem;color:var(--muted);">BIS · Youssef Learning Hub · Just now</div>
+          </div>
+        </div>
+        <div class="li-body" id="postPreview"></div>
+        <div class="li-meta">
+          <span id="charCount">0 characters</span>
+          <span>Sweet spot: 600–1,200 chars</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Saved Drafts (<span id="draftCount">0</span>)</h2>
+        <div id="draftList"><div style="font-size:0.84rem;color:var(--muted);">No saved drafts yet.</div></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const THEME_KEY = 'bis_portal_theme_v1';
+    const DRAFT_KEY = 'ylh_linkedin_drafts_v1';
+    const TAGS = ['#BIS', '#Excel', '#Accounting', '#DataAnalytics', '#SQL', '#WebDevelopment', '#CareerGrowth', '#Egypt'];
+    let activeTags = new Set(['#BIS', '#Excel', '#DataAnalytics']);
+
+    function applyTheme(t) {
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById('themeToggleBtn').innerHTML = t === 'dark' ? '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light' : '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Dark';
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+
+    const hashRow = document.getElementById('hashRow');
+    function renderTags() {
+      hashRow.innerHTML = '';
+      TAGS.forEach(tag => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'hash-chip' + (activeTags.has(tag) ? ' active' : ''); b.textContent = tag;
+        b.addEventListener('click', () => { activeTags.has(tag) ? activeTags.delete(tag) : activeTags.add(tag); renderTags(); buildPost(); });
+        hashRow.appendChild(b);
+      });
+    }
+
+    function buildPost() {
+      const goal = document.getElementById('pGoal').value;
+      const lang = document.getElementById('pLang').value;
+      const topic = document.getElementById('pTopic').value.trim() || 'my new project';
+      const tools = document.getElementById('pTools').value.trim() || 'Excel';
+      const res = document.getElementById('pResult').value.trim();
+      const link = document.getElementById('pLink').value.trim();
+      const tags = Array.from(activeTags).join(' ');
+
+      let txt = '';
+      if (lang === 'en') {
+        if (goal === 'project') txt = `Just wrapped up a hands-on project: ${topic}.\n\n${res}\n\nTools used: ${tools}.\n\nBuilding real workflows teaches ten times more than memorizing slides.${link ? `\n\nExplore it here: ${link}` : ''}\n\nAlways open to feedback from people in the field!`;
+        if (goal === 'learning') txt = `Quick learning update: I just finished diving into ${topic}.\n\nKey takeaway:\n${res}\n\nPracticing directly with ${tools} made everything click.${link ? `\n\nNotes & files: ${link}` : ''}\n\nWhat's one resource that helped you master this?`;
+        if (goal === 'tip') txt = `A practical lesson I wish I knew earlier about ${topic}:\n\n${res}\n\nTry applying this next time you work with ${tools} — it saves real hours and prevents silent mistakes.${link ? `\n\nFull breakdown: ${link}` : ''}`;
+        if (goal === 'job') txt = `I'm actively looking for a Junior / Internship opportunity where I can put ${tools} to work.\n\nRecent highlight — ${topic}:\n${res}${link ? `\n\nPortfolio: ${link}` : ''}\n\nIf your team is hiring or knows someone who is, I'd love to connect!`;
+      } else {
+        if (goal === 'project') txt = `لسه مخلّص مشروع عملي جديد: ${topic}\n\n${res}\n\nالأدوات اللي استخدمتها: ${tools}\n\nالتطبيق العملي بيفهّمك الشغل الحقيقي أسرع بكتير من الحفظ للامتحان.${link ? `\n\nتقدر تشوف المشروع هنا: ${link}` : ''}\n\nلو عندك أي ملاحظة أو نصيحة أطور بيها الشغل هكون مبسوط بيها جداً!`;
+        if (goal === 'learning') txt = `تحديث سريع في رحلة التعلّم: خلّصت جزء مهم في ${topic}\n\nأهم حاجة طلعت بيها:\n${res}\n\nالتطبيق باستخدام ${tools} فرّق جداً في الفهم.${link ? `\n\nالملفات والشرح: ${link}` : ''}\n\nإيه أكتر مصدر فادكم في الجزء ده؟`;
+        if (goal === 'tip') txt = `غلطة أو نصيحة عملية مهم تعرفها لو بتشتغل على ${topic}:\n\n${res}\n\nجرّبها المرة الجاية مع ${tools} وهتلاحظ الفرق فوراً.${link ? `\n\nالتفاصيل: ${link}` : ''}`;
+        if (goal === 'job') txt = `بدور حالياً على فرصة تدريب أو شغل Junior أطبّق فيها مهاراتي في ${tools}.\n\nآخر حاجة اشتغلت عليها — ${topic}:\n${res}${link ? `\n\nلينك البورتفوليو: ${link}` : ''}\n\nلو تعرف مكان محتاج حد أو حابب نوصّل لبعض، ابعتلي رسالة!`;
+      }
+      if (tags) txt += `\n\n${tags}`;
+      const body = document.getElementById('postPreview');
+      body.textContent = txt;
+      body.classList.toggle('rtl', lang === 'ar');
+      document.getElementById('charCount').textContent = `${txt.length} characters`;
+      return txt;
+    }
+
+    ['pGoal','pLang','pTopic','pTools','pResult','pLink'].forEach(id => document.getElementById(id).addEventListener('input', buildPost));
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('postPreview').textContent).then(() => {
+        const s = document.getElementById('statusTxt'); s.textContent = 'Copied!'; setTimeout(() => s.textContent = '', 1800);
+      });
+    });
+
+    function loadDrafts() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); } catch { return []; } }
+    function renderDrafts() {
+      const ds = loadDrafts();
+      document.getElementById('draftCount').textContent = ds.length;
+      const box = document.getElementById('draftList');
+      if (!ds.length) { box.innerHTML = '<div style="font-size:0.84rem;color:var(--muted);">No saved drafts yet.</div>'; return; }
+      box.innerHTML = ds.map((d, i) => `
+        <div class="draft-item">
+          <div style="min-width:0;flex:1;"><strong>${d.topic}</strong><div style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.text.slice(0,90)}...</div></div>
+          <button type="button" class="tb-pill" onclick="navigator.clipboard.writeText(JSON.parse(localStorage.getItem('${DRAFT_KEY}'))[${i}].text)">Copy</button>
+          <button type="button" class="tb-pill" style="color:#ef4444;" onclick="const a=JSON.parse(localStorage.getItem('${DRAFT_KEY}'));a.splice(${i},1);localStorage.setItem('${DRAFT_KEY}',JSON.stringify(a));renderDrafts();">✕</button>
+        </div>`).join('');
+    }
+    document.getElementById('saveDraftBtn').addEventListener('click', () => {
+      const ds = loadDrafts();
+      ds.unshift({ topic: document.getElementById('pTopic').value.trim() || 'Draft', text: buildPost() });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(ds.slice(0, 12)));
+      renderDrafts();
+      const s = document.getElementById('statusTxt'); s.textContent = 'Saved!'; setTimeout(() => s.textContent = '', 1800);
+    });
+
+    renderTags();
+    buildPost();
+    renderDrafts();
+  </script>
+  <script src="shared.js">
+    /* [AR] مزامنة فورية لمسودات LinkedIn بين التابات | [EN] Instant cross-tab sync for LinkedIn drafts */
+    window.addEventListener('storage', (e) => {
+      if (e.key && e.key.includes('linkedin') && typeof renderDrafts === 'function') {
+        try { renderDrafts(); } catch (_) {}
+      }
+    });
+  </script>
+</body>
+</html>

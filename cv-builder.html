@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Builder — ATS &amp; Live A4 Preview | Youssef Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* [AR] متغيرات التصميم الموحّدة لصانع السيرة الذاتية | [EN] Design tokens for CV Builder */
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --card-2: #f1f5f9; --ink: #0f172a; --muted: #475569; --border: #e2e8f0;
+      --accent: #059669; --accent-soft: rgba(16, 185, 129, 0.12); --accent-border: rgba(16, 185, 129, 0.35);
+      --cv-color: #0f172a; --radius: 14px;
+    }
+    html.dark {
+      --bg: #0b1120; --card: #111827; --card-2: #1e293b; --ink: #f8fafc; --muted: #94a3b8; --border: #1f2937;
+      --accent: #34d399; --accent-soft: rgba(52, 211, 153, 0.14); --accent-border: rgba(52, 211, 153, 0.36);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--bg); color: var(--ink); font-family: 'Inter', 'Cairo', system-ui, sans-serif; line-height: 1.5; }
+    button, input, textarea, select { font-family: inherit; }
+
+    /* [AR] الشريط العلوي المتجاوب | [EN] Sticky top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tb-back, .tb-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      background: var(--card-2); color: var(--ink); border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+    .tb-pill.primary { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .tb-pill.solid { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    .tb-title { font-weight: 800; font-size: 0.98rem; }
+
+    /* [AR] تقسيم المحرر والمعاينة الحية A4 | [EN] Split editor + live A4 preview grid */
+    .workspace {
+      max-width: 1380px; margin: 0 auto; padding: 18px 16px 48px;
+      display: grid; grid-template-columns: minmax(320px, 460px) minmax(0, 1fr); gap: 20px; align-items: start;
+    }
+    @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } }
+
+    .editor { display: flex; flex-direction: column; gap: 14px; }
+    .panel-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .panel-card h2 { margin: 0 0 10px; font-size: 0.96rem; display: flex; justify-content: space-between; align-items: center; color: var(--accent); }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--ink); font-size: 0.86rem;
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dyn-item {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin-bottom: 8px; position: relative;
+    }
+    .btn-sm {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--accent-border);
+      background: var(--accent-soft); color: var(--accent); font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-del {
+      padding: 3px 8px; border-radius: 7px; border: 1px solid rgba(239,68,68,0.35);
+      background: rgba(239,68,68,0.12); color: #ef4444; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .swatch-row { display: flex; gap: 8px; align-items: center; }
+    .swatch {
+      width: 24px; height: 24px; border-radius: 999px; border: 2px solid transparent; cursor: pointer;
+    }
+    .swatch.active { border-color: var(--ink); transform: scale(1.1); }
+    .ats-tip { font-size: 0.78rem; color: var(--muted); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 9px 11px; border-radius: 10px; }
+
+    /* [AR] ورقة A4 الحقيقية للمعاينة والطباعة | [EN] Live A4 printable CV paper */
+    .preview-shell { background: var(--card-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; overflow-x: auto; }
+    .cv-paper {
+      width: 100%; max-width: 794px; min-height: 980px; margin: 0 auto;
+      background: #ffffff; color: #0f172a; padding: 38px 42px;
+      border-radius: 6px; box-shadow: 0 12px 34px rgba(0,0,0,0.22);
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+    .cv-paper.rtl { direction: rtl; text-align: right; font-family: 'Cairo', 'Inter', sans-serif; }
+    .cv-head { border-bottom: 2.5px solid var(--cv-color); padding-bottom: 12px; margin-bottom: 16px; }
+    .cv-name { margin: 0; font-size: 1.75rem; font-weight: 800; color: var(--cv-color); letter-spacing: -0.02em; }
+    .cv-role { margin: 2px 0 8px; font-size: 1rem; font-weight: 600; color: #334155; }
+    .cv-contact { font-size: 0.82rem; color: #475569; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .cv-sec { margin-bottom: 16px; }
+    .cv-sec-title {
+      font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--cv-color); border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin: 0 0 8px;
+    }
+    .cv-paper.rtl .cv-sec-title { text-transform: none; letter-spacing: 0; font-size: 0.96rem; }
+    .cv-summary { font-size: 0.88rem; color: #1e293b; margin: 0; line-height: 1.6; }
+    .cv-entry { margin-bottom: 10px; }
+    .cv-entry-top { display: flex; justify-content: space-between; gap: 10px; font-size: 0.9rem; font-weight: 700; color: #0f172a; }
+    .cv-entry-sub { display: flex; justify-content: space-between; gap: 10px; font-size: 0.82rem; color: #475569; margin-bottom: 3px; }
+    .cv-entry-desc { font-size: 0.84rem; color: #334155; margin: 0; white-space: pre-line; line-height: 1.55; }
+    .cv-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cv-skill { font-size: 0.8rem; font-weight: 600; padding: 3px 9px; border-radius: 6px; background: #f1f5f9; border: 1px solid #e2e8f0; color: #0f172a; }
+
+    /* [AR] تنسيق الطباعة A4 النظيف بدون هوامش زائدة | [EN] Clean print-to-PDF */
+    @page { size: A4; margin: 10mm; }
+    @media print {
+      .topbar, .editor, .no-print { display: none !important; }
+      body, html, .workspace, .preview-shell { background: #fff !important; padding: 0 !important; margin: 0 !important; display: block !important; border: none !important; }
+      .cv-paper { box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; min-height: 0 !important; padding: 8px 10px !important; }
+    }
+  </style>
+<!-- [AR] أيقونات موحدة بصيغة SVG عالية الجودة | [EN] Unified crisp vector SVG icons -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-left">
+      <a href="index.html" class="tb-back">← Home</a>
+      <span class="tb-title">Professional CV Builder</span>
+    </div>
+    <div class="tb-right">
+      <button type="button" class="tb-pill" id="dirToggleBtn">العربية (RTL)</button>
+      <button type="button" class="tb-pill" id="themeToggleBtn"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light</button>
+      <button type="button" class="tb-pill" id="resetBtn">Reset</button>
+      <button type="button" class="tb-pill solid" onclick="window.print()">Download PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- [AR] محرر البيانات على اليسار | [EN] Left Editor Column -->
+    <section class="editor">
+      <div class="panel-card">
+        <h2>Style &amp; ATS Settings</h2>
+        <div class="swatch-row" style="margin-bottom:10px;">
+          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">CV Accent:</span>
+          <button type="button" class="swatch active" data-color="#0f172a" style="background:#0f172a;" title="Classic Slate"></button>
+          <button type="button" class="swatch" data-color="#059669" style="background:#059669;" title="Emerald"></button>
+          <button type="button" class="swatch" data-color="#1d4ed8" style="background:#1d4ed8;" title="Royal Blue"></button>
+        </div>
+        <div class="ats-tip"><strong>ATS Tip:</strong> Single-column layout, clean headings, real selectable text on PDF export, and quantified action verbs (<em>Built, Automated, Reconciled</em>). Saved automatically on your device.</div>
+      </div>
+
+      <div class="panel-card">
+        <h2>1. Personal Info</h2>
+        <div class="field"><label for="fName">Full Name</label><input id="fName" type="text" /></div>
+        <div class="field"><label for="fRole">Target Title</label><input id="fRole" type="text" /></div>
+        <div class="row-2">
+          <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" /></div>
+          <div class="field"><label for="fPhone">Phone</label><input id="fPhone" type="text" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="fLocation">City / Country</label><input id="fLocation" type="text" /></div>
+          <div class="field"><label for="fLink">LinkedIn / GitHub</label><input id="fLink" type="text" /></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>2. Professional Summary</h2>
+        <div class="field"><textarea id="fSummary"></textarea></div>
+      </div>
+
+      <div class="panel-card">
+        <h2>3. Skills (comma separated)</h2>
+        <div class="field"><textarea id="fSkills" style="min-height:58px;"></textarea></div>
+      </div>
+
+      <div class="panel-card">
+        <h2>4. Projects / Experience <button type="button" class="btn-sm" id="addExpBtn">+ Add</button></h2>
+        <div id="expList"></div>
+      </div>
+
+      <div class="panel-card">
+        <h2>5. Education <button type="button" class="btn-sm" id="addEduBtn">+ Add</button></h2>
+        <div id="eduList"></div>
+      </div>
+    </section>
+
+    <!-- [AR] معاينة A4 حية للـ CV | [EN] Right Live A4 Preview -->
+    <section class="preview-shell">
+      <article class="cv-paper" id="cvPaper">
+        <header class="cv-head">
+          <h1 class="cv-name" id="pName"></h1>
+          <div class="cv-role" id="pRole"></div>
+          <div class="cv-contact" id="pContact"></div>
+        </header>
+        <section class="cv-sec">
+          <h2 class="cv-sec-title" id="lblSummary">Summary</h2>
+          <p class="cv-summary" id="pSummary"></p>
+        </section>
+        <section class="cv-sec">
+          <h2 class="cv-sec-title" id="lblExp">Projects &amp; Experience</h2>
+          <div id="pExp"></div>
+        </section>
+        <section class="cv-sec">
+          <h2 class="cv-sec-title" id="lblEdu">Education</h2>
+          <div id="pEdu"></div>
+        </section>
+        <section class="cv-sec">
+          <h2 class="cv-sec-title" id="lblSkills">Technical &amp; Core Skills</h2>
+          <div class="cv-skills" id="pSkills"></div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // [AR] مفتاح التخزين المحلي ومزامنة الثيم | [EN] Storage keys synced with main portal
+    const STORE_KEY = 'ylh_cv_builder_v1';
+    const THEME_KEY = 'bis_portal_theme_v1';
+
+    const DEFAULT_CV = {
+      dir: 'ltr', color: '#0f172a',
+      name: 'Youssef Almohamady',
+      role: 'BIS Student · Junior Data & Financial Analyst',
+      email: 'your.email@example.com', phone: '+20 100 000 0000',
+      location: 'Banha, Egypt', link: 'linkedin.com/in/yourprofile',
+      summary: 'Business Information Systems student focused on turning raw business data into clean Excel models, balanced accounting reports, and practical web portals. Built multiple end-to-end portfolio projects combining accounting, SQL Server, and modern front-end tools.',
+      skills: 'Microsoft Excel, PivotTables, Financial Accounting, SQL Server, HTML/CSS/JS, Power BI, Git & GitHub, English Communication',
+      exp: [
+        { title: 'Youssef Learning Hub — Creator', org: 'GitHub Pages · .NET 10 · SQL Server', date: '2026', desc: '• Built a bilingual career & BIS learning platform serving 45 structured tracks with cloud sync and RBAC admin console.\n• Designed interactive practical labs, progress tracking, and ATS-friendly career tools.' },
+        { title: 'Small Business Bookkeeping & Dashboard', org: 'Personal Portfolio Project', date: '2026', desc: '• Processed 40 simulated EGP transactions through journal entries, general ledger, trial balance, and automated Excel P&L dashboard.' }
+      ],
+      edu: [
+        { title: 'B.Sc. in Business Information Systems (BIS)', org: 'Faculty of Commerce', date: '2024 – 2028', desc: 'Focus: Financial Accounting, Business Mathematics, Databases & Web Design.' }
+      ]
+    };
+
+    function loadCV() {
+      try { return Object.assign({}, DEFAULT_CV, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); }
+      catch { return JSON.parse(JSON.stringify(DEFAULT_CV)); }
+    }
+    let cv = loadCV();
+    function saveCV() { localStorage.setItem(STORE_KEY, JSON.stringify(cv)); }
+
+    function applyTheme(t) {
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById('themeToggleBtn').innerHTML = t === 'dark' ? '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light' : '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Dark';
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+
+    function renderInputs() {
+      document.getElementById('fName').value = cv.name;
+      document.getElementById('fRole').value = cv.role;
+      document.getElementById('fEmail').value = cv.email;
+      document.getElementById('fPhone').value = cv.phone;
+      document.getElementById('fLocation').value = cv.location;
+      document.getElementById('fLink').value = cv.link;
+      document.getElementById('fSummary').value = cv.summary;
+      document.getElementById('fSkills').value = cv.skills;
+      renderDynList('expList', cv.exp, 'exp');
+      renderDynList('eduList', cv.edu, 'edu');
+      document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.color === cv.color));
+    }
+
+    function renderDynList(elId, arr, kind) {
+      const box = document.getElementById(elId);
+      box.innerHTML = '';
+      arr.forEach((it, i) => {
+        const div = document.createElement('div');
+        div.className = 'dyn-item';
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:0.78rem;color:var(--muted);">#${i + 1}</strong>
+            <button type="button" class="btn-del" data-del="${kind}" data-idx="${i}">Remove</button>
+          </div>
+          <div class="field"><input data-k="title" data-kind="${kind}" data-idx="${i}" placeholder="Title / Degree" value="${esc(it.title)}" /></div>
+          <div class="row-2">
+            <div class="field"><input data-k="org" data-kind="${kind}" data-idx="${i}" placeholder="Company / School" value="${esc(it.org)}" /></div>
+            <div class="field"><input data-k="date" data-kind="${kind}" data-idx="${i}" placeholder="Year / Range" value="${esc(it.date)}" /></div>
+          </div>
+          <div class="field" style="margin-bottom:0;"><textarea data-k="desc" data-kind="${kind}" data-idx="${i}" placeholder="Bullet achievements...">${esc(it.desc)}</textarea></div>
+        `;
+        box.appendChild(div);
+      });
+      box.querySelectorAll('input, textarea').forEach(inp => {
+        inp.addEventListener('input', () => { cv[inp.dataset.kind][+inp.dataset.idx][inp.dataset.k] = inp.value; saveCV(); renderPreview(); });
+      });
+      box.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => { cv[btn.dataset.del].splice(+btn.dataset.idx, 1); saveCV(); renderInputs(); renderPreview(); });
+      });
+    }
+
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    function renderPreview() {
+      const paper = document.getElementById('cvPaper');
+      paper.style.setProperty('--cv-color', cv.color);
+      const isRtl = cv.dir === 'rtl';
+      paper.classList.toggle('rtl', isRtl);
+      document.getElementById('dirToggleBtn').textContent = isRtl ? 'English (LTR)' : 'العربية (RTL)';
+      document.getElementById('lblSummary').textContent = isRtl ? 'الملخص المهني' : 'Summary';
+      document.getElementById('lblExp').textContent = isRtl ? 'المشاريع والخبرات' : 'Projects & Experience';
+      document.getElementById('lblEdu').textContent = isRtl ? 'التعليم' : 'Education';
+      document.getElementById('lblSkills').textContent = isRtl ? 'المهارات' : 'Technical & Core Skills';
+
+      document.getElementById('pName').textContent = cv.name || 'Your Name';
+      document.getElementById('pRole').textContent = cv.role || '';
+      const contactParts = [cv.email, cv.phone, cv.location, cv.link].filter(Boolean);
+      document.getElementById('pContact').innerHTML = contactParts.map(x => `<span>${esc(x)}</span>`).join('');
+      document.getElementById('pSummary').textContent = cv.summary || '';
+
+      document.getElementById('pExp').innerHTML = cv.exp.map(it => `
+        <div class="cv-entry">
+          <div class="cv-entry-top"><span>${esc(it.title)}</span><span>${esc(it.date)}</span></div>
+          <div class="cv-entry-sub"><span>${esc(it.org)}</span></div>
+          <p class="cv-entry-desc">${esc(it.desc)}</p>
+        </div>`).join('');
+
+      document.getElementById('pEdu').innerHTML = cv.edu.map(it => `
+        <div class="cv-entry">
+          <div class="cv-entry-top"><span>${esc(it.title)}</span><span>${esc(it.date)}</span></div>
+          <div class="cv-entry-sub"><span>${esc(it.org)}</span></div>
+          <p class="cv-entry-desc">${esc(it.desc)}</p>
+        </div>`).join('');
+
+      document.getElementById('pSkills').innerHTML = (cv.skills || '').split(',').map(s => s.trim()).filter(Boolean).map(s => `<span class="cv-skill">${esc(s)}</span>`).join('');
+    }
+
+    ['fName','fRole','fEmail','fPhone','fLocation','fLink','fSummary','fSkills'].forEach(id => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        const key = id.slice(1).toLowerCase();
+        cv[key] = e.target.value; saveCV(); renderPreview();
+      });
+    });
+    document.getElementById('addExpBtn').addEventListener('click', () => { cv.exp.push({ title: 'New Project', org: 'Tools Used', date: '2026', desc: '• Describe impact and metrics.' }); saveCV(); renderInputs(); renderPreview(); });
+    document.getElementById('addEduBtn').addEventListener('click', () => { cv.edu.push({ title: 'Degree / Certificate', org: 'Institution', date: '2026', desc: '' }); saveCV(); renderInputs(); renderPreview(); });
+    document.querySelectorAll('.swatch').forEach(s => s.addEventListener('click', () => {
+      cv.color = s.dataset.color; saveCV();
+      document.querySelectorAll('.swatch').forEach(x => x.classList.toggle('active', x === s));
+      renderPreview();
+    }));
+    document.getElementById('dirToggleBtn').addEventListener('click', () => { cv.dir = cv.dir === 'rtl' ? 'ltr' : 'rtl'; saveCV(); renderPreview(); });
+    document.getElementById('resetBtn').addEventListener('click', () => { if (confirm('Reset CV to sample template?')) { cv = JSON.parse(JSON.stringify(DEFAULT_CV)); saveCV(); renderInputs(); renderPreview(); } });
+
+    renderInputs();
+    renderPreview();
+  </script>
+  <script src="shared.js">
+    /* [AR] مزامنة فورية لبيانات الـ CV بين التابات | [EN] Instant cross-tab sync for CV Builder */
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'ylh_cv_builder_v1' && e.newValue) {
+        try {
+          cv = JSON.parse(e.newValue);
+          if (typeof renderInputs === 'function') renderInputs();
+          if (typeof renderPreview === 'function') renderPreview();
+        } catch (_) {}
+      }
+    });
+  </script>
+</body>
+</html>
