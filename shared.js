@@ -103,7 +103,7 @@
 
   // [AR] حقن زر المساعد الذكي العائم + مكتبة الـ 16 مهارة تلقائياً في كل صفحة | [EN] Auto-mount global AI widget
   function mountGlobalAI() {
-    if (document.getElementById('ylhAiDrawer')) return;
+    if (document.getElementById('ylhAiDrawer') || document.getElementById('aiModal') || document.querySelector('.ai-fab')) return;
 
     let history = [];
     try { history = JSON.parse(safeGet(AI_HIST_KEY, '[]')) || []; } catch (_) { history = []; }
@@ -295,6 +295,7 @@
       pendingImg = null; fileEl.value = ''; previewEl.classList.remove('show');
 
       const displayQ = q || 'حلّل الصورة دي واشرحلي اللي فيها ببساطة.';
+      const prevHist = history.slice(-8);
       appendMsg('user', displayQ, sentImg ? sentImg.dataUrl : null);
       history.push({ role: 'user', text: displayQ });
       saveHist();
@@ -306,7 +307,7 @@
         const payload = {
           message: displayQ,
           context: window.PortalShared.getPageContext(skillSys),
-          history: history.slice(-8)
+          history: prevHist
         };
         if (sentImg) payload.image = { mimeType: sentImg.mimeType, data: sentImg.data };
 
@@ -323,7 +324,8 @@
         saveHist();
       } catch (err) {
         waitEl.remove();
-        appendMsg('bot', 'معرفتش أتصل بالمساعد دلوقتي — تأكد إن النت شغال وإن Cloudflare Worker مفعّل. لو بعتّ صورة، تأكد إن الـ Worker بيمرّر حقل image لـ Gemini Vision.');
+        const reason = (err && err.message) ? `\n[السبب: ${err.message}]` : '';
+        appendMsg('bot', 'معرفتش أتصل بالمساعد دلوقتي — تأكد إن النت شغال وإن Cloudflare Worker مفعّل.' + reason);
       } finally {
         activeSkillSys = '';
         sendBtn.disabled = false;
@@ -413,7 +415,7 @@
   }
 
   function mount() {
-    if (document.getElementById('ylhLangSwitch')) return;
+    if (document.getElementById('ylhLangSwitch') || document.getElementById('indexLangLabel')) return;
 
     // Hide duplicate plain text #langBtn if a page already had one
     const oldBtn = document.getElementById('langBtn');

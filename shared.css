@@ -30,6 +30,9 @@ html.dark {
   --muted: #94a3b8;
   --border: #1f2937;
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+  color-scheme: dark;
+  scrollbar-color: rgba(255,255,255,0.18) #0b0d12;
+  scrollbar-width: thin;
 }
 
 /* [AR] التنسيق الأساسي ومنع التمرير الأفقي على الموبايل | [EN] Base Reset & Typography */
@@ -632,3 +635,9 @@ html[dir="rtl"] .ylh-lang-switch.ylh-lang-float {
   left: 14px;
 }
 @media print { .ylh-lang-switch { display: none !important; } }
+
+/* [AR] تنسيق شريط التمرير الداكن الهادئ | [EN] Clean Dark Scrollbar */
+html.dark ::-webkit-scrollbar { width: 8px; height: 8px; }
+html.dark ::-webkit-scrollbar-track { background: #0b0d12; }
+html.dark ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(239, 35, 60, 0.65); }
