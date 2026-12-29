@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Youssef almohamady | بوابة المذاكرة والامتحانات</title>
+  <title>Youssef Learning Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <meta property="og:title" content="Youssef almohamady | بوابة المذاكرة والامتحانات" />
-  <meta property="og:description" content="مواد دراسية منظمة، مراجعات، امتحانات تجريبية، وأدوات مذاكرة في مكان واحد." />
+  <meta property="og:title" content="Youssef Learning Hub" />
+  <meta property="og:description" content="مسارات عملية، مشاريع حقيقية، أدوات CV وLinkedIn وRoadmaps لتأهيلك لسوق العمل." />
   <meta property="og:image" content="og-preview.png" />
   <link rel="icon" href="icon-512.png" />
   <style>
@@ -634,7 +634,38 @@
     }
     /* [AR] تنسيق الهيدر المتجاوب (موبايل ولابتوب) مع إظهار نص كل الأيقونات بوضوح
        [EN] Responsive Header Layout (Mobile & Desktop) with Always-Visible Button Labels */
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .header-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      align-items: center;
+      min-width: 260px;
+    }
+    .header-actions .theme-pill {
+      width: 100%;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .header-actions .hdr-span-full { grid-column: 1 / -1; }
+    .header-actions .hdr-search-wide {
+      justify-content: flex-start;
+      padding: 9px 14px;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .header-actions .hdr-search-wide:hover { color: var(--ink); }
+    .header-actions .hdr-search-kbd {
+      margin-right: auto;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      direction: ltr;
+    }
     .brand-logo { position: relative; }
     .brand-fallback {
       display: none; position: absolute; inset: 0; place-items: center;
@@ -656,6 +687,7 @@
       .brand-text .sub { font-size: 0.78rem; white-space: nowrap; }
       .header-actions {
         width: 100%;
+        min-width: 0;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
@@ -663,10 +695,15 @@
       .header-actions .theme-pill {
         width: 100%;
         justify-content: center;
-        padding: 8px 6px;
-        font-size: 0.78rem;
+        padding: 8px 10px;
+        font-size: 0.8rem;
         white-space: nowrap;
       }
+      .header-actions .hdr-search-wide {
+        justify-content: flex-start;
+        padding: 10px 14px;
+      }
+      .header-actions .hdr-search-kbd { display: none; }
     }
     /* [AR] تحسين توزيع أزرار الاختصارات ومساحة الرسائل داخل مساعد AI على الموبايل | [EN] AI Quick Row & Scroll Polish */
     .ai-quick { justify-content: flex-start; gap: 6px; }
@@ -772,6 +809,72 @@
     @media (max-width: 640px) {
       #openAccountBtn.acc-connected { max-width: 145px; padding-inline-end: 9px; }
       .acc-name-last { display: none; }
+    }
+    /* [AR] قفل إجباري للموقع حتى يتم تسجيل الدخول | [EN] Mandatory Auth Gate lock overlay */
+    body.ylh-auth-locked > header,
+    body.ylh-auth-locked > main,
+    body.ylh-auth-locked > footer,
+    body.ylh-auth-locked .ylh-ai-fab {
+      filter: blur(10px);
+      opacity: 0.22;
+      pointer-events: none;
+      user-select: none;
+    }
+    body.ylh-auth-locked #accountModal {
+      background: rgba(6, 8, 13, 0.86);
+      backdrop-filter: blur(8px);
+    }
+    body.ylh-auth-locked #closeAccountModal { display: none !important; }
+    .acc-gate-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--red-border);
+      background: var(--red-soft);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.5;
+    }
+    body.ylh-auth-locked .acc-gate-banner { display: block; }
+    /* [AR] مقياس قوة كلمة المرور وقائمة الشروط | [EN] Strong Password Meter & Checklist */
+    .pw-meter-wrap { display: none; margin-top: 8px; flex-direction: column; gap: 6px; }
+    .pw-meter-bar { height: 6px; border-radius: 999px; background: var(--pill-bg); overflow: hidden; border: 1px solid var(--border); }
+    .pw-meter-bar i { display: block; height: 100%; width: 0%; border-radius: 999px; transition: width 0.2s ease, background 0.2s ease; background: #ef4444; }
+    .pw-meter-meta { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .pw-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; font-size: 0.71rem; color: var(--muted); }
+    .pw-rules span { display: inline-flex; align-items: center; gap: 4px; }
+    .pw-rules span.ok { color: #10b981; font-weight: 700; }
+    /* [AR] استوديو الصورة والأفاتارات (18 أيقونة + 8 ألوان + رفع صورة) | [EN] Upgraded Avatar Studio */
+    .acc-upload-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .acc-upload-btn {
+      flex: 1; min-width: 140px; padding: 8px 12px; border-radius: 10px;
+      border: 1px dashed var(--border-strong); background: var(--input-bg); color: var(--ink);
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .acc-upload-btn:hover { border-color: var(--red); background: var(--red-soft); }
+    .acc-remove-photo-btn {
+      padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-family: inherit; font-size: 0.76rem;
+      font-weight: 700; cursor: pointer;
+    }
+    .acc-remove-photo-btn:hover { color: #ef4444; border-color: rgba(239,68,68,0.4); }
+    .acc-color-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .acc-color-swatch {
+      width: 26px; height: 26px; border-radius: 999px; border: 2px solid transparent;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .acc-color-swatch:hover { transform: scale(1.1); }
+    .acc-color-swatch.active { border-color: var(--ink); transform: scale(1.12); }
+    .acc-avatar img, .acc-hdr-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+    .acc-picker-grid.expanded { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 6px; }
+    @media (max-width: 520px) {
+      .acc-picker-grid.expanded { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .pw-rules { grid-template-columns: 1fr; }
     }
     .acc-picker-wrap {
       margin-bottom: 14px; padding: 12px; border-radius: 14px;
@@ -987,41 +1090,273 @@
     }
     .adm-course-row:last-child { border-bottom: none; padding-bottom: 0; }
     .adm-course-meta { font-size: 0.73rem; color: var(--muted); white-space: nowrap; }
+    /* [AR] زرار وجداول لوحة الأدمن — مخفية تماماً لغير الأدمن | [EN] Admin-only button & styled tables */
+    #hdrAdminBtn[hidden], #accOpenAdminBtn[hidden] { display: none !important; }
+    .hdr-admin-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff; border: 1px solid rgba(255,255,255,0.18);
+      font-family: inherit; font-size: 0.8rem; font-weight: 900;
+      cursor: pointer; white-space: nowrap;
+      box-shadow: var(--red-glow);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .hdr-admin-pill:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .adm-modal-box { max-width: 920px !important; width: 96vw; }
+    .adm-grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (min-width: 680px) { .adm-grid-2 { grid-template-columns: 1fr 1fr; } }
+    .adm-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); }
+    .adm-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: right; min-width: 560px; }
+    .adm-table th {
+      padding: 10px 12px; font-weight: 900; font-size: 0.74rem; color: var(--muted);
+      background: var(--pill-bg); border-bottom: 1px solid var(--border-strong); white-space: nowrap;
+    }
+    .adm-table td {
+      padding: 10px 12px; font-weight: 700; color: var(--ink);
+      border-bottom: 1px solid var(--border); vertical-align: middle;
+    }
+    .adm-table tbody tr:last-child td { border-bottom: none; }
+    .adm-table tbody tr:hover { background: var(--red-soft); }
+    .adm-badge {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 800; white-space: nowrap;
+    }
+    .adm-badge.red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .adm-badge.green { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.32); }
+    .adm-badge.muted { background: var(--pill-bg); color: var(--muted); border: 1px solid var(--border-strong); }
+    .adm-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 5px; margin-bottom: 14px;
+      background: var(--input-bg); border: 1px solid var(--border-strong); border-radius: 13px;
+    }
+    .adm-tabs button {
+      padding: 9px 10px; border-radius: 9px; border: none; background: transparent;
+      color: var(--muted); font-family: inherit; font-size: 0.8rem; font-weight: 800;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .adm-tabs button:hover:not(.active) { color: var(--ink); background: var(--pill-bg); }
+    .adm-tabs button.active {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff; box-shadow: 0 4px 12px rgba(239, 35, 60, 0.25);
+    }
+    .adm-search {
+      width: 100%; padding: 10px 13px; border-radius: 11px; margin-bottom: 10px;
+      border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--ink);
+      font-family: inherit; font-size: 0.84rem; font-weight: 600;
+    }
+    .adm-search:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+    .adm-acts { display: inline-flex; gap: 5px; flex-wrap: nowrap; }
+    .adm-act-btn {
+      padding: 4px 8px; border-radius: 7px; border: 1px solid var(--border-strong);
+      background: var(--pill-bg); color: var(--ink); font-family: inherit;
+      font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .adm-act-btn:hover:not(:disabled) { border-color: var(--red-border); color: var(--red); background: var(--red-soft); }
+    .adm-act-btn.danger { color: var(--red); border-color: var(--red-border); background: transparent; }
+    .adm-act-btn.danger:hover:not(:disabled) { background: var(--red-soft); }
+    .adm-act-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .adm-edit-box {
+      padding: 12px 14px; border-radius: 12px; margin-bottom: 12px;
+      background: var(--pill-bg); border: 1px solid var(--red-border); text-align: right;
+    }
+    .adm-edit-grid { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; align-items: end; }
+    @media (max-width: 680px) { .adm-edit-grid { grid-template-columns: 1fr; } }
+    .adm-edit-box label { display: block; font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    .adm-edit-box input, .adm-edit-box select {
+      width: 100%; padding: 8px 10px; border-radius: 9px;
+      border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--ink);
+      font-family: inherit; font-size: 0.82rem; font-weight: 700;
+    }
     .acc-action-note { font-size: 0.71rem; color: var(--muted); text-align: center; line-height: 1.4; margin-top: -3px; margin-bottom: 2px; }
+  
+    /* [AR] صف أدوات الكارير الموحّدة أعلى الرئيسية + بطاقات المستويات القابلة للضغط | [EN] Career Suite row & Levels-first picker */
+    .career-suite { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+    .suite-card {
+      display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border); color: var(--ink);
+      text-decoration: none; transition: all 0.16s ease;
+    }
+    .suite-card:hover { border-color: rgba(56,189,248,0.45); transform: translateY(-2px); text-decoration: none; }
+    .suite-ico {
+      width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 1.15rem;
+      background: var(--card-2); border: 1px solid var(--border);
+    }
+    .suite-title { font-weight: 800; font-size: 0.92rem; line-height: 1.25; }
+    .suite-sub { font-size: 0.76rem; color: var(--muted); }
+    .lvl-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin: 12px 0 18px; }
+    .lvl-card {
+      display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--border); color: var(--ink);
+      text-align: right; cursor: pointer; transition: all 0.16s ease; width: 100%; font-family: inherit;
+    }
+    .lvl-card:hover { border-color: rgba(16,185,129,0.45); transform: translateY(-2px); }
+    .lvl-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .lvl-card-num { font-size: 1.1rem; font-weight: 900; }
+    .lvl-card-badge { font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); color: var(--muted); }
+    .lvl-card-badge.open { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.35); color: #22c55e; }
+    .lvl-card-meta { font-size: 0.8rem; color: var(--muted); }
+    .back-lvls-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); color: var(--ink);
+      font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit; margin-bottom: 10px;
+    }
+    .back-lvls-btn:hover { border-color: rgba(16,185,129,0.45); }
+  
+    /* [AR] تحسين ترتيب وتجاوب الأزرار وأدوات الكارير على الموبايل واللابتوب | [EN] Clean responsive layout polish */
+    .tools-row {
+      display: flex; flex-direction: column; gap: 12px; align-items: stretch;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; margin: 0 0 14px;
+    }
+    .tools-row .filter-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: flex-start; }
+    .tools-row .tool-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .tools-row .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border); }
+    .tools-row .seg button { padding: 7px 13px; border-radius: 9px; font-size: 0.84rem; font-weight: 700; }
+    @media (max-width: 640px) {
+      .career-suite { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .suite-card { padding: 12px; gap: 9px; }
+      .suite-ico { width: 34px; height: 34px; font-size: 1rem; }
+      .tools-row .seg { width: 100%; justify-content: space-between; }
+      .tools-row .seg button { flex: 1; text-align: center; padding: 8px 6px; font-size: 0.8rem; }
+      .tools-row .tool-pills .tool-pill { flex: 1 1 calc(33.3% - 6px); justify-content: center; text-align: center; font-size: 0.76rem; padding: 7px 6px; }
+    }
+  
+    button.suite-card { width: 100%; font-family: inherit; }
+  /* [AR] تنسيق الأيقونات الموحدة SVG | [EN] Unified inline SVG icon base */
+.ylh-ico{display:inline-block;width:16px;height:16px;flex-shrink:0;vertical-align:middle;stroke:currentColor;}
+
+    /* [AR] أزرار المستويات والترم واللغة بشكل بيضاوي مدمج ومتمركز في النص | [EN] Compact centered oval pill selectors for Levels/Term/Language */
+    .tools-row {
+      display: flex;
+      justify-content: center;
+      margin: 10px auto 14px;
+    }
+    .tools-row .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    .tools-row .seg {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px;
+      width: auto !important;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .tools-row .seg button {
+      flex: 0 0 auto;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease, transform .15s ease;
+    }
+    .tools-row .seg button.active {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(229, 57, 53, 0.35);
+    }
+    @media (max-width: 640px) {
+      .tools-row .seg {
+        width: auto !important;
+        max-width: 100%;
+        justify-content: center;
+        padding: 3px;
+      }
+      .tools-row .seg button {
+        flex: 0 0 auto;
+        padding: 5px 11px;
+        font-size: 0.78rem;
+      }
+    }
+
+    /* [AR] ترقية كل أيقونات الصفحة الرئيسية لأيقونات SVG احترافية وموحدة | [EN] Unified crisp vector SVG icon styling for index.html */
+    .ylh-ico { display: inline-block; width: 17px; height: 17px; flex-shrink: 0; vertical-align: middle; stroke: currentColor; transition: transform .18s ease, color .18s ease; }
+    .ylh-ico-xs { width: 13px; height: 13px; }
+    .ylh-ico-sm { width: 15px; height: 15px; }
+    .ylh-ico-lg { width: 22px; height: 22px; }
+    .ylh-ico-xl { width: 28px; height: 28px; color: var(--red); }
+    .suite-ico {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(229, 57, 53, 0.11);
+      border: 1px solid rgba(229, 57, 53, 0.26);
+      color: var(--red);
+      flex-shrink: 0;
+      transition: transform .18s ease, background .18s ease, color .18s ease;
+    }
+    .suite-card:hover .suite-ico {
+      background: var(--red);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .theme-pill, .modal-close, .acc-btn-row, .acc-upload-btn, .ov-label, .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .modal-close { width: 34px; height: 34px; padding: 0; }
   </style>
+  <link rel="stylesheet" href="shared.css" />
 </head>
 <body>
   <header class="topbar">
     <!-- [AR] الضغط على اللوجو يحدّث الصفحة مع البقاء على نفس المستوى والترم | [EN] Clickable Logo to Refresh -->
     <div class="brand" id="brandRefresh" role="button" tabindex="0" title="تحديث الصفحة" aria-label="تحديث الصفحة">
-      <div class="brand-logo"><img src="icon-512.png" alt="Y" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><span class="brand-fallback" aria-hidden="true">Y</span></div>
+      <!-- [AR] اللوجو الأصلي الموحّد مدمج بجودته الكاملة | [EN] Unified original brand logo embedded losslessly -->
+      <div class="brand-logo" style="background:transparent;border:none;box-shadow:0 4px 16px rgba(229,57,53,0.32);"><img src="data:image/png;base64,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" alt="Youssef Learning Hub" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:12px;" /></div>
       <div class="brand-text">
-        <div class="name">Youssef almohamady</div>
+        <div class="name">Youssef Learning Hub</div>
         <!-- [AR] عنوان فرعي هادي تحت اللوجو بدون حشو | [EN] Clean minimal logo subtitle -->
-        <div class="sub">بوابة المذاكرة والامتحانات</div>
       </div>
     </div>
     <!-- [AR] أزرار الهيدر السريعة: حسابي (مزامنة SQL)، البحث الشامل، وتبديل المظهر | [EN] Header Quick Actions -->
     <div class="header-actions">
+      <button type="button" class="hdr-admin-pill hdr-span-full" id="hdrAdminBtn" hidden aria-label="لوحة الأدمن" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> لوحة الأدمن</button>
       <button type="button" class="theme-pill" id="openAccountBtn" title="حسابي ومزامنة SQL Server" aria-label="حسابي"><span id="accHdrIcon" class="acc-hdr-avatar">👤</span><span class="hdr-txt" id="accHdrLabel">حسابي</span></button>
-      <button type="button" class="theme-pill" id="openSearchBtn" title="بحث سريع في كل المواد (Ctrl+K)" aria-label="بحث سريع">🔍 <span class="hdr-txt">بحث</span></button>
       <button type="button" class="theme-pill" id="themeToggle">
-      <span id="themeIcon">☀️</span>
-      <span id="themeLabel">نهاري</span>
+        <span id="themeIcon"><svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+        <span id="themeLabel">نهاري</span>
+      </button>
+      <button type="button" class="theme-pill hdr-search-wide hdr-span-full" id="openSearchBtn" title="بحث سريع في كل المواد (Ctrl+K)" aria-label="بحث سريع">
+        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="hdr-txt">ابحث في كل المواد والمسارات...</span>
+        <span class="hdr-search-kbd">Ctrl+K</span>
       </button>
     </div>
   </header>
 
   <main class="container">
     <!-- Top Row: Live Clock + Focus Timer -->
+
     <section class="top-grid">
       <div class="card card-red-top clock-card">
         <div class="clock-date" id="liveDate">—</div>
         <div class="clock-time" id="liveTime">00:00:00</div>
         <div class="clock-greet" id="liveGreet">وقت مناسب للتركيز</div>
         <div class="clock-divider"></div>
-        <div class="next-exam-line" id="nextExamLine">—</div>
-        <div class="next-exam-pill" id="nextExamBadge">—</div>
+        <div class="next-exam-line" id="nextExamLine">منصة التعلم العملي — ماتيريال · عملي · مشاريع · Roadmap · تركات</div>
+        <div class="next-exam-pill" id="nextExamBadge">الاستثمار متاح الآن 🚀</div>
       </div>
 
       <div class="card card-red-top pomo-card">
@@ -1043,8 +1378,7 @@
       </div>
     </section>
 
-    <!-- Daily Goals -->
-    <section class="card goals-card">
+<section class="card goals-card">
       <div class="goals-head">
         <h2>أهداف اليوم</h2>
         <span class="goals-count" id="goalsCount">0 / 0</span>
@@ -1056,55 +1390,95 @@
       <div class="goals-list" id="goalsList"></div>
     </section>
 
-    <!-- Extra Tools Buttons + Level/Track Filters -->
+<!-- [AR] صف أدوات الكارير الموحّدة في مكان واحد | [EN] Unified Career Suite Row -->
+    <section class="career-suite" aria-label="Career tools">
+      <a href="cv-builder.html" class="suite-card">
+        <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+        <div><div class="suite-title">CV Builder</div><div class="suite-sub">ATS + Live A4 PDF</div></div>
+      </a>
+      <a href="linkedin-studio.html" class="suite-card">
+        <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span>
+        <div><div class="suite-title">LinkedIn Posts</div><div class="suite-sub">جاهزة EN / عربي</div></div>
+      </a>
+      <a href="roadmaps.html" class="suite-card">
+        <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span>
+        <div><div class="suite-title">Roadmaps</div><div class="suite-sub">خرائط بأسلوب roadmap.sh</div></div>
+      </a>
+      <a href="tools.html" class="suite-card">
+        <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        <div><div class="suite-title">Tools Hub</div><div class="suite-sub">VS Code · Git · SQL · BI</div></div>
+      </a>
+    </section>
+
+    <!-- [AR] أدوات المذاكرة بنفس شكل بطاقات أدوات الكارير (التقويم · GPA · PDF) | [EN] Matching card row for Calendar, GPA & PDFs -->
+    <section class="career-suite" style="margin-top:-6px;" aria-label="Study tools">
+      <button type="button" class="suite-card" data-open="calModal" style="text-align:right;cursor:pointer;font-family:inherit;">
+        <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
+        <div><div class="suite-title">التقويم وملاحظاتي</div><div class="suite-sub">خطة يومية وملاحظات</div></div>
+      </button>
+      <button type="button" class="suite-card" data-open="gpaModal" style="text-align:right;cursor:pointer;font-family:inherit;">
+        <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+        <div><div class="suite-title">حاسبة الـ GPA</div><div class="suite-sub">احسب معدلك فوراً</div></div>
+      </button>
+      <button type="button" class="suite-card" data-open="pdfModal" style="text-align:right;cursor:pointer;font-family:inherit;">
+        <span class="suite-ico" aria-hidden="true"><svg class="ylh-ico ylh-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span>
+        <div><div class="suite-title">ملفات PDF</div><div class="suite-sub">تحميل ماتيريال المواد</div></div>
+      </button>
+    </section>
+
+<!-- Extra Tools Buttons + Level/Track Filters -->
     <section class="tools-row">
-      <div class="tool-pills">
-        <button type="button" class="tool-pill" data-open="calModal">📅 التقويم وملاحظاتي</button>
-        <button type="button" class="tool-pill" data-open="gpaModal">🎓 حاسبة الـ GPA</button>
-        <button type="button" class="tool-pill" data-open="pdfModal">📥 ملفات PDF</button>
-      </div>
       <div class="filter-pills">
         <!-- [AR] شارة التخصص الواضحة: شعبة نظم معلومات الأعمال (BIS) | [EN] Clear BIS Major Pill -->
         <span class="bis-badge">نظم معلومات الأعمال • BIS</span>
+        <!-- [AR] أزرار اختيار المستوى بشكل بيضاوي في المنتصف | [EN] Centered oval level selector pills -->
         <div class="seg" id="levelTabs">
           <button type="button" data-lvl="1">الأولى</button>
           <button type="button" data-lvl="2">الثانية</button>
-          <button type="button" data-lvl="3" class="active">الثالثة</button>
+          <button type="button" data-lvl="3">الثالثة</button>
           <button type="button" data-lvl="4">الرابعة</button>
         </div>
-        <!-- [AR] اختيار الترم الدراسي (الأول / الثاني) بنفس استايل الأزرار القديم | [EN] Term Selector (Term 1 / Term 2) -->
         <div class="seg" id="termTabs">
-          <button type="button" data-term="1" class="active">ترم أول</button>
+          <button type="button" data-term="1">ترم أول</button>
           <button type="button" data-term="2">ترم تاني</button>
         </div>
         <div class="seg" id="langTabs">
-          <button type="button" data-lang="ar" class="active">عربي</button>
-          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ar">عربي</button>
+          <button type="button" data-lang="en">English</button>
         </div>
       </div>
     </section>
 
-    <!-- Overall Progress Strip -->
+<!-- Overall Progress Strip -->
     <!-- [AR] شريط التقدم الكلي — يختفي تلقائياً عند 0% أو عدم وجود مواد جاهزة | [EN] Smart Overall Progress Strip (hidden at 0%) -->
     <section class="card overall-strip" id="overallStrip" style="display:none;">
-      <span class="ov-label">📊 التقدم الكلي في المواد الجاهزة</span>
+      <span class="ov-label"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> التقدم الكلي في المواد الجاهزة</span>
       <div class="ov-bar"><i id="overallBar"></i></div>
       <span class="ov-pct" id="overallPct">0%</span>
     </section>
 
-    <!-- Courses Grid -->
+<!-- [AR] رسالة توجيهية تظهر والمواد مخفية حتى يختار الطالب المستوى والترم واللغة | [EN] Prompt shown while courses are hidden -->
+    <section id="filterPrompt" class="card" style="text-align:center;padding:30px 18px;margin:10px 0 18px;">
+      <div style="margin-bottom:8px;"><svg class="ylh-ico ylh-ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <div style="font-weight:900;font-size:1.02rem;margin-bottom:4px;">اختار المستوى والترم واللغة لعرض المواد</div>
+      <div id="filterPromptSub" style="color:var(--muted);font-size:0.86rem;">كل المواد مخفية حالياً — اضغط على: المستوى · الترم · اللغة</div>
+    </section>
+
+<!-- Courses Grid -->
     <section class="course-grid" id="courseGrid"></section>
+
+
 
     <!-- Daily Motivational Message -->
     <section class="quote-strip">
       <span class="q-tag">رسالة تحفيزية</span>
       <span class="q-text" id="bannerQuote">—</span>
-      <button type="button" class="pill-btn" id="nextBannerQuote" style="flex-shrink:0;">غيرها ✨</button>
+      <button type="button" class="pill-btn" id="nextBannerQuote" style="flex-shrink:0;"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> غيرها</button>
     </section>
   </main>
 
   <footer class="portal-footer">
-    <div>بوابة المذاكرة والامتحانات — Youssef Learning Hub</div>
+    <div>منصة التعلم العملي — Youssef Learning Hub</div>
   </footer>
 
   <div class="toast-wrap" id="toastWrap"></div>
@@ -1117,7 +1491,7 @@
     <div class="modal-box" role="dialog">
       <div class="modal-head">
         <h3>📅 التقويم والملاحظات اليومية</h3>
-        <button type="button" class="modal-close" data-close>✕</button>
+        <button type="button" class="modal-close" data-close aria-label="إغلاق"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="modal-body">
         <div class="cal-head">
@@ -1127,7 +1501,7 @@
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.78rem;color:var(--muted);margin-top:10px;">
-          <span>🟡 يوم امتحان</span>
+          <span>🟢 يوم إنجاز</span>
           <span>🔴 اليوم</span>
           <span>🟢 يوم فيه ملاحظة</span>
         </div>
@@ -1149,7 +1523,7 @@
     <div class="modal-box" role="dialog">
       <div class="modal-head">
         <h3>🎓 حاسبة الـ GPA والمعدل التراكمي</h3>
-        <button type="button" class="modal-close" data-close>✕</button>
+        <button type="button" class="modal-close" data-close aria-label="إغلاق"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="modal-body">
         <!-- [AR] عرض المستوى والترم الحالي داخل حاسبة الـ GPA | [EN] Active Level/Term GPA Context Hint -->
@@ -1221,7 +1595,7 @@
     <div class="modal-box" role="dialog" style="max-width:560px;">
       <div class="modal-head">
         <h3>🔍 بحث سريع في كل المواد</h3>
-        <button type="button" class="modal-close" data-close>✕</button>
+        <button type="button" class="modal-close" data-close aria-label="إغلاق"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="modal-body">
         <input type="text" class="f-inp" id="globalSearchInp" placeholder="اكتب اسم المادة بالعربي أو الإنجليزي (مثلاً: قواعد، SQL، تسويق)..." style="margin-bottom:12px;" autocomplete="off" />
@@ -1235,7 +1609,7 @@
     <div class="modal-box" role="dialog" style="max-width:540px;">
       <div class="modal-head">
         <h3>📥 ملفات PDF المجمّعة</h3>
-        <button type="button" class="modal-close" data-close>✕</button>
+        <button type="button" class="modal-close" data-close aria-label="إغلاق"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="modal-body">
         <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">مكان تحميل ملفات المراجعات والشيتات المجمّعة بصيغة PDF فور إضافة الروابط.</p>
@@ -1251,24 +1625,24 @@
       <div class="modal-head">
         <h3>✨ مساعد AI للمذاكرة</h3>
         <div style="display:flex;align-items:center;gap:6px;">
-          <button type="button" class="modal-close" id="aiExpandBtn" title="تكبير / تصغير النافذة" aria-label="تكبير النافذة">⛶</button>
-          <button type="button" class="modal-close" data-close>✕</button>
+          <button type="button" class="modal-close" id="aiExpandBtn" title="تكبير / تصغير النافذة" aria-label="تكبير النافذة"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+          <button type="button" class="modal-close" data-close aria-label="إغلاق"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
       </div>
       <div class="modal-body">
         <div class="ai-quick">
           <button type="button" id="aiClearBtn" style="background:var(--pill-bg);color:var(--muted);border-color:var(--border-strong);">🗑️ مسح</button>
-          <button type="button" data-q="إيه مواعيد الامتحانات؟">مواعيد الامتحانات</button>
+          <button type="button" data-q="ابدأ منين في المنصة؟">ابدأ منين؟</button>
           <button type="button" data-q="أحسب الـ GPA إزاي؟">حساب الـ GPA</button>
           <button type="button" data-q="في إيه في تصميم البرامج؟">تصميم البرامج</button>
           <button type="button" data-q="في إيه في تصميم المواقع؟">تصميم المواقع</button>
         </div>
         <div class="ai-msgs" id="aiMsgs">
-          <div class="ai-msg bot">أهلاً بيك! اسألني عن جدول الامتحانات، محتوى أي مادة، أو الأدوات المساعدة.</div>
+          <div class="ai-msg bot">أهلاً بيك! اسألني عن أي مسار مهني، مشروع بورتفوليو، معادلة Excel، أو الـ CV.</div>
         </div>
         <form class="ai-form" id="aiForm">
           <input type="text" class="f-inp" id="aiInput" placeholder="اكتب سؤالك أو اضغط الميكروفون..." style="flex:1;" />
-          <button type="button" class="btn-ghost ai-mic-btn" id="aiMicBtn" title="تحدّث بالصوت (مصري)" aria-label="إدخال صوتي">🎤</button>
+          <button type="button" class="btn-ghost ai-mic-btn" id="aiMicBtn" title="تحدّث بالصوت (مصري)" aria-label="إدخال صوتي"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
           <button type="submit" class="btn-red" style="padding:8px 18px;font-size:0.84rem;flex-shrink:0;">إرسال</button>
         </form>
       </div>
@@ -1288,11 +1662,12 @@
           <span>حسابي</span>
           <span class="acc-label-en" style="margin-inline-start:2px;">· My Account</span>
         </h3>
-        <button type="button" class="modal-close" id="closeAccountModal" aria-label="إغلاق / Close">✕</button>
+        <button type="button" class="modal-close" id="closeAccountModal" aria-label="إغلاق / Close"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
 
       <div class="modal-body">
         <div id="accGuestView">
+          <div class="acc-gate-banner">✨ سجّل دخولك أو أنشئ حساب مجاني عشان تفتح المواد، تحمّل الملفات، وتحفظ تقدمك.</div>
           <div class="acc-tabs" role="tablist">
             <button type="button" class="active" data-acc-tab="login" role="tab" aria-selected="true">
               <span>تسجيل الدخول</span>
@@ -1307,11 +1682,20 @@
           <form id="accAuthForm" novalidate>
             <div class="acc-field" id="accNameWrap" style="display:none;">
               <div class="acc-label-row">
-                <label for="accNameInp">الاسم الكامل</label>
-                <span class="acc-label-en">Full Name</span>
+                <label for="accNameInp">الاسم ثلاثي</label>
+                <span class="acc-label-en">Full 3-Part Name</span>
               </div>
-              <input type="text" id="accNameInp" placeholder="مثلاً: يوسف محمد علي / Youssef Mohamed" autocomplete="name" />
-              <div class="acc-hint">اكتب الاسم ثنائي أو ثلاثي عشان ما يتكررش · First &amp; Last name required</div>
+              <input type="text" id="accNameInp" placeholder="مثلاً: يوسف محمد المحمدي" autocomplete="name" />
+              <div class="acc-hint">إجباري تكتب الاسم ثلاثي كامل (3 كلمات على الأقل) · Minimum 3 words required</div>
+            </div>
+
+            <div class="acc-field" id="accPhoneWrap" style="display:none;">
+              <div class="acc-label-row">
+                <label for="accPhoneInp">رقم الموبايل (اختياري)</label>
+                <span class="acc-label-en">Mobile (Optional)</span>
+              </div>
+              <input type="tel" id="accPhoneInp" placeholder="01XXXXXXXXX" dir="ltr" inputmode="numeric" maxlength="11" autocomplete="tel" />
+              <div class="acc-hint">اختياري — لو دخلته يكون 11 رقم مصري (010/011/012/015)</div>
             </div>
 
             <div class="acc-row-2" id="accAcademicWrap" style="display:none;">
@@ -1361,7 +1745,17 @@
                   </svg>
                 </button>
               </div>
-              <div class="acc-hint" id="accPassHint" style="display:none;">6 حروف أو أرقام على الأقل · Minimum 6 characters</div>
+              <div class="pw-meter-wrap" id="pwMeterWrap">
+                <div class="pw-meter-bar"><i id="pwMeterFill"></i></div>
+                <div class="pw-meter-meta"><span>قوة كلمة المرور</span><span id="pwMeterLabel">ضعيفة</span></div>
+                <div class="pw-rules" id="pwRules">
+                  <span id="pwRuleLen">○ 8 حروف أو أكثر</span>
+                  <span id="pwRuleCase">○ حرف كبير وصغير (A-z)</span>
+                  <span id="pwRuleNum">○ رقم واحد على الأقل (0-9)</span>
+                  <span id="pwRuleSym">○ رمز خاص (!@#$...)</span>
+                </div>
+              </div>
+              <div class="acc-hint" id="accPassHint" style="display:none;">اكتب باسورد قوي (8+ حروف، كبير/صغير، رقم، رمز)</div>
             </div>
 
             <button type="submit" class="acc-submit-btn" id="accSubmitBtn">تسجيل الدخول · Sign In</button>
@@ -1405,10 +1799,16 @@
 
           <div class="acc-picker-wrap">
             <div class="acc-picker-title">
-              <span>اختار أيقونة حسابك</span>
-              <span class="acc-label-en">Choose Avatar</span>
+              <span>استوديو صورة الحساب (18 أيقونة + 8 ألوان + رفع صورة)</span>
+              <span class="acc-label-en">Avatar Studio</span>
             </div>
-            <div class="acc-picker-grid" id="accAvatarPicker" role="group" aria-label="اختيار أيقونة الحساب"></div>
+            <div class="acc-upload-row">
+              <label class="acc-upload-btn" for="accAvatarUploadInp"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> رفع صورة شخصية من جهازك</label>
+              <input type="file" id="accAvatarUploadInp" accept="image/*" hidden />
+              <button type="button" class="acc-remove-photo-btn" id="accRemovePhotoBtn" style="display:none;">✕ إزالة الصورة</button>
+            </div>
+            <div class="acc-color-row" id="accAvatarColorPicker" role="group" aria-label="اختيار لون الأفاتار"></div>
+            <div class="acc-picker-grid expanded" id="accAvatarPicker" role="group" aria-label="اختيار أيقونة الحساب"></div>
           </div>
 
           <div class="acc-dash-grid" id="accDashSummary" style="display:none;">
@@ -1419,8 +1819,8 @@
           <div class="acc-actions">
             <button type="button" class="acc-btn-row primary" id="accPushBackupBtn">⬆️ رفع بيانات هذا الجهاز · Upload Device Data</button>
             <div class="acc-action-note">بيرفع تقدمك وأهدافك المحفوظة على الجهاز ده للداتابيز (مفيد أول مرة فقط أو بعد شغل أوفلاين).</div>
-            <button type="button" class="acc-btn-row" id="accOpenAdminBtn" style="display:none;border-color:var(--red-border);color:var(--red);">📊 لوحة الأدمن · Admin Analytics</button>
-            <button type="button" class="acc-btn-row danger" id="accLogoutBtn">🚪 تسجيل خروج · Sign Out</button>
+            <button type="button" class="acc-btn-row" id="accOpenAdminBtn" hidden style="border-color:var(--red-border);color:var(--red);">📊 لوحة الأدمن · Admin Analytics</button>
+            <button type="button" class="acc-btn-row danger" id="accLogoutBtn"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> تسجيل خروج · Sign Out</button>
           </div>
         </div>
 
@@ -1433,33 +1833,151 @@
   <!-- [AR] لوحة إحصائيات الأدمن — مخفية تماماً لغير الأدمن ومحمية من السيرفر بـ 403 -->
   <!-- [EN] RBAC-protected Admin Analytics modal (hidden for regular students) -->
   <div class="modal-backdrop" id="adminAnalyticsModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
-    <div class="modal-box" style="max-width:600px;">
+    <div class="modal-box adm-modal-box">
       <div class="modal-head">
-        <h3 id="adminModalTitle">📊 لوحة تحليلات الطلاب · Admin Analytics</h3>
-        <button type="button" class="modal-close" id="closeAdminModal" aria-label="إغلاق">✕</button>
+        <h3 id="adminModalTitle" style="display:inline-flex;align-items:center;gap:8px;"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg> لوحة تحكم الأدمن · Admin Console</h3>
+        <button type="button" class="modal-close" id="closeAdminModal" aria-label="إغلاق"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="modal-body">
-        <div id="admStatus" class="acc-status" role="status"></div>
-        <div id="admContent" style="display:none;margin-top:10px;">
-          <div class="adm-kpi-grid">
-            <div class="adm-kpi"><strong id="admTotalUsers">0</strong><span>إجمالي الطلاب</span></div>
-            <div class="adm-kpi"><strong id="admActiveUsers">0</strong><span>نشطين</span></div>
-            <div class="adm-kpi"><strong id="admNew7">0</strong><span>جدد (7 أيام)</span></div>
-            <div class="adm-kpi"><strong id="admLessonsDone">0</strong><span>دروس مكتملة</span></div>
+        <div class="adm-tabs" role="tablist">
+          <button type="button" class="active" data-adm-tab="overview">📊 الإحصائيات</button>
+          <button type="button" data-adm-tab="students" style="display:inline-flex;align-items:center;gap:6px;"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> إدارة الطلاب</button>
+          <button type="button" data-adm-tab="create" style="display:inline-flex;align-items:center;gap:6px;"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> إضافة طالب</button>
+        </div>
+
+        <div id="admStatus" class="acc-status" role="status" style="margin-top:0;margin-bottom:10px;"></div>
+
+        <div id="admContent" style="display:none;">
+          <!-- TAB 1: Overview & Analytics -->
+          <div id="admTabOverview">
+            <div class="adm-kpi-grid">
+              <div class="adm-kpi"><strong id="admTotalUsers">0</strong><span>إجمالي الطلاب · Total</span></div>
+              <div class="adm-kpi"><strong id="admActiveUsers">0</strong><span>النشطين · Active</span></div>
+              <div class="adm-kpi"><strong id="admNew7">0</strong><span>جدد (آخر 7 أيام)</span></div>
+              <div class="adm-kpi"><strong id="admLessonsDone">0</strong><span>دروس مكتملة</span></div>
+            </div>
+
+            <div class="adm-grid-2">
+              <div class="adm-section" style="margin-bottom:0;">
+                <h4>توزيع الدفعات · By Level</h4>
+                <div id="admByLevel"></div>
+              </div>
+              <div class="adm-section" style="margin-bottom:0;">
+                <h4>توزيع الشعب · Arabic vs English</h4>
+                <div id="admByLang"></div>
+              </div>
+            </div>
+
+            <div class="adm-section">
+              <h4>أكتر المواد مذاكرة · Top Courses</h4>
+              <div class="adm-table-wrap">
+                <table class="adm-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>المادة</th>
+                      <th>الدروس المكتملة</th>
+                      <th>الطلاب النشطين</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admTopCourses"></tbody>
+                </table>
+              </div>
+            </div>
+            <button type="button" class="acc-btn-row primary" id="admRefreshBtn"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> تحديث الإحصائيات الآن · Refresh</button>
           </div>
-          <div class="adm-section">
-            <h4>توزيع الدفعات · Students by Level</h4>
-            <div id="admByLevel"></div>
+
+          <!-- TAB 2: Manage Students (Search, Edit, Enable/Disable, Delete) -->
+          <div id="admTabStudents" style="display:none;">
+            <div class="adm-edit-box" id="admEditBox" style="display:none;">
+              <div style="font-weight:900;font-size:0.82rem;margin-bottom:8px;color:var(--red);display:inline-flex;align-items:center;gap:6px;"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> تعديل بيانات الطالب</div>
+              <input type="hidden" id="admEditId" />
+              <div class="adm-edit-grid">
+                <div>
+                  <label for="admEditName">الاسم الكامل</label>
+                  <input type="text" id="admEditName" />
+                </div>
+                <div>
+                  <label for="admEditLvl">المستوى</label>
+                  <select id="admEditLvl">
+                    <option value="">غير محدد</option>
+                    <option value="1">الأولى</option>
+                    <option value="2">الثانية</option>
+                    <option value="3">الثالثة</option>
+                    <option value="4">الرابعة</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="admEditLang">الشعبة</label>
+                  <select id="admEditLang">
+                    <option value="ar">عربي</option>
+                    <option value="en">إنجليزي</option>
+                  </select>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="acc-meta-save-btn" id="admSaveEditBtn">حفظ</button>
+                  <button type="button" class="adm-act-btn" id="admCancelEditBtn" style="height:35px;">إلغاء</button>
+                </div>
+              </div>
+            </div>
+
+            <input type="search" id="admSearchInp" class="adm-search" placeholder="ابحث بالاسم أو الإيميل أو المستوى..." />
+
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>الاسم</th>
+                    <th>الإيميل</th>
+                    <th>المستوى</th>
+                    <th>الشعبة</th>
+                    <th>دروس</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admRecentUsers"></tbody>
+              </table>
+            </div>
           </div>
-          <div class="adm-section">
-            <h4>توزيع الشعب · Arabic vs English</h4>
-            <div id="admByLang"></div>
+
+          <!-- TAB 3: Add New Student -->
+          <div id="admTabCreate" style="display:none;">
+            <form id="admCreateForm" class="adm-section" style="max-width:520px;margin:0 auto;">
+              <h4 style="margin-bottom:14px;">➕ إضافة حساب طالب جديد (بدور student فقط)</h4>
+              <div class="acc-field">
+                <div class="acc-label-row"><label for="admNewName">الاسم الكامل</label><span class="acc-label-en">Full Name</span></div>
+                <input type="text" id="admNewName" placeholder="مثلاً: أحمد محمد علي" required />
+              </div>
+              <div class="acc-field">
+                <div class="acc-label-row"><label for="admNewEmail">البريد الإلكتروني</label><span class="acc-label-en">Email</span></div>
+                <input type="email" id="admNewEmail" dir="ltr" placeholder="student@example.com" required />
+              </div>
+              <div class="acc-field">
+                <div class="acc-label-row"><label for="admNewPass">كلمة المرور</label><span class="acc-label-en">Password</span></div>
+                <input type="password" id="admNewPass" dir="ltr" placeholder="6 حروف على الأقل" minlength="6" required />
+              </div>
+              <div class="acc-row-2">
+                <div class="acc-field">
+                  <div class="acc-label-row"><label for="admNewLvl">المستوى</label><span class="acc-label-en">Level</span></div>
+                  <select id="admNewLvl">
+                    <option value="1">الأولى · Level 1</option>
+                    <option value="2">الثانية · Level 2</option>
+                    <option value="3" selected>الثالثة · Level 3</option>
+                    <option value="4">الرابعة · Level 4</option>
+                  </select>
+                </div>
+                <div class="acc-field">
+                  <div class="acc-label-row"><label for="admNewLang">الشعبة</label><span class="acc-label-en">Track</span></div>
+                  <select id="admNewLang">
+                    <option value="ar" selected>عربي · AR</option>
+                    <option value="en">إنجليزي · EN</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="acc-submit-btn" id="admCreateSubmitBtn">إضافة الطالب · Create Student</button>
+            </form>
           </div>
-          <div class="adm-section">
-            <h4>أكتر المواد مذاكرة · Top Courses</h4>
-            <div id="admTopCourses"></div>
-          </div>
-          <button type="button" class="acc-btn-row" id="admRefreshBtn" style="margin-top:8px;">🔄 تحديث الإحصائيات · Refresh</button>
         </div>
       </div>
     </div>
@@ -1487,7 +2005,7 @@
     function applyTheme(t) {
       const dark = t !== 'light';
       document.documentElement.classList.toggle('dark', dark);
-      document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('themeIcon').innerHTML = dark ? '<svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' : '<svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
       document.getElementById('themeLabel').textContent = dark ? 'نهاري' : 'ليلي';
     }
     applyTheme(safeGet(THEME_KEY) || 'dark');
@@ -1559,11 +2077,11 @@
     // [AR] مواد المستوى الأول — الترم الأول (عربي • نظم): 5 مواد أساسية
     // [EN] Level 1 Term 1 Courses (Arabic BIS): 5 core courses (ready: false until pages are built)
     const COURSES_L1_T1_AR = [
-      { id: 'l1t1_econ', title: 'مبادئ الاقتصاد', sub: 'Principles of Economics', icon: `<svg viewBox="0 0 24 24"><line x1="3" y1="21" x2="21" y2="21"/><line x1="4" y1="10" x2="20" y2="10"/><polygon points="12 3 3 8 21 8"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="12" y1="10" x2="12" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#a78bfa', soft: 'rgba(167,139,250,0.14)', border: 'rgba(167,139,250,0.32)', storeKey: 'l1t1_econ_v1', total: 0, ready: false },
-      { id: 'l1t1_bmath', title: 'رياضيات الأعمال', sub: 'Business Mathematics', icon: `<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#f59e0b', soft: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.32)', storeKey: 'l1t1_bmath_v1', total: 0, ready: false },
-      { id: 'l1t1_eng', title: 'لغة إنجليزية', sub: 'English Language', icon: `<svg viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#0ea5e9', soft: 'rgba(14,165,233,0.14)', border: 'rgba(14,165,233,0.32)', storeKey: 'l1t1_eng_v1', total: 0, ready: false },
-      { id: 'l1t1_ba', title: 'مبادئ إدارة الأعمال', sub: 'Principles of Business Administration', icon: `<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#3b82f6', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.32)', storeKey: 'l1t1_ba_v1', total: 0, ready: false },
-      { id: 'l1t1_fa', title: 'مبادئ المحاسبة المالية', sub: 'Principles of Financial Accounting', icon: `<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: '#', color: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.32)', storeKey: 'l1t1_fa_v1', total: 0, ready: false }
+      { id: 'l1t1_econ', title: 'مبادئ الاقتصاد', sub: 'Principles of Economics', icon: `<svg viewBox="0 0 24 24"><line x1="3" y1="21" x2="21" y2="21"/><line x1="4" y1="10" x2="20" y2="10"/><polygon points="12 3 3 8 21 8"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="12" y1="10" x2="12" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: 'economics.html', color: '#a78bfa', soft: 'rgba(167,139,250,0.14)', border: 'rgba(167,139,250,0.32)', storeKey: 'l1t1_econ_v1', total: 10, ready: true },
+      { id: 'l1t1_bmath', title: 'رياضيات الأعمال', sub: 'Business Mathematics', icon: `<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: 'business-math.html', color: '#f59e0b', soft: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.32)', storeKey: 'l1t1_bmath_v1', total: 10, ready: true },
+      { id: 'l1t1_eng', title: 'لغة إنجليزية', sub: 'English Language', icon: `<svg viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: 'english.html', color: '#0ea5e9', soft: 'rgba(14,165,233,0.14)', border: 'rgba(14,165,233,0.32)', storeKey: 'l1t1_eng_v1', total: 10, ready: true },
+      { id: 'l1t1_ba', title: 'مبادئ إدارة الأعمال', sub: 'Principles of Business Administration', icon: `<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: 'business-admin.html', color: '#3b82f6', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.32)', storeKey: 'l1t1_ba_v1', total: 10, ready: true },
+      { id: 'l1t1_fa', title: 'مبادئ المحاسبة المالية', sub: 'Principles of Financial Accounting', icon: `<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`, date: '', dayLabel: '', timeLabel: '', href: 'accounting.html', color: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.32)', storeKey: 'l1t1_fa_v1', total: 10, ready: true }
     ];
     // [AR] مواد المستوى الثاني — الترم التاني (عربي • نظم): 6 مواد أساسية بدون اختياري
     // [EN] Level 2 Term 2 Courses (Arabic BIS): 6 core courses (ready: false until pages are built)
@@ -1587,15 +2105,15 @@
       { id: 'l3t2_pub', title: 'إدارة المؤسسات العامة', sub: 'Public Institutions Management', icon: `<svg viewBox="0 0 24 24"><line x1="3" y1="21" x2="21" y2="21"/><line x1="4" y1="10" x2="20" y2="10"/><polygon points="12 3 3 8 21 8"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="12" y1="10" x2="12" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg>`, date: '', dayLabel: 'اختياري', timeLabel: '', href: '#', color: '#e11d48', soft: 'rgba(225,29,72,0.14)', border: 'rgba(225,29,72,0.32)', storeKey: 'l3t2_pub_v1', total: 0, ready: false },
       { id: 'l3t2_advdb', title: 'قواعد بيانات متقدمة', sub: 'Advanced Databases', icon: `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>`, date: '', dayLabel: 'اختياري', timeLabel: '', href: '#', color: '#0ea5e9', soft: 'rgba(14,165,233,0.14)', border: 'rgba(14,165,233,0.32)', storeKey: 'l3t2_advdb_v1', total: 0, ready: false }
     ];
-    // [AR] تحديد قائمة المواد النشطة حسب المستوى والترم واللغة | [EN] Resolve active course list
+    // [AR] تحديد قائمة المواد النشطة حسب المستوى والترم فقط (ملف موحّد لكل مادة) | [EN] Resolve active course list by Level & Term only
     function getActiveCourses() {
-      if (selLvl === '1' && selTerm === '1' && selLang === 'ar') return COURSES_L1_T1_AR;
-      if (selLvl === '1' && selTerm === '2' && selLang === 'ar') return COURSES_L1_T2_AR;
-      if (selLvl === '2' && selTerm === '1' && selLang === 'ar') return COURSES_L2_T1_AR;
-      if (selLvl === '2' && selTerm === '2' && selLang === 'ar') return COURSES_L2_T2_AR;
-      if (selLvl === '3' && selTerm === '1' && selLang === 'ar') return COURSES_L3_AR;
-      if (selLvl === '3' && selTerm === '2' && selLang === 'ar') return COURSES_L3_T2_AR;
-      if (selLvl === '4' && selTerm === '1' && selLang === 'ar') return COURSES_L4_AR;
+      if (selLvl === '1' && selTerm === '1') return COURSES_L1_T1_AR;
+      if (selLvl === '1' && selTerm === '2') return COURSES_L1_T2_AR;
+      if (selLvl === '2' && selTerm === '1') return COURSES_L2_T1_AR;
+      if (selLvl === '2' && selTerm === '2') return COURSES_L2_T2_AR;
+      if (selLvl === '3' && selTerm === '1') return COURSES_L3_AR;
+      if (selLvl === '3' && selTerm === '2') return COURSES_L3_T2_AR;
+      if (selLvl === '4' && selTerm === '1') return COURSES_L4_AR;
       return null;
     }
     const EXAM_DATES = Object.fromEntries(COURSES_L3_AR.filter(c => c.date).map(c => [c.date, c.title]));
@@ -1636,34 +2154,23 @@
       if (txt) txt.textContent = `${pct}% (${done}/${tot})`;
     }
 
-    // [AR] استرجاع آخر اختيار (المستوى/الترم/اللغة) تلقائياً — الافتراضي: الثالثة • ترم أول • عربي
-    // [EN] Restore last selected Level/Term/Language from safe localStorage (default: 3 / 1 / ar)
-    // [AR] حفظ واسترجاع اختيار الطالب عبر localStorage ورابط الصفحة (URL Hash) حتى لا يرجع للثالثة عند Refresh
-    // [EN] Persist Level/Term/Language via both URL hash and localStorage so Refresh never resets selection
+    // [AR] حالة الفلتر الموحدة (المستوى + الترم + اللغة) — تبدأ فارغة تماماً وكل المواد مخفية
+    // [EN] Unified filter state (Level + Term + Language) — starts empty with all courses hidden
     const FILTER_KEY = 'bis_portal_filter_v1';
-    let selLvl = '3', selTerm = '1', selLang = 'ar';
-    try {
-      const savedFilter = JSON.parse(safeGet(FILTER_KEY, 'null'));
-      if (savedFilter && ['1','2','3','4'].includes(savedFilter.lvl)) selLvl = savedFilter.lvl;
-      if (savedFilter && ['1','2'].includes(savedFilter.term)) selTerm = savedFilter.term;
-      if (savedFilter && ['ar','en'].includes(savedFilter.lang)) selLang = savedFilter.lang;
-    } catch (_) {}
-    try {
-      const hp = new URLSearchParams((location.hash || '').replace(/^#/, ''));
-      if (['1','2','3','4'].includes(hp.get('l'))) selLvl = hp.get('l');
-      if (['1','2'].includes(hp.get('t'))) selTerm = hp.get('t');
-      if (['ar','en'].includes(hp.get('lang'))) selLang = hp.get('lang');
-    } catch (_) {}
+    let selLvl = '';
+    let selTerm = '';
+    let selLang = '';
     function saveFilterState() {
+      if (!selLvl || !selTerm) return;
       safeSet(FILTER_KEY, JSON.stringify({ lvl: selLvl, term: selTerm, lang: selLang }));
       try {
-        history.replaceState(null, '', `#l=${selLvl}&t=${selTerm}&lang=${selLang}`);
+        history.replaceState(null, '', `#l=${selLvl}&t=${selTerm}${selLang ? '&g=' + selLang : ''}`);
       } catch (_) {}
     }
     function syncFilterButtons() {
-      document.querySelectorAll('#levelTabs button').forEach(x => x.classList.toggle('active', x.dataset.lvl === selLvl));
-      document.querySelectorAll('#termTabs button').forEach(x => x.classList.toggle('active', x.dataset.term === selTerm));
-      document.querySelectorAll('#langTabs button').forEach(x => x.classList.toggle('active', x.dataset.lang === selLang));
+      document.querySelectorAll('#levelTabs button').forEach(x => x.classList.toggle('active', Boolean(selLvl) && x.dataset.lvl === selLvl));
+      document.querySelectorAll('#termTabs button').forEach(x => x.classList.toggle('active', Boolean(selTerm) && x.dataset.term === selTerm));
+      document.querySelectorAll('#langTabs button').forEach(x => x.classList.toggle('active', Boolean(selLang) && x.dataset.lang === selLang));
     }
     // [AR] رسم بطاقات المواد داخل الشبكة بنفس التصميم الأصلي | [EN] Render course cards in original style
     // [AR] التحقق مما إذا كان موعد امتحان المادة قد انتهى تلقائياً | [EN] Auto-detect passed exam date
@@ -1674,24 +2181,63 @@
     }
     function renderCourses() {
       const grid = document.getElementById('courseGrid');
+      const promptEl = document.getElementById('filterPrompt');
+      const promptSub = document.getElementById('filterPromptSub');
+      if (!grid) return;
+      const missing = [];
+      if (!selLvl) missing.push('المستوى');
+      if (!selTerm) missing.push('الترم');
+      if (!selLang) missing.push('اللغة');
+      if (missing.length > 0) {
+        grid.innerHTML = '';
+        grid.style.display = 'none';
+        if (promptEl) promptEl.style.display = '';
+        if (promptSub) promptSub.textContent = 'باقي تختار: ' + missing.join(' · ');
+        updateOverallProgress();
+        return;
+      }
+      if (promptEl) promptEl.style.display = 'none';
+      grid.style.display = '';
       grid.innerHTML = '';
+      // [AR] شريط توضيح الاختيار الحالي مع زرار إخفاء الكل | [EN] Active filter indicator bar with clear button
+      const lNames = { '1': 'الأولى', '2': 'الثانية', '3': 'الثالثة', '4': 'الرابعة' };
+      const tName = selTerm === '1' ? 'الترم الأول' : 'الترم التاني';
+      const langTxt = selLang === 'ar' ? 'عربي + مصطلحات إنجليزية' : 'English-First + Inline Arabic';
+      const ind = document.createElement('div');
+      ind.id = 'ylhActiveFilterBar';
+      ind.style.cssText = 'grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:var(--card-2);border:1px solid var(--border);font-size:0.8rem;color:var(--muted);font-weight:700;';
+      ind.innerHTML = `<span>المستوى ${lNames[selLvl] || selLvl} • ${tName} • ${langTxt}</span><button type="button" id="ylhClearFilterBtn" style="padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--ink);font-size:0.75rem;font-weight:700;cursor:pointer;font-family:inherit;">إخفاء الكل</button>`;
+      grid.appendChild(ind);
+      const clrBtn = document.getElementById('ylhClearFilterBtn');
+      if (clrBtn) {
+        clrBtn.addEventListener('click', () => {
+          selLvl = ''; selTerm = ''; selLang = '';
+          window._ylhLang = '';
+          syncFilterButtons();
+          renderCourses();
+        });
+      }
       const activeList = getActiveCourses();
       if (!activeList) {
         const termTxt = selTerm === '1' ? 'الترم الأول' : 'الترم التاني';
-        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:34px;">
-          <div style="font-size:2rem;margin-bottom:6px;">🚧</div>
-          <div style="font-weight:900;font-size:1.05rem;">جاري تجهيز مواد المستوى ${selLvl} — ${termTxt} (${selLang === 'ar' ? 'عربي' : 'إنجليزي'})</div>
-          <div style="color:var(--muted);font-size:0.86rem;margin-top:4px;">الهيكل جاهز — بمجرد رفع الملفات ستظهر المواد هنا بنفس الشكل.</div>
-        </div>`;
+        const empty = document.createElement('div');
+        empty.className = 'card';
+        empty.style.cssText = 'grid-column:1/-1;text-align:center;padding:34px;';
+        empty.innerHTML = `<div style="margin-bottom:8px;"><svg class="ylh-ico ylh-ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div style="font-weight:900;font-size:1.05rem;">جاري تجهيز مواد المستوى ${selLvl} — ${termTxt}</div>
+          <div style="color:var(--muted);font-size:0.86rem;margin-top:4px;">الهيكل جاهز — بمجرد ما تضيف مواد الترم ده هتظهر هنا فوراً.</div>`;
+        grid.appendChild(empty);
         updateOverallProgress();
         return;
       }
       // [AR] دالة مساعدة لإنشاء كارت المادة | [EN] Helper to build a single course card element
       const appendCard = (c) => {
-        const pct = c.ready ? getCoursePct(c) : 0;
-        const el = document.createElement(c.ready ? 'a' : 'div');
-        el.className = 'course-card' + (c.ready ? '' : ' disabled') + (isExamPassed(c) ? ' exam-done' : '');
-        if (c.ready) el.href = c.href;
+        // [AR] إبقاء الاستثمار فقط متاحاً حالياً وإغلاق باقي المواد بشارة «قريباً» | [EN] Only Investment open; all others marked Coming Soon
+        const isOpen = ['investment.html', 'accounting.html', 'business-math.html', 'business-admin.html', 'economics.html', 'english.html'].includes(c.href);
+        const pct = isOpen ? getCoursePct(c) : 0;
+        const el = document.createElement(isOpen ? 'a' : 'div');
+        el.className = 'course-card' + (isOpen ? '' : ' disabled');
+        if (isOpen) el.href = c.href;
         el.style.setProperty('--c-color', c.color);
         el.style.setProperty('--c-soft', c.soft);
         el.style.setProperty('--c-border', c.border);
@@ -1701,12 +2247,10 @@
             <div class="cc-info">
               <div class="cc-title">${c.title}</div>
               <div class="cc-sub">${c.sub}</div>
-              ${(c.dayLabel || c.timeLabel || c.elective || !c.ready) ? `<div class="cc-badges">
-                ${c.dayLabel ? `<span class="cc-date-pill">${isExamPassed(c) ? 'تم الامتحان ✓' : c.dayLabel}</span>` : ''}
-                ${c.timeLabel ? `<span class="cc-time-pill">${c.timeLabel}</span>` : ''}
+              <div class="cc-badges">
+                ${isOpen ? '<span class="cc-date-pill" style="background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.35);color:#22c55e;">متاح الآن</span>' : '<span class="cc-soon-pill">قريباً</span>'}
                 ${c.elective ? '<span class="cc-time-pill">اختياري</span>' : ''}
-                ${c.ready ? '' : '<span class="cc-soon-pill">قريباً</span>'}
-              </div>` : ''}
+              </div>
             </div>
           </div>
           <div class="cc-prog-row">
@@ -1740,18 +2284,26 @@
       }
       updateOverallProgress();
     }
+    // [AR] مستمع موحد واحد فقط للأزرار التلاتة (المستوى + الترم + اللغة) بدون أي تضارب
+    // [EN] Single unified click listener per filter pill group (zero duplicates)
     document.querySelectorAll('#levelTabs button').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#levelTabs button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); selLvl = b.dataset.lvl; saveFilterState(); renderCourses();
+      selLvl = String(b.dataset.lvl || '');
+      syncFilterButtons();
+      saveFilterState();
+      renderCourses();
     }));
-    // [AR] مستمع تبديل الترم الأول / الثاني | [EN] Term selector click listener
     document.querySelectorAll('#termTabs button').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#termTabs button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); selTerm = b.dataset.term; saveFilterState(); renderCourses();
+      selTerm = String(b.dataset.term || '');
+      syncFilterButtons();
+      saveFilterState();
+      renderCourses();
     }));
     document.querySelectorAll('#langTabs button').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#langTabs button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); selLang = b.dataset.lang; saveFilterState(); renderCourses();
+      selLang = String(b.dataset.lang || '');
+      window._ylhLang = selLang;
+      syncFilterButtons();
+      saveFilterState();
+      renderCourses();
     }));
     // [AR] تفعيل الضغط على اللوجو لتحديث الصفحة مع الحفاظ على آخر اختيار | [EN] Brand Logo Click-to-Refresh
     const brandBtn = document.getElementById('brandRefresh');
@@ -1788,10 +2340,10 @@
         .sort((a, b) => a.dt - b.dt)[0];
       if (upcoming) {
         const days = Math.ceil((upcoming.dt - now) / 86400000);
-        document.getElementById('nextExamLine').textContent = `الامتحان الجاي: ${upcoming.title} • ${upcoming.dayLabel} (${upcoming.timeLabel})`;
+        document.getElementById('nextExamLine').textContent = `المسارات المتاحة الآن جاهزة — ابدأ بأي مستوى من بطاقات المستويات`;
         document.getElementById('nextExamBadge').textContent = `باقي ${days} يوم`;
       } else {
-        document.getElementById('nextExamLine').textContent = 'كل الامتحانات انتهت — بالتوفيق!';
+        document.getElementById('nextExamLine').textContent = 'منصة التأهيل العملي جاهزة — اختار مستواك وابدأ التطبيق';
         document.getElementById('nextExamBadge').textContent = 'تم الانتهاء 🎉';
       }
     }
@@ -1804,7 +2356,7 @@
       '«الحل بإيدك هو اللي يثبت المعلومة مش القراءة بس.»',
       '«كل 25 دقيقة تركيز بتقرّبك خطوة حقيقية للـ A+.»',
       '«الاستمرارية الهادية بتكسب الحماس المؤقت كل مرة.»',
-      '«مفيش امتحان صعب على واحد فاهم وحل بإيده قبل اللجنة.»',
+      '«كل مشروع حقيقي بتبنيه بإيدك بيقرّبك خطوة من أول شغل.»',
       '«لو تعبت، خد 5 دقايق راحة وارجع — متوقفش تماماً.»',
       '«انت مش محتاج تبقى مثالي النهارده، محتاج بس تكمّل.»'
     ];
@@ -1907,7 +2459,7 @@
       goals.forEach((g, idx) => {
         const row = document.createElement('div');
         row.className = 'goal-item' + (g.done ? ' done' : '');
-        row.innerHTML = `<label><input type="checkbox" ${g.done ? 'checked' : ''} /><span></span></label><button type="button" class="goal-del" title="حذف">✕</button>`;
+        row.innerHTML = `<label><input type="checkbox" ${g.done ? 'checked' : ''} /><span></span></label><button type="button" class="goal-del" title="حذف"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`;
         row.querySelector('span').textContent = g.text;
         row.querySelector('input').addEventListener('change', e => {
           goals[idx].done = e.target.checked; saveGoals(); renderGoals();
@@ -1959,13 +2511,13 @@
         if (EXAM_DATES[iso]) cls.push('exam');
         if (iso === selectedIso) cls.push('selected');
         const hasNote = notes[iso] && notes[iso].trim();
-        const title = EXAM_DATES[iso] ? `امتحان: ${EXAM_DATES[iso]}` : iso;
+        const title = iso;
         grid.innerHTML += `<button type="button" class="${cls.join(' ')}" data-iso="${iso}" title="${title}">${d}${hasNote ? '<span class="ndot"></span>' : ''}</button>`;
       }
       grid.querySelectorAll('.cal-day[data-iso]').forEach(btn => btn.addEventListener('click', () => {
         selectedIso = btn.dataset.iso;
         document.getElementById('noteDateLabel').textContent = EXAM_DATES[selectedIso]
-          ? `ملاحظة يوم ${selectedIso} (📅 امتحان: ${EXAM_DATES[selectedIso]})`
+          ? `ملاحظة يوم ${selectedIso}`
           : `ملاحظة يوم ${selectedIso}`;
         document.getElementById('dayNoteInput').value = notes[selectedIso] || '';
         document.getElementById('noteSavedHint').textContent = '';
@@ -2079,7 +2631,7 @@
         <td><input class="f-inp" type="text" value="${name}" placeholder="${placeholder}" /></td>
         <td><input class="f-inp gh" type="number" min="1" max="6" value="${hours}" /></td>
         <td><select class="f-inp gg">${GRADES.map(([l, v]) => `<option value="${v}" ${v === grade ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
-        <td><button type="button" class="goal-del">✕</button></td>`;
+        <td><button type="button" class="goal-del"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></td>`;
       tr.querySelector('button').addEventListener('click', () => { tr.remove(); calcGpa(); });
       tr.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calcGpa));
       gpaBody.appendChild(tr);
@@ -2088,7 +2640,7 @@
     // [AR] تحميل مواد المستوى والترم المفتوح حالياً تلقائياً داخل حاسبة الـ GPA
     // [EN] Auto-load courses of the currently active Level & Term inside the GPA calculator
     function getGpaContextKey() {
-      return `${selLvl}_${selTerm}_${selLang}`;
+      return `${selLvl}_${selTerm}`;
     }
     function initGpa(forceFresh) {
       gpaBody.innerHTML = '';
@@ -2165,15 +2717,7 @@
     document.getElementById('prevHours').addEventListener('input', calcGpa);
     initGpa();
 
-    // PDF Hub
-    document.getElementById('pdfGrid').innerHTML = COURSES_L3_AR.map(c => `
-      <div class="pdf-row">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span style="width:30px;height:30px;border-radius:8px;background:${c.color};display:grid;place-items:center;flex-shrink:0;padding:5px;color:#fff;">${c.icon.replace('<svg ', '<svg style="width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;" ')}</span>
-          <strong style="font-size:0.9rem;">${c.title}</strong>
-        </div>
-        <span style="font-size:0.75rem;font-weight:700;color:var(--muted);background:var(--pill-bg);padding:4px 10px;border-radius:999px;border:1px solid var(--border);">قريباً</span>
-      </div>`).join('');
+    // [AR] PDF Hub يُرسم عبر renderTrackPdfs() بالأسفل | [EN] PDF Hub rendered by renderTrackPdfs() below
 
     // [AR] مساعد AI الذكي المربوط بـ Cloudflare Worker (Gemini API) مع حفظ المحادثة وفهم حالة الطالب
     // [EN] Smart AI Assistant wired to Cloudflare Worker (Gemini API) with history, context & safe fallback
@@ -2181,7 +2725,7 @@
     const AI_HIST_KEY = 'bis_portal_ai_history_v1';
     const aiMsgs = document.getElementById('aiMsgs');
     const aiClearBtn = document.getElementById('aiClearBtn');
-    const aiWelcome = 'أهلاً بيك! أنا مساعد Youssef Learning Hub — اسألني في أي مادة أو كود SQL أو مسألة أو جدول الامتحانات.';
+    const aiWelcome = 'أهلاً بيك! أنا مساعد Youssef Learning Hub — اسألني في أي مسار مهني أو مشروع عملي أو كود Excel/SQL أو الـ CV.';
     let aiHistory = [];
     try { aiHistory = JSON.parse(safeGet(AI_HIST_KEY, '[]')) || []; } catch (_) { aiHistory = []; }
 
@@ -2223,14 +2767,14 @@
           }).catch(() => {});
         });
         const speakBtn = document.createElement('button');
-        speakBtn.type = 'button'; speakBtn.textContent = '🔊 استمع';
+        speakBtn.type = 'button'; speakBtn.innerHTML = '<svg class="ylh-ico ylh-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> استمع';
         speakBtn.addEventListener('click', () => {
           if (!('speechSynthesis' in window)) return;
           if (speechSynthesis.speaking) { speechSynthesis.cancel(); speakBtn.textContent = '🔊 استمع'; return; }
           const utter = new SpeechSynthesisUtterance(String(text || '').replace(/```[\s\S]*?```/g, ' كود برمجي ').replace(/[*`]/g, ''));
           utter.lang = 'ar-EG';
           utter.onend = () => { speakBtn.textContent = '🔊 استمع'; };
-          speakBtn.textContent = '⏹ إيقاف';
+          speakBtn.innerHTML = '<svg class="ylh-ico ylh-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="12" x="6" y="6" rx="2"/></svg> إيقاف';
           speechSynthesis.speak(utter);
         });
         tools.appendChild(copyBtn);
@@ -2255,14 +2799,14 @@
       const nextExamEl = document.getElementById('nextExamLine');
       const nextBadgeEl = document.getElementById('nextExamBadge');
       return [
-        `المستوى الحالي: ${selLvl} | الترم: ${selTerm} | اللغة: ${selLang === 'ar' ? 'عربي' : 'إنجليزي'}`,
+        `المستوى الحالي: ${selLvl} | الترم: ${selTerm}`,
         names ? `المواد الظاهرة للطالب: ${names}` : 'لا توجد مواد ظاهرة حالياً.',
         nextExamEl ? `${nextExamEl.textContent} (${nextBadgeEl ? nextBadgeEl.textContent : ''})` : ''
       ].filter(Boolean).join('\n');
     }
 
     function localAiFallback(q) {
-      if (/امتحان|جدول|موعد/.test(q)) return 'الجدول: قواعد البيانات (28 ديسمبر)، الاستثمار (30 ديسمبر)، تصميم البرامج (10 يناير)، تصميم المواقع (13 يناير)، البنية التحتية (16 يناير)، الاقتصاد الكلي (23 يناير).';
+      if (/امتحان|جدول|موعد/.test(q)) return 'المنصة حالياً منصة تأهيل عملي لسوق العمل ومفيش مواعيد امتحانات. اختار مستواك من الرئيسية وابدأ التطبيق!';
       if (/gpa|معدل|تقدير/.test(q)) return 'اضغط على زر «حاسبة الـ GPA» — ضيف موادك والساعات والمعدل السابق لحساب التراكمي تلقائياً.';
       if (/برامج|c\+\+|بحث|خرائط/.test(q)) return 'صفحة «تصميم برامج الحاسب الآلي» جاهزة وفيها الشرح والحلول والامتحان التجريبي.';
       if (/مواقع|ويب|html|css|js|جافا/.test(q)) return 'صفحة «تصميم مواقع إلكترونية» جاهزة وتضم أدلة HTML وCSS وJavaScript وبنك الأسئلة.';
@@ -2394,7 +2938,8 @@
           if (c.ready && c.href && c.href !== '#') {
             window.location.href = c.href;
           } else {
-            selLvl = c._lvl; selTerm = c._term; selLang = 'ar';
+            selLvl = String(c._lvl); selTerm = String(c._term); if (!selLang) selLang = 'ar';
+            window._ylhLang = selLang;
             saveFilterState(); syncFilterButtons(); renderCourses();
           }
         });
@@ -2426,7 +2971,7 @@
     if (aiExpandBtn && aiModalBox) {
       aiExpandBtn.addEventListener('click', () => {
         const exp = aiModalBox.classList.toggle('ai-expanded');
-        aiExpandBtn.textContent = exp ? '🗗' : '⛶';
+        aiExpandBtn.innerHTML = exp ? '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>' : '<svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
         aiExpandBtn.title = exp ? 'تصغير النافذة' : 'تكبير النافذة';
       });
     }
@@ -2493,6 +3038,7 @@
       const editLangEl = document.getElementById('accEditLang');
       const saveMetaBtn = document.getElementById('accSaveMetaBtn');
       const openAdminBtn = document.getElementById('accOpenAdminBtn');
+      const hdrAdminBtn = document.getElementById('hdrAdminBtn');
       const adminModal = document.getElementById('adminAnalyticsModal');
       const closeAdminBtn = document.getElementById('closeAdminModal');
       const admStatusEl = document.getElementById('admStatus');
@@ -2524,22 +3070,84 @@
         statusEl.className = 'acc-status' + (msg ? ' show' : '') + (kind ? ' ' + kind : '');
       }
       // [AR] أيقونات الحساب الجاهزة (خفيفة جداً وتتخزن ككلمة واحدة في SQL Server) | [EN] Preset SVG avatars stored as key in SQL Server
+      // [AR] 18 أيقونة SVG + 8 ألوان متناسقة + دعم رفع صورة شخصية | [EN] 18 SVG presets + 8 color themes + custom photo upload
+      const AVATAR_COLORS = [
+        { key: 'crimson', label: 'أحمر', bg: 'linear-gradient(135deg,#ef4444,#b91c1c)' },
+        { key: 'emerald', label: 'زمردي', bg: 'linear-gradient(135deg,#10b981,#047857)' },
+        { key: 'ocean', label: 'أزرق', bg: 'linear-gradient(135deg,#3b82f6,#1d4ed8)' },
+        { key: 'indigo', label: 'نيلي', bg: 'linear-gradient(135deg,#6366f1,#4338ca)' },
+        { key: 'violet', label: 'بنفسجي', bg: 'linear-gradient(135deg,#a855f7,#7e22ce)' },
+        { key: 'amber', label: 'عنبر', bg: 'linear-gradient(135deg,#f59e0b,#d97706)' },
+        { key: 'teal', label: 'تركواز', bg: 'linear-gradient(135deg,#14b8a6,#0f766e)' },
+        { key: 'slate', label: 'داكن', bg: 'linear-gradient(135deg,#475569,#1e293b)' }
+      ];
       const AVATAR_PRESETS = [
         { key: 'initials', label: 'أحرفك', svg: null },
         { key: 'grad', label: 'تخرّج', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>' },
         { key: 'coder', label: 'مبرمج', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
         { key: 'book', label: 'كتاب', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
         { key: 'star', label: 'تفوّق', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
-        { key: 'coffee', label: 'قهوة', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>' }
+        { key: 'coffee', label: 'قهوة', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>' },
+        { key: 'chart', label: 'تحليل', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>' },
+        { key: 'briefcase', label: 'بيزنس', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>' },
+        { key: 'cpu', label: 'ذكاء', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>' },
+        { key: 'database', label: 'بيانات', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>' },
+        { key: 'globe', label: 'عالمي', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' },
+        { key: 'rocket', label: 'انطلاق', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>' },
+        { key: 'shield', label: 'أمان', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' },
+        { key: 'zap', label: 'تركيز', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
+        { key: 'compass', label: 'مسار', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>' },
+        { key: 'layers', label: 'تنظيم', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>' },
+        { key: 'award', label: 'إنجاز', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>' },
+        { key: 'sparkles', label: 'إبداع', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L4 10.7l5.8 1.9L12 18.4l2.2-5.8L20 10.7l-6.1-1.9z"/></svg>' }
       ];
-      function getAvatarMarkup(key, name, sizePx) {
+      const AVATAR_COLOR_KEY = 'ylh_avatar_color_v1';
+      function getAvatarBg(colorKey) {
+        const found = AVATAR_COLORS.find(c => c.key === colorKey);
+        return found ? found.bg : AVATAR_COLORS[0].bg;
+      }
+      function getSavedAvatarImage(email) {
+        if (!email) return '';
+        return safeGet('ylh_avatar_img_' + String(email).toLowerCase(), '') || '';
+      }
+      function getAvatarMarkup(key, name, sizePx, customImg) {
+        if (customImg) {
+          return '<img src="' + customImg + '" alt="' + (name || 'avatar') + '" />';
+        }
         const preset = AVATAR_PRESETS.find(p => p.key === key);
         if (preset && preset.svg) {
           return preset.svg.replace('<svg ', '<svg width="' + sizePx + '" height="' + sizePx + '" ');
         }
         return getInitials(name);
       }
+      function renderAvatarColorPicker(activeColor) {
+        const row = document.getElementById('accAvatarColorPicker');
+        if (!row) return;
+        row.innerHTML = '';
+        AVATAR_COLORS.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'acc-color-swatch' + (c.key === activeColor ? ' active' : '');
+          b.style.background = c.bg;
+          b.title = c.label;
+          b.setAttribute('aria-label', 'لون ' + c.label);
+          b.addEventListener('click', () => {
+            const auth = getAuth();
+            if (!auth) return;
+            auth.avatarColor = c.key;
+            safeSet(AUTH_KEY, JSON.stringify(auth));
+            safeSet(AVATAR_COLOR_KEY, c.key);
+            renderAccountUI();
+            setStatus('تم تغيير لون الأفاتار إلى ' + c.label + ' ✓', 'ok');
+          });
+          row.appendChild(b);
+        });
+      }
       function renderAvatarPicker(activeKey, name) {
+        const auth = getAuth();
+        const activeColor = (auth && auth.avatarColor) || safeGet(AVATAR_COLOR_KEY, 'crimson') || 'crimson';
+        const bg = getAvatarBg(activeColor);
+        renderAvatarColorPicker(activeColor);
         const wrap = document.getElementById('accAvatarPicker');
         if (!wrap) return;
         wrap.innerHTML = '';
@@ -2550,6 +3158,8 @@
           btn.dataset.avatarKey = p.key;
           const ico = document.createElement('span');
           ico.className = 'acc-pick-ico';
+          ico.style.background = bg;
+          ico.style.color = '#fff';
           if (p.svg) ico.innerHTML = p.svg.replace('<svg ', '<svg width="16" height="16" ');
           else ico.textContent = getInitials(name);
           const lbl = document.createElement('span');
@@ -2560,6 +3170,8 @@
           btn.addEventListener('click', () => saveAvatarChoice(p.key));
           wrap.appendChild(btn);
         });
+        const remBtn = document.getElementById('accRemovePhotoBtn');
+        if (remBtn) remBtn.style.display = (auth && getSavedAvatarImage(auth.email)) ? 'inline-flex' : 'none';
       }
       async function saveAvatarChoice(avatarKey) {
         const auth = getAuth();
@@ -2653,20 +3265,154 @@
           el.appendChild(row);
         });
       }
-      async function loadAdminAnalytics() {
+      let cachedAdminUsers = [];
+      const admLvlMap = { 1: 'أولى', 2: 'تانية', 3: 'تالتة', 4: 'رابعة' };
+
+      function setAdmStatus(msg, kind) {
+        if (!admStatusEl) return;
+        admStatusEl.textContent = msg || '';
+        admStatusEl.className = 'acc-status' + (msg ? ' show' : '') + (kind ? ' ' + kind : '');
+      }
+
+      function switchAdmTab(tabName) {
+        if (!adminModal) return;
+        adminModal.querySelectorAll('[data-adm-tab]').forEach(b => {
+          b.classList.toggle('active', b.dataset.admTab === tabName);
+        });
+        const o = document.getElementById('admTabOverview');
+        const s = document.getElementById('admTabStudents');
+        const c = document.getElementById('admTabCreate');
+        if (o) o.style.display = tabName === 'overview' ? 'block' : 'none';
+        if (s) s.style.display = tabName === 'students' ? 'block' : 'none';
+        if (c) c.style.display = tabName === 'create' ? 'block' : 'none';
+      }
+
+      function renderAdminUsersTable(filterText) {
+        const uWrap = document.getElementById('admRecentUsers');
+        if (!uWrap) return;
+        uWrap.innerHTML = '';
+        const q = String(filterText || '').trim().toLowerCase();
+        const myAuth = getAuth();
+        const myId = Number(myAuth?.userId || 0);
+
+        const filtered = cachedAdminUsers.filter(u => {
+          if (!q) return true;
+          const name = String(u.DisplayName ?? u.displayName ?? '').toLowerCase();
+          const email = String(u.Email ?? u.email ?? '').toLowerCase();
+          const lvl = (admLvlMap[Number(u.StudyLevel ?? u.studyLevel ?? 0)] || '').toLowerCase();
+          return name.includes(q) || email.includes(q) || lvl.includes(q);
+        });
+
+        if (!filtered.length) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td colspan="7" style="text-align:center;color:var(--muted);padding:16px;">لا توجد نتائج مطابقة.</td>';
+          uWrap.appendChild(tr);
+          return;
+        }
+
+        filtered.forEach(u => {
+          const uid = Number(u.UserId ?? u.userId ?? 0);
+          const isSelf = uid === myId;
+          const nameStr = u.DisplayName ?? u.displayName ?? '—';
+          const emailStr = u.Email ?? u.email ?? '—';
+          const lvlVal = Number(u.StudyLevel ?? u.studyLevel ?? 0);
+          const trkVal = String(u.Lang ?? u.lang ?? 'unset').toLowerCase();
+          const isAct = Boolean(u.IsActive ?? u.isActive ?? true);
+          const rolesStr = String(u.Roles ?? u.roles ?? 'student');
+          const isRowAdmin = rolesStr.toLowerCase().split(',').map(x => x.trim()).includes('admin');
+
+          const tr = document.createElement('tr');
+          const tdName = document.createElement('td');
+          tdName.textContent = nameStr + (isRowAdmin ? ' 🛡️' : '');
+          const tdEmail = document.createElement('td');
+          tdEmail.dir = 'ltr'; tdEmail.style.textAlign = 'left'; tdEmail.textContent = emailStr;
+          const tdLvl = document.createElement('td');
+          tdLvl.innerHTML = '<span class="adm-badge muted"></span>';
+          tdLvl.firstChild.textContent = admLvlMap[lvlVal] || 'غير محدد';
+          const tdTrk = document.createElement('td');
+          tdTrk.textContent = trkVal === 'ar' ? 'عربي' : (trkVal === 'en' ? 'إنجليزي' : '—');
+          const tdLessons = document.createElement('td');
+          tdLessons.textContent = String(u.DoneLessons ?? u.doneLessons ?? 0);
+          const tdAct = document.createElement('td');
+          tdAct.innerHTML = '<span class="adm-badge ' + (isAct ? 'green' : 'red') + '"></span>';
+          tdAct.firstChild.textContent = isAct ? 'نشط' : 'موقوف';
+
+          const tdActs = document.createElement('td');
+          const actWrap = document.createElement('div');
+          actWrap.className = 'adm-acts';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button'; editBtn.className = 'adm-act-btn'; editBtn.textContent = '✏️ تعديل';
+          editBtn.addEventListener('click', () => {
+            document.getElementById('admEditId').value = String(uid);
+            document.getElementById('admEditName').value = nameStr;
+            document.getElementById('admEditLvl').value = lvlVal ? String(lvlVal) : '';
+            document.getElementById('admEditLang').value = trkVal === 'en' ? 'en' : 'ar';
+            document.getElementById('admEditBox').style.display = 'block';
+          });
+
+          const togBtn = document.createElement('button');
+          togBtn.type = 'button'; togBtn.className = 'adm-act-btn';
+          togBtn.textContent = isAct ? '⏸ تعطيل' : '▶️ تفعيل';
+          togBtn.disabled = isSelf;
+          togBtn.addEventListener('click', async () => {
+            const auth = getAuth();
+            if (!auth?.token) return;
+            try {
+              const res = await fetch(getApiBase() + '/api/admin/users/' + uid + '/status', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth.token },
+                body: JSON.stringify({ isActive: !isAct })
+              });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) { setAdmStatus(data.error || 'تعذّر تحديث الحالة.', 'err'); return; }
+              setAdmStatus('تم ' + (!isAct ? 'تفعيل' : 'تعطيل') + ' حساب ' + nameStr + ' ✓', 'ok');
+              await loadAdminAnalytics(true);
+            } catch (_) { setAdmStatus('فشل الاتصال بالسيرفر.', 'err'); }
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button'; delBtn.className = 'adm-act-btn danger'; delBtn.textContent = '🗑️ حذف';
+          delBtn.disabled = isSelf;
+          delBtn.addEventListener('click', async () => {
+            if (!confirm('هل أنت متأكد من حذف حساب «' + nameStr + '» نهائياً؟')) return;
+            const auth = getAuth();
+            if (!auth?.token) return;
+            try {
+              const res = await fetch(getApiBase() + '/api/admin/users/' + uid, {
+                method: 'DELETE',
+                headers: { Authorization: 'Bearer ' + auth.token }
+              });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) { setAdmStatus(data.error || 'تعذّر حذف الحساب.', 'err'); return; }
+              setAdmStatus('تم حذف حساب ' + nameStr + ' بنجاح ✓', 'ok');
+              await loadAdminAnalytics(true);
+            } catch (_) { setAdmStatus('فشل الاتصال بالسيرفر.', 'err'); }
+          });
+
+          actWrap.appendChild(editBtn);
+          actWrap.appendChild(togBtn);
+          actWrap.appendChild(delBtn);
+          tdActs.appendChild(actWrap);
+
+          tr.appendChild(tdName); tr.appendChild(tdEmail); tr.appendChild(tdLvl);
+          tr.appendChild(tdTrk); tr.appendChild(tdLessons); tr.appendChild(tdAct); tr.appendChild(tdActs);
+          uWrap.appendChild(tr);
+        });
+      }
+
+      async function loadAdminAnalytics(keepStatus) {
         const auth = getAuth();
         if (!auth || !auth.token || !admStatusEl || !admContentEl) return;
-        admStatusEl.textContent = 'جاري تحميل الإحصائيات...';
-        admStatusEl.className = 'acc-status show';
-        admContentEl.style.display = 'none';
+        if (!keepStatus) setAdmStatus('جاري تحميل لوحة الأدمن...', '');
         try {
           const res = await fetch(getApiBase() + '/api/admin/analytics', {
             headers: { Authorization: 'Bearer ' + auth.token }
           });
           if (res.status === 401) { forceLogout(); adminModal.classList.remove('open'); return; }
           if (res.status === 403) {
-            admStatusEl.textContent = 'غير مسموح بالدخول (للأدمن فقط).';
-            admStatusEl.className = 'acc-status show err';
+            setAdmStatus('غير مسموح بالدخول (للأدمن فقط).', 'err');
+            admContentEl.style.display = 'none';
             return;
           }
           if (!res.ok) throw new Error('admin_failed');
@@ -2678,12 +3424,11 @@
           document.getElementById('admNew7').textContent = String(s.NewLast7Days ?? s.newLast7Days ?? 0);
           document.getElementById('admLessonsDone').textContent = String(s.TotalLessonsDone ?? s.totalLessonsDone ?? 0);
 
-          const lvlMap = { 1: 'الفرقة الأولى', 2: 'الفرقة الثانية', 3: 'الفرقة الثالثة', 4: 'الفرقة الرابعة' };
           renderBarList(
             document.getElementById('admByLevel'),
             d.byLevel || [],
             totalActive,
-            r => lvlMap[Number(r.StudyLevel ?? r.studyLevel)] || 'غير محدد'
+            r => admLvlMap[Number(r.StudyLevel ?? r.studyLevel)] || 'غير محدد'
           );
           const langMap = { ar: 'عربي (AR)', en: 'إنجليزي (EN)', unset: 'غير محدد' };
           renderBarList(
@@ -2692,26 +3437,95 @@
             totalActive,
             r => langMap[String(r.Lang ?? r.lang ?? 'unset').toLowerCase()] || 'غير محدد'
           );
+
           const cWrap = document.getElementById('admTopCourses');
           cWrap.innerHTML = '';
-          (d.topCourses || []).forEach(c => {
-            const row = document.createElement('div');
-            row.className = 'adm-course-row';
-            const title = document.createElement('span');
-            title.textContent = c.TitleAr ?? c.titleAr ?? c.CourseKey ?? c.courseKey ?? '';
-            const meta = document.createElement('span');
-            meta.className = 'adm-course-meta';
-            meta.textContent = (c.CompletedLessons ?? c.completedLessons ?? 0) + ' درس · ' + (c.ActiveStudents ?? c.activeStudents ?? 0) + ' طالب';
-            row.appendChild(title);
-            row.appendChild(meta);
-            cWrap.appendChild(row);
+          (d.topCourses || []).forEach((c, idx) => {
+            const tr = document.createElement('tr');
+            const tdRank = document.createElement('td'); tdRank.textContent = String(idx + 1);
+            const tdTitle = document.createElement('td'); tdTitle.textContent = c.TitleAr ?? c.titleAr ?? c.CourseKey ?? c.courseKey ?? '';
+            const tdDone = document.createElement('td');
+            tdDone.innerHTML = '<span class="adm-badge red"></span>';
+            tdDone.firstChild.textContent = String(c.CompletedLessons ?? c.completedLessons ?? 0) + ' درس';
+            const tdStud = document.createElement('td'); tdStud.textContent = String(c.ActiveStudents ?? c.activeStudents ?? 0) + ' طالب';
+            tr.appendChild(tdRank); tr.appendChild(tdTitle); tr.appendChild(tdDone); tr.appendChild(tdStud);
+            cWrap.appendChild(tr);
           });
-          admStatusEl.className = 'acc-status';
+
+          cachedAdminUsers = d.recentUsers || [];
+          renderAdminUsersTable(document.getElementById('admSearchInp')?.value || '');
+
+          if (!keepStatus) setAdmStatus('', '');
           admContentEl.style.display = 'block';
         } catch (_) {
-          admStatusEl.textContent = 'تعذّر تحميل الإحصائيات من السيرفر.';
-          admStatusEl.className = 'acc-status show err';
+          setAdmStatus('تعذّر تحميل بيانات لوحة الأدمن من السيرفر.', 'err');
         }
+      }
+
+      if (adminModal) {
+        adminModal.querySelectorAll('[data-adm-tab]').forEach(btn => {
+          btn.addEventListener('click', () => switchAdmTab(btn.dataset.admTab));
+        });
+        const admSearch = document.getElementById('admSearchInp');
+        if (admSearch) admSearch.addEventListener('input', () => renderAdminUsersTable(admSearch.value));
+
+        const cancelEdit = document.getElementById('admCancelEditBtn');
+        if (cancelEdit) cancelEdit.addEventListener('click', () => { document.getElementById('admEditBox').style.display = 'none'; });
+
+        const saveEdit = document.getElementById('admSaveEditBtn');
+        if (saveEdit) saveEdit.addEventListener('click', async () => {
+          const auth = getAuth();
+          const uid = Number(document.getElementById('admEditId').value || 0);
+          const displayName = document.getElementById('admEditName').value.trim();
+          const lvlRaw = document.getElementById('admEditLvl').value;
+          const studyLevel = lvlRaw ? Number(lvlRaw) : null;
+          const lang = document.getElementById('admEditLang').value;
+          if (!auth?.token || !uid || !displayName) return;
+          try {
+            const res = await fetch(getApiBase() + '/api/admin/users/' + uid, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth.token },
+              body: JSON.stringify({ displayName, studyLevel, lang })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) { setAdmStatus(data.error || 'تعذّر حفظ التعديل.', 'err'); return; }
+            document.getElementById('admEditBox').style.display = 'none';
+            setAdmStatus('تم تعديل بيانات الطالب بنجاح ✓', 'ok');
+            await loadAdminAnalytics(true);
+          } catch (_) { setAdmStatus('فشل الاتصال بالسيرفر.', 'err'); }
+        });
+
+        const createForm = document.getElementById('admCreateForm');
+        if (createForm) createForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const auth = getAuth();
+          if (!auth?.token) return;
+          const btn = document.getElementById('admCreateSubmitBtn');
+          btn.disabled = true;
+          try {
+            const res = await fetch(getApiBase() + '/api/admin/users', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth.token },
+              body: JSON.stringify({
+                displayName: document.getElementById('admNewName').value.trim(),
+                email: document.getElementById('admNewEmail').value.trim().toLowerCase(),
+                password: document.getElementById('admNewPass').value,
+                studyLevel: Number(document.getElementById('admNewLvl').value),
+                lang: document.getElementById('admNewLang').value
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) { setAdmStatus(data.error || 'تعذّر إضافة الطالب.', 'err'); return; }
+            createForm.reset();
+            setAdmStatus('تم إضافة حساب الطالب بنجاح ✓', 'ok');
+            await loadAdminAnalytics(true);
+            switchAdmTab('students');
+          } catch (_) {
+            setAdmStatus('فشل الاتصال بالسيرفر.', 'err');
+          } finally {
+            btn.disabled = false;
+          }
+        });
       }
       async function syncAvatarFromServer() {
         const auth = getAuth();
@@ -2761,7 +3575,13 @@
           const nameParts = displayName.trim().split(/\s+/).filter(Boolean);
           userNameEl.textContent = displayName;
           userEmailEl.textContent = auth.email || '';
-          if (userAvatarEl) userAvatarEl.innerHTML = getAvatarMarkup(avatarKey, displayName, 26);
+          const avatarColor = auth.avatarColor || safeGet(AVATAR_COLOR_KEY, 'crimson') || 'crimson';
+          const customImg = getSavedAvatarImage(auth.email);
+          if (userAvatarEl) {
+            userAvatarEl.innerHTML = getAvatarMarkup(avatarKey, displayName, 26, customImg);
+            userAvatarEl.style.background = customImg ? 'transparent' : getAvatarBg(avatarColor);
+            userAvatarEl.style.color = '#fff';
+          }
           renderAvatarPicker(avatarKey, displayName);
           const metaTxt = formatLevelLang(auth.studyLevel, auth.lang);
           if (metaBadgeEl) {
@@ -2770,10 +3590,17 @@
           }
           if (editLevelEl && auth.studyLevel) editLevelEl.value = String(auth.studyLevel);
           if (editLangEl && auth.lang) editLangEl.value = auth.lang;
-          if (openAdminBtn) openAdminBtn.style.display = isAdminUser(auth) ? 'flex' : 'none';
+          const showAdm = isAdminUser(auth);
+          if (openAdminBtn) openAdminBtn.hidden = !showAdm;
+          if (hdrAdminBtn) hdrAdminBtn.hidden = !showAdm;
           if (lastSyncEl) lastSyncEl.textContent = formatLastSync();
           openBtn.classList.add('acc-connected');
-          if (hdrIcon) hdrIcon.innerHTML = getAvatarMarkup(avatarKey, displayName, 14);
+          if (hdrIcon) {
+            hdrIcon.innerHTML = getAvatarMarkup(avatarKey, displayName, 14, customImg);
+            hdrIcon.style.background = customImg ? 'transparent' : getAvatarBg(avatarColor);
+            hdrIcon.style.color = '#fff';
+          }
+          document.body.classList.remove('ylh-auth-locked');
           if (hdrLabel) {
             const first = nameParts[0] || 'حسابي';
             const second = nameParts[1] ? ' ' + nameParts[1] : '';
@@ -2790,10 +3617,12 @@
           guestView.style.display = 'block';
           userView.style.display = 'none';
           dashSummary.style.display = 'none';
-          if (openAdminBtn) openAdminBtn.style.display = 'none';
+          if (openAdminBtn) openAdminBtn.hidden = true;
+          if (hdrAdminBtn) hdrAdminBtn.hidden = true;
           openBtn.classList.remove('acc-connected');
-          if (hdrIcon) hdrIcon.textContent = '👤';
+          if (hdrIcon) { hdrIcon.textContent = '👤'; hdrIcon.style.background = ''; }
           if (hdrLabel) hdrLabel.textContent = 'حسابي';
+          document.body.classList.remove('ylh-auth-locked');
         }
       }
       function collectLocalBackupJson() {
@@ -2995,6 +3824,23 @@
       closeBtn.addEventListener('click', () => modal.classList.remove('open'));
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
+      // [AR] بوابة ناعمة: تصفّح بحرية، وعند فتح مادة أو أداة أو تحميل PDF يطلب تسجيل الدخول
+      // [EN] Soft Auth Gate: browse freely, prompt Sign In when interacting with tracks/tools/PDFs
+      function promptSignIn(msg) {
+        setStatus(msg || 'سجّل دخولك أو أنشئ حساب مجاني عشان تفتح المحتوى وتحفظ تقدمك.', '');
+        modal.classList.add('open');
+      }
+      document.addEventListener('click', (e) => {
+        if (getAuth()?.token) return;
+        const target = e.target && e.target.closest ? e.target.closest(
+          'a.course-card, a[download], a[href="cv-builder.html"], a[href="linkedin-studio.html"], a[href="roadmaps.html"], a[href="tools.html"], #openCalBtn, #openGpaBtn, #openPdfBtn, #openAiBtn, #quickAiBtn, #addGoalBtn'
+        ) : null;
+        if (!target) return;
+        e.preventDefault();
+        e.stopPropagation();
+        promptSignIn('سجّل دخولك أو أنشئ حساب مجاني عشان تبدأ تتفاعل وتحفظ تقدمك.');
+      }, true);
+
       if (togglePassBtn) {
         togglePassBtn.addEventListener('click', () => {
           const showing = passInp.type === 'text';
@@ -3012,9 +3858,15 @@
             t.classList.toggle('active', active);
             t.setAttribute('aria-selected', String(active));
           });
+          const phoneWrapEl = document.getElementById('accPhoneWrap');
+          const phoneInpEl = document.getElementById('accPhoneInp');
+          const pwMeterWrapEl = document.getElementById('pwMeterWrap');
           nameWrap.style.display = isReg ? 'flex' : 'none';
+          if (phoneWrapEl) phoneWrapEl.style.display = isReg ? 'flex' : 'none';
           if (academicWrap) academicWrap.style.display = isReg ? 'grid' : 'none';
           nameInp.required = isReg;
+          if (phoneInpEl) phoneInpEl.required = false;
+          if (pwMeterWrapEl) pwMeterWrapEl.style.display = isReg ? 'flex' : 'none';
           if (passHint) passHint.style.display = isReg ? 'block' : 'none';
           passInp.setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
           submitBtn.textContent = isReg ? 'إنشاء الحساب · Create Account' : 'تسجيل الدخول · Sign In';
@@ -3022,27 +3874,122 @@
         });
       });
 
+      // [AR] مقياس قوة الباسورد المباشر | [EN] Live strong password meter
+      function evalPasswordStrength(pw) {
+        const lenOk = pw.length >= 8;
+        const caseOk = /[a-z]/.test(pw) && /[A-Z]/.test(pw);
+        const numOk = /[0-9]/.test(pw);
+        const symOk = /[^A-Za-z0-9]/.test(pw);
+        const score = [lenOk, caseOk, numOk, symOk].filter(Boolean).length;
+        return { lenOk, caseOk, numOk, symOk, score };
+      }
+      if (passInp) {
+        passInp.addEventListener('input', () => {
+          const st = evalPasswordStrength(passInp.value);
+          const fill = document.getElementById('pwMeterFill');
+          const lbl = document.getElementById('pwMeterLabel');
+          const map = [
+            { id: 'pwRuleLen', ok: st.lenOk, txt: '8 حروف أو أكثر' },
+            { id: 'pwRuleCase', ok: st.caseOk, txt: 'حرف كبير وصغير (A-z)' },
+            { id: 'pwRuleNum', ok: st.numOk, txt: 'رقم واحد على الأقل (0-9)' },
+            { id: 'pwRuleSym', ok: st.symOk, txt: 'رمز خاص (!@#$...)' }
+          ];
+          map.forEach(r => {
+            const el = document.getElementById(r.id);
+            if (el) { el.className = r.ok ? 'ok' : ''; el.textContent = (r.ok ? '✓ ' : '○ ') + r.txt; }
+          });
+          if (fill) {
+            fill.style.width = (st.score * 25) + '%';
+            fill.style.background = st.score <= 1 ? '#ef4444' : st.score === 2 ? '#f59e0b' : st.score === 3 ? '#3b82f6' : '#10b981';
+          }
+          if (lbl) lbl.textContent = st.score <= 1 ? 'ضعيفة' : st.score === 2 ? 'متوسطة' : st.score === 3 ? 'قوية' : 'ممتازة ✓';
+        });
+      }
+
+      // [AR] رفع وقص الصورة الشخصية من الجهاز (192x192 JPEG) | [EN] Custom avatar photo upload + square crop
+      const uploadInp = document.getElementById('accAvatarUploadInp');
+      const removePhotoBtn = document.getElementById('accRemovePhotoBtn');
+      if (uploadInp) {
+        uploadInp.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          const auth = getAuth();
+          if (!file || !auth) return;
+          if (!file.type.startsWith('image/')) { setStatus('اختار ملف صورة صحيح (JPG / PNG / WebP).', 'err'); return; }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const size = 192;
+              const canvas = document.createElement('canvas');
+              canvas.width = size; canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              safeSet('ylh_avatar_img_' + String(auth.email || '').toLowerCase(), dataUrl);
+              renderAccountUI();
+              setStatus('تم رفع صورتك الشخصية وحفظها ✓', 'ok');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      if (removePhotoBtn) {
+        removePhotoBtn.addEventListener('click', () => {
+          const auth = getAuth();
+          if (!auth) return;
+          try { localStorage.removeItem('ylh_avatar_img_' + String(auth.email || '').toLowerCase()); } catch (_) {}
+          renderAccountUI();
+          setStatus('تمت إزالة الصورة والرجوع للأفاتار ✓', 'ok');
+        });
+      }
+
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const email = emailInp.value.trim().toLowerCase();
         const password = passInp.value;
         const displayName = nameInp.value.trim().replace(/\s+/g, ' ');
 
-        // [AR] التحقق من الاسم الثنائي أو الثلاثي قبل الإرسال | [EN] Client-side validation for 2+ word full name
+        // [AR] تحقق مشدد عند إنشاء الحساب: اسم ثلاثي + جيميل فريد + موبايل مصري + باسورد قوي | [EN] Strict registration validation
+        const phoneInpEl = document.getElementById('accPhoneInp');
+        const phone = phoneInpEl ? phoneInpEl.value.trim().replace(/\D+/g, '') : '';
         if (mode === 'register') {
           const words = displayName.split(' ').filter(w => w.length >= 2);
-          if (words.length < 2) {
-            setStatus('من فضلك اكتب الاسم ثنائي أو ثلاثي (مثلاً: يوسف محمد) · Please enter your full name (first & last).', 'err');
+          if (words.length < 3) {
+            setStatus('إجباري تكتب الاسم ثلاثي كامل (3 كلمات على الأقل — مثلاً: يوسف محمد المحمدي).', 'err');
             nameInp.focus();
             return;
           }
+          if (phone && !/^01[0125]\d{8}$/.test(phone)) {
+            setStatus('لو هتدخل رقم موبايل، اكتبه 11 رقم مصري صحيح (010/011/012/015) أو سيبه فاضي.', 'err');
+            if (phoneInpEl) phoneInpEl.focus();
+            return;
+          }
+          const st = evalPasswordStrength(password);
+          if (st.score < 4) {
+            setStatus('لازم كلمة المرور تكون قوية: 8+ حروف، حرف كبير وصغير، رقم، ورمز خاص (!@#$...).', 'err');
+            passInp.focus();
+            return;
+          }
+          // Local duplicate-email guard (complementing SQL Server UNIQUE constraint)
+          try {
+            const seen = JSON.parse(safeGet('ylh_registered_emails_v1', '[]')) || [];
+            if (seen.includes(email)) {
+              setStatus('الإيميل ده متسجل قبل كده على نفس الجهاز — سجل دخول بدل ما تعمل حساب جديد.', 'err');
+              emailInp.focus();
+              return;
+            }
+          } catch (_) {}
         }
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          setStatus('من فضلك اكتب إيميل صحيح · Please enter a valid email address.', 'err');
+          setStatus('من فضلك اكتب بريد إلكتروني صحيح · Please enter a valid email address.', 'err');
           emailInp.focus();
           return;
         }
-        if (password.length < 6) {
+        if (mode === 'login' && password.length < 6) {
           setStatus('كلمة المرور لازم تكون 6 حروف على الأقل · Password must be at least 6 characters.', 'err');
           passInp.focus();
           return;
@@ -3079,6 +4026,11 @@
             lang: mode === 'register' ? langInp.value : null
           }));
           if (mode === 'register') {
+            try {
+              const seen = JSON.parse(safeGet('ylh_registered_emails_v1', '[]')) || [];
+              if (!seen.includes(email)) { seen.push(email); safeSet('ylh_registered_emails_v1', JSON.stringify(seen)); }
+            } catch (_) {}
+            if (phone) safeSet('ylh_user_phone_' + email, phone);
             await saveAcademicMeta(levelInp.value, langInp.value, true);
           }
           safeSet(SYNC_VER_KEY, '0');
@@ -3124,12 +4076,11 @@
       if (saveMetaBtn) {
         saveMetaBtn.addEventListener('click', () => saveAcademicMeta(editLevelEl.value, editLangEl.value, false));
       }
-      if (openAdminBtn && adminModal) {
-        openAdminBtn.addEventListener('click', () => {
-          modal.classList.remove('open');
-          adminModal.classList.add('open');
-          loadAdminAnalytics();
-        });
+      if (openAdminBtn) {
+        openAdminBtn.addEventListener('click', () => { window.location.href = 'admin.html'; });
+      }
+      if (hdrAdminBtn) {
+        hdrAdminBtn.addEventListener('click', () => { window.location.href = 'admin.html'; });
       }
       if (closeAdminBtn && adminModal) {
         closeAdminBtn.addEventListener('click', () => adminModal.classList.remove('open'));
@@ -3156,6 +4107,40 @@
       });
     })();
   })();
+    // [AR] قائمة ملفات PDF المسموح بتحميلها لكل مادة (أضف رابط أي ملف جديد هنا مباشرة) | [EN] Allowed per-track downloadable PDFs
+    (function renderTrackPdfs() {
+      const grid = document.getElementById('pdfGrid');
+      if (!grid) return;
+      const TRACK_PDFS = [
+        { title: 'المحاسبة المالية وExcel — الكتيّب الكامل (11 صفحة)', file: 'Financial_Accounting_Complete_Handbook.pdf', ready: true, size: '540 KB' },
+        { title: 'رياضيات الأعمال والنمذجة بـ Excel', file: '', ready: false, size: 'قريباً' },
+        { title: 'مبادئ إدارة الأعمال والعمليات', file: '', ready: false, size: 'قريباً' },
+        { title: 'مبادئ الاقتصاد وتحليل السوق', file: '', ready: false, size: 'قريباً' },
+        { title: 'الإنجليزية العملية وسوق العمل', file: '', ready: false, size: 'قريباً' }
+      ];
+      grid.innerHTML = TRACK_PDFS.map(p => p.ready
+        ? `<div class="pdf-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--card-2);border:1px solid var(--border);margin-bottom:8px;">
+             <div><div style="font-weight:800;font-size:0.9rem;">${p.title}</div><div style="font-size:0.76rem;color:var(--muted);">PDF · ${p.size}</div></div>
+             <a href="${p.file}" download class="pill-btn" style="text-decoration:none;flex-shrink:0;background:rgba(16,185,129,0.14);border-color:rgba(16,185,129,0.35);color:#10b981;font-weight:800;">تحميل ↓</a>
+           </div>`
+        : `<div class="pdf-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--card-2);border:1px solid var(--border);margin-bottom:8px;opacity:0.7;">
+             <div style="font-weight:700;font-size:0.88rem;">${p.title}</div>
+             <span style="font-size:0.75rem;color:var(--muted);font-weight:700;">قريباً</span>
+           </div>`
+      ).join('');
+    })();
+</script>
+  <script src="shared.js">
+    /* [AR] مزامنة فورية للثيم والتقدم بين كل التابات المفتوحة | [EN] Instant cross-tab sync for theme & course progress */
+    window.addEventListener('storage', (e) => {
+      if (!e.key) return;
+      if (e.key === 'bis_portal_theme_v1' && window.PortalShared) {
+        window.PortalShared.applyTheme(e.newValue || 'dark');
+      }
+      if (/_v1$/.test(e.key) && typeof renderCourses === 'function') {
+        try { renderCourses(); } catch (_) {}
+      }
+    });
   </script>
 </body>
 </html>
