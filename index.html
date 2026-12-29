@@ -1368,6 +1368,59 @@
       border-color: #ef233c !important;
     }
       #ylhLangSwitch { display: none !important; }
+  
+    /* [AR] تنسيق الهيدر على اللابتوب والديسكتوب في صف واحد متوازن يملأ الفراغ الأوسط بالبحث | [EN] Balanced single-row desktop header */
+    @media (min-width: 900px) {
+      .topbar {
+        max-width: 1120px;
+        flex-wrap: nowrap;
+        gap: 18px;
+        padding: 18px 20px 14px;
+      }
+      .brand {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .header-actions {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .header-actions .theme-pill {
+        width: auto;
+        flex-shrink: 0;
+        padding: 8px 14px;
+      }
+      .header-actions .hdr-search-wide {
+        order: -1;
+        flex: 1 1 220px;
+        min-width: 190px;
+        max-width: 380px;
+        width: auto;
+        margin-inline-end: auto;
+        padding: 9px 14px;
+      }
+      .header-actions .hdr-admin-pill {
+        width: auto;
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 8px 14px;
+        height: 38px;
+      }
+      .header-actions .hdr-mini-pair {
+        flex-shrink: 0;
+      }
+      .header-actions #openAccountBtn.acc-connected {
+        max-width: 210px !important;
+      }
+      .header-actions #hdrAdminBtn[hidden] {
+        display: none !important;
+      }
+    }
   </style>
   <link rel="stylesheet" href="shared.css" />
   <!-- [AR] أيقونة التبويب الثابتة (مضمنة لضمان عدم اختفائها أبداً) | [EN] Embedded persistent favicon -->
@@ -3435,8 +3488,12 @@
                 body: JSON.stringify({ isActive: !isAct })
               });
               const data = await res.json().catch(() => ({}));
+              if (res.status === 401) { forceLogout(); adminModal.classList.remove('open'); return; }
               if (!res.ok) { setAdmStatus(data.error || 'تعذّر تحديث الحالة.', 'err'); return; }
-              setAdmStatus('تم ' + (!isAct ? 'تفعيل' : 'تعطيل') + ' حساب ' + nameStr + ' ✓', 'ok');
+              const nextAct = !isAct;
+              cachedAdminUsers = cachedAdminUsers.map(x => Number(x.UserId ?? x.userId ?? 0) === uid ? { ...x, IsActive: nextAct, isActive: nextAct } : x);
+              renderAdminUsersTable(document.getElementById('admSearchInp')?.value || '');
+              setAdmStatus('تم ' + (nextAct ? 'تفعيل' : 'تعطيل') + ' حساب ' + nameStr + ' في الموقع والداتابيز ✓', 'ok');
               await loadAdminAnalytics(true);
             } catch (_) { setAdmStatus('فشل الاتصال بالسيرفر.', 'err'); }
           });
@@ -3454,8 +3511,15 @@
                 headers: { Authorization: 'Bearer ' + auth.token }
               });
               const data = await res.json().catch(() => ({}));
+              if (res.status === 401) { forceLogout(); adminModal.classList.remove('open'); return; }
               if (!res.ok) { setAdmStatus(data.error || 'تعذّر حذف الحساب.', 'err'); return; }
-              setAdmStatus('تم حذف حساب ' + nameStr + ' بنجاح ✓', 'ok');
+              cachedAdminUsers = cachedAdminUsers.filter(x => Number(x.UserId ?? x.userId ?? 0) !== uid);
+              renderAdminUsersTable(document.getElementById('admSearchInp')?.value || '');
+              const totEl = document.getElementById('admTotalUsers');
+              const actEl = document.getElementById('admActiveUsers');
+              if (totEl) totEl.textContent = String(Math.max(0, Number(totEl.textContent || 0) - 1));
+              if (actEl && isAct) actEl.textContent = String(Math.max(0, Number(actEl.textContent || 0) - 1));
+              setAdmStatus('تم حذف حساب ' + nameStr + ' من الموقع والداتابيز فوراً ✓', 'ok');
               await loadAdminAnalytics(true);
             } catch (_) { setAdmStatus('فشل الاتصال بالسيرفر.', 'err'); }
           });
