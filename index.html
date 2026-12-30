@@ -2458,20 +2458,52 @@
       document.getElementById('liveDate').textContent = now.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('liveGreet').textContent = h < 12 ? 'صباح الخير — ابدأ بيوم هادي وتركيز' : h < 17 ? 'نهارك سعيد — كمّل بنفس الإيقاع' : 'مساء الخير — وقت مناسب للتركيز';
 
-      const upcoming = COURSES_L3_AR
-        .filter(c => c.date)
-        .map(c => ({ ...c, dt: new Date(c.date + 'T09:00:00') }))
-        .filter(c => c.dt > now)
-        .sort((a, b) => a.dt - b.dt)[0];
+      const live = window.__YLH_LIVE_STATE__;
+      let upcoming = null;
+      if (live && Array.isArray(live.exams)) {
+        // [AR] قراءة مواعيد الامتحانات المباشرة من SQL Server بدلاً من التواريخ الثابتة | [EN] Use live SQL Server exams instead of hardcoded dates
+        upcoming = live.exams
+          .filter(e => e && (e.ExamDate || e.examDate))
+          .map(e => {
+            const ds = String(e.ExamDate || e.examDate).slice(0, 10);
+            return { title: e.TitleAr || e.titleAr || '', dt: new Date(ds + 'T09:00:00') };
+          })
+          .filter(e => !isNaN(e.dt.getTime()) && e.dt > now)
+          .sort((a, b) => a.dt - b.dt)[0];
+      } else {
+        upcoming = COURSES_L3_AR
+          .filter(c => c.date)
+          .map(c => ({ title: c.name || '', dt: new Date(c.date + 'T09:00:00') }))
+          .filter(c => c.dt > now)
+          .sort((a, b) => a.dt - b.dt)[0];
+      }
+      const lineEl = document.getElementById('nextExamLine');
+      const badgeEl = document.getElementById('nextExamBadge');
       if (upcoming) {
         const days = Math.ceil((upcoming.dt - now) / 86400000);
-        document.getElementById('nextExamLine').textContent = `المسارات المتاحة الآن جاهزة — ابدأ بأي مستوى من بطاقات المستويات`;
-        document.getElementById('nextExamBadge').textContent = `باقي ${days} يوم`;
+        if (lineEl) lineEl.textContent = upcoming.title
+          ? `الامتحان القادم: ${upcoming.title}`
+          : 'المسارات المتاحة الآن جاهزة — ابدأ بأي مستوى من بطاقات المستويات';
+        if (badgeEl) badgeEl.textContent = days <= 0 ? 'اليوم' : `باقي ${days} يوم`;
       } else {
-        document.getElementById('nextExamLine').textContent = 'منصة التأهيل العملي جاهزة — اختار مستواك وابدأ التطبيق';
-        document.getElementById('nextExamBadge').textContent = 'تم الانتهاء 🎉';
+        if (lineEl) lineEl.textContent = 'منصة التأهيل العملي جاهزة — اختار مستواك وابدأ التطبيق';
+        if (badgeEl) badgeEl.textContent = (live && Array.isArray(live.exams)) ? 'لا توجد امتحانات قادمة' : 'منصة التعلم جاهزة';
       }
     }
+    
+    /* [AR] جلب حالة المنصة المباشرة من السيرفر بدون كاش لمزامنة حذف/تعديل الأدمن فوراً | [EN] Live no-store fetch syncing admin changes to home page */
+    window.loadLivePortalState = async () => {
+      try {
+        const r = await fetch('https://youssefhub.tryasp.net/api/public/portal-state?_t=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) return;
+        const d = await r.json();
+        window.__YLH_LIVE_STATE__ = d;
+        if (typeof tickClock === 'function') tickClock();
+        if (typeof renderCourses === 'function') renderCourses();
+      } catch (_) {}
+    };
+    window.loadLivePortalState();
+
     tickClock(); setInterval(tickClock, 1000);
 
     // Focus Timer (Pomodoro)
@@ -4291,6 +4323,7 @@
       }
       if (e.key === 'ylh_admin_sync_v1') {
         try {
+          if (typeof window.loadLivePortalState === 'function') window.loadLivePortalState();
           if (typeof window.ylhRefreshAfterAdminChange === 'function') {
             window.ylhRefreshAfterAdminChange();
           }

@@ -37,8 +37,16 @@ html.dark {
 
 /* [AR] التنسيق الأساسي ومنع التمرير الأفقي على الموبايل | [EN] Base Reset & Typography */
 *, *::before, *::after { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0; overflow-x: hidden;
+/* [AR] استخدام overflow-x: clip لمنع التمرير الأفقي بدون إنشاء Scrollbar مزدوج على body | [EN] Use overflow-x: clip to prevent horizontal overflow without creating a duplicate scrollbar on body */
+html {
+  margin: 0; padding: 0;
+  overflow-x: clip;
+  background: var(--bg); color: var(--ink);
+}
+body {
+  margin: 0; padding: 0;
+  overflow-x: clip;
+  overflow-y: visible;
   background: var(--bg); color: var(--ink);
   font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
   line-height: 1.65;

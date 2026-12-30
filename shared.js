@@ -472,3 +472,124 @@
     mount();
   }
 })();
+
+/* =====================================================================
+   [AR] محرك المزامنة العالمية المباشر مع لوحة الأدمن (يعمل في كل صفحات الموقع)
+   [EN] Global Live Admin Sync Engine — runs on every page automatically
+   ===================================================================== */
+(function initGlobalAdminLiveSync() {
+  if (/admin\.html$/i.test(window.location.pathname)) return;
+  const API = 'https://youssefhub.tryasp.net/api/public/portal-state';
+  const DISMISS_KEY = 'ylh_dismissed_anns_v1';
+
+  function getDismissed() {
+    try { return JSON.parse(localStorage.getItem(DISMISS_KEY) || '[]'); } catch (_) { return []; }
+  }
+  function saveDismissed(list) {
+    try { localStorage.setItem(DISMISS_KEY, JSON.stringify(list.slice(-30))); } catch (_) {}
+  }
+
+  function applyHiddenCourses(hiddenKeys) {
+    if (!Array.isArray(hiddenKeys)) return;
+    const set = new Set(hiddenKeys.map(k => String(k || '').toLowerCase().trim()).filter(Boolean));
+    document.querySelectorAll('[data-course-key]').forEach(el => {
+      const k = String(el.getAttribute('data-course-key') || '').toLowerCase().trim();
+      el.style.display = set.has(k) ? 'none' : '';
+    });
+    document.querySelectorAll('a.card, .course-card').forEach(el => {
+      const href = String(el.getAttribute('href') || '').toLowerCase().replace(/\.html.*$/, '').replace(/^.*\//, '');
+      if (href && set.has(href)) el.style.display = 'none';
+    });
+  }
+
+  function renderLiveAnnouncementBanner(anns) {
+    const existing = document.getElementById('ylhLiveAnnBanner');
+    if (!Array.isArray(anns) || !anns.length) {
+      if (existing) existing.remove();
+      return;
+    }
+    const dismissed = new Set(getDismissed());
+    const top = anns.find(a => !dismissed.has(String(a.AnnouncementId ?? a.announcementId)));
+    if (!top) {
+      if (existing) existing.remove();
+      return;
+    }
+    const id = String(top.AnnouncementId ?? top.announcementId);
+    const title = String(top.TitleAr ?? top.titleAr ?? '').trim();
+    const body = String(top.BodyAr ?? top.bodyAr ?? '').trim();
+    if (!title && !body) { if (existing) existing.remove(); return; }
+
+    // Extract optional URL from body
+    const urlMatch = body.match(/https?:\/\/\S+/i);
+    const cleanBody = urlMatch ? body.replace(urlMatch[0], '').trim() : body;
+
+    let bar = existing;
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'ylhLiveAnnBanner';
+      bar.setAttribute('dir', 'rtl');
+      bar.style.cssText = 'position:relative;z-index:45;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 44px 9px 16px;background:linear-gradient(90deg,#111318,#1f0d12,#111318);border-bottom:1.5px solid #ef233c;color:#f8fafc;font-family:Cairo,Inter,sans-serif;font-size:0.84rem;font-weight:700;text-align:center;';
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    bar.innerHTML = '';
+    const dot = document.createElement('span');
+    dot.style.cssText = 'width:8px;height:8px;border-radius:999px;background:#ef233c;flex-shrink:0;';
+    const txt = document.createElement('span');
+    txt.textContent = title + (cleanBody ? ' — ' + cleanBody : '');
+    bar.append(dot, txt);
+    if (urlMatch) {
+      const lnk = document.createElement('a');
+      lnk.href = urlMatch[0];
+      lnk.target = '_blank';
+      lnk.rel = 'noopener noreferrer';
+      lnk.textContent = 'اعرف أكتر';
+      lnk.style.cssText = 'background:#ef233c;color:#fff;padding:3px 10px;border-radius:999px;text-decoration:none;font-size:0.76rem;font-weight:800;';
+      bar.appendChild(lnk);
+    }
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close');
+    close.textContent = '×';
+    close.style.cssText = 'position:absolute;left:12px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:#f8fafc;font-size:1.2rem;cursor:pointer;opacity:0.8;padding:0 4px;';
+    close.onclick = () => {
+      const d = getDismissed();
+      d.push(id);
+      saveDismissed(d);
+      bar.remove();
+    };
+    bar.appendChild(close);
+  }
+
+  let busy = false;
+  async function syncGlobalState() {
+    if (busy) return;
+    busy = true;
+    try {
+      const r = await fetch(API + '?_t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json();
+      window.__YLH_LIVE_STATE__ = d;
+      applyHiddenCourses(d.hiddenCourses || []);
+      renderLiveAnnouncementBanner(d.announcements || []);
+      if (typeof window.tickClock === 'function') { try { window.tickClock(); } catch (_) {} }
+      if (typeof window.renderCourses === 'function') { try { window.renderCourses(); } catch (_) {} }
+      if (typeof window.onYlhLiveState === 'function') { try { window.onYlhLiveState(d); } catch (_) {} }
+    } catch (_) {
+    } finally {
+      busy = false;
+    }
+  }
+
+  window.ylhSyncGlobalState = syncGlobalState;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncGlobalState);
+  } else {
+    syncGlobalState();
+  }
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'ylh_admin_sync_v1') syncGlobalState();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncGlobalState();
+  });
+})();
