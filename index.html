@@ -167,6 +167,13 @@
       margin: 18px 0 14px;
     }
     .next-exam-line { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+    .clock-quote {
+      font-size: 0.9rem; font-weight: 600; color: var(--ink);
+      line-height: 1.7; max-width: 92%;
+      min-height: 2.8em;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      transition: opacity 0.4s ease;
+    }
     .next-exam-pill {
       margin-top: 8px;
       display: inline-flex; align-items: center; gap: 6px;
@@ -1473,8 +1480,9 @@
         <div class="clock-time" id="liveTime">00:00:00</div>
         <div class="clock-greet" id="liveGreet">وقت مناسب للتركيز</div>
         <div class="clock-divider"></div>
-        <div class="next-exam-line" id="nextExamLine">منصة التعلم العملي — ماتيريال · عملي · مشاريع · Roadmap · تركات</div>
+        <div class="next-exam-line" id="nextExamLine" style="display:none"></div>
         <div class="next-exam-pill" id="nextExamBadge" style="display:none"></div>
+        <div class="clock-quote" id="clockQuote"></div>
       </div>
 
       <div class="card card-red-top pomo-card">
@@ -1492,7 +1500,7 @@
           <button type="button" class="btn-red" id="pomoToggle">ابدأ</button>
           <button type="button" class="btn-ghost" id="pomoReset">↺ إعادة</button>
         </div>
-        <div class="pomo-quote" id="pomoQuote" title="اضغط لجملة تانية"></div>
+        <div class="pomo-quote" id="pomoQuote"></div>
       </div>
     </section>
 
@@ -1592,15 +1600,6 @@
 
 <!-- Courses Grid -->
     <section class="course-grid" id="courseGrid"></section>
-
-
-
-    <!-- Daily Motivational Message -->
-    <section class="quote-strip">
-      <span class="q-tag">رسالة تحفيزية</span>
-      <span class="q-text" id="bannerQuote">—</span>
-      <button type="button" class="pill-btn" id="nextBannerQuote" style="flex-shrink:0;"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> غيرها</button>
-    </section>
   </main>
 
   <footer class="portal-footer">
@@ -2482,15 +2481,21 @@
       const badgeEl = document.getElementById('nextExamBadge');
       if (upcoming) {
         const days = Math.ceil((upcoming.dt - now) / 86400000);
-        if (lineEl) lineEl.textContent = upcoming.title
-          ? `الامتحان القادم: ${upcoming.title}`
-          : 'المسارات المتاحة الآن جاهزة — ابدأ بأي مستوى من بطاقات المستويات';
+        if (lineEl) {
+          lineEl.textContent = upcoming.title
+            ? `الامتحان القادم: ${upcoming.title}`
+            : '';
+          lineEl.style.display = upcoming.title ? '' : 'none';
+        }
         if (badgeEl) {
           badgeEl.textContent = days <= 0 ? 'اليوم' : `باقي ${days} يوم`;
           badgeEl.style.display = '';
         }
       } else {
-        if (lineEl) lineEl.textContent = 'منصة التأهيل العملي جاهزة — اختار مستواك وابدأ التطبيق';
+        if (lineEl) {
+          lineEl.textContent = '';
+          lineEl.style.display = 'none';
+        }
         if (badgeEl) {
           badgeEl.textContent = '';
           badgeEl.style.display = 'none';
@@ -2516,16 +2521,41 @@
     // Focus Timer (Pomodoro)
     const QUOTES = [
       '«المذاكرة الذكية ساعة بتركيز أحسن من خمس ساعات بتشتّت.»',
-      '«ابدأ بأصغر فصل، الزخم هو اللي بيكمّل الباقي.»',
+      '«ابدأ بأصغر خطوة، الزخم هو اللي بيكمّل الباقي.»',
       '«الحل بإيدك هو اللي يثبت المعلومة مش القراءة بس.»',
-      '«كل 25 دقيقة تركيز بتقرّبك خطوة حقيقية للـ A+.»',
+      '«كل 25 دقيقة تركيز بتقرّبك خطوة حقيقية لهدفك.»',
       '«الاستمرارية الهادية بتكسب الحماس المؤقت كل مرة.»',
       '«كل مشروع حقيقي بتبنيه بإيدك بيقرّبك خطوة من أول شغل.»',
       '«لو تعبت، خد 5 دقايق راحة وارجع — متوقفش تماماً.»',
-      '«انت مش محتاج تبقى مثالي النهارده، محتاج بس تكمّل.»'
+      '«انت مش محتاج تبقى مثالي النهارده، محتاج بس تكمّل.»',
+      '«النسخة اللي بتتعب دلوقتي هي اللي هتشكرك بعد سنة.»',
+      '«قليل دايم أحسن بكتير من كتير متقطع.»',
+      '«مفيش skill بتيجي بالمشاهدة بس — جرّب بإيدك واغلط وصلّح.»',
+      '«قفل الموبايل ساعة كاملة ممكن ينجزلك شغل يوم.»',
+      '«اللي بتتعلمه النهارده ومحدش شايفه، هو اللي هيفرّقك بكره.»',
+      '«متقارنش بدايتك بنص طريق غيرك — ركّز في خطوتك إنت.»',
+      '«كل صفحة بتقفلها بتركيز هي انتصار صغير بيجمعلك ثقة كبيرة.»',
+      '«التركيز عملة نادرة — استثمرها في الحاجة اللي هتفرق معاك.»',
+      '«لو مش عارف تبدأ منين، افتح الملف واشتغل 10 دقايق بس.»',
+      '«التنظيم مش بيضيّع وقت، التنظيم هو اللي بيشتريلك وقت.»',
+      '«الفشل في محاولة أحسن مليون مرة من إنك متجربش أصلاً.»',
+      '«إنت أقرب بكتير مما تتخيل — كمّل بنفس الهدوء.»',
+      '«كل مهارة جديدة كانت في الأول صعبة ومملة، وبعدين بقت سهلة.»',
+      '«خلي هدفك النهارده واضح، وسيب بكره لبكره.»',
+      '«النجاح مش ضربة حظ، ده تراكم أيام عادية فيها شوية التزام.»',
+      '«لو وقعت يوم، ارجع تاني يوم — القاعدة إنك متستسلمش.»',
+      '«عقلك محتاج نوم كويس وراحة زي ما محتاج مذاكرة بالظبط.»',
+      '«سجّل كل إنجاز صغير النهارده عشان تحس إنك فعلاً بتتقدم.»',
+      '«متستناش المزاج ييجي عشان تبدأ — ابدأ وهتلاقي المزاج جه.»',
+      '«كل ما تبني Portfolio أقوى، كل ما فرصتك تيجي أسرع.»',
+      '«التفاصيل الصغيرة في شغلك هي اللي بتخلي الناس تثق فيك.»',
+      '«اقطع الشك بالتجربة — نفّذ فكرة صغيرة النهارده قبل ما تنام.»',
+      '«الوقت بيعدّي كده كده، فخليه يعدّي وإنت بتطوّر نفسك.»',
+      '«ركّز على التقدّم مش الكمال — كل خطوة بتحسب.»'
     ];
-    let qIdx = 0;
+    let qIdx = Math.floor(Math.random() * QUOTES.length);
     const qEl = document.getElementById('pomoQuote');
+    const clockQ = document.getElementById('clockQuote');
     let pomoDone = Number(safeGet(POMO_KEY) || 0);
     function showToast(msg) {
       const wrap = document.getElementById('toastWrap');
@@ -2559,15 +2589,26 @@
       'إنجاز محترم — قربت تقفل اليوم بنجاح ✅',
       'برافو عليك! الاستمرارية هي اللي بتفرق 🌟'
     ];
-    const bannerQ = document.getElementById('bannerQuote');
-    function drawQuote() {
-      qEl.textContent = `جلسات مكتملة: ${pomoDone} • اضغط لتغيير الرسالة`;
-      if (bannerQ) bannerQ.textContent = QUOTES[qIdx];
+    function drawQuote(fade = false) {
+      if (qEl) qEl.textContent = `جلسات مكتملة: ${pomoDone}`;
+      if (!clockQ) return;
+      if (fade) {
+        clockQ.style.opacity = '0';
+        setTimeout(() => {
+          clockQ.textContent = QUOTES[qIdx];
+          clockQ.style.opacity = '1';
+        }, 380);
+      } else {
+        clockQ.textContent = QUOTES[qIdx];
+        clockQ.style.opacity = '1';
+      }
     }
-    drawQuote();
-    qEl.addEventListener('click', () => { qIdx = (qIdx + 1) % QUOTES.length; drawQuote(); });
-    const nextBQ = document.getElementById('nextBannerQuote');
-    if (nextBQ) nextBQ.addEventListener('click', () => { qIdx = (qIdx + 1) % QUOTES.length; drawQuote(); });
+    drawQuote(false);
+    // [AR] تغيير الرسالة التحفيزية تلقائياً داخل كارت الساعة كل 10 ثواني بدون زرار | [EN] Auto-rotate motivational quote inside clock card every 10s
+    setInterval(() => {
+      qIdx = (qIdx + 1) % QUOTES.length;
+      drawQuote(true);
+    }, 10000);
 
     let pomoBase = 25 * 60, pomoLeft = pomoBase, pomoInt = null;
     function drawPomo() {
