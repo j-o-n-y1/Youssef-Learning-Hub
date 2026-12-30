@@ -278,6 +278,25 @@
       border-radius: 12px !important; line-height: 1.25 !important;
     }
     .sb-btn svg { width: 20px !important; height: 20px !important; flex-shrink: 0 !important; }
+
+    /* [AR] مؤشر التواجد اللحظي وأزرار الإجراءات السريعة | [EN] Online status dot & quick-action bar */
+    .kpi-grid-5 { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 1120px) { .kpi-grid-5 { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 680px) { .kpi-grid-5 { grid-template-columns: repeat(2, 1fr); } }
+    .online-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .online-dot.live { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.22); }
+    .online-dot.today { background: #f59e0b; }
+    .online-dot.off { background: #6b7280; opacity: 0.65; }
+    .quick-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 16px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border-strong); margin-bottom: 16px;
+    }
+    .quick-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; font-weight: 800; }
+    .quick-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+
   </style>
   <link rel="stylesheet" href="shared.css?v=3" />
 <meta property="og:type" content="website" />
@@ -349,11 +368,16 @@
 
         <!-- VIEW 1: OVERVIEW -->
         <section id="view-overview">
-          <div class="kpi-grid">
+          <div class="kpi-grid kpi-grid-5">
             <div class="kpi-card">
               <div class="kpi-label">إجمالي الطلاب</div>
               <div class="kpi-value" id="kpiTotal">0</div>
               <div class="kpi-sub">Total Registered</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">متصل الآن</div>
+              <div class="kpi-value" id="kpiOnline" style="color:var(--green);">0</div>
+              <div class="kpi-sub">Active (Last 30m)</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">الحسابات النشطة</div>
@@ -369,6 +393,20 @@
               <div class="kpi-label">دروس مكتملة</div>
               <div class="kpi-value" id="kpiDone">0</div>
               <div class="kpi-sub">Completed Lessons</div>
+            </div>
+          </div>
+
+          <div class="quick-strip">
+            <div class="quick-meta">
+              <span class="badge green" id="qsPubCourses">0 مادة منشورة</span>
+              <span class="badge muted" id="qsHidCourses">0 مادة مخفية</span>
+              <span class="badge red" id="qsUpExams">0 امتحان قادم</span>
+            </div>
+            <div class="quick-btns">
+              <button type="button" class="pill-btn primary" onclick="switchView('students');document.getElementById('openCreateModalBtn').click();">+ طالب</button>
+              <button type="button" class="pill-btn" onclick="switchView('announcements');">+ إعلان</button>
+              <button type="button" class="pill-btn" onclick="switchView('exams');">+ امتحان</button>
+              <button type="button" class="pill-btn" onclick="switchView('courses');openCourseModal();">+ مادة</button>
             </div>
           </div>
 
@@ -438,7 +476,7 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>الاسم</th><th>الإيميل</th><th>المستوى</th><th>الشعبة</th><th>دروس</th><th>الحالة</th><th>إجراءات</th></tr>
+                  <tr><th>الاسم</th><th>التواجد</th><th>الإيميل</th><th>المستوى</th><th>الشعبة</th><th>دروس</th><th>الحالة</th><th>إجراءات</th></tr>
                 </thead>
                 <tbody id="studentsBody"></tbody>
               </table>
@@ -449,25 +487,45 @@
         <!-- VIEW 3: ANNOUNCEMENTS -->
         <section id="view-announcements" style="display:none;">
           <div class="panel">
-            <div class="panel-head"><h2>نشر إعلان جديد</h2></div>
+            <div class="panel-head">
+              <h2 id="annFormHeading">نشر إعلان أو عرض جديد</h2>
+              <button type="button" class="act-btn" id="annCancelEditBtn" style="display:none;">إلغاء التعديل</button>
+            </div>
             <form id="annForm" style="display:flex;flex-direction:column;gap:10px;">
-              <div class="field">
-                <label for="annTitle">عنوان الإعلان</label>
-                <input type="text" id="annTitle" class="inp" placeholder="مثلاً: تحديث موعد مراجعة قواعد البيانات" required />
+              <input type="hidden" id="annEditId" value="" />
+              <div class="form-grid">
+                <div class="field">
+                  <label for="annTitle">عنوان الإعلان</label>
+                  <input type="text" id="annTitle" class="inp" placeholder="مثلاً: عرض ممول / تنبيه امتحان / كورس مقترح" required />
+                </div>
+                <div class="field">
+                  <label for="annCourse">النطاق (عام أو لمادة محددة)</label>
+                  <select id="annCourse" class="sel"><option value="">عام على المنصة كلها</option></select>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="annExpires">تاريخ انتهاء الإعلان (اختياري)</label>
+                  <input type="date" id="annExpires" class="inp" />
+                </div>
+                <div class="field">
+                  <label for="annSponsorTag">رابط إعلان / راعي (اختياري للربح)</label>
+                  <input type="url" id="annSponsorTag" class="inp" dir="ltr" placeholder="https://..." />
+                </div>
               </div>
               <div class="field">
                 <label for="annBody">نص الإعلان</label>
-                <textarea id="annBody" class="txt" placeholder="اكتب تفاصيل الإعلان للطلاب..." required></textarea>
+                <textarea id="annBody" class="txt" placeholder="اكتب تفاصيل الإعلان أو العرض..." required></textarea>
               </div>
-              <button type="submit" class="pill-btn primary" style="align-self:flex-start;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> نشر الإعلان</button>
+              <button type="submit" class="pill-btn primary" id="annSubmitBtn" style="align-self:flex-start;">حفظ ونشر الإعلان</button>
             </form>
           </div>
 
           <div class="panel">
-            <div class="panel-head"><h2>الإعلانات المنشورة</h2></div>
+            <div class="panel-head"><h2>الإعلانات المنشورة (<span id="annCount">0</span>)</h2></div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>العنوان</th><th>الرسالة</th><th>التاريخ</th><th>حذف</th></tr></thead>
+                <thead><tr><th>العنوان</th><th>الرسالة</th><th>الحالة</th><th>الانتهاء</th><th>إجراءات</th></tr></thead>
                 <tbody id="annBodyTable"></tbody>
               </table>
             </div>
@@ -476,11 +534,49 @@
 
         <!-- VIEW 4: EXAMS -->
         <section id="view-exams" style="display:none;">
-          <div class="panel">
-            <div class="panel-head"><h2>إدارة مواعيد الامتحانات</h2></div>
+          <div class="grid-2">
+            <div class="panel" style="margin-bottom:0;">
+              <div class="panel-head"><h2>إضافة امتحان جديد</h2></div>
+              <form id="examAddForm" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="field">
+                  <label for="exCourseSel">المادة</label>
+                  <select id="exCourseSel" class="sel" required></select>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="exTypeSel">النوع</label>
+                    <select id="exTypeSel" class="sel">
+                      <option value="final">final (نهائي)</option>
+                      <option value="midterm">midterm (ميدتيرم)</option>
+                      <option value="practical">practical (عملي)</option>
+                      <option value="quiz">quiz (كويز)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="exDateInp">تاريخ الامتحان</label>
+                    <input type="date" id="exDateInp" class="inp" required />
+                  </div>
+                </div>
+                <button type="submit" class="pill-btn primary" style="align-self:flex-start;">+ إضافة الامتحان</button>
+              </form>
+            </div>
+
+            <div class="panel" style="margin-bottom:0;">
+              <div class="panel-head">
+                <h2>رفع جدول امتحانات كامل</h2>
+                <label class="act-btn" style="cursor:pointer;">رفع CSV<input type="file" id="exBulkFile" accept=".csv,.txt" hidden /></label>
+              </div>
+              <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px;">كل سطر: <code dir="ltr">اسم المادة أو الكود, final, 2027-01-15</code></div>
+              <textarea id="exBulkText" class="txt" style="min-height:92px;" dir="auto" placeholder="قواعد البيانات, final, 2027-01-15&#10;مبادئ الاستثمار, final, 2027-01-18"></textarea>
+              <button type="button" class="pill-btn primary" id="exBulkBtn" style="margin-top:8px;">استيراد الجدول ومزامنته</button>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:16px;">
+            <div class="panel-head"><h2>إدارة مواعيد الامتحانات (<span id="examsCount">0</span>)</h2></div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>المادة</th><th>المستوى</th><th>النوع</th><th>الباقي</th><th>التاريخ</th><th>حفظ</th></tr></thead>
+                <thead><tr><th>المادة</th><th>المستوى</th><th>النوع</th><th>الباقي</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
                 <tbody id="examsBody"></tbody>
               </table>
             </div>
@@ -490,10 +586,13 @@
         <!-- VIEW 4B: COURSES -->
         <section id="view-courses" style="display:none;">
           <div class="panel">
-            <div class="panel-head"><h2>إدارة المواد الدراسية (نشر / إخفاء)</h2></div>
+            <div class="panel-head">
+              <h2>إدارة المواد الدراسية (<span id="coursesCount">0</span>)</h2>
+              <button type="button" class="pill-btn primary" id="openCourseModalBtn">+ إضافة مادة</button>
+            </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>المادة</th><th>المستوى</th><th>الترم</th><th>الحالة</th><th>إجراء</th></tr></thead>
+                <thead><tr><th>المادة</th><th>المستوى</th><th>الترم</th><th>الدروس</th><th>الامتحانات</th><th>الحالة</th><th>إجراءات</th></tr></thead>
                 <tbody id="coursesBody"></tbody>
               </table>
             </div>
@@ -503,10 +602,17 @@
         <!-- VIEW 5: AUDIT LOG -->
         <section id="view-audit" style="display:none;">
           <div class="panel">
-            <div class="panel-head"><h2>سجل النشاط والمراقبة (آخر 80 حدث)</h2></div>
+            <div class="panel-head">
+              <h2>سجل النشاط والمراقبة (<span id="auditCount">0</span>)</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="pill-btn" id="exportAuditCsvBtn">تصدير CSV</button>
+                <button type="button" class="pill-btn" id="purgeOldAuditBtn">مسح الأقدم من 30 يوم</button>
+                <button type="button" class="pill-btn danger" id="clearAllAuditBtn">مسح كل السجل</button>
+              </div>
+            </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>التفاصيل</th></tr></thead>
+                <thead><tr><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>التفاصيل</th><th>حذف</th></tr></thead>
                 <tbody id="auditBody"></tbody>
               </table>
             </div>
@@ -597,20 +703,71 @@
     </div>
   </div>
 
+
+  <!-- MODAL: CREATE / EDIT COURSE -->
+  <div class="modal-bg" id="courseModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="courseModalTitle">إضافة مادة جديدة</h3>
+        <button type="button" class="act-btn" id="closeCourseModal">✕</button>
+      </div>
+      <form id="courseForm" class="modal-body">
+        <input type="hidden" id="cId" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="cKey">كود المادة (إنجليزي بدون مسافات)</label>
+            <input type="text" id="cKey" class="inp" dir="ltr" placeholder="databases" required />
+          </div>
+          <div class="field">
+            <label for="cPageUrl">رابط الصفحة (اختياري)</label>
+            <input type="text" id="cPageUrl" class="inp" dir="ltr" placeholder="databases.html" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="cTitleAr">اسم المادة بالعربي</label>
+          <input type="text" id="cTitleAr" class="inp" required />
+        </div>
+        <div class="field">
+          <label for="cTitleEn">اسم المادة بالإنجليزي</label>
+          <input type="text" id="cTitleEn" class="inp" dir="ltr" />
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cLevel">المستوى</label>
+            <select id="cLevel" class="sel">
+              <option value="1">الأولى</option>
+              <option value="2">الثانية</option>
+              <option value="3" selected>الثالثة</option>
+              <option value="4">الرابعة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cTerm">الترم</label>
+            <select id="cTerm" class="sel">
+              <option value="1">ترم 1</option>
+              <option value="2">ترم 2</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:800;cursor:pointer;">
+          <input type="checkbox" id="cPublished" checked /> منشورة وظاهرة للطلاب
+        </label>
+        <button type="submit" class="pill-btn primary" style="justify-content:center;">حفظ المادة</button>
+      </form>
+    </div>
+  </div>
+
   <script>
-  
-    // [AR] فك تشفير النصوص العربية التالفة (Mojibake) القادمة من قاعدة البيانات UTF-8 <-> Windows-1252
-    // [EN] Fix UTF-8-as-Windows-1252 mojibake coming from SQL Server API (e.g. Ø§Ù„... -> ال...)
+    // [AR] فك تشفير النصوص العربية التالفة (Mojibake) | [EN] Fix UTF-8-as-CP1252 mojibake
     const CP1252_REVERSE = {
-      0x20AC:0x80, 0x201A:0x82, 0x0192:0x83, 0x201E:0x84, 0x2026:0x85, 0x2020:0x86, 0x2021:0x87,
-      0x02C6:0x88, 0x2030:0x89, 0x0160:0x8A, 0x2039:0x8B, 0x0152:0x8C, 0x017D:0x8E, 0x2018:0x91,
-      0x2019:0x92, 0x201C:0x93, 0x201D:0x94, 0x2022:0x95, 0x2013:0x96, 0x2014:0x97, 0x02DC:0x98,
-      0x2122:0x99, 0x0161:0x9A, 0x203A:0x9B, 0x0153:0x9C, 0x017E:0x9E, 0x0178:0x9F
+      0x20AC:0x80,0x201A:0x82,0x0192:0x83,0x201E:0x84,0x2026:0x85,0x2020:0x86,0x2021:0x87,
+      0x02C6:0x88,0x2030:0x89,0x0160:0x8A,0x2039:0x8B,0x0152:0x8C,0x017D:0x8E,0x2018:0x91,
+      0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x02DC:0x98,
+      0x2122:0x99,0x0161:0x9A,0x203A:0x9B,0x0153:0x9C,0x017E:0x9E,0x0178:0x9F
     };
     function fixMojibake(val) {
       if (val === null || val === undefined) return '';
       const str = String(val);
-      // Fast check: only run if typical UTF-8-as-CP1252 Arabic markers appear
       if (!/[ØÙÃÂ]/.test(str)) return str;
       try {
         const bytes = new Uint8Array(str.length);
@@ -618,31 +775,29 @@
           const code = str.charCodeAt(i);
           if (code <= 0xFF) bytes[i] = code;
           else if (CP1252_REVERSE[code] !== undefined) bytes[i] = CP1252_REVERSE[code];
-          else return str; // Contains real Unicode outside CP1252 -> do not corrupt
+          else return str;
         }
-        const decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-        return decoded;
-      } catch (_) {
-        return str;
-      }
+        return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      } catch (_) { return str; }
     }
-(() => {
+
+  (() => {
     const API_BASE = 'https://youssefhub.tryasp.net';
     const AUTH_KEY = 'bis_portal_auth_v1';
     const THEME_KEY = 'bis_portal_theme_v1';
     const LVL_MAP = { 1: 'الأولى', 2: 'الثانية', 3: 'الثالثة', 4: 'الرابعة' };
 
     let usersCache = [];
+    let coursesCache = [];
+    let auditCache = [];
     let currentView = 'overview';
     let activeDetailUserId = 0;
 
-    function getAuth() {
-      try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (_) { return null; }
-    }
+    function getAuth() { try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (_) { return null; } }
     function applyTheme(t) {
       document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
       const btn = document.getElementById('themeToggleBtn');
-      if (btn) btn.innerHTML = (t === 'light' ? '' : '') + ' <span class="hide-sm">' + (t === 'light' ? 'ليلي' : 'نهاري') + '</span>';
+      if (btn) btn.innerHTML = '<span class="hide-sm">' + (t === 'light' ? 'ليلي' : 'نهاري') + '</span>';
     }
     function toast(msg, kind) {
       const el = document.getElementById('admToast');
@@ -658,9 +813,7 @@
       document.getElementById('gateText').textContent = text;
     }
     function broadcastAdminSync(kind) {
-      try {
-        localStorage.setItem('ylh_admin_sync_v1', JSON.stringify({ kind: kind || 'change', ts: Date.now() }));
-      } catch (_) {}
+      try { localStorage.setItem('ylh_admin_sync_v1', JSON.stringify({ kind: kind || 'change', ts: Date.now() })); } catch (_) {}
     }
     async function apiFetch(path, opts = {}) {
       const auth = getAuth();
@@ -671,27 +824,34 @@
       const res = await fetch(API_BASE + bustUrl, { cache: 'no-store', ...opts, method, headers });
       if (res.status === 401) {
         try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
-        showGate('انتهت الجلسة', 'حسابك اتسجّل خروجه أو اتحذف من قاعدة البيانات. ارجع للبوابة وسجّل دخول تاني.');
+        showGate('انتهت الجلسة', 'ارجع للبوابة وسجّل دخول تاني.');
         throw new Error('unauthorized');
       }
       if (res.status === 403) {
-        showGate('غير مسموح بالدخول', 'الصفحة دي مخصصة لحساب الأدمن فقط. ارجع للبوابة وسجّل بحساب الأدمن.');
+        showGate('غير مسموح بالدخول', 'الصفحة دي مخصصة لحساب الأدمن فقط.');
         throw new Error('forbidden');
       }
       return res;
     }
 
+    function presenceInfo(lastLoginStr) {
+      if (!lastLoginStr) return { cls: 'off', label: 'لم يسجل بعد' };
+      const dt = new Date(String(lastLoginStr).endsWith('Z') ? lastLoginStr : lastLoginStr + 'Z');
+      if (isNaN(dt.getTime())) return { cls: 'off', label: '—' };
+      const mins = Math.floor((Date.now() - dt.getTime()) / 60000);
+      if (mins <= 30) return { cls: 'live', label: 'متصل الآن' };
+      if (mins < 1440) return { cls: 'today', label: 'نشط اليوم' };
+      const days = Math.floor(mins / 1440);
+      return { cls: 'off', label: 'منذ ' + days + ' يوم' };
+    }
+
     function renderBars(el, rows, total, labelFn) {
       el.innerHTML = '';
-      if (!rows || !rows.length) {
-        el.innerHTML = '<div style="color:var(--muted);font-size:0.82rem;">مفيش بيانات لسه.</div>';
-        return;
-      }
+      if (!rows || !rows.length) { el.innerHTML = '<div style="color:var(--muted);font-size:0.82rem;">مفيش بيانات لسه.</div>'; return; }
       rows.forEach(r => {
         const count = Number(r.Students ?? r.students ?? 0);
         const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-        const div = document.createElement('div');
-        div.className = 'bar-row';
+        const div = document.createElement('div'); div.className = 'bar-row';
         div.innerHTML = '<span></span><div class="bar-track"><div class="bar-fill"></div></div><span style="text-align:left;"></span>';
         div.children[0].textContent = labelFn(r);
         div.querySelector('.bar-fill').style.width = pct + '%';
@@ -700,22 +860,41 @@
       });
     }
 
+    function populateCourseDropdowns() {
+      const annSel = document.getElementById('annCourse');
+      const exSel = document.getElementById('exCourseSel');
+      if (annSel) {
+        const cur = annSel.value;
+        annSel.innerHTML = '<option value="">عام على المنصة كلها</option>' +
+          coursesCache.map(c => '<option value="' + (c.CourseId ?? c.courseId) + '">' + fixMojibake(c.TitleAr ?? c.titleAr ?? '') + '</option>').join('');
+        annSel.value = cur;
+      }
+      if (exSel) {
+        const cur = exSel.value;
+        exSel.innerHTML = coursesCache.map(c => '<option value="' + (c.CourseId ?? c.courseId) + '">' + fixMojibake(c.TitleAr ?? c.titleAr ?? '') + ' (' + (LVL_MAP[Number(c.StudyLevel ?? c.studyLevel)] || '') + ')</option>').join('');
+        if (cur) exSel.value = cur;
+      }
+    }
+
     async function loadAnalytics() {
       const res = await apiFetch('/api/admin/analytics');
       const d = await res.json();
       const s = d.summary || {};
       const active = Number(s.ActiveUsers ?? s.activeUsers ?? 0);
       document.getElementById('kpiTotal').textContent = String(s.TotalUsers ?? s.totalUsers ?? 0);
+      document.getElementById('kpiOnline').textContent = String(s.OnlineNow ?? s.onlineNow ?? 0);
       document.getElementById('kpiActive').textContent = String(active);
       document.getElementById('kpiNew7').textContent = String(s.NewLast7Days ?? s.newLast7Days ?? 0);
       document.getElementById('kpiDone').textContent = String(s.TotalLessonsDone ?? s.totalLessonsDone ?? 0);
+      if (document.getElementById('qsPubCourses')) document.getElementById('qsPubCourses').textContent = String(s.PublishedCourses ?? s.publishedCourses ?? 0) + ' مادة منشورة';
+      if (document.getElementById('qsHidCourses')) document.getElementById('qsHidCourses').textContent = String(s.HiddenCourses ?? s.hiddenCourses ?? 0) + ' مادة مخفية';
+      if (document.getElementById('qsUpExams')) document.getElementById('qsUpExams').textContent = String(s.UpcomingExams ?? s.upcomingExams ?? 0) + ' امتحان قادم';
 
       renderBars(document.getElementById('chartLevel'), d.byLevel || [], active, r => LVL_MAP[Number(r.StudyLevel ?? r.studyLevel)] || 'غير محدد');
       const lMap = { ar: 'عربي (AR)', en: 'إنجليزي (EN)', unset: 'غير محدد' };
       renderBars(document.getElementById('chartLang'), d.byLang || [], active, r => lMap[String(r.Lang ?? r.lang ?? 'unset').toLowerCase()] || 'غير محدد');
 
-      const tc = document.getElementById('topCoursesBody');
-      tc.innerHTML = '';
+      const tc = document.getElementById('topCoursesBody'); tc.innerHTML = '';
       (d.topCourses || []).forEach((c, i) => {
         const tr = document.createElement('tr');
         tr.innerHTML = '<td></td><td></td><td><span class="badge red"></span></td><td></td>';
@@ -729,8 +908,8 @@
       usersCache = d.recentUsers || [];
       renderStudents();
       document.getElementById('gateScreen').style.display = 'none';
-      loadGrowthChart();
       document.getElementById('adminShell').style.display = 'flex';
+      loadGrowthChart();
     }
 
     function getFilteredUsers() {
@@ -756,10 +935,9 @@
       const myId = Number(getAuth()?.userId || 0);
       const list = getFilteredUsers();
       document.getElementById('studentsCount').textContent = String(list.length);
-      const tb = document.getElementById('studentsBody');
-      tb.innerHTML = '';
+      const tb = document.getElementById('studentsBody'); tb.innerHTML = '';
       if (!list.length) {
-        tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">مفيش نتائج مطابقة للبحث.</td></tr>';
+        tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px;">مفيش نتائج مطابقة للبحث.</td></tr>';
         return;
       }
       list.forEach(u => {
@@ -771,9 +949,11 @@
         const lang = String(u.Lang ?? u.lang ?? 'unset').toLowerCase();
         const act = Boolean(u.IsActive ?? u.isActive ?? true);
         const isAdm = String(u.Roles ?? u.roles ?? '').toLowerCase().includes('admin');
+        const pres = presenceInfo(u.LastLoginAt ?? u.lastLoginAt);
 
         const tr = document.createElement('tr');
         const td1 = document.createElement('td'); td1.textContent = name + (isAdm ? ' (أدمن)' : '');
+        const tdP = document.createElement('td'); tdP.innerHTML = '<span class="online-dot ' + pres.cls + '"></span><span></span>'; tdP.children[1].textContent = pres.label;
         const td2 = document.createElement('td'); td2.dir = 'ltr'; td2.style.textAlign = 'left'; td2.textContent = email;
         const td3 = document.createElement('td'); td3.innerHTML = '<span class="badge muted"></span>'; td3.firstChild.textContent = LVL_MAP[lvl] || '—';
         const td4 = document.createElement('td'); td4.textContent = lang === 'ar' ? 'عربي' : (lang === 'en' ? 'إنجليزي' : '—');
@@ -783,7 +963,10 @@
         const td7 = document.createElement('td');
         const acts = document.createElement('div'); acts.className = 'row-acts';
 
-        const bEdit = document.createElement('button'); bEdit.className = 'act-btn'; bEdit.textContent = 'تعديل'; bEdit.title = 'تعديل';
+        const bView = document.createElement('button'); bView.className = 'act-btn'; bView.textContent = 'عرض';
+        bView.onclick = () => openStudentDetail(uid);
+
+        const bEdit = document.createElement('button'); bEdit.className = 'act-btn'; bEdit.textContent = 'تعديل';
         bEdit.onclick = () => {
           document.getElementById('userModalTitle').textContent = 'تعديل بيانات الطالب';
           document.getElementById('uId').value = String(uid);
@@ -795,7 +978,7 @@
           document.getElementById('userModal').classList.add('open');
         };
 
-        const bPw = document.createElement('button'); bPw.className = 'act-btn'; bPw.textContent = 'باسورد'; bPw.title = 'تغيير الباسورد';
+        const bPw = document.createElement('button'); bPw.className = 'act-btn'; bPw.textContent = 'باسورد';
         bPw.onclick = () => {
           document.getElementById('pwModalTitle').textContent = 'تغيير باسورد: ' + name;
           document.getElementById('pwUserId').value = String(uid);
@@ -803,7 +986,7 @@
           document.getElementById('pwModal').classList.add('open');
         };
 
-        const bTog = document.createElement('button'); bTog.className = 'act-btn'; bTog.textContent = act ? '⏸' : '▶️'; bTog.title = act ? 'تعطيل' : 'تفعيل'; bTog.disabled = self;
+        const bTog = document.createElement('button'); bTog.className = 'act-btn'; bTog.textContent = act ? 'تعطيل' : 'تفعيل'; bTog.disabled = self;
         bTog.onclick = async () => {
           bTog.disabled = true;
           try {
@@ -811,20 +994,15 @@
             const r = await apiFetch('/api/admin/users/' + uid + '/status', { method: 'PATCH', body: JSON.stringify({ isActive: nextAct }) });
             if (r.ok) {
               if ('IsActive' in u) u.IsActive = nextAct; else u.isActive = nextAct;
-              const kAct = document.getElementById('kpiActive');
-              if (kAct) kAct.textContent = String(Math.max(0, Number(kAct.textContent || 0) + (nextAct ? 1 : -1)));
-              renderStudents();
               broadcastAdminSync('user_status');
-              toast(nextAct ? 'تم تفعيل الحساب فوراً ✓' : 'تم تعطيل الحساب فوراً ✓', 'ok');
+              renderStudents();
+              toast(nextAct ? 'تم تفعيل الحساب فوراً' : 'تم تعطيل الحساب فوراً', 'ok');
               await loadAnalytics().catch(() => {});
-            } else {
-              bTog.disabled = false;
-              const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر التحديث', 'err');
-            }
+            } else { bTog.disabled = false; toast('تعذّر التحديث', 'err'); }
           } catch (_) { bTog.disabled = false; }
         };
 
-        const bDel = document.createElement('button'); bDel.className = 'act-btn danger'; bDel.textContent = 'حذف'; bDel.title = 'حذف'; bDel.disabled = self;
+        const bDel = document.createElement('button'); bDel.className = 'act-btn danger'; bDel.textContent = 'حذف'; bDel.disabled = self;
         bDel.onclick = async () => {
           if (!confirm('حذف حساب «' + name + '» نهائياً؟')) return;
           bDel.disabled = true;
@@ -832,31 +1010,18 @@
             const r = await apiFetch('/api/admin/users/' + uid, { method: 'DELETE' });
             if (r.ok) {
               usersCache = usersCache.filter(x => Number(x.UserId ?? x.userId ?? 0) !== uid);
-              const kTot = document.getElementById('kpiTotal');
-              const kAct = document.getElementById('kpiActive');
-              if (kTot) kTot.textContent = String(Math.max(0, Number(kTot.textContent || 0) - 1));
-              if (act && kAct) kAct.textContent = String(Math.max(0, Number(kAct.textContent || 0) - 1));
-              if (activeDetailUserId === uid) {
-                activeDetailUserId = 0;
-                document.getElementById('detailModal').classList.remove('open');
-              }
-              renderStudents();
+              if (activeDetailUserId === uid) { activeDetailUserId = 0; document.getElementById('detailModal').classList.remove('open'); }
               broadcastAdminSync('user_deleted');
-              toast('تم حذف الحساب فوراً من الصفحة وقاعدة البيانات ✓', 'ok');
+              renderStudents();
+              toast('تم حذف الحساب نهائياً', 'ok');
               await loadAnalytics().catch(() => {});
-              if (currentView === 'audit') loadAudit().catch(() => {});
-            } else {
-              bDel.disabled = false;
-              const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر الحذف', 'err');
-            }
+            } else { bDel.disabled = false; const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر الحذف', 'err'); }
           } catch (_) { bDel.disabled = false; }
         };
 
-        const bView = document.createElement('button'); bView.className = 'act-btn'; bView.textContent = 'عرض'; bView.title = 'ملف الطالب';
-        bView.onclick = () => openStudentDetail(uid);
         acts.append(bView, bEdit, bPw, bTog, bDel);
         td7.appendChild(acts);
-        tr.append(td1, td2, td3, td4, td5, td6, td7);
+        tr.append(td1, tdP, td2, td3, td4, td5, td6, td7);
         tb.appendChild(tr);
       });
     }
@@ -864,33 +1029,49 @@
     async function loadAnnouncements() {
       const res = await apiFetch('/api/admin/announcements');
       const d = await res.json();
+      const items = d.items || [];
+      document.getElementById('annCount').textContent = String(items.length);
       const tb = document.getElementById('annBodyTable'); tb.innerHTML = '';
-      (d.items || []).forEach(a => {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      items.forEach(a => {
         const id = a.AnnouncementId ?? a.announcementId;
+        const title = fixMojibake(a.TitleAr ?? a.titleAr ?? '');
+        const body = fixMojibake(a.BodyAr ?? a.bodyAr ?? '');
+        const exp = a.ExpiresAt ?? a.expiresAt ? String(a.ExpiresAt ?? a.expiresAt).slice(0, 10) : '';
+        const expired = Boolean(exp && exp < todayIso);
+
         const tr = document.createElement('tr');
-        const dt = String(a.PublishAt ?? a.publishAt ?? '').slice(0, 10);
-        tr.innerHTML = '<td></td><td></td><td dir="ltr"></td><td></td>';
-        tr.children[0].textContent = fixMojibake(a.TitleAr ?? a.titleAr ?? '');
-        tr.children[1].textContent = fixMojibake(a.BodyAr ?? a.bodyAr ?? '');
-        tr.children[2].textContent = dt;
-        const del = document.createElement('button'); del.className = 'act-btn danger'; del.textContent = 'حذف';
-        del.onclick = async () => {
-          if (!confirm('حذف الإعلان؟')) return;
-          del.disabled = true;
-          try {
-            const r = await apiFetch('/api/admin/announcements/' + id, { method: 'DELETE' });
-            if (r.ok) {
-              tr.remove();
-              broadcastAdminSync('announcement_deleted');
-              toast('تم حذف الإعلان فوراً ✓', 'ok');
-              await loadAnnouncements().catch(() => {});
-            } else {
-              del.disabled = false;
-              const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر حذف الإعلان', 'err');
-            }
-          } catch (_) { del.disabled = false; }
+        tr.innerHTML = '<td></td><td></td><td><span class="badge"></span></td><td dir="ltr"></td><td><div class="row-acts"></div></td>';
+        tr.children[0].textContent = title;
+        tr.children[1].textContent = body;
+        tr.children[2].firstChild.className = 'badge ' + (expired ? 'muted' : (exp ? 'amber' : 'green'));
+        tr.children[2].firstChild.textContent = expired ? 'منتهي' : (exp ? 'مؤقت' : 'دائم');
+        tr.children[3].textContent = exp || '—';
+
+        const editBtn = document.createElement('button'); editBtn.className = 'act-btn'; editBtn.textContent = 'تعديل';
+        editBtn.onclick = () => {
+          document.getElementById('annEditId').value = String(id);
+          document.getElementById('annTitle').value = title;
+          document.getElementById('annCourse').value = a.CourseId ?? a.courseId ?? '';
+          document.getElementById('annExpires').value = exp;
+          document.getElementById('annBody').value = body;
+          document.getElementById('annFormHeading').textContent = 'تعديل الإعلان #' + id;
+          document.getElementById('annSubmitBtn').textContent = 'حفظ التعديل';
+          document.getElementById('annCancelEditBtn').style.display = 'inline-flex';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         };
-        tr.children[3].appendChild(del);
+
+        const delBtn = document.createElement('button'); delBtn.className = 'act-btn danger'; delBtn.textContent = 'حذف';
+        delBtn.onclick = async () => {
+          if (!confirm('حذف الإعلان؟')) return;
+          delBtn.disabled = true;
+          const r = await apiFetch('/api/admin/announcements/' + id, { method: 'DELETE' });
+          if (r.ok) {
+            tr.remove(); broadcastAdminSync('announcement_deleted'); toast('تم حذف الإعلان', 'ok');
+            await loadAnnouncements().catch(() => {});
+          } else { delBtn.disabled = false; toast('تعذّر الحذف', 'err'); }
+        };
+        tr.children[4].firstChild.append(editBtn, delBtn);
         tb.appendChild(tr);
       });
     }
@@ -898,13 +1079,15 @@
     async function loadExams() {
       const res = await apiFetch('/api/admin/exams');
       const d = await res.json();
+      const exams = d.exams || [];
+      document.getElementById('examsCount').textContent = String(exams.length);
       const tb = document.getElementById('examsBody'); tb.innerHTML = '';
-      (d.exams || []).forEach(e => {
+      exams.forEach(e => {
         const id = e.ExamId ?? e.examId;
         const days = Number(e.DaysLeft ?? e.daysLeft ?? 0);
         const dtVal = String(e.ExamDate ?? e.examDate ?? '').slice(0, 10);
         const tr = document.createElement('tr');
-        tr.innerHTML = '<td></td><td></td><td></td><td><span class="badge"></span></td><td></td><td></td>';
+        tr.innerHTML = '<td></td><td></td><td></td><td><span class="badge"></span></td><td></td><td><div class="row-acts"></div></td>';
         tr.children[0].textContent = fixMojibake(e.TitleAr ?? e.titleAr ?? '');
         tr.children[1].textContent = LVL_MAP[Number(e.StudyLevel ?? e.studyLevel)] || '—';
         tr.children[2].textContent = e.ExamType ?? e.examType ?? '';
@@ -913,27 +1096,97 @@
         badge.textContent = days < 0 ? 'انتهى' : (days === 0 ? 'اليوم' : days + ' يوم');
         const dateInp = document.createElement('input'); dateInp.type = 'date'; dateInp.className = 'inp'; dateInp.style.minWidth = '140px'; dateInp.value = dtVal;
         tr.children[4].appendChild(dateInp);
+
         const save = document.createElement('button'); save.className = 'act-btn'; save.textContent = 'حفظ';
         save.onclick = async () => {
           if (!dateInp.value) return;
           save.disabled = true;
-          try {
-            const r = await apiFetch('/api/admin/exams/' + id, { method: 'PUT', body: JSON.stringify({ examDate: dateInp.value }) });
-            if (r.ok) {
-              const target = new Date(dateInp.value + 'T00:00:00');
-              const today = new Date(); today.setHours(0, 0, 0, 0);
-              const dLeft = Math.round((target - today) / 86400000);
-              badge.className = 'badge ' + (dLeft < 0 ? 'muted' : (dLeft <= 3 ? 'red' : 'amber'));
-              badge.textContent = dLeft < 0 ? 'انتهى' : (dLeft === 0 ? 'اليوم' : dLeft + ' يوم');
-              broadcastAdminSync('exam_updated');
-              toast('تم تحديث موعد الامتحان فوراً ✓', 'ok');
-              await loadExams().catch(() => {});
-            } else {
-              const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر تحديث الموعد', 'err');
-            }
-          } finally { save.disabled = false; }
+          const r = await apiFetch('/api/admin/exams/' + id, { method: 'PUT', body: JSON.stringify({ examDate: dateInp.value }) });
+          save.disabled = false;
+          if (r.ok) { broadcastAdminSync('exam_updated'); toast('تم تحديث موعد الامتحان', 'ok'); await loadExams().catch(() => {}); }
+          else toast('تعذّر تحديث الموعد', 'err');
         };
-        tr.children[5].appendChild(save);
+        const del = document.createElement('button'); del.className = 'act-btn danger'; del.textContent = 'حذف';
+        del.onclick = async () => {
+          if (!confirm('حذف هذا الامتحان؟')) return;
+          del.disabled = true;
+          const r = await apiFetch('/api/admin/exams/' + id, { method: 'DELETE' });
+          if (r.ok) { broadcastAdminSync('exam_deleted'); toast('تم حذف الامتحان', 'ok'); await loadExams().catch(() => {}); }
+          else { del.disabled = false; toast('تعذّر حذف الامتحان', 'err'); }
+        };
+        tr.children[5].firstChild.append(save, del);
+        tb.appendChild(tr);
+      });
+    }
+
+    window.openCourseModal = (course = null) => {
+      document.getElementById('courseModalTitle').textContent = course ? 'تعديل المادة' : 'إضافة مادة جديدة';
+      document.getElementById('cId').value = course ? String(course.CourseId ?? course.courseId) : '';
+      document.getElementById('cKey').value = course ? (course.CourseKey ?? course.courseKey ?? '') : '';
+      document.getElementById('cKey').disabled = Boolean(course);
+      document.getElementById('cTitleAr').value = course ? fixMojibake(course.TitleAr ?? course.titleAr ?? '') : '';
+      document.getElementById('cTitleEn').value = course ? (course.TitleEn ?? course.titleEn ?? '') : '';
+      document.getElementById('cPageUrl').value = course ? (course.PageUrl ?? course.pageUrl ?? '') : '';
+      document.getElementById('cLevel').value = course ? String(course.StudyLevel ?? course.studyLevel ?? 3) : '3';
+      document.getElementById('cTerm').value = course ? String(course.Term ?? course.term ?? 1) : '1';
+      document.getElementById('cPublished').checked = course ? Boolean(course.IsPublished ?? course.isPublished ?? true) : true;
+      document.getElementById('courseModal').classList.add('open');
+    };
+
+    async function loadCoursesAdmin() {
+      const res = await apiFetch('/api/admin/courses');
+      const d = await res.json();
+      coursesCache = d.courses || [];
+      populateCourseDropdowns();
+      document.getElementById('coursesCount').textContent = String(coursesCache.length);
+      const tb = document.getElementById('coursesBody'); tb.innerHTML = '';
+      coursesCache.forEach(c => {
+        const id = c.CourseId ?? c.courseId;
+        let pub = Boolean(c.IsPublished ?? c.isPublished ?? true);
+        const pageUrl = c.PageUrl ?? c.pageUrl ?? '';
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td></td><td></td><td></td><td></td><td></td><td><span class="badge"></span></td><td><div class="row-acts"></div></td>';
+        tr.children[0].textContent = fixMojibake(c.TitleAr ?? c.titleAr ?? '');
+        tr.children[1].textContent = LVL_MAP[Number(c.StudyLevel ?? c.studyLevel)] || '—';
+        tr.children[2].textContent = 'ترم ' + (c.Term ?? c.term ?? 1);
+        tr.children[3].textContent = String(c.LessonsCount ?? c.lessonsCount ?? 0);
+        tr.children[4].textContent = String(c.ExamsCount ?? c.examsCount ?? 0);
+        const badge = tr.children[5].firstChild;
+        badge.className = 'badge ' + (pub ? 'green' : 'muted');
+        badge.textContent = pub ? 'منشورة' : 'مخفية';
+
+        const wrap = tr.children[6].firstChild;
+        if (pageUrl) {
+          const lnk = document.createElement('a'); lnk.className = 'act-btn'; lnk.href = pageUrl; lnk.target = '_blank'; lnk.textContent = 'فتح'; lnk.style.textDecoration = 'none';
+          wrap.appendChild(lnk);
+        }
+        const bEdit = document.createElement('button'); bEdit.className = 'act-btn'; bEdit.textContent = 'تعديل';
+        bEdit.onclick = () => window.openCourseModal(c);
+
+        const bTog = document.createElement('button'); bTog.className = 'act-btn'; bTog.textContent = pub ? 'إخفاء' : 'نشر';
+        bTog.onclick = async () => {
+          bTog.disabled = true;
+          const nextPub = !pub;
+          const r = await apiFetch('/api/admin/courses/' + id + '/published', { method: 'PATCH', body: JSON.stringify({ isPublished: nextPub }) });
+          bTog.disabled = false;
+          if (r.ok) {
+            pub = nextPub;
+            if ('IsPublished' in c) c.IsPublished = nextPub; else c.isPublished = nextPub;
+            broadcastAdminSync('course_visibility');
+            toast(nextPub ? 'تم نشر المادة' : 'تم إخفاء المادة', 'ok');
+            await loadCoursesAdmin().catch(() => {});
+          } else toast('تعذّر التحديث', 'err');
+        };
+
+        const bDel = document.createElement('button'); bDel.className = 'act-btn danger'; bDel.textContent = 'حذف';
+        bDel.onclick = async () => {
+          if (!confirm('حذف مادة «' + fixMojibake(c.TitleAr ?? c.titleAr ?? '') + '» نهائياً؟')) return;
+          bDel.disabled = true;
+          const r = await apiFetch('/api/admin/courses/' + id, { method: 'DELETE' });
+          if (r.ok) { broadcastAdminSync('course_deleted'); toast('تم حذف المادة', 'ok'); await loadCoursesAdmin().catch(() => {}); await loadAnalytics().catch(() => {}); }
+          else { bDel.disabled = false; const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر الحذف', 'err'); }
+        };
+        wrap.append(bEdit, bTog, bDel);
         tb.appendChild(tr);
       });
     }
@@ -941,17 +1194,82 @@
     async function loadAudit() {
       const res = await apiFetch('/api/admin/audit');
       const d = await res.json();
+      auditCache = d.logs || [];
+      document.getElementById('auditCount').textContent = String(auditCache.length);
       const tb = document.getElementById('auditBody'); tb.innerHTML = '';
-      (d.logs || []).forEach(l => {
+      auditCache.forEach(l => {
+        const id = l.ActivityId ?? l.activityId;
         const tr = document.createElement('tr');
         const ts = String(l.OccurredAt ?? l.occurredAt ?? '').replace('T', ' ').slice(0, 16);
-        tr.innerHTML = '<td dir="ltr"></td><td></td><td><span class="badge muted"></span></td><td></td>';
+        tr.innerHTML = '<td dir="ltr"></td><td></td><td><span class="badge muted"></span></td><td></td><td></td>';
         tr.children[0].textContent = ts;
         tr.children[1].textContent = fixMojibake(l.DisplayName ?? l.displayName ?? l.Email ?? l.email ?? '—');
         tr.children[2].firstChild.textContent = l.ActionName ?? l.actionName ?? '';
         tr.children[3].textContent = fixMojibake(l.Details ?? l.details ?? '—');
+        const del = document.createElement('button'); del.className = 'act-btn danger'; del.textContent = 'حذف';
+        del.onclick = async () => {
+          const r = await apiFetch('/api/admin/audit/' + id, { method: 'DELETE' });
+          if (r.ok) { tr.remove(); auditCache = auditCache.filter(x => (x.ActivityId ?? x.activityId) !== id); document.getElementById('auditCount').textContent = String(auditCache.length); }
+        };
+        tr.children[4].appendChild(del);
         tb.appendChild(tr);
       });
+    }
+
+    async function loadGrowthChart() {
+      const wrap = document.getElementById('growthChartWrap'); const badge = document.getElementById('growthTotalBadge');
+      if (!wrap) return;
+      try {
+        const res = await apiFetch('/api/admin/growth'); const d = await res.json();
+        const days = d.days || [];
+        const total = days.reduce((a, x) => a + Number(x.NewStudents ?? x.newStudents ?? 0), 0);
+        if (badge) badge.textContent = total + ' طالب جديد';
+        const maxV = Math.max(1, ...days.map(x => Number(x.NewStudents ?? x.newStudents ?? 0)));
+        const W = 680, H = 140, padL = 20, padR = 20, padT = 16, padB = 26;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const step = innerW / Math.max(1, days.length); const bw = Math.max(6, step - 4);
+        let bars = '';
+        days.forEach((x, i) => {
+          const val = Number(x.NewStudents ?? x.newStudents ?? 0);
+          const bh = Math.max(3, Math.round((val / maxV) * innerH));
+          const px = padL + i * step; const py = padT + (innerH - bh);
+          const dt = String(x.SignupDate ?? x.signupDate ?? '').slice(5, 10);
+          bars += '<rect x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" fill="' + (val > 0 ? '#ef233c' : 'rgba(156,163,175,0.22)') + '"><title>' + dt + ': ' + val + '</title></rect>';
+          if (i % 5 === 0 || i === days.length - 1) bars += '<text x="' + (px + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">' + dt + '</text>';
+        });
+        wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;min-width:460px;height:145px;display:block;">' + bars + '</svg>';
+      } catch (_) {}
+    }
+
+    async function openStudentDetail(uid) {
+      activeDetailUserId = uid;
+      const res = await apiFetch('/api/admin/users/' + uid);
+      if (!res.ok) { toast('تعذّر تحميل ملف الطالب', 'err'); return; }
+      const d = await res.json(); const p = d.profile || {};
+      const rolesStr = String(p.Roles ?? p.roles ?? 'student');
+      const isEditor = rolesStr.toLowerCase().split(',').map(x => x.trim()).includes('content_editor');
+      document.getElementById('detailModalTitle').textContent = 'ملف الطالب: ' + fixMojibake(p.DisplayName ?? p.displayName ?? '');
+      document.getElementById('detailHeader').innerHTML =
+        '<div><strong>الإيميل:</strong> <span dir="ltr">' + (p.Email ?? p.email ?? '—') + '</span></div>' +
+        '<div><strong>المستوى:</strong> ' + (LVL_MAP[Number(p.StudyLevel ?? p.studyLevel)] || 'غير محدد') + ' · <strong>الشعبة:</strong> ' + ((p.Lang ?? p.lang) === 'en' ? 'إنجليزي' : 'عربي') + '</div>' +
+        '<div><strong>الأدوار:</strong> <span class="badge red">' + rolesStr + '</span></div>';
+      const edBtn = document.getElementById('detailToggleEditorBtn');
+      edBtn.textContent = isEditor ? 'سحب الصلاحية' : 'منح الصلاحية';
+      edBtn.onclick = async () => {
+        const r = await apiFetch('/api/admin/users/' + uid + '/editor-role', { method: 'PATCH', body: JSON.stringify({ grant: !isEditor }) });
+        if (r.ok) { toast('تم تحديث الصلاحية', 'ok'); openStudentDetail(uid); loadAnalytics(); }
+      };
+      const cw = document.getElementById('detailCoursesList'); cw.innerHTML = '';
+      (d.courses || []).forEach(c => {
+        const pct = Math.round(Number(c.ProgressPct ?? c.progressPct ?? 0));
+        const row = document.createElement('div'); row.className = 'bar-row'; row.style.gridTemplateColumns = '130px 1fr 78px';
+        row.innerHTML = '<span></span><div class="bar-track"><div class="bar-fill"></div></div><span style="text-align:left;"></span>';
+        row.children[0].textContent = fixMojibake(c.TitleAr ?? c.titleAr ?? '');
+        row.querySelector('.bar-fill').style.width = pct + '%';
+        row.children[2].textContent = (c.DoneLessons ?? c.doneLessons ?? 0) + '/' + (c.TotalLessons ?? c.totalLessons ?? 0) + ' (' + pct + '%)';
+        cw.appendChild(row);
+      });
+      document.getElementById('detailModal').classList.add('open');
     }
 
     const VIEW_TITLES = {
@@ -962,267 +1280,169 @@
       courses: 'المواد الدراسية · Courses',
       audit: 'سجل النشاط · Audit Log'
     };
-
-    function switchView(v) {
+    window.switchView = (v) => {
       currentView = v;
       document.querySelectorAll('.sb-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
-      Object.keys(VIEW_TITLES).forEach(k => {
-        document.getElementById('view-' + k).style.display = k === v ? 'block' : 'none';
-      });
+      Object.keys(VIEW_TITLES).forEach(k => { document.getElementById('view-' + k).style.display = k === v ? 'block' : 'none'; });
       document.getElementById('viewTitle').textContent = VIEW_TITLES[v] || '';
       document.getElementById('sidebar').classList.remove('open');
       document.getElementById('sbBackdrop').classList.remove('open');
-      if (v === 'announcements') loadAnnouncements();
-      if (v === 'exams') loadExams();
+      if (v === 'announcements') { loadCoursesAdmin().catch(() => {}); loadAnnouncements(); }
+      if (v === 'exams') { loadCoursesAdmin().catch(() => {}); loadExams(); }
       if (v === 'courses') loadCoursesAdmin();
       if (v === 'audit') loadAudit();
-    }
+    };
 
-    // Wire UI
+    // Wire UI Controls
     applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
     document.getElementById('themeToggleBtn').onclick = () => {
       const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      localStorage.setItem(THEME_KEY, next);
-      applyTheme(next);
+      localStorage.setItem(THEME_KEY, next); applyTheme(next);
     };
-    document.getElementById('hamburgerBtn').onclick = () => {
-      document.getElementById('sidebar').classList.toggle('open');
-      document.getElementById('sbBackdrop').classList.toggle('open');
-    };
-    document.getElementById('sbBackdrop').onclick = () => {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('sbBackdrop').classList.remove('open');
-    };
-    document.querySelectorAll('.sb-btn').forEach(b => b.onclick = () => switchView(b.dataset.view));
+    document.getElementById('hamburgerBtn').onclick = () => { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sbBackdrop').classList.toggle('open'); };
+    document.getElementById('sbBackdrop').onclick = () => { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sbBackdrop').classList.remove('open'); };
+    document.querySelectorAll('.sb-btn').forEach(b => b.onclick = () => window.switchView(b.dataset.view));
     document.getElementById('globalRefreshBtn').onclick = () => {
       loadAnalytics();
       if (currentView === 'announcements') loadAnnouncements();
       if (currentView === 'exams') loadExams();
       if (currentView === 'courses') loadCoursesAdmin();
       if (currentView === 'audit') loadAudit();
-      toast('تم التحديث ✓', 'ok');
+      toast('تم التحديث', 'ok');
     };
-    document.getElementById('admLogoutBtn').onclick = () => {
-      localStorage.removeItem(AUTH_KEY);
-      window.location.href = 'index.html';
-    };
+    document.getElementById('admLogoutBtn').onclick = () => { localStorage.removeItem(AUTH_KEY); window.location.href = 'index.html'; };
 
-    ['fSearch', 'fLevel', 'fLang', 'fStatus'].forEach(id => {
-      document.getElementById(id).addEventListener(id === 'fSearch' ? 'input' : 'change', renderStudents);
-    });
-    document.getElementById('clearFiltersBtn').onclick = () => {
-      ['fSearch', 'fLevel', 'fLang', 'fStatus'].forEach(id => document.getElementById(id).value = '');
-      renderStudents();
-    };
+    ['fSearch', 'fLevel', 'fLang', 'fStatus'].forEach(id => document.getElementById(id).addEventListener(id === 'fSearch' ? 'input' : 'change', renderStudents));
+    document.getElementById('clearFiltersBtn').onclick = () => { ['fSearch', 'fLevel', 'fLang', 'fStatus'].forEach(id => document.getElementById(id).value = ''); renderStudents(); };
     document.getElementById('exportCsvBtn').onclick = () => {
-      const rows = [['Name', 'Email', 'Level', 'Track', 'CompletedLessons', 'Active', 'CreatedAt']];
-      getFilteredUsers().forEach(u => rows.push([
-        fixMojibake(u.DisplayName ?? u.displayName ?? ''),
-        u.Email ?? u.email ?? '',
-        u.StudyLevel ?? u.studyLevel ?? '',
-        u.Lang ?? u.lang ?? '',
-        u.DoneLessons ?? u.doneLessons ?? 0,
-        (u.IsActive ?? u.isActive) ? 'Yes' : 'No',
-        String(u.CreatedAt ?? u.createdAt ?? '').slice(0, 10)
-      ]));
-      const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
-      a.download = 'students_export.csv';
-      a.click();
+      const rows = [['Name','Email','Level','Track','CompletedLessons','Active','LastLoginAt','CreatedAt']];
+      getFilteredUsers().forEach(u => rows.push([fixMojibake(u.DisplayName ?? u.displayName ?? ''), u.Email ?? u.email ?? '', u.StudyLevel ?? u.studyLevel ?? '', u.Lang ?? u.lang ?? '', u.DoneLessons ?? u.doneLessons ?? 0, (u.IsActive ?? u.isActive) ? 'Yes' : 'No', String(u.LastLoginAt ?? u.lastLoginAt ?? ''), String(u.CreatedAt ?? u.createdAt ?? '').slice(0, 10)]));
+      const csv = '﻿' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'students_export.csv'; a.click();
     };
 
-    // Create / Edit student modal
+    // Modals: User / Password / Detail / Course
     document.getElementById('openCreateModalBtn').onclick = () => {
       document.getElementById('userModalTitle').textContent = 'إضافة طالب جديد';
-      document.getElementById('uId').value = '';
-      document.getElementById('userForm').reset();
-      document.getElementById('uEmailWrap').style.display = 'block';
-      document.getElementById('uPassWrap').style.display = 'block';
+      document.getElementById('uId').value = ''; document.getElementById('userForm').reset();
+      document.getElementById('uEmailWrap').style.display = 'block'; document.getElementById('uPassWrap').style.display = 'block';
       document.getElementById('userModal').classList.add('open');
     };
     document.getElementById('closeUserModal').onclick = () => document.getElementById('userModal').classList.remove('open');
     document.getElementById('userForm').onsubmit = async (e) => {
       e.preventDefault();
       const uid = document.getElementById('uId').value;
-      const payload = {
-        displayName: document.getElementById('uName').value.trim(),
-        studyLevel: Number(document.getElementById('uLevel').value),
-        lang: document.getElementById('uLang').value
-      };
+      const payload = { displayName: document.getElementById('uName').value.trim(), studyLevel: Number(document.getElementById('uLevel').value), lang: document.getElementById('uLang').value };
       let r;
-      if (uid) {
-        r = await apiFetch('/api/admin/users/' + uid, { method: 'PUT', body: JSON.stringify(payload) });
-      } else {
-        payload.email = document.getElementById('uEmail').value.trim().toLowerCase();
-        payload.password = document.getElementById('uPass').value;
-        r = await apiFetch('/api/admin/users', { method: 'POST', body: JSON.stringify(payload) });
-      }
-      if (r.ok) {
-        document.getElementById('userModal').classList.remove('open');
-        broadcastAdminSync(uid ? 'user_updated' : 'user_created');
-        toast(uid ? 'تم تعديل الطالب ✓' : 'تم إضافة الطالب ✓', 'ok');
-        await loadAnalytics();
-      } else {
-        const er = await r.json().catch(() => ({}));
-        toast(er.error || 'تعذّر الحفظ', 'err');
-      }
+      if (uid) r = await apiFetch('/api/admin/users/' + uid, { method: 'PUT', body: JSON.stringify(payload) });
+      else { payload.email = document.getElementById('uEmail').value.trim().toLowerCase(); payload.password = document.getElementById('uPass').value; r = await apiFetch('/api/admin/users', { method: 'POST', body: JSON.stringify(payload) }); }
+      if (r.ok) { document.getElementById('userModal').classList.remove('open'); broadcastAdminSync('user_saved'); toast(uid ? 'تم تعديل الطالب' : 'تم إضافة الطالب', 'ok'); await loadAnalytics(); }
+      else { const er = await r.json().catch(() => ({})); toast(er.error || 'تعذّر الحفظ', 'err'); }
     };
-
-    // Reset password modal
     document.getElementById('closePwModal').onclick = () => document.getElementById('pwModal').classList.remove('open');
     document.getElementById('pwForm').onsubmit = async (e) => {
       e.preventDefault();
-      const uid = document.getElementById('pwUserId').value;
-      const newPassword = document.getElementById('pwNewInp').value;
-      const r = await apiFetch('/api/admin/users/' + uid + '/reset-password', { method: 'POST', body: JSON.stringify({ newPassword }) });
-      if (r.ok) {
-        document.getElementById('pwModal').classList.remove('open');
-        toast('تم تحديث الباسورد المؤقت ✓', 'ok');
-      } else {
-        const er = await r.json().catch(() => ({}));
-        toast(er.error || 'تعذّر تغيير الباسورد', 'err');
-      }
+      const r = await apiFetch('/api/admin/users/' + document.getElementById('pwUserId').value + '/reset-password', { method: 'POST', body: JSON.stringify({ newPassword: document.getElementById('pwNewInp').value }) });
+      if (r.ok) { document.getElementById('pwModal').classList.remove('open'); toast('تم تحديث الباسورد', 'ok'); }
+      else toast('تعذّر تحديث الباسورد', 'err');
     };
-
-    // Announcements form
-    document.getElementById('annForm').onsubmit = async (e) => {
-      e.preventDefault();
-      const r = await apiFetch('/api/admin/announcements', {
-        method: 'POST',
-        body: JSON.stringify({
-          titleAr: document.getElementById('annTitle').value.trim(),
-          bodyAr: document.getElementById('annBody').value.trim(),
-          courseId: null
-        })
-      });
-      if (r.ok) {
-        document.getElementById('annForm').reset();
-        broadcastAdminSync('announcement_created');
-        toast('تم نشر الإعلان ✓', 'ok');
-        await loadAnnouncements();
-      } else {
-        toast('تعذّر نشر الإعلان', 'err');
-      }
-    };
-
-    async function loadGrowthChart() {
-      const wrap = document.getElementById('growthChartWrap');
-      const badge = document.getElementById('growthTotalBadge');
-      if (!wrap) return;
-      try {
-        const res = await apiFetch('/api/admin/growth');
-        const d = await res.json();
-        const days = d.days || [];
-        const total = days.reduce((a, x) => a + Number(x.NewStudents ?? x.newStudents ?? 0), 0);
-        if (badge) badge.textContent = total + ' طالب جديد';
-        const maxV = Math.max(1, ...days.map(x => Number(x.NewStudents ?? x.newStudents ?? 0)));
-        const W = 680, H = 140, padL = 20, padR = 20, padT = 16, padB = 26;
-        const innerW = W - padL - padR, innerH = H - padT - padB;
-        const step = innerW / Math.max(1, days.length);
-        const bw = Math.max(6, step - 4);
-        let bars = '';
-        days.forEach((x, i) => {
-          const val = Number(x.NewStudents ?? x.newStudents ?? 0);
-          const bh = Math.max(3, Math.round((val / maxV) * innerH));
-          const px = padL + i * step;
-          const py = padT + (innerH - bh);
-          const dt = String(x.SignupDate ?? x.signupDate ?? '').slice(5, 10);
-          bars += '<rect x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" fill="' + (val > 0 ? '#ef233c' : 'rgba(156,163,175,0.22)') + '"><title>' + dt + ': ' + val + '</title></rect>';
-          if (i % 5 === 0 || i === days.length - 1) {
-            bars += '<text x="' + (px + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">' + dt + '</text>';
-          }
-        });
-        wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;min-width:460px;height:145px;display:block;">' + bars + '</svg>';
-      } catch (_) {}
-    }
-
-    async function loadCoursesAdmin() {
-      const res = await apiFetch('/api/admin/courses');
-      const d = await res.json();
-      const tb = document.getElementById('coursesBody'); tb.innerHTML = '';
-      (d.courses || []).forEach(c => {
-        const id = c.CourseId ?? c.courseId;
-        let pub = Boolean(c.IsPublished ?? c.isPublished ?? true);
-        const tr = document.createElement('tr');
-        tr.innerHTML = '<td></td><td></td><td></td><td><span class="badge"></span></td><td></td>';
-        tr.children[0].textContent = fixMojibake(c.TitleAr ?? c.titleAr ?? '');
-        tr.children[1].textContent = LVL_MAP[Number(c.StudyLevel ?? c.studyLevel)] || '—';
-        tr.children[2].textContent = 'ترم ' + (c.Term ?? c.term ?? 1);
-        const badge = tr.children[3].firstChild;
-        badge.className = 'badge ' + (pub ? 'green' : 'muted');
-        badge.textContent = pub ? 'منشورة' : 'مخفية';
-        const btn = document.createElement('button'); btn.className = 'act-btn';
-        btn.textContent = pub ? 'إخفاء' : 'نشر';
-        btn.onclick = async () => {
-          btn.disabled = true;
-          try {
-            const nextPub = !pub;
-            const r = await apiFetch('/api/admin/courses/' + id + '/published', { method: 'PATCH', body: JSON.stringify({ isPublished: nextPub }) });
-            if (r.ok) {
-              pub = nextPub;
-              if ('IsPublished' in c) c.IsPublished = nextPub; else c.isPublished = nextPub;
-              badge.className = 'badge ' + (nextPub ? 'green' : 'muted');
-              badge.textContent = nextPub ? 'منشورة' : 'مخفية';
-              btn.textContent = nextPub ? 'إخفاء' : 'نشر';
-              broadcastAdminSync('course_visibility');
-              toast(nextPub ? 'تم نشر المادة فوراً ✓' : 'تم إخفاء المادة فوراً ✓', 'ok');
-              await loadCoursesAdmin().catch(() => {});
-            } else {
-              const e = await r.json().catch(() => ({})); toast(e.error || 'تعذّر تحديث حالة المادة', 'err');
-            }
-          } finally { btn.disabled = false; }
-        };
-        tr.children[4].appendChild(btn);
-        tb.appendChild(tr);
-      });
-    }
-
-    async function openStudentDetail(uid) {
-      activeDetailUserId = uid;
-      const res = await apiFetch('/api/admin/users/' + uid);
-      if (!res.ok) { toast('تعذّر تحميل ملف الطالب', 'err'); return; }
-      const d = await res.json();
-      const p = d.profile || {};
-      const rolesStr = String(p.Roles ?? p.roles ?? 'student');
-      const isEditor = rolesStr.toLowerCase().split(',').map(x => x.trim()).includes('content_editor');
-      document.getElementById('detailModalTitle').textContent = 'ملف الطالب: ' + fixMojibake(p.DisplayName ?? p.displayName ?? '');
-      document.getElementById('detailHeader').innerHTML =
-        '<div><strong>الإيميل:</strong> <span dir="ltr">' + (p.Email ?? p.email ?? '—') + '</span></div>' +
-        '<div><strong>المستوى:</strong> ' + (LVL_MAP[Number(p.StudyLevel ?? p.studyLevel)] || 'غير محدد') +
-        ' · <strong>الشعبة:</strong> ' + ((p.Lang ?? p.lang) === 'en' ? 'إنجليزي' : 'عربي') +
-        ' · <strong>أطول Streak:</strong> ' + (p.MaxStreak ?? p.maxStreak ?? 0) + ' يوم</div>' +
-        '<div><strong>الأدوار:</strong> <span class="badge red">' + rolesStr + '</span></div>';
-
-      const edBtn = document.getElementById('detailToggleEditorBtn');
-      edBtn.textContent = isEditor ? 'سحب الصلاحية' : 'منح الصلاحية';
-      edBtn.onclick = async () => {
-        const r = await apiFetch('/api/admin/users/' + uid + '/editor-role', { method: 'PATCH', body: JSON.stringify({ grant: !isEditor }) });
-        if (r.ok) { toast('تم تحديث الصلاحية ✓', 'ok'); openStudentDetail(uid); loadAnalytics(); }
-      };
-
-      const cw = document.getElementById('detailCoursesList'); cw.innerHTML = '';
-      const courses = d.courses || [];
-      if (!courses.length) {
-        cw.innerHTML = '<div style="color:var(--muted);font-size:0.82rem;">مفيش تقدم مسجل لسه.</div>';
-      } else {
-        courses.forEach(c => {
-          const pct = Math.round(Number(c.ProgressPct ?? c.progressPct ?? 0));
-          const row = document.createElement('div');
-          row.className = 'bar-row';
-          row.style.gridTemplateColumns = '130px 1fr 78px';
-          row.innerHTML = '<span></span><div class="bar-track"><div class="bar-fill"></div></div><span style="text-align:left;"></span>';
-          row.children[0].textContent = fixMojibake(c.TitleAr ?? c.titleAr ?? '');
-          row.querySelector('.bar-fill').style.width = pct + '%';
-          row.children[2].textContent = (c.DoneLessons ?? c.doneLessons ?? 0) + '/' + (c.TotalLessons ?? c.totalLessons ?? 0) + ' (' + pct + '%)';
-          cw.appendChild(row);
-        });
-      }
-      document.getElementById('detailModal').classList.add('open');
-    }
     document.getElementById('closeDetailModal').onclick = () => { activeDetailUserId = 0; document.getElementById('detailModal').classList.remove('open'); };
 
-    // Cross-tab sync: immediately refresh when another tab deletes/updates data
+    // Course modal
+    document.getElementById('openCourseModalBtn').onclick = () => window.openCourseModal();
+    document.getElementById('closeCourseModal').onclick = () => document.getElementById('courseModal').classList.remove('open');
+    document.getElementById('courseForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('cId').value;
+      const payload = {
+        courseKey: document.getElementById('cKey').value.trim().toLowerCase(),
+        titleAr: document.getElementById('cTitleAr').value.trim(),
+        titleEn: document.getElementById('cTitleEn').value.trim(),
+        studyLevel: Number(document.getElementById('cLevel').value),
+        term: Number(document.getElementById('cTerm').value),
+        pageUrl: document.getElementById('cPageUrl').value.trim() || null,
+        isPublished: document.getElementById('cPublished').checked
+      };
+      const r = id
+        ? await apiFetch('/api/admin/courses/' + id, { method: 'PUT', body: JSON.stringify(payload) })
+        : await apiFetch('/api/admin/courses', { method: 'POST', body: JSON.stringify(payload) });
+      if (r.ok) { document.getElementById('courseModal').classList.remove('open'); broadcastAdminSync('course_saved'); toast(id ? 'تم تعديل المادة' : 'تم إضافة المادة', 'ok'); await loadCoursesAdmin(); await loadAnalytics(); }
+      else { const er = await r.json().catch(() => ({})); toast(er.error || 'تعذّر حفظ المادة', 'err'); }
+    };
+
+    // Announcements Create / Edit
+    const resetAnnForm = () => {
+      document.getElementById('annForm').reset();
+      document.getElementById('annEditId').value = '';
+      document.getElementById('annFormHeading').textContent = 'نشر إعلان أو عرض جديد';
+      document.getElementById('annSubmitBtn').textContent = 'حفظ ونشر الإعلان';
+      document.getElementById('annCancelEditBtn').style.display = 'none';
+    };
+    document.getElementById('annCancelEditBtn').onclick = resetAnnForm;
+    document.getElementById('annForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('annEditId').value;
+      const link = document.getElementById('annSponsorTag').value.trim();
+      const bodyRaw = document.getElementById('annBody').value.trim();
+      const body = link ? (bodyRaw + '\n' + link) : bodyRaw;
+      const cVal = document.getElementById('annCourse').value;
+      const payload = { titleAr: document.getElementById('annTitle').value.trim(), bodyAr: body, courseId: cVal ? Number(cVal) : null, expiresAt: document.getElementById('annExpires').value || null };
+      const r = editId
+        ? await apiFetch('/api/admin/announcements/' + editId, { method: 'PUT', body: JSON.stringify(payload) })
+        : await apiFetch('/api/admin/announcements', { method: 'POST', body: JSON.stringify(payload) });
+      if (r.ok) { resetAnnForm(); broadcastAdminSync('announcement_saved'); toast(editId ? 'تم تحديث الإعلان' : 'تم نشر الإعلان', 'ok'); await loadAnnouncements(); }
+      else toast('تعذّر حفظ الإعلان', 'err');
+    };
+
+    // Exams Add Single + Bulk Import
+    document.getElementById('examAddForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const r = await apiFetch('/api/admin/exams', {
+        method: 'POST',
+        body: JSON.stringify({ courseId: Number(document.getElementById('exCourseSel').value), examType: document.getElementById('exTypeSel').value, examDate: document.getElementById('exDateInp').value })
+      });
+      if (r.ok) { broadcastAdminSync('exam_created'); toast('تم إضافة الامتحان', 'ok'); await loadExams(); await loadAnalytics(); }
+      else { const er = await r.json().catch(() => ({})); toast(er.error || 'تعذّرت الإضافة', 'err'); }
+    };
+    document.getElementById('exBulkFile').onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const rd = new FileReader(); rd.onload = () => { document.getElementById('exBulkText').value = String(rd.result || ''); }; rd.readAsText(f, 'utf-8');
+    };
+    document.getElementById('exBulkBtn').onclick = async () => {
+      const lines = document.getElementById('exBulkText').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const items = lines.map(l => {
+        const parts = l.split(/[,;|\t]/).map(x => x.trim());
+        return { course: parts[0] || '', examType: (parts[1] || 'final').toLowerCase(), examDate: parts[2] || '' };
+      }).filter(x => x.course && x.examDate);
+      if (!items.length) { toast('اكتب سطر واحد على الأقل بصيغة: المادة, final, 2027-01-15', 'err'); return; }
+      const r = await apiFetch('/api/admin/exams/bulk', { method: 'POST', body: JSON.stringify({ items }) });
+      if (r.ok) {
+        const d = await r.json();
+        broadcastAdminSync('exams_bulk');
+        toast('تم استيراد الجدول: +' + d.inserted + ' جديد، ' + d.updated + ' محدّث، ' + d.skipped + ' لم يطابق', 'ok');
+        await loadExams(); await loadAnalytics();
+      } else toast('تعذّر استيراد الجدول', 'err');
+    };
+
+    // Audit Log Export + Purge + Clear All
+    document.getElementById('exportAuditCsvBtn').onclick = () => {
+      const rows = [['Time','User','Email','Action','Details']];
+      auditCache.forEach(l => rows.push([String(l.OccurredAt ?? l.occurredAt ?? ''), fixMojibake(l.DisplayName ?? l.displayName ?? ''), l.Email ?? l.email ?? '', l.ActionName ?? l.actionName ?? '', fixMojibake(l.Details ?? l.details ?? '')]));
+      const csv = '﻿' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'audit_log_export.csv'; a.click();
+    };
+    document.getElementById('purgeOldAuditBtn').onclick = async () => {
+      if (!confirm('مسح السجلات الأقدم من 30 يوم؟')) return;
+      const r = await apiFetch('/api/admin/audit?olderThanDays=30', { method: 'DELETE' });
+      if (r.ok) { const d = await r.json(); toast('تم مسح ' + (d.count ?? 0) + ' سجل قديم', 'ok'); await loadAudit(); }
+    };
+    document.getElementById('clearAllAuditBtn').onclick = async () => {
+      if (!confirm('مسح كل سجل النشاط نهائياً؟ (صدّره CSV الأول لو محتاجه)')) return;
+      const r = await apiFetch('/api/admin/audit', { method: 'DELETE' });
+      if (r.ok) { toast('تم مسح سجل النشاط بالكامل', 'ok'); await loadAudit(); }
+    };
+
+    // Cross-tab sync
     window.addEventListener('storage', (e) => {
       if (e.key === 'ylh_admin_sync_v1') {
         loadAnalytics().catch(() => {});
@@ -1233,13 +1453,9 @@
       }
     });
 
-    // Boot check
     const auth = getAuth();
-    if (!auth || !auth.token) {
-      showGate('سجّل دخول الأول', 'محتاج تسجّل دخول بحساب الأدمن من بوابة المذاكرة عشان تفتح لوحة التحكم.');
-    } else {
-      loadAnalytics().catch(() => {});
-    }
+    if (!auth || !auth.token) showGate('سجّل دخول الأول', 'محتاج تسجّل دخول بحساب الأدمن من بوابة المذاكرة.');
+    else loadAnalytics().catch(() => {});
   })();
   </script>
   
