@@ -1,0 +1,595 @@
+// ============================================================================
+// [AR] المحرك المشترك لمنصة Almohamady Hub + مساعد AI العالمي بمكتبة 16 مهارة
+// [EN] Master Shared JS Engine + Global Scoped AI Assistant (16-Skill Library + Slash Commands)
+// ============================================================================
+(function () {
+  const THEME_KEY = 'bis_portal_theme_v1';
+  const AI_WORKER_URL = 'https://youssef-ai-proxy.jony-mohamed00000.workers.dev';
+  const AI_HIST_KEY = 'bis_portal_ai_history_v1';
+
+  // [AR] مكتبة المهارات الـ 16 المتخصصة (تعمل بضغطة واحدة أو بأمر /)
+  // [EN] 16-Skill Specialized AI Library grouped into 4 practical categories
+  const AI_SKILLS = [
+    {
+      cat: 'الفهم والمذاكرة',
+      items: [
+        { id: 'eli10', cmd: '/eli10', title: 'اشرحلي ببساطة', sub: 'بمثال من الحياة اليومية', prompt: 'اشرح لي أهم فكرة في القسم المفتوح حالياً بأبسط طريقة ممكنة مع مثال واقعي من الحياة اليومية.', sys: 'Act as a patient mentor. Explain clearly with an everyday Egyptian/business example. Avoid jargon; if you use a technical term, define it in English + Arabic.' },
+        { id: 'ar', cmd: '/ar', title: 'ترجمة + قاموس', sub: 'مصطلحات إنجليزي ↔ عربي', prompt: 'استخرج أهم 8 مصطلحات إنجليزية في القسم ده مع معناها بالعربي ومثال عملي سريع لكل مصطلح.', sys: 'Produce a clean glossary table: Term (EN) | Meaning (AR) | Real-world usage example.' },
+        { id: 'cheatsheet', cmd: '/cheatsheet', title: 'ملخص الزبدة', sub: 'ورقة مراجعة سريعة', prompt: 'اعمل لي Cheat Sheet مختصر جداً في نقاط للجزء المفتوح حالياً جاهز للمراجعة قبل أي تاسك أو إنترفيو.', sys: 'Output a high-density 1-page cheat sheet with rules, formulas, and quick decision thresholds.' },
+        { id: 'error', cmd: '/error', title: 'تحليل خطأ / معادلة', sub: 'فكك الكود أو الخطأ', prompt: 'أهلاً! ده الخطأ أو المعادلة اللي واقفة معايا (هكتبها أو أصورها): ', sys: 'Diagnose the exact root cause step-by-step, show the corrected formula/code, and explain how to avoid it next time.', fillOnly: true }
+      ]
+    },
+    {
+      cat: 'التدريب والتطبيق العملي',
+      items: [
+        { id: 'quiz', cmd: '/quiz', title: 'اختبار سريع (5 أسئلة)', sub: 'سيناريوهات سوق عمل', prompt: 'اعمل لي كويز من 5 أسئلة سيناريو عملية في موضوع الصفحة دي (من غير ما تكتب الإجابات دلوقتي؛ استناني أجاوب وتصحح لي).', sys: 'Ask 5 realistic workplace scenario questions (MCQ or short task). Wait for user answers before revealing solutions.' },
+        { id: 'lab', cmd: '/lab', title: 'تحدي عملي مصغّر', sub: 'تاسك تنفذه بإيدك', prompt: 'صمم لي مهمة عملية صغيرة (Mini Lab) أخلصها في 20 دقيقة مرتبطة بالقسم ده، مع المطلوب بالظبط والنتيجة المتوقعة.', sys: 'Create a hands-on 20-minute micro-lab with clear inputs, steps, and verifiable expected output.' },
+        { id: 'excel', cmd: '/excel', title: 'صانع معادلات Excel/SQL', sub: 'يبني المعادلة ويشرحها', prompt: 'عاوز معادلة Excel أو كويري SQL للمهمة دي: ', sys: 'Write clean, production-grade Excel formula or SQL Server query, then explain each clause line-by-line.', fillOnly: true },
+        { id: 'review', cmd: '/review', title: 'صحح حلي', sub: 'تقييم زي Senior', prompt: 'راجع الحل ده واديني ملاحظات صريحة زي Senior في شركة (الصحيح، الغلط، وإزاي أحسّنه): ', sys: 'Act as a strict but helpful Senior reviewer. Highlight what works, specific bugs/gaps, and an improved version.', fillOnly: true }
+      ]
+    },
+    {
+      cat: 'سوق العمل والبورتفوليو',
+      items: [
+        { id: 'cv', cmd: '/cv', title: 'صياغة CV Bullet', sub: 'Action + Tool + Result', prompt: 'اكتب لي 3 جمل CV احترافية بالإنجليزية (Action + Tool + Result) لمشروع مرتبط بالقسم المفتوح حالياً.', sys: 'Write ATS-friendly CV bullet points using strong action verbs, tools, and measurable outcomes (use placeholders only where user must insert real counts).' },
+        { id: 'li', cmd: '/li', title: 'بوست LinkedIn', sub: 'جاهز للنشر عن مشروعك', prompt: 'اكتب لي بوست LinkedIn احترافي ومختصر (من غير مبالغة أو كلام كليشيه) أشارك فيه مشروعي في المسار ده.', sys: 'Write a crisp, authentic LinkedIn post showing problem, tool, takeaway, and call for feedback.' },
+        { id: 'interview', cmd: '/interview', title: 'محاكاة Interview', sub: '5 أسئلة حقيقية', prompt: 'اعمل معايا محاكاة إنترفيو لوظيفة مبتدئ في المجال ده: اسألني سؤال واحد دلوقتي واستنى إجابتي قبل ما تقيم وتكمل.', sys: 'Conduct a realistic 1-question-at-a-time mock interview. Critique each answer honestly, give a stronger phrasing, then ask the next question.' },
+        { id: 'readme', cmd: '/readme', title: 'ملف README لمشروع', sub: 'جاهز لـ GitHub', prompt: 'جهّز لي قالب ملف README.md احترافي لمشروع مرتبط بالمسار ده عشان أرفعه على GitHub.', sys: 'Generate a clean GitHub README.md with Title, Overview, Tools, Data Schema, Key Insights, How to Run, and Screenshots placeholder.' }
+      ]
+    },
+    {
+      cat: 'التخطيط والأدوات',
+      items: [
+        { id: 'plan', cmd: '/plan', title: 'خطة 7 أيام', sub: 'جدول عملي سريع', prompt: 'اعمل لي خطة عملية لـ 7 أيام (ساعة يومياً) عشان أتقن القسم المفتوح حالياً وأطلع منه بتاسك أو مشروع صغير.', sys: 'Output a realistic 7-day plan (Day 1 to Day 7), 1 concrete deliverable per day, max 60 min/day.' },
+        { id: 'mistakes', cmd: '/mistakes', title: 'أغلاط المبتدئين', sub: 'فخاخ تتفاداها', prompt: 'إيه أشهر 5 غلطات بيقع فيها المبتدئين في موضوع الصفحة دي وإزاي أتجنب كل واحدة في الشغل؟', sys: 'List 5 real beginner mistakes with a clear "Do this instead" practical rule.' },
+        { id: 'tools', cmd: '/tools', title: 'ترشيح أداة مجانية', sub: 'أفضل برنامج لمهمتك', prompt: 'رشّح لي أفضل 3 أدوات مجانية أبدأ بيها في المسار ده، وإمتى أختار كل واحدة؟', sys: 'Compare 3 free real-world tools concisely (Best for, Pros, Limitation, Official site name).' },
+        { id: 'email', cmd: '/email', title: 'إيميل تقديم رسمي', sub: 'لتدريب أو شغل', prompt: 'اكتب لي إيميل تقديم قصير واحترافي بالإنجليزي لفرصة Internship أو Junior مرتبطة بالمسار ده.', sys: 'Draft one crisp, ready-to-send outreach/application email with Subject line and zero fluff.' }
+      ]
+    }
+  ];
+  const SKILL_BY_CMD = {};
+  AI_SKILLS.forEach(c => c.items.forEach(it => { SKILL_BY_CMD[it.cmd] = it; }));
+
+  // [AR] أدوات التخزين الآمن وتنسيق النصوص | [EN] Safe storage & HTML escaping helpers
+  function safeGet(k, fb) { try { return localStorage.getItem(k) ?? fb; } catch (_) { return fb; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+  function escHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function formatAiText(txt) {
+    let out = escHtml(txt);
+    out = out.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+    out = out.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    out = out.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    return out.replace(/\n/g, '<br/>');
+  }
+
+  // [AR] واجهة موحّدة لمسح التقدم ومزامنة الوضع الليلي وقائمة المهارات | [EN] Public shared helpers
+  window.PortalShared = {
+    themeKey: THEME_KEY,
+    aiWorkerUrl: AI_WORKER_URL,
+    skills: AI_SKILLS,
+    applyTheme(t) { document.documentElement.classList.toggle('dark', t === 'dark'); },
+    toggleTheme() {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      safeSet(THEME_KEY, next);
+      this.applyTheme(next);
+      return next;
+    },
+    resetCourseProgress(storageKey) {
+      try { localStorage.removeItem(storageKey); } catch (_) {}
+      document.querySelectorAll('.done, .is-done, .checked').forEach(el => el.classList.remove('done', 'is-done', 'checked'));
+      document.querySelectorAll('.sb-check, .nav-check, .check-dot, .db-sb-chk').forEach(el => { el.textContent = ''; });
+      document.querySelectorAll('#progressPct, #progPct, #sbProgPct, #mobilePct, #mobileProgressBadge').forEach(el => { el.textContent = '0%'; });
+      document.querySelectorAll('#progressFill, #progFill, #sbProgFill').forEach(el => { el.style.width = '0%'; });
+    },
+    getPageContext(activeSkillSys) {
+      const title = document.title || 'Almohamady Hub';
+      const activeTab = document.querySelector('.tab-btn.active, .ylh-tab-btn.active');
+      const tabName = activeTab ? activeTab.textContent.trim() : '';
+      return [
+        `Platform: Almohamady Hub (Practical Career Tracks — English-first with Arabic support).`,
+        `Current Page: ${title}`,
+        tabName ? `Active Section: ${tabName}` : '',
+        activeSkillSys ? `Active Skill Mode: ${activeSkillSys}` : '',
+        `Rules: Stay focused strictly on learning, career tracks, Excel, SQL, accounting, programming, CV, LinkedIn, interviews, and practical projects. Be concise, honest, and practical. If the user asks to generate a raster image, explain politely that live image generation requires a paid API endpoint not yet enabled on the free tier, and offer an SVG/diagram or step-by-step guide instead.`
+      ].filter(Boolean).join('\n');
+    }
+  };
+
+  window.PortalShared.applyTheme(safeGet(THEME_KEY, 'dark'));
+
+  // [AR] حقن زر المساعد الذكي العائم + مكتبة الـ 16 مهارة تلقائياً في كل صفحة | [EN] Auto-mount global AI widget
+  function mountGlobalAI() {
+    if (document.getElementById('aiModal') || document.querySelector('.ai-fab')) {
+      ['ylhAiFab', 'ylhAiDrawer', 'ylhAiBackdrop'].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); });
+      return;
+    }
+    if (document.getElementById('ylhAiDrawer')) return;
+
+    let history = [];
+    try { history = JSON.parse(safeGet(AI_HIST_KEY, '[]')) || []; } catch (_) { history = []; }
+    if (!Array.isArray(history)) history = [];
+    let pendingImg = null;
+    let activeSkillSys = '';
+
+    let fab = document.getElementById('ylhAiFab');
+    let fabExisted = !!fab;
+    if (!fab) {
+      fab = document.createElement('button');
+      fab.type = 'button';
+      fab.id = 'ylhAiFab';
+      fab.className = 'ylh-ai-fab';
+    }
+    fab.setAttribute('aria-label', 'Open AI Assistant');
+    /* [AR] أيقونة المساعد الذكي الموحدة SVG | [EN] Unified SVG AI Assistant button icon */
+    fab.innerHTML = '<svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span>';
+
+    const skillsHtml = AI_SKILLS.map(cat => `
+      <div class="ylh-skill-cat">${cat.cat}</div>
+      <div class="ylh-skill-grid">
+        ${cat.items.map(it => `
+          <button type="button" class="ylh-skill-card" data-skill-id="${it.id}">
+            ${it.title}
+            <small>${it.sub} · ${it.cmd}</small>
+          </button>
+        `).join('')}
+      </div>
+    `).join('');
+
+    const drawer = document.createElement('aside');
+    drawer.id = 'ylhAiDrawer';
+    drawer.className = 'ylh-ai-drawer';
+    drawer.setAttribute('aria-label', 'Almohamady Hub AI Assistant');
+    drawer.innerHTML = `
+      <div class="ylh-ai-head">
+        <div>
+          <strong><svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg> مساعد المنصة الذكي</strong>
+          <small>16 مهارة جاهزة · نص + تحليل صور + /أوامر</small>
+        </div>
+        <div class="ylh-ai-head-actions">
+          <button type="button" class="ylh-ai-skills-btn" id="ylhAiSitesToggle" title="مواقع مفيدة للمذاكرة والشغل"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> مواقع</button>
+          <button type="button" class="ylh-ai-skills-btn" id="ylhAiSkillsToggle"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> مهارات (16)</button>
+          <button type="button" class="ylh-ai-icon-btn" id="ylhAiClear" title="مسح المحادثة" aria-label="مسح المحادثة"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+          <button type="button" class="ylh-ai-icon-btn" id="ylhAiClose" title="إغلاق" aria-label="إغلاق"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+      </div>
+      <div class="ylh-ai-skills-panel" id="ylhAiSkillsPanel">${skillsHtml}</div>
+      <div id="ylhAiSitesPanel" style="display:none;max-height:260px;overflow-y:auto;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(17,19,24,.96);"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:12.5px;">مواقع مفيدة للمذاكرة والتعلم والشغل</strong><a href="resources.html" style="font-size:11px;color:#ef233c;font-weight:700;text-decoration:none;">كل المصادر ↗</a></div><div style="margin-bottom:9px;"><div style="font-size:11px;font-weight:800;color:#ef233c;margin-bottom:5px;">مذاكرة وكورسات · Study</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">Google Scholar</b><small style="opacity:.72;">أبحاث ومصادر علمية</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://www.khanacademy.org/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">Khan Academy</b><small style="opacity:.72;">رياضة وإحصاء واقتصاد مجاناً</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">Coursera Audit</b><small style="opacity:.72;">كورسات جامعات عالمية</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">freeCodeCamp</b><small style="opacity:.72;">تدريب برمجة وشهادات مجانية</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a></div></div><div style="margin-bottom:9px;"><div style="font-size:11px;font-weight:800;color:#ef233c;margin-bottom:5px;">تدريب عملي وكود · Practice</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><a href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">SQLBolt</b><small style="opacity:.72;">تطبيق SQL مباشرة في المتصفح</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">LeetCode</b><small style="opacity:.72;">مسائل مقابلات وخوارزميات</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">MDN Web Docs</b><small style="opacity:.72;">المرجع الرسمي للويب</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://www.kaggle.com/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">Kaggle</b><small style="opacity:.72;">Datasets ومشاريع داتا وAI</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a></div></div><div style="margin-bottom:9px;"><div style="font-size:11px;font-weight:800;color:#ef233c;margin-bottom:5px;">شغل وفريلانس · Jobs & Work</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">LinkedIn Jobs</b><small style="opacity:.72;">وظائف وتدريبات يومية</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://wuzzuf.net/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">Wuzzuf</b><small style="opacity:.72;">وظائف مصر والشركات المحلية</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://www.upwork.com/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">Upwork</b><small style="opacity:.72;">فريلانس عالمي</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://mostaql.com/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">Mostaql · مستقل</b><small style="opacity:.72;">فريلانس عربي</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a></div></div><div style="margin-bottom:9px;"><div style="font-size:11px;font-weight:800;color:#ef233c;margin-bottom:5px;">تصميم وتوثيق · Design & Docs</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">Figma</b><small style="opacity:.72;">تصميم واجهات UI/UX</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">Canva</b><small style="opacity:.72;">بوستات وعروض سريعة</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">Excalidraw</b><small style="opacity:.72;">رسم مخططات وأفكار</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a><a href="https://tinypng.com/" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;font-size:12px;"><span><b style="display:block;">TinyPNG</b><small style="opacity:.72;">ضغط صور قبل رفعها</small></span><span style="color:#ef233c;font-weight:800;">↗</span></a></div></div></div>
+      <div class="ylh-ai-chips" id="ylhAiChips">
+        <button type="button" class="ylh-ai-chip" data-cmd="/eli10"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg> اشرحلي</button>
+        <button type="button" class="ylh-ai-chip" data-cmd="/quiz"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> كويز</button>
+        <button type="button" class="ylh-ai-chip" data-cmd="/cv"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg> CV</button>
+        <button type="button" class="ylh-ai-chip" data-cmd="/li"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn</button>
+        <button type="button" class="ylh-ai-chip" data-cmd="/plan"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg> خطة 7 أيام</button>
+      </div>
+      <div class="ylh-ai-msgs" id="ylhAiMsgs"></div>
+      <div class="ylh-ai-preview" id="ylhAiPreview">
+        <img id="ylhAiPreviewImg" alt="preview" src="" />
+        <span id="ylhAiPreviewName" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+        <button type="button" class="ylh-ai-icon-btn" id="ylhAiRemoveImg" title="إزالة الصورة" aria-label="إزالة الصورة"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <form class="ylh-ai-form" id="ylhAiForm">
+        <input type="file" id="ylhAiFile" accept="image/*" capture="environment" style="display:none;" />
+        <button type="button" class="ylh-ai-icon-btn" id="ylhAiAttach" title="صوّر أو ارفع صورة" aria-label="صوّر أو ارفع صورة"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></button>
+        <input type="text" class="ylh-ai-input" id="ylhAiInput" placeholder="اكتب سؤالك أو /quiz أو /cv..." autocomplete="off" />
+        <button type="submit" class="ylh-ai-send" id="ylhAiSend">إرسال</button>
+      </form>
+    `;
+
+    if (!fabExisted) document.body.appendChild(fab);
+    document.body.appendChild(drawer);
+
+    const msgsEl = drawer.querySelector('#ylhAiMsgs');
+    const formEl = drawer.querySelector('#ylhAiForm');
+    const inpEl = drawer.querySelector('#ylhAiInput');
+    const sendBtn = drawer.querySelector('#ylhAiSend');
+    const fileEl = drawer.querySelector('#ylhAiFile');
+    const previewEl = drawer.querySelector('#ylhAiPreview');
+    const previewImg = drawer.querySelector('#ylhAiPreviewImg');
+    const previewName = drawer.querySelector('#ylhAiPreviewName');
+    const skillsToggle = drawer.querySelector('#ylhAiSkillsToggle');
+    const skillsPanel = drawer.querySelector('#ylhAiSkillsPanel');
+    const sitesToggle = drawer.querySelector('#ylhAiSitesToggle');
+    const sitesPanel = drawer.querySelector('#ylhAiSitesPanel');
+    if (sitesToggle && sitesPanel) {
+      sitesToggle.addEventListener('click', () => {
+        const open = sitesPanel.style.display === 'block';
+        sitesPanel.style.display = open ? 'none' : 'block';
+        if (!open && skillsPanel) skillsPanel.classList.remove('open');
+      });
+    }
+
+    function saveHist() { safeSet(AI_HIST_KEY, JSON.stringify(history.slice(-40))); }
+    function appendMsg(role, text, imgUrl) {
+      const div = document.createElement('div');
+      div.className = 'ylh-ai-msg ' + (role === 'user' ? 'user' : 'bot');
+      let html = '';
+      if (imgUrl) html += `<img class="ylh-ai-thumb" src="${imgUrl}" alt="attached" />`;
+      html += formatAiText(text);
+      div.innerHTML = html;
+      msgsEl.appendChild(div);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+      return div;
+    }
+
+    function renderAll() {
+      msgsEl.innerHTML = '';
+      if (!history.length) {
+        appendMsg('bot', 'أهلاً بيك! أنا مساعد Almohamady Hub وعندي **16 مهارة جاهزة** (دوس **مهارات** فوق أو اكتب أمر زي `/quiz`، `/cv`، `/plan`، `/ar`) وكمان تقدر تصوّر أي مسألة أو شاشة وتبعتها 📷');
+        return;
+      }
+      history.slice(-20).forEach(m => appendMsg(m.role, m.text));
+    }
+    renderAll();
+
+    fab.addEventListener('click', () => {
+      drawer.classList.toggle('open');
+      if (drawer.classList.contains('open')) inpEl.focus();
+    });
+    drawer.querySelector('#ylhAiClose').addEventListener('click', () => drawer.classList.remove('open'));
+    drawer.querySelector('#ylhAiClear').addEventListener('click', () => {
+      history = []; activeSkillSys = ''; saveHist(); renderAll();
+    });
+    skillsToggle.addEventListener('click', () => {
+      const open = skillsPanel.classList.toggle('open');
+      skillsToggle.classList.toggle('open', open);
+    });
+
+    function runSkill(skill) {
+      if (!skill) return;
+      activeSkillSys = skill.sys || '';
+      skillsPanel.classList.remove('open');
+      skillsToggle.classList.remove('open');
+      if (skill.fillOnly) {
+        inpEl.value = skill.prompt;
+        inpEl.focus();
+      } else {
+        sendQuery(skill.prompt, skill.sys);
+      }
+    }
+
+    drawer.querySelectorAll('.ylh-skill-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.skillId;
+        let found = null;
+        AI_SKILLS.forEach(c => c.items.forEach(it => { if (it.id === id) found = it; }));
+        runSkill(found);
+      });
+    });
+
+    drawer.querySelector('#ylhAiAttach').addEventListener('click', () => fileEl.click());
+    drawer.querySelector('#ylhAiRemoveImg').addEventListener('click', () => {
+      pendingImg = null; fileEl.value = ''; previewEl.classList.remove('show');
+    });
+    fileEl.addEventListener('change', () => {
+      const file = fileEl.files && fileEl.files[0];
+      if (!file) return;
+      if (file.size > 4 * 1024 * 1024) {
+        appendMsg('bot', 'الصورة أكبر من 4MB — صغّرها أو خُد لقطة شاشة وجرّب تاني.');
+        fileEl.value = ''; return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || '');
+        const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : '';
+        pendingImg = { mimeType: file.type || 'image/jpeg', data: base64, dataUrl, name: file.name };
+        previewImg.src = dataUrl;
+        previewName.textContent = file.name;
+        previewEl.classList.add('show');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function sendQuery(text, overrideSys) {
+      let q = (text || '').trim();
+      let skillSys = overrideSys || activeSkillSys;
+      // [AR] دعم أوامر السلاش السريعة مثل /quiz و /cv | [EN] Slash command router
+      const firstWord = q.split(/\s+/)[0].toLowerCase();
+      if (SKILL_BY_CMD[firstWord]) {
+        const sk = SKILL_BY_CMD[firstWord];
+        skillSys = sk.sys;
+        const rest = q.slice(firstWord.length).trim();
+        q = rest ? `${sk.prompt} ${rest}` : sk.prompt;
+      }
+      if (!q && !pendingImg) return;
+      const sentImg = pendingImg;
+      pendingImg = null; fileEl.value = ''; previewEl.classList.remove('show');
+
+      const displayQ = q || 'حلّل الصورة دي واشرحلي اللي فيها ببساطة.';
+      const prevHist = history.slice(-8);
+      appendMsg('user', displayQ, sentImg ? sentImg.dataUrl : null);
+      history.push({ role: 'user', text: displayQ });
+      saveHist();
+      inpEl.value = '';
+      sendBtn.disabled = true;
+
+      const waitEl = appendMsg('bot', 'جاري التفكير...');
+      try {
+        const payload = {
+          message: displayQ,
+          context: window.PortalShared.getPageContext(skillSys),
+          history: prevHist
+        };
+        if (sentImg) payload.image = { mimeType: sentImg.mimeType, data: sentImg.data };
+
+        const res = await fetch(AI_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.reply) throw new Error(data.error || 'Proxy error');
+        waitEl.remove();
+        appendMsg('bot', data.reply);
+        history.push({ role: 'assistant', text: data.reply });
+        saveHist();
+      } catch (err) {
+        waitEl.remove();
+        const reason = (err && err.message) ? `\n[السبب: ${err.message}]` : '';
+        appendMsg('bot', 'معرفتش أتصل بالمساعد دلوقتي — تأكد إن النت شغال وإن Cloudflare Worker مفعّل.' + reason);
+      } finally {
+        activeSkillSys = '';
+        sendBtn.disabled = false;
+      }
+    }
+
+    drawer.querySelectorAll('.ylh-ai-chip').forEach(ch => {
+      ch.addEventListener('click', () => runSkill(SKILL_BY_CMD[ch.dataset.cmd]));
+    });
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendQuery(inpEl.value);
+    });
+
+    // [AR] مزامنة فورية للشات والثيم بين التابات | [EN] Instant cross-tab sync for AI chat & theme
+    window.addEventListener('storage', (e) => {
+      if (e.key === THEME_KEY) {
+        window.PortalShared.applyTheme(e.newValue || 'dark');
+      }
+      if (e.key === AI_HIST_KEY) {
+        try {
+          history = JSON.parse(e.newValue || '[]') || [];
+        } catch (_) {
+          history = [];
+        }
+        renderAll();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountGlobalAI);
+  } else {
+    mountGlobalAI();
+  }
+})();
+
+/* [AR] حقن أيقونة التاب (Favicon) تلقائياً في أي صفحة تستخدم shared.js | [EN] Auto-inject persistent brand favicon on every page */
+(function ensureBrandFavicon() {
+  if (!document.querySelector('link[rel="icon"]')) {
+    const lnk = document.createElement('link');
+    lnk.rel = 'icon';
+    lnk.type = 'image/png';
+    lnk.href = 'icon-512.png';
+    document.head.appendChild(lnk);
+  }
+  if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+    const apl = document.createElement('link');
+    apl.rel = 'apple-touch-icon';
+    apl.href = 'icon-512.png';
+    document.head.appendChild(apl);
+  }
+})();
+
+/* [AR] زر تبديل اللغة المدور التفاعلي (عربي / EN) موحّد عبر كل الصفحات | [EN] Unified rounded AR/EN language pill switcher */
+(function mountGlobalLangSwitch() {
+  const LANG_KEY = 'ylh_ui_lang';
+
+  function getSavedLang() {
+    try {
+      const v = localStorage.getItem(LANG_KEY);
+      return (v === 'ar' || v === 'en') ? v : 'ar';
+    } catch (_) { return 'ar'; }
+  }
+
+  function applyGlobalLang(lang, userClicked) {
+    try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+    // Update active state on the rounded pill
+    document.querySelectorAll('.ylh-lang-opt').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-ylh-lang') === lang);
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-ylh-lang') === lang ? 'true' : 'false');
+    });
+
+    // Update unified floating AI button label cleanly
+    const fabSpan = document.querySelector('#ylhAiFab span');
+    if (fabSpan) fabSpan.textContent = (lang === 'en') ? 'AI Assistant' : 'مساعد AI';
+
+    // Update unified Home pill text cleanly if present
+    const homeSpan = document.querySelector('.tb-home span');
+    if (homeSpan) homeSpan.textContent = (lang === 'en') ? 'Home' : 'الرئيسية';
+
+    // Dispatch event so any page script can react immediately
+    window.dispatchEvent(new CustomEvent('ylh:langchange', { detail: { lang, userClicked: !!userClicked } }));
+  }
+
+  function mount() {
+    if (document.getElementById('ylhLangSwitch') || document.getElementById('indexLangLabel')) return;
+
+    // Hide duplicate plain text #langBtn if a page already had one
+    const oldBtn = document.getElementById('langBtn');
+    if (oldBtn) oldBtn.style.display = 'none';
+
+    const pill = document.createElement('div');
+    pill.id = 'ylhLangSwitch';
+    pill.className = 'ylh-lang-switch';
+    pill.setAttribute('role', 'group');
+    pill.setAttribute('aria-label', 'Language switcher');
+    pill.innerHTML =
+      '<button type="button" class="ylh-lang-opt" data-ylh-lang="ar">عربي</button>' +
+      '<button type="button" class="ylh-lang-opt" data-ylh-lang="en">EN</button>';
+
+    pill.querySelectorAll('.ylh-lang-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyGlobalLang(btn.getAttribute('data-ylh-lang'), true);
+      });
+    });
+
+    // Place naturally inside the sticky top header actions bar if available
+    const host =
+      document.querySelector('.tb-right') ||
+      document.querySelector('.topbar-actions') ||
+      document.querySelector('.header-actions') ||
+      document.querySelector('header .actions');
+
+    if (host) {
+      host.appendChild(pill);
+    } else {
+      pill.classList.add('ylh-lang-float');
+      document.body.appendChild(pill);
+    }
+
+    // Auto-sync saved language across ALL pages immediately (especially when EN is chosen!)
+    const cur = getSavedLang();
+    pill.querySelectorAll('.ylh-lang-opt').forEach(btn => {
+      const isAct = btn.getAttribute('data-ylh-lang') === cur;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
+    if (cur === 'en') {
+      applyGlobalLang('en', false);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();
+
+/* =====================================================================
+   [AR] محرك المزامنة العالمية المباشر مع لوحة الأدمن (يعمل في كل صفحات الموقع)
+   [EN] Global Live Admin Sync Engine — runs on every page automatically
+   ===================================================================== */
+(function initGlobalAdminLiveSync() {
+  if (/admin\.html$/i.test(window.location.pathname)) return;
+  const API = 'https://youssefhub.tryasp.net/api/public/portal-state';
+  const DISMISS_KEY = 'ylh_dismissed_anns_v1';
+
+  function getDismissed() {
+    try { return JSON.parse(localStorage.getItem(DISMISS_KEY) || '[]'); } catch (_) { return []; }
+  }
+  function saveDismissed(list) {
+    try { localStorage.setItem(DISMISS_KEY, JSON.stringify(list.slice(-30))); } catch (_) {}
+  }
+
+  function applyHiddenCourses(hiddenKeys) {
+    if (!Array.isArray(hiddenKeys)) return;
+    const set = new Set(hiddenKeys.map(k => String(k || '').toLowerCase().trim()).filter(Boolean));
+    document.querySelectorAll('[data-course-key]').forEach(el => {
+      const k = String(el.getAttribute('data-course-key') || '').toLowerCase().trim();
+      el.style.display = set.has(k) ? 'none' : '';
+    });
+    document.querySelectorAll('a.card, .course-card').forEach(el => {
+      const href = String(el.getAttribute('href') || '').toLowerCase().replace(/\.html.*$/, '').replace(/^.*\//, '');
+      if (href && set.has(href)) el.style.display = 'none';
+    });
+  }
+
+  function renderLiveAnnouncementBanner(anns) {
+    const existing = document.getElementById('ylhLiveAnnBanner');
+    if (!Array.isArray(anns) || !anns.length) {
+      if (existing) existing.remove();
+      return;
+    }
+    const dismissed = new Set(getDismissed());
+    const top = anns.find(a => !dismissed.has(String(a.AnnouncementId ?? a.announcementId)));
+    if (!top) {
+      if (existing) existing.remove();
+      return;
+    }
+    const id = String(top.AnnouncementId ?? top.announcementId);
+    const title = String(top.TitleAr ?? top.titleAr ?? '').trim();
+    const body = String(top.BodyAr ?? top.bodyAr ?? '').trim();
+    if (!title && !body) { if (existing) existing.remove(); return; }
+
+    // Extract optional URL from body
+    const urlMatch = body.match(/https?:\/\/\S+/i);
+    const cleanBody = urlMatch ? body.replace(urlMatch[0], '').trim() : body;
+
+    let bar = existing;
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'ylhLiveAnnBanner';
+      bar.setAttribute('dir', 'rtl');
+      bar.style.cssText = 'position:relative;z-index:45;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 44px 9px 16px;background:linear-gradient(90deg,#111318,#1f0d12,#111318);border-bottom:1.5px solid #ef233c;color:#f8fafc;font-family:Cairo,Inter,sans-serif;font-size:0.84rem;font-weight:700;text-align:center;';
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    bar.innerHTML = '';
+    const dot = document.createElement('span');
+    dot.style.cssText = 'width:8px;height:8px;border-radius:999px;background:#ef233c;flex-shrink:0;';
+    const txt = document.createElement('span');
+    txt.textContent = title + (cleanBody ? ' — ' + cleanBody : '');
+    bar.append(dot, txt);
+    if (urlMatch) {
+      const lnk = document.createElement('a');
+      lnk.href = urlMatch[0];
+      lnk.target = '_blank';
+      lnk.rel = 'noopener noreferrer';
+      lnk.textContent = 'اعرف أكتر';
+      lnk.style.cssText = 'background:#ef233c;color:#fff;padding:3px 10px;border-radius:999px;text-decoration:none;font-size:0.76rem;font-weight:800;';
+      bar.appendChild(lnk);
+    }
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close');
+    close.textContent = '×';
+    close.style.cssText = 'position:absolute;left:12px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:#f8fafc;font-size:1.2rem;cursor:pointer;opacity:0.8;padding:0 4px;';
+    close.onclick = () => {
+      const d = getDismissed();
+      d.push(id);
+      saveDismissed(d);
+      bar.remove();
+    };
+    bar.appendChild(close);
+  }
+
+  let busy = false;
+  async function syncGlobalState() {
+    if (busy) return;
+    busy = true;
+    try {
+      const r = await fetch(API + '?_t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json();
+      window.__YLH_LIVE_STATE__ = d;
+      applyHiddenCourses(d.hiddenCourses || []);
+      renderLiveAnnouncementBanner(d.announcements || []);
+      if (typeof window.tickClock === 'function') { try { window.tickClock(); } catch (_) {} }
+      if (typeof window.renderCourses === 'function') { try { window.renderCourses(); } catch (_) {} }
+      if (typeof window.onYlhLiveState === 'function') { try { window.onYlhLiveState(d); } catch (_) {} }
+    } catch (_) {
+    } finally {
+      busy = false;
+    }
+  }
+
+  window.ylhSyncGlobalState = syncGlobalState;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncGlobalState);
+  } else {
+    syncGlobalState();
+  }
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'ylh_admin_sync_v1') syncGlobalState();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncGlobalState();
+  });
+})();

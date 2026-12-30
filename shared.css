@@ -1,5 +1,5 @@
 /* ============================================================================
-   [AR] نظام التصميم الموحّد لمنصة Youssef Learning Hub (المصدر الوحيد للحقيقة)
+   [AR] نظام التصميم الموحّد لمنصة Almohamady Hub (المصدر الوحيد للحقيقة)
    [EN] Unified Design System v2 — Single Source of Truth for All Portal & Track Pages
    Usage per page: include shared.css + override ONLY --accent / --accent-soft / --accent-border.
    ============================================================================ */
@@ -471,7 +471,7 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--ylh-accent, #e53935);
 }
 
-/* [AR] توحيد الألوان الأساسية للمنصة (الأسود والأحمر) متطابقة مع index.html | [EN] Unified Youssef Learning Hub Black & Red brand palette matching index.html */
+/* [AR] توحيد الألوان الأساسية للمنصة (الأسود والأحمر) متطابقة مع index.html | [EN] Unified Almohamady Hub Black & Red brand palette matching index.html */
 :root {
   --bg: #f4f5f7;
   --card: #ffffff;
