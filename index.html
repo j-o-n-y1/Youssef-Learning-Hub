@@ -74,7 +74,18 @@
       line-height: 1.6;
       padding-bottom: 96px;
       transition: background-color 0.2s ease, color 0.2s ease;
-      border-top: 3px solid var(--red);
+      border-top: none;
+    }
+    /* [AR] شريط أحمر واحد أعرض قليلاً بظل متوهج أعلى الصفحة | [EN] Single slightly thicker top red accent bar with soft glow shadow */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #dc2626 0%, #ef233c 50%, #dc2626 100%);
+      box-shadow: 0 2px 18px rgba(239, 35, 60, 0.58), 0 1px 6px rgba(239, 35, 60, 0.42);
+      z-index: 120;
+      pointer-events: none;
     }
     html:not(.dark) body {
       background-image:
@@ -132,10 +143,8 @@
       position: relative; overflow: hidden;
     }
     .card-red-top::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, rgba(239, 35, 60, 0.25), var(--red), rgba(239, 35, 60, 0.25));
-      opacity: 0.9;
-      pointer-events: none;
+      display: none;
+      content: none;
     }
 
     /* Top Row: Clock + Focus Timer */
