@@ -74,7 +74,7 @@
       line-height: 1.6;
       padding-bottom: 96px;
       transition: background-color 0.2s ease, color 0.2s ease;
-      border-top: 3px solid var(--red);
+      border-top: none;
     }
     html:not(.dark) body {
       background-image:
@@ -132,9 +132,10 @@
       position: relative; overflow: hidden;
     }
     .card-red-top::before {
-      content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 2px;
-      background: radial-gradient(circle, var(--red) 0%, transparent 72%);
-      opacity: 0.85;
+      content: ""; position: absolute; top: 0; left: 22%; right: 22%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(239, 35, 60, 0.55), transparent);
+      opacity: 0.7;
+      pointer-events: none;
     }
 
     /* Top Row: Clock + Focus Timer */
@@ -1473,7 +1474,7 @@
         <div class="clock-greet" id="liveGreet">وقت مناسب للتركيز</div>
         <div class="clock-divider"></div>
         <div class="next-exam-line" id="nextExamLine">منصة التعلم العملي — ماتيريال · عملي · مشاريع · Roadmap · تركات</div>
-        <div class="next-exam-pill" id="nextExamBadge">الاستثمار متاح الآن 🚀</div>
+        <div class="next-exam-pill" id="nextExamBadge" style="display:none"></div>
       </div>
 
       <div class="card card-red-top pomo-card">
@@ -2484,10 +2485,16 @@
         if (lineEl) lineEl.textContent = upcoming.title
           ? `الامتحان القادم: ${upcoming.title}`
           : 'المسارات المتاحة الآن جاهزة — ابدأ بأي مستوى من بطاقات المستويات';
-        if (badgeEl) badgeEl.textContent = days <= 0 ? 'اليوم' : `باقي ${days} يوم`;
+        if (badgeEl) {
+          badgeEl.textContent = days <= 0 ? 'اليوم' : `باقي ${days} يوم`;
+          badgeEl.style.display = '';
+        }
       } else {
         if (lineEl) lineEl.textContent = 'منصة التأهيل العملي جاهزة — اختار مستواك وابدأ التطبيق';
-        if (badgeEl) badgeEl.textContent = (live && Array.isArray(live.exams)) ? 'لا توجد امتحانات قادمة' : 'منصة التعلم جاهزة';
+        if (badgeEl) {
+          badgeEl.textContent = '';
+          badgeEl.style.display = 'none';
+        }
       }
     }
     
