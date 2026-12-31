@@ -268,6 +268,95 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     }
     html.dark .li-comment-preview, body.dark .li-comment-preview { background: rgba(255,255,255,0.06); }
 
+  
+    /* [AR] تحسين شامل لتجربة الموبايل في LinkedIn Studio */
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; }
+      .topbar {
+        padding: 8px 10px !important;
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
+      }
+      .tb-title { display: none !important; }
+      .tb-right {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        max-width: 100%;
+      }
+      .tb-right::-webkit-scrollbar { display: none; }
+      .tb-pill, .tb-back {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        padding: 6px 10px !important;
+        font-size: 0.76rem !important;
+      }
+      main.container, .container {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+        padding: 10px 10px 104px !important;
+      }
+      .card, .li-card {
+        padding: 12px !important;
+        border-radius: 12px !important;
+        min-width: 0 !important;
+      }
+      .li-real-card {
+        max-width: 100% !important;
+        padding: 12px 12px 6px !important;
+      }
+      .li-act-btn {
+        font-size: 0.72rem !important;
+        gap: 4px !important;
+        padding: 8px 2px !important;
+      }
+      .li-act-btn svg { width: 15px !important; height: 15px !important; }
+      #liViewMobileBtn, #liViewDesktopBtn { display: none !important; }
+    }
+    @media (max-width: 480px) {
+      #liAiCard > div, #liProExtrasCard > div[style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .topbar { flex-wrap: nowrap !important; }
+    .tb-left { flex-wrap: nowrap !important; min-width: 0; }
+    .tb-right { flex-wrap: nowrap !important; flex-shrink: 0; gap: 6px; }
+    .tb-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .li-more-wrap { position: relative; flex-shrink: 0; }
+    .li-more-menu {
+      display: none;
+      position: fixed;
+      top: 54px;
+      inset-inline-end: 12px;
+      min-width: 176px;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--card, #111318);
+      border: 1px solid var(--border-strong, rgba(255,255,255,0.16));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      z-index: 999;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .li-more-menu.open { display: flex; }
+    .li-more-menu .tb-pill {
+      width: 100%;
+      justify-content: flex-start !important;
+      border-radius: 8px !important;
+      padding: 8px 11px !important;
+      font-size: 0.82rem !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+    }
+    .li-more-menu .tb-pill:hover {
+      background: var(--card-2, rgba(255,255,255,0.06)) !important;
+      border-color: var(--border-strong, rgba(255,255,255,0.12)) !important;
+    }
   </style>
   <!-- [AR] وسوم مشاركة الروابط الكاملة (WhatsApp/Facebook/LinkedIn) | [EN] Complete Open Graph & Twitter Card tags -->
   <meta property="og:type" content="website" />
@@ -305,11 +394,16 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     </div>
     <div class="tb-right">
       <button type="button" class="tb-pill" id="saveDraftBtn">Save Draft</button>
-      <button type="button" class="tb-pill" id="dirBtn">EN / AR</button>
-      <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
       <button type="button" class="tb-pill solid" id="copyBtn">Copy Post</button>
+      <div class="li-more-wrap">
+        <button type="button" class="tb-pill" id="liMoreMenuBtn" aria-label="More options" title="More options" style="padding:7px 10px;font-weight:900;">⋯</button>
+      </div>
     </div>
   </header>
+  <div class="li-more-menu" id="liMoreMenu" role="menu">
+    <button type="button" class="tb-pill" id="dirBtn">EN / AR</button>
+    <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
+  </div>
 
   <main class="container">
     <!-- Left: Composer + Formatter + Hook Library + Drafts -->
@@ -359,7 +453,13 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 
     <!-- [AR] مولّد أول كومنت + مقارنة هوكين A/B + متابعة حالة البوست -->
     <div class="card" style="margin-top:14px;" id="liProExtrasCard">
-      <h2 style="font-size:0.96rem;margin:0 0 8px;">First Comment, Hook A/B &amp; Status · أدوات الاحتراف</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 style="font-size:0.96rem;margin:0;">First Comment, Hook A/B &amp; Status · أدوات الاحتراف</h2>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span id="liCloudStatus" style="font-size:0.72rem;color:var(--muted);">Local</span>
+          <button type="button" id="liCloudSyncBtn" style="padding:4px 9px;border-radius:8px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-size:0.73rem;font-weight:700;cursor:pointer;">Sync Cloud</button>
+        </div>
+      </div>
 
       <label for="liFirstCommentBox" style="display:block;font-size:0.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">First Comment (حط الروابط هنا عشان الـ Reach)</label>
       <div style="display:flex;gap:6px;margin-bottom:10px;">
@@ -1060,5 +1160,121 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
   })();
   </script>
 
+
+  <script>
+  (function () {
+    // [AR] مزامنة مسودات وخطة LinkedIn على SQL Server مجاناً (نفس حسابك عبر كل المتصفحات)
+    const API_BASE = 'https://youssefhub.tryasp.net';
+    const PLAN_KEY = 'ylh_li_plan_v1';
+    const DRAFTS_KEY = 'ylh_li_drafts_v1';
+    const isAr = () => document.documentElement.lang === 'ar';
+
+    function getToken() {
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && /auth/i.test(k)) {
+            const v = JSON.parse(localStorage.getItem(k) || 'null');
+            if (v && v.token) return v.token;
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function setStatus(txt, color) {
+      const el = document.getElementById('liCloudStatus');
+      if (!el) return;
+      el.textContent = txt;
+      if (color) el.style.color = color;
+    }
+
+    function packPayload() {
+      let drafts = [];
+      let plan = [];
+      try { drafts = JSON.parse(localStorage.getItem(DRAFTS_KEY) || '[]'); } catch (_) {}
+      try { plan = JSON.parse(localStorage.getItem(PLAN_KEY) || '[]'); } catch (_) {}
+      const current = (document.getElementById('postInput')?.value || '');
+      return JSON.stringify({ drafts, plan, current, updatedAt: new Date().toISOString() });
+    }
+
+    async function pushCloud(silent) {
+      const token = getToken();
+      if (!token) {
+        if (!silent) setStatus(isAr() ? 'سجّل دخول للمزامنة' : 'Sign in to sync', '#f59e0b');
+        return;
+      }
+      try {
+        const res = await fetch(API_BASE + '/api/linkedin/drafts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ payloadJson: packPayload() })
+        });
+        if (res.ok) {
+          setStatus(isAr() ? 'متزامن ✓' : 'Synced ✓', '#22c55e');
+          if (!silent && typeof window.ylhToast === 'function') window.ylhToast(isAr() ? 'تم حفظ مسودات LinkedIn على السيرفر ✓' : 'LinkedIn drafts synced ✓', 'success', 2200);
+        } else if (!silent) {
+          const d = await res.json().catch(() => ({}));
+          setStatus(isAr() ? 'خطأ' : 'Error', '#ef233c');
+          if (typeof window.ylhToast === 'function') window.ylhToast(d.error || 'Sync failed', 'error', 3500);
+        }
+      } catch (_) {
+        if (!silent) setStatus(isAr() ? 'أوفلاين' : 'Offline', '#f59e0b');
+      }
+    }
+
+    async function pullCloud() {
+      const token = getToken();
+      if (!token) { setStatus(isAr() ? 'محلي' : 'Local', 'var(--muted)'); return; }
+      try {
+        const res = await fetch(API_BASE + '/api/linkedin/drafts?_t=' + Date.now(), {
+          headers: { Authorization: 'Bearer ' + token },
+          cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const m = await res.json();
+        if (m && m.payloadJson) {
+          const data = JSON.parse(m.payloadJson);
+          if (Array.isArray(data.drafts)) localStorage.setItem(DRAFTS_KEY, JSON.stringify(data.drafts));
+          if (Array.isArray(data.plan)) localStorage.setItem(PLAN_KEY, JSON.stringify(data.plan));
+          setStatus(isAr() ? 'متزامن ✓' : 'Synced ✓', '#22c55e');
+        } else if (m && m.setupRequired) {
+          setStatus(isAr() ? 'أضف الجدول' : 'Add SQL table', '#f59e0b');
+        }
+      } catch (_) {}
+    }
+
+    let timer = null;
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(() => pushCloud(true), 2500); };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('liCloudSyncBtn')?.addEventListener('click', () => pushCloud(false));
+      document.getElementById('saveDraftBtn')?.addEventListener('click', schedule);
+      document.getElementById('liAddPlanBtn')?.addEventListener('click', schedule);
+      setTimeout(pullCloud, 320);
+    });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    const btn = document.getElementById('liMoreMenuBtn');
+    const menu = document.getElementById('liMoreMenu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.classList.toggle('open');
+    });
+    menu.addEventListener('click', (e) => {
+      if (e.target.closest('button')) setTimeout(() => menu.classList.remove('open'), 80);
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && e.target !== btn) menu.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') menu.classList.remove('open');
+    });
+  })();
+  </script>
 </body>
 </html>

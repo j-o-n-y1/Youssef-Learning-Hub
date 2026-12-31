@@ -443,6 +443,113 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       position: absolute; top: 12mm; inset-inline-end: 14mm;
     }
 
+  
+    /* [AR] تحسين شامل لتجربة الموبايل في CV Builder (بدون زحمة أو سكرول جانبي) */
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; }
+      .topbar {
+        padding: 8px 10px !important;
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
+      }
+      .tb-title { display: none !important; }
+      .tb-right {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        padding-bottom: 2px;
+        max-width: 100%;
+      }
+      .tb-right::-webkit-scrollbar { display: none; }
+      .tb-pill, .tb-back {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        padding: 6px 10px !important;
+        font-size: 0.76rem !important;
+      }
+      .workspace {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+        padding: 10px 10px 104px !important;
+      }
+      .editor-col, .preview-shell {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .panel-card, .score-hero {
+        padding: 12px !important;
+        border-radius: 12px !important;
+      }
+      .tabs-bar {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 5px !important;
+      }
+      .tab-btn {
+        padding: 8px 4px !important;
+        font-size: 0.74rem !important;
+        white-space: nowrap !important;
+      }
+      .row-2, .pro-tools-row, .pro-btn-grid {
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+      }
+      #a4Preview {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        padding: 14px 12px !important;
+        font-size: 9pt !important;
+        border-radius: 10px !important;
+      }
+      #a4Preview .cv-name { font-size: 1.35rem !important; }
+      .cv-page-bar {
+        padding: 8px 10px !important;
+        font-size: 0.74rem !important;
+      }
+      #cvQrImg { display: none !important; }
+    }
+
+  
+    /* [AR] هيدر نظيف وبسيط مع قائمة المزيد (...) لتقليل الزحمة */
+    .cv-more-wrap { position: relative; flex-shrink: 0; }
+    .cv-more-menu {
+      display: none;
+      position: fixed;
+      top: 54px;
+      inset-inline-end: 12px;
+      min-width: 196px;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--card, #111318);
+      border: 1px solid var(--border-strong, rgba(255,255,255,0.16));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      z-index: 999;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cv-more-menu.open { display: flex; }
+    .cv-more-menu .tb-pill {
+      width: 100%;
+      justify-content: flex-start !important;
+      border-radius: 8px !important;
+      padding: 8px 11px !important;
+      font-size: 0.82rem !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+    }
+    .cv-more-menu .tb-pill:hover {
+      background: var(--card-2, rgba(255,255,255,0.06)) !important;
+      border-color: var(--border-strong, rgba(255,255,255,0.12)) !important;
+    }
+    .cv-more-menu .radar-cta { color: var(--accent, #ef233c) !important; }
+
   </style>
   <!-- [AR] وسوم مشاركة الروابط الكاملة (WhatsApp/Facebook/LinkedIn) | [EN] Complete Open Graph & Twitter Card tags -->
   <meta property="og:type" content="website" />
@@ -478,27 +585,32 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       </a>
       <span class="tb-title">ATS CV Builder</span>
     </div>
-    <div class="tb-right">
-      <button type="button" class="tb-pill radar-cta" id="headerRadarBtn">
-        <span class="radar-dot"></span>
-        <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-        AI Career Radar
-      </button>
-      <button type="button" class="tb-pill" id="exportJsonBtn">Export JSON</button>
+    <div class="tb-right" style="display:flex;align-items:center;gap:6px;">
       <label class="tb-pill" style="margin:0;cursor:pointer;border-color:var(--accent-border);color:var(--accent);font-weight:800;" title="Import existing PDF, Word (.docx), TXT, or JSON CV">
         <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
         Import CV
         <input type="file" id="importDocInp" accept=".pdf,.docx,.txt,.json" hidden />
       </label>
-      <button type="button" class="tb-pill" id="dirToggleBtn">EN (LTR)</button>
-      <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
-      <button type="button" class="tb-pill" id="exportWordBtn" title="Export editable Word (.doc) CV">Word (.doc)</button>
       <button type="button" class="tb-pill solid" id="printPdfBtn">
         <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
         Download PDF
       </button>
+      <div class="cv-more-wrap">
+        <button type="button" class="tb-pill" id="cvMoreMenuBtn" aria-label="More options" title="More options" style="padding:7px 10px;font-weight:900;">⋯</button>
+      </div>
     </div>
   </header>
+  <div class="cv-more-menu" id="cvMoreMenu" role="menu">
+    <button type="button" class="tb-pill radar-cta" id="headerRadarBtn">
+      <span class="radar-dot"></span>
+      <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+      AI Career Radar
+    </button>
+    <button type="button" class="tb-pill" id="exportWordBtn" title="Export editable Word (.doc) CV">Word (.doc)</button>
+    <button type="button" class="tb-pill" id="exportJsonBtn">Export JSON</button>
+    <button type="button" class="tb-pill" id="dirToggleBtn">EN (LTR)</button>
+    <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
+  </div>
 
   <main class="workspace">
     <!-- [AR] عمود التحرير وتقييم ATS ومطابقة الوظيفة | [EN] Editor, Live ATS Score & JD Matcher Column -->
@@ -2460,6 +2572,27 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
           new MutationObserver(check).observe(ring, { childList: true, characterData: true, subtree: true });
         } catch (_) {}
       }
+    });
+  })();
+  </script>
+
+
+  <script>
+  (function () {
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('cvMoreMenuBtn');
+      const menu = document.getElementById('cvMoreMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menu.classList.toggle('open');
+      });
+      menu.addEventListener('click', (e) => {
+        if (e.target.closest('button')) setTimeout(() => menu.classList.remove('open'), 80);
+      });
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && e.target !== btn) menu.classList.remove('open');
+      });
     });
   })();
   </script>
