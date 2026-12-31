@@ -1,0 +1,21 @@
+{
+  "name": "Almohamady Hub",
+  "short_name": "Almohamady Hub",
+  "description": "All-in-One Practical Learning & Career Platform — Roadmaps, ATS CV Builder, LinkedIn Studio, Courses, Tools, and Live Opportunities.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#08090c",
+  "theme_color": "#ef233c",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

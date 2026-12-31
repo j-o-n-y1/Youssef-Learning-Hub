@@ -1,5 +1,6 @@
+/* Copyright (c) 2026 Almohamady Hub — Founded & Engineered by Youssef Almohamady. All Rights Reserved. */
 // ============================================================================
-// [AR] المحرك المشترك لمنصة Youssef Learning Hub + مساعد AI العالمي بمكتبة 16 مهارة
+// [AR] المحرك المشترك لمنصة Almohamady Hub + مساعد AI العالمي بمكتبة 16 مهارة
 // [EN] Master Shared JS Engine + Global Scoped AI Assistant (16-Skill Library + Slash Commands)
 // ============================================================================
 (function () {
@@ -86,11 +87,11 @@
       document.querySelectorAll('#progressFill, #progFill, #sbProgFill').forEach(el => { el.style.width = '0%'; });
     },
     getPageContext(activeSkillSys) {
-      const title = document.title || 'Youssef Learning Hub';
+      const title = document.title || 'Almohamady Hub';
       const activeTab = document.querySelector('.tab-btn.active, .ylh-tab-btn.active');
       const tabName = activeTab ? activeTab.textContent.trim() : '';
       return [
-        `Platform: Youssef Learning Hub (Practical Career Tracks — English-first with Arabic support).`,
+        `Platform: Almohamady Hub (Practical Career Tracks — English-first with Arabic support).`,
         `Current Page: ${title}`,
         tabName ? `Active Section: ${tabName}` : '',
         activeSkillSys ? `Active Skill Mode: ${activeSkillSys}` : '',
@@ -142,7 +143,7 @@
     const drawer = document.createElement('aside');
     drawer.id = 'ylhAiDrawer';
     drawer.className = 'ylh-ai-drawer';
-    drawer.setAttribute('aria-label', 'Youssef Learning Hub AI Assistant');
+    drawer.setAttribute('aria-label', 'Almohamady Hub AI Assistant');
     drawer.innerHTML = `
       <div class="ylh-ai-head">
         <div>
@@ -218,7 +219,7 @@
     function renderAll() {
       msgsEl.innerHTML = '';
       if (!history.length) {
-        appendMsg('bot', 'أهلاً بيك! أنا مساعد Youssef Learning Hub وعندي **16 مهارة جاهزة** (دوس **مهارات** فوق أو اكتب أمر زي `/quiz`، `/cv`، `/plan`، `/ar`) وكمان تقدر تصوّر أي مسألة أو شاشة وتبعتها 📷');
+        appendMsg('bot', 'أهلاً بيك! أنا مساعد Almohamady Hub وعندي **16 مهارة جاهزة** (دوس **مهارات** فوق أو اكتب أمر زي `/quiz`، `/cv`، `/plan`، `/ar`) وكمان تقدر تصوّر أي مسألة أو شاشة وتبعتها 📷');
         return;
       }
       history.slice(-20).forEach(m => appendMsg(m.role, m.text));
@@ -481,6 +482,49 @@
   if (/admin\.html$/i.test(window.location.pathname)) return;
   const API = 'https://youssefhub.tryasp.net/api/public/portal-state';
   const DISMISS_KEY = 'ylh_dismissed_anns_v1';
+  const STATE_CACHE_KEY = 'ylh_portal_state_cache_v1';
+  const SEASON_KEY = 'ylh_seasonal_mode_v1';
+
+  /* [AR] تطبيق وضع الموسم عن بُعد (Remote Config) بدون رفع ملفات جديدة | [EN] Remote Config seasonal accent banner */
+  function applySeasonalMode(mode) {
+    const m = String(mode || localStorage.getItem(SEASON_KEY) || 'normal').toLowerCase().trim();
+    document.documentElement.setAttribute('data-season', m);
+    const oldBadge = document.getElementById('ylhSeasonStrip');
+    if (m === 'normal' || !m) {
+      if (oldBadge) oldBadge.remove();
+      return;
+    }
+    const labels = {
+      exams: 'موسم الامتحانات شغال — ركّز وابدأ بخطة مراجعة يومية · Exams Season',
+      ramadan: 'رمضان كريم — نظّم وقت مذاكرتك بهدوء وثبات · Ramadan Mubarak',
+      update: 'تم إطلاق تحديث جديد على Almohamady Hub — استكشف الإضافات الآن · New Update Live'
+    };
+    const text = labels[m];
+    if (!text) return;
+    let strip = oldBadge;
+    if (!strip) {
+      strip = document.createElement('div');
+      strip.id = 'ylhSeasonStrip';
+      strip.setAttribute('dir', 'rtl');
+      strip.style.cssText = 'position:relative;z-index:46;text-align:center;padding:6px 14px;background:rgba(239,35,60,0.14);border-bottom:1px solid rgba(239,35,60,0.45);color:#f8fafc;font-family:Cairo,Inter,sans-serif;font-size:0.78rem;font-weight:800;letter-spacing:0.01em;';
+      document.body.insertBefore(strip, document.body.firstChild);
+    }
+    strip.textContent = text;
+  }
+
+  function applyPortalStateObject(d) {
+    if (!d || typeof d !== 'object') return;
+    window.__YLH_LIVE_STATE__ = d;
+    applyHiddenCourses(d.hiddenCourses || []);
+    renderLiveAnnouncementBanner(d.announcements || []);
+    if (d.seasonalMode) {
+      try { localStorage.setItem(SEASON_KEY, d.seasonalMode); } catch (_) {}
+    }
+    applySeasonalMode(d.seasonalMode || localStorage.getItem(SEASON_KEY) || 'normal');
+    if (typeof window.tickClock === 'function') { try { window.tickClock(); } catch (_) {} }
+    if (typeof window.renderCourses === 'function') { try { window.renderCourses(); } catch (_) {} }
+    if (typeof window.onYlhLiveState === 'function') { try { window.onYlhLiveState(d); } catch (_) {} }
+  }
 
   function getDismissed() {
     try { return JSON.parse(localStorage.getItem(DISMISS_KEY) || '[]'); } catch (_) { return []; }
@@ -568,12 +612,8 @@
       const r = await fetch(API + '?_t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) return;
       const d = await r.json();
-      window.__YLH_LIVE_STATE__ = d;
-      applyHiddenCourses(d.hiddenCourses || []);
-      renderLiveAnnouncementBanner(d.announcements || []);
-      if (typeof window.tickClock === 'function') { try { window.tickClock(); } catch (_) {} }
-      if (typeof window.renderCourses === 'function') { try { window.renderCourses(); } catch (_) {} }
-      if (typeof window.onYlhLiveState === 'function') { try { window.onYlhLiveState(d); } catch (_) {} }
+      try { localStorage.setItem(STATE_CACHE_KEY, JSON.stringify(d)); } catch (_) {}
+      applyPortalStateObject(d);
     } catch (_) {
     } finally {
       busy = false;
@@ -581,15 +621,304 @@
   }
 
   window.ylhSyncGlobalState = syncGlobalState;
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', syncGlobalState);
-  } else {
+  window.ylhApplySeasonalMode = applySeasonalMode;
+  function bootWithCache() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(STATE_CACHE_KEY) || 'null');
+      if (cached) applyPortalStateObject(cached);
+      else applySeasonalMode(localStorage.getItem(SEASON_KEY) || 'normal');
+    } catch (_) {}
     syncGlobalState();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootWithCache);
+  } else {
+    bootWithCache();
   }
   window.addEventListener('storage', (e) => {
     if (e.key === 'ylh_admin_sync_v1') syncGlobalState();
+    if (e.key === SEASON_KEY) applySeasonalMode(e.newValue || 'normal');
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') syncGlobalState();
   });
 })();
+
+
+/* [AR] جرس إشعارات الفرص والمنح الموحّد (يعمل في كل الصفحات ويتحدث تلقائي كل دقيقة)
+   [EN] Unified Global Opportunities Notification Bell & Web Push Poller */
+(function initGlobalOpportunitiesBell() {
+  if (/admin\.html/i.test(location.pathname)) return;
+  const API_URL = 'https://youssefhub.tryasp.net/api/public/opportunities';
+  const SEEN_KEY = 'ylh_seen_opps_v1';
+  const NOTIFIED_KEY = 'ylh_notified_opps_v1';
+  let latestItems = [];
+
+  function escH(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function getSeen() { try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); } catch { return new Set(); } }
+  function getNotified() { try { return new Set(JSON.parse(localStorage.getItem(NOTIFIED_KEY) || '[]')); } catch { return new Set(); } }
+
+  function ensureBellUi() {
+    if (document.getElementById('ylhNotifBell')) return;
+    const style = document.createElement('style');
+    style.textContent = `
+      #ylhNotifBell {
+        position: fixed; bottom: 20px; right: 20px; z-index: 9990;
+        width: 46px; height: 46px; border-radius: 50%;
+        background: #111318; color: #f8fafc;
+        border: 1.5px solid rgba(239, 35, 60, 0.55);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer; transition: transform .16s ease, border-color .16s ease;
+      }
+      #ylhNotifBell:hover { transform: translateY(-2px); border-color: #ef233c; }
+      #ylhNotifBadge {
+        position: absolute; top: -4px; right: -4px;
+        min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+        background: #ef233c; color: #fff; font-size: 11px; font-weight: 800;
+        display: none; align-items: center; justify-content: center;
+        box-shadow: 0 0 10px rgba(239,35,60,0.6);
+      }
+      #ylhNotifPanel {
+        position: fixed; bottom: 76px; right: 20px; z-index: 9991;
+        width: min(330px, calc(100vw - 32px)); max-height: 410px;
+        background: #111318; color: #f8fafc;
+        border: 1px solid rgba(239, 35, 60, 0.42); border-radius: 16px;
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6);
+        display: none; flex-direction: column; overflow: hidden;
+        font-family: 'Cairo', 'Inter', system-ui, sans-serif; direction: rtl;
+      }
+      #ylhNotifPanel.open { display: flex; }
+      .ynp-head {
+        padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.09);
+        display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800;
+      }
+      .ynp-list { overflow-y: auto; max-height: 280px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+      .ynp-item {
+        display: block; padding: 9px 11px; border-radius: 11px;
+        background: #171a21; border: 1px solid rgba(255,255,255,0.07);
+        color: #f8fafc; text-decoration: none; font-size: 12px;
+      }
+      .ynp-item:hover { border-color: rgba(239,35,60,0.5); }
+      .ynp-item b { display: block; margin-bottom: 2px; font-size: 12.5px; }
+      .ynp-item span { color: #9ca3af; font-size: 11px; }
+      .ynp-foot {
+        padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.09);
+        display: flex; gap: 6px;
+      }
+      .ynp-btn {
+        flex: 1; text-align: center; padding: 7px 10px; border-radius: 999px;
+        font-size: 11.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+        border: 1px solid rgba(239,35,60,0.45); background: rgba(239,35,60,0.14); color: #ef233c;
+        font-family: inherit;
+      }
+      .ynp-btn.solid { background: #ef233c; color: #fff; border-color: #ef233c; }
+      @media print { #ylhNotifBell, #ylhNotifPanel { display: none !important; } }
+    `;
+    document.head.appendChild(style);
+
+    const bell = document.createElement('button');
+    bell.id = 'ylhNotifBell';
+    bell.type = 'button';
+    bell.setAttribute('aria-label', 'Opportunities Notifications');
+    bell.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="ylhNotifBadge">0</span>`;
+
+    const panel = document.createElement('div');
+    panel.id = 'ylhNotifPanel';
+    panel.innerHTML = `
+      <div class="ynp-head"><span>الفرص والمنح الجديدة</span><span style="color:#ef233c;font-size:11px;">تحديث حي</span></div>
+      <div class="ynp-list" id="ylhNotifList"><div style="color:#9ca3af;font-size:12px;text-align:center;padding:12px;">جاري تحميل أحدث الفرص...</div></div>
+      <div class="ynp-foot">
+        <a href="opportunities.html" class="ynp-btn solid">كل الفرص</a>
+        <button type="button" class="ynp-btn" id="ylhEnablePushBtn">تفعيل التنبيهات</button>
+      </div>
+    `;
+
+    document.body.appendChild(bell);
+    document.body.appendChild(panel);
+
+    bell.addEventListener('click', () => {
+      const open = panel.classList.toggle('open');
+      if (open && latestItems.length) {
+        try { localStorage.setItem(SEEN_KEY, JSON.stringify(latestItems.map(x => x.OpportunityId || x.opportunityId))); } catch {}
+        const b = document.getElementById('ylhNotifBadge');
+        if (b) b.style.display = 'none';
+      }
+    });
+
+    panel.querySelector('#ylhEnablePushBtn').addEventListener('click', async () => {
+      if (!('Notification' in window)) return;
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        new Notification('Almohamady Hub', { body: 'تم تفعيل إشعارات المنح والكورسات الجديدة!' });
+      }
+    });
+  }
+
+  async function pollOpportunities() {
+    try {
+      const r = await fetch(API_URL + '?_t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json();
+      if (!Array.isArray(d.items) || !d.items.length) return;
+      latestItems = d.items;
+      const seen = getSeen();
+      const notified = getNotified();
+      const unread = latestItems.filter(x => !seen.has(x.OpportunityId || x.opportunityId));
+
+      const badge = document.getElementById('ylhNotifBadge');
+      if (badge) {
+        if (unread.length > 0 && seen.size > 0) {
+          badge.textContent = unread.length > 9 ? '9+' : String(unread.length);
+          badge.style.display = 'inline-flex';
+        } else if (seen.size === 0) {
+          badge.style.display = 'none';
+          try { localStorage.setItem(SEEN_KEY, JSON.stringify(latestItems.map(x => x.OpportunityId || x.opportunityId))); } catch {}
+        }
+      }
+
+      const list = document.getElementById('ylhNotifList');
+      if (list) {
+        list.innerHTML = latestItems.slice(0, 6).map(x => {
+          const title = x.TitleAr || x.titleAr || x.TitleEn || x.titleEn || '';
+          const org = x.Organization || x.organization || '';
+          const url = x.ApplyUrl || x.applyUrl || 'opportunities.html';
+          return `<a class="ynp-item" href="${escH(url)}" target="_blank" rel="noopener"><b>${escH(title)}</b><span>${escH(org)}</span></a>`;
+        }).join('');
+      }
+
+      // Browser native notification for genuinely new opportunities
+      if ('Notification' in window && Notification.permission === 'granted' && seen.size > 0) {
+        const fresh = unread.filter(x => !notified.has(x.OpportunityId || x.opportunityId));
+        if (fresh.length) {
+          const first = fresh[0];
+          new Notification('فرصة جديدة — Almohamady Hub', {
+            body: `${first.TitleAr || first.titleAr} (${first.Organization || first.organization})`
+          });
+          fresh.forEach(x => notified.add(x.OpportunityId || x.opportunityId));
+          try { localStorage.setItem(NOTIFIED_KEY, JSON.stringify([...notified].slice(-80))); } catch {}
+        }
+      }
+    } catch {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { ensureBellUi(); pollOpportunities(); });
+  } else {
+    ensureBellUi(); pollOpportunities();
+  }
+  setInterval(pollOpportunities, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pollOpportunities(); });
+})();
+
+
+/* =====================================================================
+   [AR] نافذة الشكاوى والملاحظات الموحّدة | [EN] Global Complaints & Feedback Modal
+   ===================================================================== */
+(function initGlobalFeedbackModal() {
+  const FB_API = 'https://youssefhub.tryasp.net/api/public/feedback';
+
+  function ensureModal() {
+    let wrap = document.getElementById('ylhFeedbackModal');
+    if (wrap) return wrap;
+    wrap = document.createElement('div');
+    wrap.id = 'ylhFeedbackModal';
+    wrap.setAttribute('dir', 'rtl');
+    wrap.style.cssText = 'display:none;position:fixed;inset:0;z-index:99998;background:rgba(4,6,10,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;';
+    wrap.innerHTML = `
+      <div style="width:100%;max-width:490px;background:#111318;border:1px solid rgba(255,255,255,0.12);border-top:3px solid #ef233c;border-radius:18px;padding:20px 18px;color:#f4f5f7;font-family:Cairo,Inter,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,0.55);max-height:92vh;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <strong style="font-size:1.05rem;">شكوى أو اقتراح · Feedback</strong>
+          <button type="button" id="ylhFbClose" aria-label="إغلاق" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;width:32px;height:32px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <form id="ylhFbForm" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input id="ylhFbName" type="text" placeholder="اسمك (اختياري)" maxlength="120" style="background:#171a21;border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.86rem;" />
+            <input id="ylhFbEmail" type="email" placeholder="إيميل للرد (اختياري)" maxlength="180" style="background:#171a21;border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.86rem;" />
+          </div>
+          <select id="ylhFbCategory" style="background:#171a21;border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.88rem;">
+            <option value="شكوى">شكوى</option>
+            <option value="عطل تقني">عطل تقني</option>
+            <option value="اقتراح ميزة">اقتراح ميزة</option>
+            <option value="محتوى">ملاحظة على المحتوى</option>
+            <option value="حذف حساب">طلب حذف حساب/بيانات</option>
+          </select>
+          <input id="ylhFbSubject" type="text" required maxlength="180" placeholder="عنوان مختصر" style="background:#171a21;border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.88rem;" />
+          <textarea id="ylhFbMessage" required maxlength="2000" rows="4" placeholder="اكتب التفاصيل بوضوح..." style="background:#171a21;border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.88rem;resize:vertical;"></textarea>
+          <div id="ylhFbStatus" style="font-size:0.82rem;color:#9aa3b2;min-height:18px;"></div>
+          <button type="submit" id="ylhFbSubmit" style="background:#ef233c;color:#fff;border:none;border-radius:12px;padding:11px;font-family:inherit;font-size:0.92rem;font-weight:800;cursor:pointer;">إرسال الآن</button>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.style.display = 'none'; });
+    wrap.querySelector('#ylhFbClose').addEventListener('click', () => { wrap.style.display = 'none'; });
+    wrap.querySelector('#ylhFbForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = wrap.querySelector('#ylhFbStatus');
+      const btn = wrap.querySelector('#ylhFbSubmit');
+      btn.disabled = true;
+      status.style.color = '#9aa3b2';
+      status.textContent = 'جاري الإرسال...';
+      try {
+        const token = localStorage.getItem('ylh_auth_token') || localStorage.getItem('ylh_token') || '';
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+        const r = await fetch(FB_API, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            senderName: wrap.querySelector('#ylhFbName').value.trim(),
+            senderEmail: wrap.querySelector('#ylhFbEmail').value.trim(),
+            category: wrap.querySelector('#ylhFbCategory').value,
+            subject: wrap.querySelector('#ylhFbSubject').value.trim(),
+            message: wrap.querySelector('#ylhFbMessage').value.trim(),
+            pageUrl: window.location.href
+          })
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          status.style.color = '#fb7185';
+          status.textContent = data.error || 'حصل خطأ في الإرسال — جرّب بعد شوية.';
+        } else {
+          status.style.color = '#34d399';
+          status.textContent = 'وصلت رسالتك بنجاح — شكراً لملاحظتك.';
+          wrap.querySelector('#ylhFbForm').reset();
+          setTimeout(() => { wrap.style.display = 'none'; }, 1400);
+        }
+      } catch (_) {
+        status.style.color = '#fb7185';
+        status.textContent = 'السيرفر غير متاح حالياً — تأكد من رفع Program.cs وfeedback_setup.sql.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    return wrap;
+  }
+
+  window.ylhOpenFeedbackModal = function () {
+    const w = ensureModal();
+    w.style.display = 'flex';
+  };
+})();
+
+
+  /* [AR] دمج العناصر المضافة حياً من لوحة الأدمن مع الكتالوج الأساسي | [EN] Merge live admin-added catalog items */
+  window.ylhMergeCustomCatalog = function(kind, baseArr) {
+    try {
+      const state = window.__YLH_LIVE_STATE__ || JSON.parse(localStorage.getItem('ylh_portal_state_cache_v1') || 'null');
+      const extras = state && state.customCatalog && Array.isArray(state.customCatalog[kind]) ? state.customCatalog[kind] : [];
+      if (!extras.length) return baseArr;
+      const seen = new Set(baseArr.map(x => String(x && x.id || '').toLowerCase()));
+      let added = 0;
+      extras.forEach(item => {
+        if (!item || !item.id || seen.has(String(item.id).toLowerCase())) return;
+        baseArr.push(item);
+        seen.add(String(item.id).toLowerCase());
+        added++;
+      });
+      return added;
+    } catch (_) { return 0; }
+  };
