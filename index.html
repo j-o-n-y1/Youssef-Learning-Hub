@@ -1990,7 +1990,14 @@
 
           <div class="acc-actions">
             <button type="button" class="acc-btn-row primary" id="accPushBackupBtn" style="display:none;">رفع بيانات هذا الجهاز</button>
-                        <details class="acc-pw-box" style="margin:8px 0;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--card-2,rgba(255,255,255,.03));">
+                                    <details class="acc-pw-box" id="accProgressDetails" style="margin:6px 0;border:1px solid var(--border-strong);border-radius:12px;padding:10px 12px;background:var(--card-2,rgba(255,255,255,.03));">
+              <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:space-between;list-style:none;">
+                <span>المواد اللي فتحتها وتقدّمي</span>
+                <span class="acc-label-en" style="margin:0;">My Progress ▾</span>
+              </summary>
+              <div id="accCoursesProgList" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:.83rem;color:var(--muted);">اضغط لعرض المواد وتقدّمك...</div>
+            </details>
+            <details class="acc-pw-box" style="margin:8px 0;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--card-2,rgba(255,255,255,.03));">
               <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);list-style:none;">تغيير كلمة المرور · Change Password</summary>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
                 <input type="password" id="accCurPw" autocomplete="current-password" placeholder="كلمة المرور الحالية · Current password" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card,#111318);color:var(--ink,#fff);font-family:inherit;font-size:.84rem;" />
@@ -1999,6 +2006,14 @@
               </div>
             </details>
             <button type="button" class="acc-btn-row" id="accOpenAdminBtn" hidden style="border-color:var(--red-border);color:var(--red);">لوحة الأدمن · Admin Analytics</button>
+                        <details class="acc-pw-box" style="margin:6px 0;border:1px solid rgba(239,35,60,.38);border-radius:12px;padding:10px 12px;background:rgba(239,35,60,.05);">
+              <summary style="cursor:pointer;font-weight:800;font-size:.85rem;color:var(--red,#ef233c);list-style:none;">حذف الحساب نهائياً · Delete Account</summary>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+                <div style="font-size:.76rem;color:var(--muted);line-height:1.5;">هيمسح حسابك وكل بياناتك وتقدمك من الداتابيز نهائياً (مفيش تراجع).</div>
+                <input type="password" id="accDelPw" autocomplete="current-password" placeholder="اكتب كلمة المرور للتأكيد" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(239,35,60,.4);background:var(--card,#111318);color:var(--ink,#fff);font-family:inherit;font-size:.84rem;" />
+                <button type="button" id="accDeleteAccountBtn" style="padding:9px 12px;border-radius:10px;border:none;background:#dc2626;color:#fff;font-weight:800;font-size:.84rem;cursor:pointer;font-family:inherit;">تأكيد حذف الحساب</button>
+              </div>
+            </details>
             <button type="button" class="acc-btn-row danger" id="accLogoutBtn"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> تسجيل خروج · Sign Out</button>
           </div>
         </div>
@@ -3858,6 +3873,76 @@
           syncAvatarFromServer();
         }
       });
+
+      
+      async function loadMyCoursesProgress() {
+        const listEl = document.getElementById('accCoursesProgList');
+        const auth = getAuth();
+        if (!listEl || !auth || !auth.token) return;
+        listEl.textContent = 'جاري التحميل...';
+        try {
+          const res = await fetch(getApiBase() + '/api/profile/courses-progress', {
+            headers: { Authorization: 'Bearer ' + auth.token }
+          });
+          if (res.status === 401) { forceLogout(); return; }
+          const data = await res.json().catch(() => ({}));
+          const items = Array.isArray(data.items) ? data.items : [];
+          if (!items.length) {
+            listEl.innerHTML = '<div style="text-align:center;padding:8px 4px;color:var(--muted);">لسه مافتحتش أي مادة مسجّلة على حسابك.</div>';
+            return;
+          }
+          listEl.innerHTML = items.map(c => {
+            const title = (c.TitleAr || c.titleAr || c.TitleEn || c.titleEn || 'Course').replace(/</g,'&lt;');
+            const done = Number(c.CompletedLessons ?? c.completedLessons ?? 0);
+            const opened = Number(c.OpenedLessons ?? c.openedLessons ?? 0);
+            const pct = opened > 0 ? Math.min(100, Math.round((done / opened) * 100)) : 0;
+            const url = (c.PageUrl || c.pageUrl || '').replace(/"/g,'');
+            const linkStart = url ? `<a href="${url}" style="color:inherit;text-decoration:none;display:block;">` : '<div>';
+            const linkEnd = url ? '</a>' : '</div>';
+            return `${linkStart}<div style="padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card,#111318);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;">
+                <strong style="color:var(--ink,#fff);font-size:.83rem;">${title}</strong>
+                <span style="color:var(--red,#ef233c);font-weight:800;font-size:.76rem;">${done} / ${opened} (${pct}%)</span>
+              </div>
+              <div style="height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;">
+                <div style="height:100%;width:${pct}%;background:var(--red,#ef233c);border-radius:999px;"></div>
+              </div>
+            </div>${linkEnd}`;
+          }).join('');
+        } catch (_) {
+          listEl.textContent = 'تعذّر تحميل التقدّم حالياً.';
+        }
+      }
+      const progDet = document.getElementById('accProgressDetails');
+      if (progDet) progDet.addEventListener('toggle', () => { if (progDet.open) loadMyCoursesProgress(); });
+
+      const delAccBtn = document.getElementById('accDeleteAccountBtn');
+      if (delAccBtn) {
+        delAccBtn.addEventListener('click', async () => {
+          const auth = getAuth();
+          if (!auth || !auth.token) { setStatus('سجّل دخول الأول.', 'err'); return; }
+          const pwEl = document.getElementById('accDelPw');
+          const pw = (pwEl && pwEl.value) || '';
+          if (!pw) { setStatus('اكتب كلمة المرور للتأكيد.', 'err'); return; }
+          if (!confirm('متأكد إنك عاوز تحذف حسابك وكل بياناتك نهائياً؟ مفيش تراجع!')) return;
+          delAccBtn.disabled = true;
+          try {
+            const res = await fetch(getApiBase() + '/api/auth/delete-account', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth.token },
+              body: JSON.stringify({ password: pw })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) { setStatus(data.error || 'فشل حذف الحساب.', 'err'); return; }
+            setStatus('تم حذف الحساب نهائياً.', 'ok');
+            setTimeout(() => { forceLogout(); }, 600);
+          } catch (_) {
+            setStatus('تعذّر الاتصال بالسيرفر.', 'err');
+          } finally {
+            delAccBtn.disabled = false;
+          }
+        });
+      }
 
       async function syncAvatarFromServer() {
         const auth = getAuth();
