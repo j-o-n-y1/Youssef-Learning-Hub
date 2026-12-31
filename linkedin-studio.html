@@ -509,6 +509,72 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       }
     }
   </style>
+
+  <style id="ylhLiPreviewThemeCss">
+    .li-prev-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .li-prev-bar-lbl {
+      font-size: 0.76rem; font-weight: 800; color: var(--muted, #9aa3b2);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .li-prev-toggle {
+      display: inline-flex; padding: 2px; border-radius: 999px;
+      background: var(--card-2, #181b22); border: 1px solid var(--border-strong, rgba(255,255,255,0.14));
+      gap: 2px;
+    }
+    .li-prev-btn {
+      border: none; background: transparent; color: var(--muted, #9aa3b2);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.71rem; font-weight: 800;
+      cursor: pointer; font-family: inherit; transition: background .15s ease, color .15s ease;
+    }
+    .li-prev-btn.active {
+      background: #0a66c2; color: #ffffff;
+    }
+    /* Force authentic LinkedIn Light Mode regardless of site theme */
+    .li-real-card.li-force-light {
+      background: #ffffff !important;
+      color: rgba(0, 0, 0, 0.9) !important;
+      border-color: rgba(0, 0, 0, 0.14) !important;
+    }
+    .li-real-card.li-force-light .li-real-sub,
+    .li-real-card.li-force-light .li-real-time,
+    .li-real-card.li-force-light .li-real-more-icons,
+    .li-real-card.li-force-light .li-real-stats,
+    .li-real-card.li-force-light .li-act-btn,
+    .li-real-card.li-force-light .fold-line {
+      color: rgba(0, 0, 0, 0.62) !important;
+    }
+    .li-real-card.li-force-light .li-real-stats {
+      border-bottom-color: rgba(0, 0, 0, 0.1) !important;
+    }
+    .li-real-card.li-force-light .li-comment-preview {
+      background: #f2f2f2 !important;
+      color: rgba(0, 0, 0, 0.88) !important;
+    }
+    /* Force authentic LinkedIn Dark Mode regardless of site theme */
+    .li-real-card.li-force-dark {
+      background: #1b1f23 !important;
+      color: rgba(255, 255, 255, 0.9) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    .li-real-card.li-force-dark .li-real-sub,
+    .li-real-card.li-force-dark .li-real-time,
+    .li-real-card.li-force-dark .li-real-more-icons,
+    .li-real-card.li-force-dark .li-real-stats,
+    .li-real-card.li-force-dark .li-act-btn,
+    .li-real-card.li-force-dark .fold-line {
+      color: rgba(255, 255, 255, 0.65) !important;
+    }
+    .li-real-card.li-force-dark .li-real-stats {
+      border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    .li-real-card.li-force-dark .li-comment-preview {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -643,6 +709,13 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 
     <!-- Right: Live LinkedIn Preview + "See More" Fold + Live Post Scorer -->
     <aside class="li-card">
+      <div class="li-prev-bar">
+        <span class="li-prev-bar-lbl">LinkedIn Feed Preview</span>
+        <div class="li-prev-toggle" role="group" aria-label="LinkedIn preview theme">
+          <button type="button" class="li-prev-btn" id="liCardLightBtn">White</button>
+          <button type="button" class="li-prev-btn" id="liCardDarkBtn">Dark</button>
+        </div>
+      </div>
       <div class="li-real-card" id="liRealCard">
         <div class="li-real-head">
           <div class="li-real-ava" id="liAuthorAva" style="background:#0a66c2;"><svg viewBox="0 0 24 24" width="26" height="26" fill="#ffffff" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
@@ -1426,6 +1499,32 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
           menu.classList.remove('open');
         });
       });
+    })();
+  </script>
+
+  <script id="ylhLiPreviewThemeJs">
+    (function () {
+      var KEY = 'ylh_li_card_theme_v1';
+      var card = document.getElementById('liRealCard');
+      var lightBtn = document.getElementById('liCardLightBtn');
+      var darkBtn = document.getElementById('liCardDarkBtn');
+      if (!card || !lightBtn || !darkBtn) return;
+
+      function apply(mode) {
+        var isLight = mode === 'light';
+        card.classList.toggle('li-force-light', isLight);
+        card.classList.toggle('li-force-dark', !isLight);
+        lightBtn.classList.toggle('active', isLight);
+        darkBtn.classList.toggle('active', !isLight);
+        try { localStorage.setItem(KEY, isLight ? 'light' : 'dark'); } catch (_) {}
+      }
+
+      var saved = 'light';
+      try { saved = localStorage.getItem(KEY) || 'light'; } catch (_) {}
+      apply(saved);
+
+      lightBtn.addEventListener('click', function () { apply('light'); });
+      darkBtn.addEventListener('click', function () { apply('dark'); });
     })();
   </script>
 </body>
