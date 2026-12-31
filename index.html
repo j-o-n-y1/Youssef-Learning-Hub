@@ -1082,7 +1082,7 @@
       color: var(--red); font-size: 0.71rem; font-weight: 800;
     }
     .acc-meta-edit {
-      display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; align-items: end;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end;
       margin-bottom: 14px; padding: 11px 12px; border-radius: 14px;
       background: var(--card-2); border: 1px solid var(--border-strong); text-align: right;
     }
@@ -1936,10 +1936,10 @@
               <div class="acc-profile-email" id="accUserEmail">—</div>
               <div class="acc-online-badge">
                 <span class="acc-online-dot"></span>
-                <span>متصل · Connected to SQL Server</span>
+                <span>مزامنة تلقائية مفعّلة</span>
               </div>
               <span class="acc-meta-pill" id="accMetaBadge" style="display:none;">—</span>
-              <div class="acc-last-sync" id="accLastSync">آخر مزامنة: لسه · Not synced yet</div>
+              <div class="acc-last-sync" id="accLastSync" style="display:none;"></div>
             </div>
           </div>
 
@@ -1960,10 +1960,15 @@
                 <option value="en">إنجليزي · EN</option>
               </select>
             </div>
-            <button type="button" class="acc-meta-save-btn" id="accSaveMetaBtn">حفظ</button>
+            <button type="button" class="acc-meta-save-btn" id="accSaveMetaBtn" style="display:none;">حفظ</button>
           </div>
 
-          <div class="acc-picker-wrap">
+          <details class="acc-pw-box" style="margin:0 0 12px;border:1px solid var(--border-strong);border-radius:14px;padding:10px 12px;background:var(--card-2);">
+            <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:space-between;list-style:none;">
+              <span>تغيير الصورة أو الأيقونة</span>
+              <span class="acc-label-en" style="margin:0;">Avatar Studio ▾</span>
+            </summary>
+            <div class="acc-picker-wrap" style="margin-top:12px;padding:0;border:none;background:transparent;">
             <div class="acc-picker-title">
               <span>استوديو صورة الحساب (18 أيقونة + 8 ألوان + رفع صورة)</span>
               <span class="acc-label-en">Avatar Studio</span>
@@ -1974,8 +1979,9 @@
               <button type="button" class="acc-remove-photo-btn" id="accRemovePhotoBtn" style="display:none;">✕ إزالة الصورة</button>
             </div>
             <div class="acc-color-row" id="accAvatarColorPicker" role="group" aria-label="اختيار لون الأفاتار"></div>
-            <div class="acc-picker-grid expanded" id="accAvatarPicker" role="group" aria-label="اختيار أيقونة الحساب"></div>
-          </div>
+              <div class="acc-picker-grid expanded" id="accAvatarPicker" role="group" aria-label="اختيار أيقونة الحساب"></div>
+            </div>
+          </details>
 
           <div class="acc-dash-grid" id="accDashSummary" style="display:none;">
             <div class="acc-stat"><strong id="accDashDone">0</strong><span>دروس مكتملة · Completed</span></div>
@@ -1983,8 +1989,15 @@
           </div>
 
           <div class="acc-actions">
-            <button type="button" class="acc-btn-row primary" id="accPushBackupBtn">رفع بيانات هذا الجهاز · Upload Device Data</button>
-            <div class="acc-action-note">بيرفع تقدمك وأهدافك المحفوظة على الجهاز ده للداتابيز (مفيد أول مرة فقط أو بعد شغل أوفلاين).</div>
+            <button type="button" class="acc-btn-row primary" id="accPushBackupBtn" style="display:none;">رفع بيانات هذا الجهاز</button>
+                        <details class="acc-pw-box" style="margin:8px 0;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--card-2,rgba(255,255,255,.03));">
+              <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);list-style:none;">تغيير كلمة المرور · Change Password</summary>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+                <input type="password" id="accCurPw" autocomplete="current-password" placeholder="كلمة المرور الحالية · Current password" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card,#111318);color:var(--ink,#fff);font-family:inherit;font-size:.84rem;" />
+                <input type="password" id="accNewPw" autocomplete="new-password" placeholder="كلمة المرور الجديدة (6+ حروف) · New password" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card,#111318);color:var(--ink,#fff);font-family:inherit;font-size:.84rem;" />
+                <button type="button" id="accSavePwBtn" style="padding:9px 12px;border-radius:10px;border:none;background:var(--accent,#ef233c);color:#fff;font-weight:800;font-size:.84rem;cursor:pointer;font-family:inherit;">حفظ كلمة المرور · Update Password</button>
+              </div>
+            </details>
             <button type="button" class="acc-btn-row" id="accOpenAdminBtn" hidden style="border-color:var(--red-border);color:var(--red);">لوحة الأدمن · Admin Analytics</button>
             <button type="button" class="acc-btn-row danger" id="accLogoutBtn"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> تسجيل خروج · Sign Out</button>
           </div>
@@ -3790,6 +3803,62 @@
           }
         });
       }
+      
+      const savePwBtn = document.getElementById('accSavePwBtn');
+      if (savePwBtn) {
+        savePwBtn.addEventListener('click', async () => {
+          const auth = getAuth();
+          if (!auth || !auth.token) { setStatus('سجّل دخول الأول.', 'err'); return; }
+          const curEl = document.getElementById('accCurPw');
+          const newEl = document.getElementById('accNewPw');
+          const curPw = (curEl && curEl.value) || '';
+          const newPw = (newEl && newEl.value) || '';
+          if (!curPw || newPw.length < 6) {
+            setStatus('اكتب الباسورد الحالي وجديد لا يقل عن 6 حروف.', 'err');
+            return;
+          }
+          savePwBtn.disabled = true;
+          try {
+            const res = await fetch(getApiBase() + '/api/auth/change-password', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth.token },
+              body: JSON.stringify({ currentPassword: curPw, newPassword: newPw })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.status === 401) { forceLogout(); return; }
+            if (!res.ok) { setStatus(data.error || 'فشل تغيير كلمة المرور.', 'err'); return; }
+            if (curEl) curEl.value = '';
+            if (newEl) newEl.value = '';
+            setStatus('تم تغيير كلمة المرور بنجاح ✓ · Password updated', 'ok');
+          } catch (_) {
+            setStatus('تعذّر الاتصال بالسيرفر.', 'err');
+          } finally {
+            savePwBtn.disabled = false;
+          }
+        });
+      }
+
+      
+      // [AR] حفظ تلقائي للمستوى والشعبة بمجرد تغيير الاختيار + مزامنة تلقائية عند فتح الحساب | [EN] Auto-save Level/Track & auto-sync avatar
+      ['accEditLevel', 'accEditLang'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', () => {
+          const btn = document.getElementById('accSaveMetaBtn');
+          if (btn) btn.click();
+        });
+      });
+      const openAccBtnAuto = document.getElementById('openAccountBtn');
+      if (openAccBtnAuto) {
+        openAccBtnAuto.addEventListener('click', () => {
+          if (typeof syncAvatarFromServer === 'function') syncAvatarFromServer();
+        });
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && typeof syncAvatarFromServer === 'function') {
+          syncAvatarFromServer();
+        }
+      });
+
       async function syncAvatarFromServer() {
         const auth = getAuth();
         if (!auth || !auth.token) return;
