@@ -1238,3 +1238,352 @@
     };
   }
 })();
+
+/* =====================================================================
+   [AR] محرك الـ Micro-interactions الموحّد (موجة ضغط + نسخ بصح + هزّة خطأ + لف العداد)
+   [EN] Unified v12 Micro-interactions Engine (Ripple, Copy Check, Shake, Counter Roll)
+   ===================================================================== */
+(function initYlhMicroInteractions() {
+  if (window.__YLH_MICRO_V12__) return;
+  window.__YLH_MICRO_V12__ = true;
+
+  // 1. Ripple click feedback on tactile controls
+  const RIPPLE_SEL = 'button, .tb-pill, .tb-back, .btn, .btn-red, .pill-btn, .ylh-tab-btn, .ylh-qs-card, .suite-card, .ylh-ai-fab';
+  document.addEventListener('pointerdown', (e) => {
+    const el = e.target && e.target.closest ? e.target.closest(RIPPLE_SEL) : null;
+    if (!el || el.disabled) return;
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    el.classList.add('ylh-ripple-host');
+    const rect = el.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 0.45;
+    const dot = document.createElement('span');
+    dot.className = 'ylh-ripple-dot';
+    dot.style.width = dot.style.height = size + 'px';
+    dot.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    dot.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    el.appendChild(dot);
+    setTimeout(() => dot.remove(), 520);
+  }, { passive: true });
+
+  // 2. Public helpers: Copy check flash, Shake on error, Counter Roll
+  window.ylhFlashCopy = function (el, doneLabel) {
+    if (!el) return;
+    const oldTxt = el.textContent;
+    el.classList.add('ylh-copied', 'ylh-pop');
+    if (doneLabel) el.textContent = doneLabel;
+    setTimeout(() => {
+      el.classList.remove('ylh-copied', 'ylh-pop');
+      if (doneLabel) el.textContent = oldTxt;
+    }, 1500);
+  };
+
+  window.ylhShakeError = function (el) {
+    if (!el) return;
+    el.classList.remove('ylh-shake');
+    void el.offsetWidth;
+    el.classList.add('ylh-shake');
+    setTimeout(() => el.classList.remove('ylh-shake'), 420);
+  };
+
+  window.ylhRollNumber = function (el, target, suffix = '', duration = 650) {
+    if (!el) return;
+    const end = Number(target) || 0;
+    const start = Math.max(0, parseInt(el.textContent, 10) || 0);
+    if (start === end) { el.textContent = end + suffix; return; }
+    const t0 = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - t0) / duration);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(start + (end - start) * ease) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  };
+})();
+
+
+/* [AR] v12 — توحيد أيقونة الوضع الليلي/النهاري SVG مودرن بدون إيموجي في كل الصفحات
+   [EN] v12 — Unified Modern SVG Sun/Moon Theme Icon Sync (Zero Emojis) */
+(function initYlhModernThemeIcons() {
+  if (window.__YLH_THEME_ICON_V12__) return;
+  window.__YLH_THEME_ICON_V12__ = true;
+
+  const SUN_SVG = '<svg class="ylh-ico ylh-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg class="ylh-ico ylh-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+  function isDarkNow() {
+    const html = document.documentElement;
+    if (html.getAttribute('data-theme') === 'light') return false;
+    if (html.getAttribute('data-theme') === 'dark') return true;
+    return html.classList.contains('dark');
+  }
+
+  function syncButtons() {
+    const dark = isDarkNow();
+    const btns = document.querySelectorAll('#themeBtn, #themeToggle, .ylh-theme-btn');
+    btns.forEach(btn => {
+      if (btn.id === 'themeToggle' && btn.querySelector('#themeIcon')) {
+        const ic = btn.querySelector('#themeIcon');
+        ic.innerHTML = dark ? SUN_SVG : MOON_SVG;
+        return;
+      }
+      btn.classList.add('ylh-theme-btn');
+      btn.innerHTML = dark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('title', dark ? 'Switch to Light Mode · الوضع النهاري' : 'Switch to Dark Mode · الوضع الليلي');
+      btn.setAttribute('aria-label', dark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      syncButtons();
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('#themeBtn, #themeToggle, .ylh-theme-btn')) {
+          setTimeout(syncButtons, 20);
+        }
+      });
+    });
+  } else {
+    syncButtons();
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.closest('#themeBtn, #themeToggle, .ylh-theme-btn')) {
+        setTimeout(syncButtons, 20);
+      }
+    });
+  }
+  const mo = new MutationObserver(syncButtons);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+})();
+
+
+/* =====================================================================
+   [AR] v13 — محرك اللوجوهات الحقيقية + مصغرات يوتيوب + معاينة الشهادات التفاعلية
+   [EN] v13 — Automatic Official Logos, YouTube Thumbnails & Live Cert Mockup
+   ===================================================================== */
+(function initYlhVisualCards() {
+  if (window.__YLH_VISUAL_V13__) return;
+  window.__YLH_VISUAL_V13__ = true;
+
+  function getHost(url) {
+    try { return new URL(url).hostname.replace(/^www\./, ''); } catch (_) { return ''; }
+  }
+  function getYtId(url) {
+    try {
+      const m = String(url || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : '';
+    } catch (_) { return ''; }
+  }
+  function makeLogoNode(url, label) {
+    const host = getHost(url);
+    const wrap = document.createElement('span');
+    wrap.className = 'ylh-logo-wrap';
+    wrap.setAttribute('aria-hidden', 'true');
+    const initials = String(label || host || '•').trim().slice(0, 2).toUpperCase();
+    if (!host) {
+      wrap.innerHTML = '<span class="ylh-logo-fallback"></span>';
+      wrap.firstChild.textContent = initials;
+      return wrap;
+    }
+    const img = document.createElement('img');
+    img.className = 'ylh-logo-img';
+    img.loading = 'lazy';
+    img.alt = '';
+    img.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=64';
+    img.onerror = function () {
+      const fb = document.createElement('span');
+      fb.className = 'ylh-logo-fallback';
+      fb.textContent = initials;
+      wrap.innerHTML = '';
+      wrap.appendChild(fb);
+    };
+    wrap.appendChild(img);
+    return wrap;
+  }
+
+  function ensureCertModal() {
+    let m = document.getElementById('ylhCertModal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'ylhCertModal';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML =
+      '<div class="ylh-cert-dialog">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">' +
+          '<strong style="font-size:0.98rem;">معاينة شكل الشهادة (تجريبي)</strong>' +
+          '<button type="button" id="ylhCertClose" style="background:var(--card-2,#171a21);border:1px solid var(--border,rgba(255,255,255,0.14));color:inherit;width:32px;height:32px;border-radius:999px;cursor:pointer;font-size:1.1rem;">×</button>' +
+        '</div>' +
+        '<label style="display:block;font-size:0.78rem;color:var(--muted,#9ca3af);margin-bottom:5px;font-weight:700;">اكتب اسمك وشوفه على الشهادة:</label>' +
+        '<input id="ylhCertNameInp" type="text" placeholder="Your Full Name" value="Your Name Here" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.15));background:var(--card-2,#171a21);color:inherit;font-family:inherit;font-size:0.9rem;font-weight:700;" />' +
+        '<div class="ylh-cert-paper">' +
+          '<div class="ylh-cert-issuer-row" id="ylhCertIssuerRow"></div>' +
+          '<div style="font-size:0.76rem;letter-spacing:0.14em;text-transform:uppercase;color:#64748b;font-weight:800;">Certificate of Completion</div>' +
+          '<div style="font-size:0.84rem;color:#475569;margin-top:8px;">This certifies that</div>' +
+          '<div class="ylh-cert-name-preview" id="ylhCertNameOut">Your Name Here</div>' +
+          '<div style="font-size:0.82rem;color:#475569;">has completed the official program</div>' +
+          '<div class="ylh-cert-title-preview" id="ylhCertTitleOut"></div>' +
+          '<div class="ylh-cert-meta-row">' +
+            '<span id="ylhCertDateOut"></span>' +
+            '<span id="ylhCertIdOut"></span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">' +
+          '<a id="ylhCertGoBtn" target="_blank" rel="noopener noreferrer" style="background:#ef233c;color:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;font-size:0.82rem;font-weight:800;">افتح رابط الشهادة الرسمي ↗</a>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+    m.querySelector('#ylhCertClose').addEventListener('click', () => m.classList.remove('open'));
+    m.querySelector('#ylhCertNameInp').addEventListener('input', (e) => {
+      m.querySelector('#ylhCertNameOut').textContent = e.target.value.trim() || 'Your Name Here';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && m.classList.contains('open')) m.classList.remove('open');
+    });
+    return m;
+  }
+
+  function openCertPreview(title, org, url) {
+    const m = ensureCertModal();
+    const issuerRow = m.querySelector('#ylhCertIssuerRow');
+    issuerRow.innerHTML = '';
+    issuerRow.appendChild(makeLogoNode(url, org));
+    const span = document.createElement('span');
+    span.textContent = org || getHost(url) || 'Official Issuer';
+    issuerRow.appendChild(span);
+    m.querySelector('#ylhCertTitleOut').textContent = title || 'Professional Certificate';
+    const d = new Date();
+    m.querySelector('#ylhCertDateOut').textContent = 'Sample Preview · ' + d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    const code = 'ALMH-' + Math.abs((title || 'X').split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString(36).toUpperCase().slice(0, 6);
+    m.querySelector('#ylhCertIdOut').textContent = 'ID: ' + code;
+    const go = m.querySelector('#ylhCertGoBtn');
+    if (url) { go.href = url; go.style.display = 'inline-flex'; } else { go.style.display = 'none'; }
+    m.classList.add('open');
+  }
+  window.ylhOpenCertPreview = openCertPreview;
+
+  function enhanceAllCards() {
+    const path = (location.pathname || '').toLowerCase();
+
+    // 1. tools.html & websites.html — add official logo + domain trust pill
+    if (path.includes('tools.html') || path.includes('websites.html')) {
+      document.querySelectorAll('.card').forEach(card => {
+        if (card.dataset.ylhVis === '1') return;
+        const link = card.querySelector('a[href^="http"]');
+        const top = card.querySelector('.c-top');
+        const nameEl = card.querySelector('.c-name');
+        if (!link || !top || !nameEl) return;
+        card.dataset.ylhVis = '1';
+        const url = link.getAttribute('href');
+        const host = getHost(url);
+        const titleBlock = nameEl.parentElement;
+        if (titleBlock && !titleBlock.classList.contains('ylh-brand-head')) {
+          const wrap = document.createElement('div');
+          wrap.className = 'ylh-brand-head';
+          wrap.appendChild(makeLogoNode(url, nameEl.textContent));
+          titleBlock.parentNode.insertBefore(wrap, titleBlock);
+          wrap.appendChild(titleBlock);
+        }
+        if (host && titleBlock && !titleBlock.querySelector('.ylh-domain-pill')) {
+          const dp = document.createElement('div');
+          dp.className = 'ylh-domain-pill';
+          dp.textContent = host;
+          titleBlock.appendChild(dp);
+        }
+      });
+    }
+
+    // 2. opportunities.html — add real organization logo next to org-badge
+    if (path.includes('opportunities.html')) {
+      document.querySelectorAll('.opp-card').forEach(card => {
+        if (card.dataset.ylhVis === '1') return;
+        const link = card.querySelector('a[href^="http"]');
+        const badge = card.querySelector('.org-badge');
+        if (!link || !badge) return;
+        card.dataset.ylhVis = '1';
+        const logo = makeLogoNode(link.getAttribute('href'), badge.textContent);
+        logo.style.width = '24px'; logo.style.height = '24px'; logo.style.minWidth = '24px';
+        logo.style.marginInlineEnd = '6px';
+        badge.style.display = 'inline-flex';
+        badge.style.alignItems = 'center';
+        badge.style.gap = '6px';
+        badge.prepend(logo);
+      });
+    }
+
+    // 3. certificates.html — add issuer logo + "معاينة الشهادة" live mockup button
+    if (path.includes('certificates.html')) {
+      document.querySelectorAll('#certGrid article, #certGrid .card, #certGrid .cert-card').forEach(card => {
+        if (card.dataset.ylhVis === '1') return;
+        const link = card.querySelector('a[href^="http"]');
+        const h = card.querySelector('h3, h4, .c-title');
+        if (!link || !h) return;
+        card.dataset.ylhVis = '1';
+        const url = link.getAttribute('href');
+        const orgEl = card.querySelector('.org, .c-org, .muted, small');
+        const orgName = orgEl ? orgEl.textContent.trim() : getHost(url);
+        const head = document.createElement('div');
+        head.className = 'ylh-brand-head';
+        head.style.marginBottom = '6px';
+        head.appendChild(makeLogoNode(url, orgName));
+        h.parentNode.insertBefore(head, h);
+        head.appendChild(h);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ylh-cert-preview-btn';
+        btn.textContent = 'معاينة الشهادة';
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openCertPreview(h.textContent.trim(), orgName, url);
+        });
+        link.parentNode.insertBefore(btn, link);
+      });
+    }
+
+    // 4. resources.html — add real YouTube 16:9 thumbnail or platform logo
+    if (path.includes('resources.html')) {
+      document.querySelectorAll('.card, .res-card, article').forEach(card => {
+        if (card.dataset.ylhVis === '1') return;
+        const link = card.querySelector('a[href^="http"]');
+        if (!link) return;
+        card.dataset.ylhVis = '1';
+        const url = link.getAttribute('href');
+        const ytId = getYtId(url);
+        if (ytId) {
+          const tw = document.createElement('div');
+          tw.className = 'ylh-yt-thumb-wrap';
+          tw.innerHTML = '<img loading="lazy" alt="YouTube video preview" src="https://i.ytimg.com/vi/' + ytId + '/mqdefault.jpg" /><div class="ylh-yt-play"><span>▶</span></div>';
+          card.prepend(tw);
+        } else {
+          const titleEl = card.querySelector('h3, h4, .r-name, .c-name, strong');
+          if (titleEl && !titleEl.parentElement.classList.contains('ylh-brand-head')) {
+            const head = document.createElement('div');
+            head.className = 'ylh-brand-head';
+            head.style.marginBottom = '6px';
+            head.appendChild(makeLogoNode(url, titleEl.textContent));
+            titleEl.parentNode.insertBefore(head, titleEl);
+            head.appendChild(titleEl);
+          }
+        }
+      });
+    }
+  }
+
+  let timer = null;
+  function scheduleEnhance() {
+    clearTimeout(timer);
+    timer = setTimeout(enhanceAllCards, 120);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      scheduleEnhance();
+      const mo = new MutationObserver(scheduleEnhance);
+      mo.observe(document.body, { childList: true, subtree: true });
+    });
+  } else {
+    scheduleEnhance();
+    const mo = new MutationObserver(scheduleEnhance);
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+})();

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://j-o-n-y1.github.io/Youssef-Learning-Hub/
+Sitemap: https://j-o-n-y1.github.io/Youssef-Learning-Hub/sitemap.xml

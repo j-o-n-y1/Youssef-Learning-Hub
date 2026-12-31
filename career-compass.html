@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Compass · اكتشف مسارك وخطتك | Almohamady Hub</title>
+  <meta name="description" content="اختبار تفاعلي من 5 أسئلة بالـ AI لاكتشاف أنسب مسار مهني، لوحة التحدي الواقعي 2027 (Anti-Vision وProgressive Overload)، وخطة 90 يوم متكاملة مع شهادات ومقابلات Almohamady Hub." />
+  <link rel="canonical" href="https://j-o-n-y1.github.io/Youssef-Learning-Hub/career-compass.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Almohamady Hub" />
+  <meta property="og:title" content="Career Compass · اكتشف مسارك وخطتك | Almohamady Hub" />
+  <meta property="og:description" content="اختبار 5 أسئلة بالـ AI + Anti-Vision 2027 + عدّاد جهد يومي (Progressive Overload) + خطة 90 يوم عملية." />
+  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/career-compass.html" />
+  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.jpg?v=6" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ef233c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css?v=15" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --card-2: #f9fafb;
+      --ink: #0f172a;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #dc2626;
+      --accent-dark: #b91c1c;
+      --accent-soft: rgba(220, 38, 38, 0.09);
+      --accent-border: rgba(220, 38, 38, 0.34);
+      --ok: #16a34a;
+      --ok-soft: rgba(22, 163, 74, 0.12);
+    }
+    html.dark {
+      --bg: #08090c;
+      --card: #111318;
+      --card-2: #171a21;
+      --ink: #f8fafc;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #ef233c;
+      --accent-dark: #dc2626;
+      --accent-soft: rgba(239, 35, 60, 0.14);
+      --accent-border: rgba(239, 35, 60, 0.38);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 30% at 50% 0%, rgba(239, 35, 60, 0.12), transparent 70%),
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+      color: var(--ink);
+      padding-bottom: 96px;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(17, 19, 24, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 3px solid var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    html:not(.dark) .topbar { background: rgba(255,255,255,0.95); }
+    .tb-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); }
+    .tb-brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .tb-title { font-weight: 900; font-size: 0.95rem; line-height: 1.2; }
+    .tb-sub { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .tb-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .tb-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--ink);
+      font-size: 0.79rem; font-weight: 800; cursor: pointer; font-family: inherit;
+      text-decoration: none; transition: all .15s ease;
+    }
+    .tb-pill:hover { border-color: var(--accent-border); color: var(--accent); }
+    .tb-home { background: #ef233c !important; color: #fff !important; border-color: #ef233c !important; }
+    .tb-home:hover { background: #dc2626 !important; color: #fff !important; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px; }
+    .hero {
+      background: linear-gradient(135deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.3rem, 2.8vw, 1.85rem); font-weight: 900; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.88rem; max-width: 660px; line-height: 1.7; }
+    .xp-box {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    }
+    .xp-pill {
+      background: var(--bg); border: 1px solid var(--accent-border);
+      border-radius: 14px; padding: 9px 14px; min-width: 96px; text-align: center;
+    }
+    .xp-pill strong { display: block; font-size: 1.15rem; font-weight: 900; color: var(--accent); line-height: 1.2; }
+    .xp-pill span { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 900; }
+    .card p.sub { margin: 0 0 12px; color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
+
+    .q-block {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    }
+    .q-title { font-weight: 800; font-size: 0.9rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .q-num {
+      width: 24px; height: 24px; border-radius: 999px; background: var(--accent); color: #fff;
+      font-size: 0.76rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .q-hint { font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; }
+    .chip-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 7px;
+    }
+    .opt-btn {
+      padding: 10px 11px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink); font-family: inherit;
+      font-size: 0.81rem; font-weight: 700; text-align: start; cursor: pointer;
+      transition: all .14s ease; min-height: 42px;
+    }
+    .opt-btn:hover { border-color: var(--accent-border); }
+    .opt-btn.selected {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--ink);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      font-family: inherit; font-size: 0.88rem; outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    textarea { resize: vertical; min-height: 76px; }
+
+    .btn-row { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--ink); font-family: inherit;
+      font-size: 0.85rem; font-weight: 800; cursor: pointer; text-decoration: none;
+      min-height: 42px; transition: all .14s ease;
+    }
+    .btn:hover { border-color: var(--accent-border); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { background: var(--accent-dark); }
+    .btn.ok { background: var(--ok-soft); border-color: rgba(34,197,94,0.45); color: var(--ok); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .result-card {
+      background: linear-gradient(135deg, rgba(239,35,60,0.12), var(--card-2));
+      border: 1.5px solid var(--accent-border);
+      border-radius: 16px; padding: 18px; margin-top: 14px;
+    }
+    .res-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; margin-bottom: 8px;
+    }
+    .res-title { font-size: 1.25rem; font-weight: 900; margin: 0 0 6px; }
+    .res-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
+    .ai-out {
+      margin-top: 12px; padding: 13px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 0.85rem; line-height: 1.8; white-space: pre-wrap;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .anti-pin {
+      border-inline-start: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 12px; padding: 12px 14px; margin-top: 10px;
+      font-size: 0.88rem; font-weight: 700; line-height: 1.65;
+    }
+    .min-btns { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .heat-grid {
+      display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 5px; margin-top: 10px;
+    }
+    .heat-cell {
+      aspect-ratio: 1; border-radius: 6px; background: var(--bg);
+      border: 1px solid var(--border); position: relative;
+    }
+    .heat-cell.l1 { background: rgba(239,35,60,0.28); border-color: rgba(239,35,60,0.45); }
+    .heat-cell.l2 { background: rgba(239,35,60,0.58); border-color: rgba(239,35,60,0.75); }
+    .heat-cell.l3 { background: #ef233c; border-color: #ef233c; }
+
+    .prog-bar {
+      height: 10px; border-radius: 999px; background: var(--bg);
+      border: 1px solid var(--border); overflow: hidden; margin: 8px 0 12px;
+    }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #dc2626, #ef233c); width: 0%; transition: width .25s ease; }
+
+    .phase-card {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 11px;
+    }
+    .phase-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .phase-head strong { font-size: 0.94rem; font-weight: 900; }
+    .phase-tag { font-size: 0.72rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; }
+    .task-row {
+      display: flex; align-items: flex-start; gap: 9px; padding: 8px 0;
+      border-top: 1px solid var(--border); cursor: pointer;
+    }
+    .task-row input[type="checkbox"] {
+      width: 18px; height: 18px; margin-top: 3px; accent-color: #ef233c; flex-shrink: 0;
+    }
+    .task-row.done span { text-decoration: line-through; opacity: 0.6; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+  
+    /* [AR] تنسيق ذاتي كامل للشريط العلوي والخطوات والتابات (يعمل حتى عند فتح الملف منفرداً) */
+    html, body { max-width: 100%; overflow-x: clip; }
+    .wrap, .container, main { max-width: 1080px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+    .hero, .card { max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
+    .ylh-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 auto 16px;
+      max-width: 1080px;
+      width: 100%;
+    }
+    .ylh-step {
+      background: var(--card, #111318);
+      border: 1px solid var(--border, rgba(255,255,255,0.1));
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ink, #f8fafc);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: inherit;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .ylh-step:hover, .ylh-step.active {
+      border-color: var(--accent, #ef233c);
+      background: var(--accent-soft, rgba(239,35,60,0.12));
+    }
+    .ylh-step b, .ylh-step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 999px;
+      background: var(--accent, #ef233c); color: #fff;
+      font-size: 0.76rem; font-weight: 900;
+    }
+    .ylh-step strong, .ylh-step span { color: var(--ink, #f8fafc); font-size: 0.84rem; line-height: 1.4; }
+    .ylh-step small { color: var(--muted, #9ca3af); font-size: 0.76rem; }
+    .ylh-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      width: 100%;
+      overflow: visible !important;
+    }
+    .ylh-tab-btn {
+      appearance: none;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--card, #111318);
+      color: var(--muted, #9ca3af);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.35;
+      transition: all 0.16s ease;
+    }
+    .ylh-tab-btn:hover { border-color: var(--accent, #ef233c); color: var(--ink, #f8fafc); }
+    .ylh-tab-btn.active {
+      background: var(--accent, #ef233c);
+      color: #ffffff;
+      border-color: var(--accent, #ef233c);
+    }
+    @media (max-width: 680px) {
+      .ylh-steps { grid-template-columns: 1fr; }
+      .ylh-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding: 16px 14px !important; }
+      .wrap { padding: 14px 12px 96px !important; }
+      .xp-box { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: 100% !important; gap: 6px !important; }
+      .xp-pill { padding: 8px 6px !important; min-width: 0 !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="tb-brand" href="index.html">
+      <img src="icon-512.png" alt="Almohamady Hub" />
+      <div>
+        <div class="tb-title" data-ar="بوصلة الكارير · Career Compass" data-en="Career Compass">بوصلة الكارير · Career Compass</div>
+        <div class="tb-sub" data-ar="اكتشف مسارك + التحدي الواقعي 2027" data-en="Path Discovery + 2027 Reality Challenge">اكتشف مسارك + التحدي الواقعي 2027</div>
+      </div>
+    </a>
+    <div class="tb-right">
+      <a class="tb-pill tb-home" href="index.html">
+        <svg class="ylh-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span data-ar="الرئيسية" data-en="Home">الرئيسية</span>
+      </a>
+      <a class="tb-pill" href="certificates.html" data-ar="الشهادات" data-en="Certificates">الشهادات</a>
+      <a class="tb-pill" href="interview-prep.html" data-ar="الإنترفيو" data-en="Interview">الإنترفيو</a>
+      <button class="tb-pill ylh-theme-btn" id="themeBtn" type="button" aria-label="Toggle theme"><svg class="ylh-ico ylh-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </div>
+  </header>
+
+  <section class="ylh-quick-steps" aria-label="ابدأ في 3 خطوات">
+    <button type="button" class="ylh-qs-card" data-goto-tab="quiz">
+      <span class="ylh-qs-num">1</span>
+      <div>
+        <div class="ylh-qs-t" data-ar="جاوب 5 أسئلة" data-en="Answer 5 Questions">جاوب 5 أسئلة</div>
+        <div class="ylh-qs-s" data-ar="اعرف أنسب تراك لك بالـ AI" data-en="Find your best-fit track">اعرف أنسب تراك لك بالـ AI</div>
+      </div>
+    </button>
+    <button type="button" class="ylh-qs-card" data-goto-tab="challenge">
+      <span class="ylh-qs-num">2</span>
+      <div>
+        <div class="ylh-qs-t" data-ar="لوحة 2027" data-en="2027 Challenge Board">لوحة 2027</div>
+        <div class="ylh-qs-s" data-ar="Anti-Vision + عائق واحد" data-en="Anti-Vision + 1 Bottleneck">Anti-Vision + عائق واحد</div>
+      </div>
+    </button>
+    <button type="button" class="ylh-qs-card" data-goto-tab="plan90">
+      <span class="ylh-qs-num">3</span>
+      <div>
+        <div class="ylh-qs-t" data-ar="خطة 90 يوم" data-en="90-Day Roadmap">خطة 90 يوم</div>
+        <div class="ylh-qs-s" data-ar="تنفيذ أسبوعي + XP" data-en="Weekly tasks + XP">تنفيذ أسبوعي + XP</div>
+      </div>
+    </button>
+  </section>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1 data-ar="اكتشف مسارك وخطتك <span>لـ 2027</span>" data-en="Discover Your Path &amp; <span>2027 Plan</span>">اكتشف مسارك وخطتك <span>لـ 2027</span></h1>
+        <p data-ar="بدل ما تتشتت بين 10 كورسات ومجالات، جاوب 5 أسئلة سريعة عشان نرشّحلك أنسب تراك لك، واكتب Anti-Vision وعائق واحد، وسجّل جهدك اليومي (Progressive Overload) مربوط بنقاط الـ XP في Certificates Hub." data-en="Stop jumping between 10 random tracks. Answer 5 focused questions, define your Anti-Vision and single bottleneck, and track daily Progressive Overload synced with your Certificates Hub XP.">بدل ما تتشتت بين 10 كورسات ومجالات، جاوب 5 أسئلة سريعة عشان نرشّحلك أنسب تراك لك، واكتب Anti-Vision وعائق واحد، وسجّل جهدك اليومي (Progressive Overload) مربوط بنقاط الـ XP في Certificates Hub.</p>
+      </div>
+      <div class="xp-box">
+        <div class="xp-pill"><strong id="ccTotalXp">0</strong><span data-ar="إجمالي XP" data-en="Total XP">إجمالي XP</span></div>
+        <div class="xp-pill"><strong id="ccStreak">0</strong><span data-ar="أيام متتالية" data-en="Day Streak">أيام متتالية</span></div>
+        <div class="xp-pill"><strong id="ccHours">0h</strong><span data-ar="ساعات مذاكرة" data-en="Study Hours">ساعات مذاكرة</span></div>
+      </div>
+    </section>
+
+    <nav class="ylh-tabs" role="tablist">
+      <button type="button" class="ylh-tab-btn active" data-tab="quiz" data-ar="1. اختبار اكتشف مسارك (AI)" data-en="1. Path Discovery Quiz (AI)">1. اختبار اكتشف مسارك (AI)</button>
+      <button type="button" class="ylh-tab-btn" data-tab="challenge" data-ar="2. التحدي الواقعي 2027" data-en="2. 2027 Reality Challenge">2. التحدي الواقعي 2027</button>
+      <button type="button" class="ylh-tab-btn" data-tab="plan90" data-ar="3. خطة الـ 90 يوم" data-en="3. 90-Day Plan">3. خطة الـ 90 يوم</button>
+    </nav>
+
+    <!-- TAB 1: 5-QUESTION QUIZ -->
+    <section class="tab-panel active" id="panel-quiz">
+      <div class="card">
+        <h2 data-ar="اختبار «اكتشف مسارك» — 5 أسئلة عملية" data-en="Path Discovery Quiz — 5 Practical Questions">اختبار «اكتشف مسارك» — 5 أسئلة عملية</h2>
+        <p class="sub" data-ar="مبني على التفكير العكسي (Inversion)، الغيرة الصحية، ويوم الثلاثاء بدون فلوس — اختار أقرب إجابة ليك." data-en="Based on Inversion Thinking, healthy envy, and the no-money Tuesday test — pick what feels closest to you.">مبني على التفكير العكسي (Inversion)، الغيرة الصحية، ويوم الثلاثاء بدون فلوس — اختار أقرب إجابة ليك.</p>
+
+        <div class="q-block" data-q="hate">
+          <div class="q-title"><span class="q-num">1</span> <span data-ar="Inversion Thinking: إيه الروتين أو الشغل اللي بتكرهه؟" data-en="Inversion Thinking: What work routine do you hate most?">Inversion Thinking: إيه الروتين أو الشغل اللي بتكرهه؟</span></div>
+          <div class="q-hint" data-ar="هنستبعد المسارات اللي بتعتمد على الحاجة دي." data-en="We will eliminate tracks built around this.">هنستبعد المسارات اللي بتعتمد على الحاجة دي.</div>
+          <div class="chip-grid">
+            <button type="button" class="opt-btn" data-val="sales">المكالمات والإقناع والمبيعات اليومية</button>
+            <button type="button" class="opt-btn" data-val="coding">كتابة كود طويل وحل Bugs بالساعات</button>
+            <button type="button" class="opt-btn" data-val="numbers">جداول الحسابات والمحاسبة والتقارير الدقيقة</button>
+            <button type="button" class="opt-btn" data-val="design">تظبيط الألوان والتفاصيل البصرية الصغيرة</button>
+          </div>
+        </div>
+
+        <div class="q-block" data-q="flow">
+          <div class="q-title"><span class="q-num">2</span> <span data-ar="اختبار الطفولة والوقت: إيه النشاط اللي بتسرح فيه؟" data-en="Flow Test: What activity makes you lose track of time?">اختبار الطفولة والوقت: إيه النشاط اللي بتسرح فيه؟</span></div>
+          <div class="q-hint" data-ar="اللي بتعمله بإرادتك من غير ما حد يغصبك." data-en="What you do willingly without forcing yourself.">اللي بتعمله بإرادتك من غير ما حد يغصبك.</div>
+          <div class="chip-grid">
+            <button type="button" class="opt-btn" data-val="data">تحليل أرقام وتنظيم جداول وإيجاد أنماط</button>
+            <button type="button" class="opt-btn" data-val="build">بناء موقع/أداة أو أتمتة حاجة مملة</button>
+            <button type="button" class="opt-btn" data-val="systems">فهم إزاي الشركات والأنظمة بتمشي صح</button>
+            <button type="button" class="opt-btn" data-val="design">ترتيب واجهات وتصاميم وشكل المستخدم</button>
+            <button type="button" class="opt-btn" data-val="security">فهم الشبكات والثغرات وإزاي نحمي الأنظمة</button>
+          </div>
+        </div>
+
+        <div class="q-block" data-q="envy">
+          <div class="q-title"><span class="q-num">3</span> <span data-ar="الغيرة الصحية: بتغير من مين أكتر لما تشوف نجاحه؟" data-en="Healthy Envy: Whose success sparks you most?">الغيرة الصحية: بتغير من مين أكتر لما تشوف نجاحه؟</span></div>
+          <div class="q-hint" data-ar="مش حقد — دي بوصلة بتورّيك نفسك في إيه." data-en="Not jealousy — a signal showing what you actually want.">مش حقد — دي بوصلة بتورّيك نفسك في إيه.</div>
+          <div class="chip-grid">
+            <button type="button" class="opt-btn" data-val="data">حد بيعمل Dashboards وتقارير قرارات قوية</button>
+            <button type="button" class="opt-btn" data-val="build">حد بيبني تطبيق أو SaaS يشتغل لوحده</button>
+            <button type="button" class="opt-btn" data-val="systems">حد بيدير مشروع أو فريق أو نظام ERP كامل</button>
+            <button type="button" class="opt-btn" data-val="design">حد تصميماته بسيطة وشكلها عالمي</button>
+            <button type="button" class="opt-btn" data-val="security">حد شاطر في Cloud أو Cybersecurity</button>
+          </div>
+        </div>
+
+        <div class="q-block" data-q="tuesday">
+          <div class="q-title"><span class="q-num">4</span> <span data-ar="يوم الثلاثاء بدون فلوس: لو احتياجاتك مضمونة، هتصحى تعمل إيه؟" data-en="No-Money Tuesday: If bills were paid, what would you build/do?">يوم الثلاثاء بدون فلوس: لو احتياجاتك مضمونة، هتصحى تعمل إيه؟</span></div>
+          <div class="q-hint" data-ar="اختار أكتر سيناريو تحس إنه يمثّلك." data-en="Pick the scenario that feels most natural.">اختار أكتر سيناريو تحس إنه يمثّلك.</div>
+          <div class="chip-grid">
+            <button type="button" class="opt-btn" data-val="data">أحكي قصة بالأرقام وأحلل مشاكل الشركات</button>
+            <button type="button" class="opt-btn" data-val="build">أجرّب أفكار برمجية وأطلع منتجات حقيقية</button>
+            <button type="button" class="opt-btn" data-val="systems">أحسّن عمليات البيزنس وأرتّب الفوضى</button>
+            <button type="button" class="opt-btn" data-val="design">أصمّم تجارب استخدام مريحة وجميلة</button>
+            <button type="button" class="opt-btn" data-val="security">أتعلم إزاي السيرفرات والحماية بتشتغل</button>
+          </div>
+        </div>
+
+        <div class="q-block" data-q="note">
+          <div class="q-title"><span class="q-num">5</span> <span data-ar="إضافة اختيارية للـ AI: إنت في سنة كام أو بتحب/بتكره إيه تاني؟" data-en="Optional AI Note: Your year, major, or anything else?">إضافة اختيارية للـ AI: إنت في سنة كام أو بتحب/بتكره إيه تاني؟</span></div>
+          <input type="text" id="ccExtraNote" placeholder="مثال: سنة تالتة BIS، عندي ساعة ونص يومياً، عاوز شغل في مصر خلال 6 شهور..." />
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="ccCalcBtn" data-ar="اعرف أنسب تراك ليا" data-en="Find My Best Track">اعرف أنسب تراك ليا</button>
+          <button type="button" class="btn" id="ccAiBtn" data-ar="تحليل أعمق بالـ AI" data-en="Deep AI Analysis">تحليل أعمق بالـ AI</button>
+        </div>
+
+        <div id="ccResultWrap" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 2027 REALITY CHALLENGE -->
+    <section class="tab-panel" id="panel-challenge">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-ar="Anti-Vision — التذكير الواقعي 2027" data-en="Anti-Vision — 2027 Reality Anchor">Anti-Vision — التذكير الواقعي 2027</h2>
+          <p class="sub" data-ar="اكتب سطر واحد صريح: لو مغيرتش أي حاجة لحد ديسمبر 2027 هيبقى وضعي إزاي؟" data-en="One honest line: if nothing changes by Dec 2027, where will you be?">اكتب سطر واحد صريح: لو مغيرتش أي حاجة لحد ديسمبر 2027 هيبقى وضعي إزاي؟</p>
+          <textarea id="ccAntiInput" placeholder="مثال: لو فضلت أأجّل، ديسمبر 2027 هتخرج من غير مشروع ولا إنترفيو قوي..."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="ccSaveAntiBtn" data-ar="حفظ التذكير" data-en="Save Anti-Vision">حفظ التذكير</button>
+          </div>
+          <div id="ccAntiPin" class="anti-pin" style="display:none;"></div>
+        </div>
+
+        <div class="card">
+          <h2 data-ar="عائق واحد (Bottleneck) الربع ده" data-en="One Quarterly Bottleneck">عائق واحد (Bottleneck) الربع ده</h2>
+          <p class="sub" data-ar="بدل 100 هدف متشتت — اختار هدف واحد بس لو خلّصته يفتحلك كل الباقي." data-en="Instead of 100 goals — pick the 1 bottleneck that unlocks the rest.">بدل 100 هدف متشتت — اختار هدف واحد بس لو خلّصته يفتحلك كل الباقي.</p>
+          <input type="text" id="ccBottleInput" placeholder="مثال: أخلص شهادة SQL + مشروع Power BI وأقدم على 10 تدريبات" />
+          <div style="margin-top:9px;">
+            <input type="date" id="ccBottleDate" />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="ccSaveBottleBtn" data-ar="تثبيت الهدف الواحد" data-en="Lock In Goal">تثبيت الهدف الواحد</button>
+          </div>
+          <div id="ccBottlePin" class="anti-pin" style="display:none;border-color:#22c55e;background:var(--ok-soft);"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-ar="عدّاد الجهد التراكمي (Progressive Overload)" data-en="Progressive Overload Daily Tracker">عدّاد الجهد التراكمي (Progressive Overload)</h2>
+        <p class="sub" data-ar="زي الجيم بالظبط — سجّل مذاكرتك اليومية. كل دقيقة = 1 XP بيتضاف تلقائي مع نقاطك في Certificates Hub." data-en="Like the gym — log daily focused study. Every minute earns 1 XP synced alongside your Certificates Hub XP.">زي الجيم بالظبط — سجّل مذاكرتك اليومية. كل دقيقة = 1 XP بيتضاف تلقائي مع نقاطك في Certificates Hub.</p>
+        <div class="min-btns">
+          <button type="button" class="btn" data-add-min="15">+15 دقيقة</button>
+          <button type="button" class="btn" data-add-min="30">+30 دقيقة</button>
+          <button type="button" class="btn primary" data-add-min="60">+60 دقيقة</button>
+          <button type="button" class="btn" data-add-min="90">+90 دقيقة</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;">
+          <input type="number" id="ccCustomMin" min="5" max="480" placeholder="دقائق مخصصة..." style="max-width:160px;" />
+          <button type="button" class="btn ok" id="ccLogCustomBtn" data-ar="تسجيل الآن" data-en="Log Minutes">تسجيل الآن</button>
+          <span id="ccTodayMsg" style="font-size:0.82rem;color:var(--muted);font-weight:700;"></span>
+        </div>
+        <div style="margin-top:14px;">
+          <div style="font-size:0.78rem;color:var(--muted);font-weight:800;" data-ar="آخر 14 يوم التزام:" data-en="Last 14 days consistency:">آخر 14 يوم التزام:</div>
+          <div class="heat-grid" id="ccHeatGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 90-DAY PLAN -->
+    <section class="tab-panel" id="panel-plan90">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2 id="ccPlanTitle" data-ar="تحدي 90 يوم (3 شهور)" data-en="90-Day Challenge (3 Months)">تحدي 90 يوم (3 شهور)</h2>
+            <p class="sub" style="margin-bottom:0;" data-ar="تخلصه عشان متستسلمش بعد أسبوعين — كل تاسك عليه +25 XP." data-en="Built so you do not quit after 2 weeks — each task earns +25 XP.">تخلصه عشان متستسلمش بعد أسبوعين — كل تاسك عليه +25 XP.</p>
+          </div>
+          <div style="min-width:180px;">
+            <select id="ccTrackSel" aria-label="Select track">
+              <option value="data">Data &amp; BI Analyst</option>
+              <option value="build">Software &amp; Web Dev</option>
+              <option value="systems">BIS / ERP &amp; Business Systems</option>
+              <option value="design">UI/UX &amp; Product Design</option>
+              <option value="security">Cybersecurity &amp; Cloud</option>
+            </select>
+          </div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="ccPlanFill"></div></div>
+        <div style="font-size:0.8rem;font-weight:800;color:var(--muted);margin-bottom:12px;" id="ccPlanPct">0% مكتمل</div>
+        <div id="ccPlanRoot"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="ccPlanAiBtn" data-ar="عدّل الخطة بالـ AI على وقتي" data-en="Customize Plan with AI">عدّل الخطة بالـ AI على وقتي</button>
+          <a class="btn ok" href="certificates.html" data-ar="اختار شهادتك المجانية ↗" data-en="Pick a Free Certificate ↗">اختار شهادتك المجانية ↗</a>
+          <a class="btn" href="interview-prep.html" data-ar="اتدرب على الإنترفيو ↗" data-en="Practice Interviews ↗">اتدرب على الإنترفيو ↗</a>
+        </div>
+        <div id="ccPlanAiOut" class="ai-out" style="display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow: none;cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
+  <script src="shared.js?v=13"></script>
+  <script>
+    (function () {
+      const AI_WORKER_URL = 'https://youssef-ai-proxy.jony-mohamed00000.workers.dev';
+      const STATE_KEY = 'ylh_compass_state_v1';
+      const CERT_KEY = 'ylh_cert_progress_v1';
+      const THEME_KEY = 'ylh_theme';
+      const LANG_KEY = 'ylh_ui_lang';
+
+      function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      const TRACKS = {
+        data: {
+          name: 'Data & BI Analyst',
+          ar: 'تحليل البيانات وذكاء الأعمال (Data & BI)',
+          why: 'مناسب لو بتحب تفكك الأرقام، تكتشف أنماط، وتحوّل الجداول لقرارات واضحة في الشركات والبنوك.',
+          avoid: 'بعيد عن المبيعات اليومية والتصميم البصري المعقّد.',
+          cert: 'Google Data Analytics / SQL / Power BI (PL-300)',
+          phases: [
+            { tag: 'الشهر 1', title: 'الأساسيات: Excel + SQL', tasks: ['إتقان Pivot Tables وXLOOKUP وPower Query في Excel', 'حل 30 تمرين SQL على SQLBolt وHackerRank', 'فهم Joins وGroup By وSubqueries عملياً'] },
+            { tag: 'الشهر 2', title: 'مشروع عملي: Power BI Dashboard', tasks: ['تحليل Dataset حقيقية من Kaggle (مبيعات أو بنوك)', 'بناء Dashboard تفاعلية بـ 4 مؤشرات KPI أساسية', 'رفع المشروع على GitHub وكتابة README مرتب'] },
+            { tag: 'الشهر 3', title: 'الشهادة + الإنترفيو والتقديم', tasks: ['توثيق شهادة مجانية في Certificates Hub', 'تحديث CV & LinkedIn بجمل Action + Tool + Result', 'محاكاة 3 إنترفيو SQL & Behavioral في Interview Prep'] }
+          ]
+        },
+        build: {
+          name: 'Software & Web Dev',
+          ar: 'تطوير الويب والبرمجة (Web & Software)',
+          why: 'مناسب لو بتستمتع بالبناء الفعلي، حل المشاكل بالمنطق، وتشوف مشروعك شغال قدام الناس.',
+          avoid: 'بعيد عن المحاسبة اليدوية والروتين الإداري المتكرر.',
+          cert: 'freeCodeCamp / Meta Front-End / CS50x',
+          phases: [
+            { tag: 'الشهر 1', title: 'الأساسيات: HTML/CSS/JS + Git', tasks: ['بناء صفحتين متجاوبتين للموبايل بدون سكرول مخفي', 'فهم JavaScript DOM وFetch API', 'رفع أول كود على GitHub بـ Commits نظيفة'] },
+            { tag: 'الشهر 2', title: 'مشروع Full Mini-App', tasks: ['بناء تطبيق عملي يحل مشكلة حقيقية (حفظ + فلترة)', 'نشر المشروع أونلاين مجاناً على GitHub Pages أو Vercel', 'اختبار الأمان الأساسي ضد XSS وتأمين المفاتيح'] },
+            { tag: 'الشهر 3', title: 'البورتفوليو + الإنترفيو', tasks: ['تجهيز بورتفوليو يضم 3 مشاريع شغالة برابط لايف', 'تحديث LinkedIn ومشاركة بوست عن مشروعك', 'التدريب على 20 سؤال تقني + STAR في Interview Prep'] }
+          ]
+        },
+        systems: {
+          name: 'BIS / ERP & Business Systems',
+          ar: 'أنظمة الأعمال وERP وتحليل البيزنس',
+          why: 'مناسب لو بتحب تربط بين التكنولوجيا والإدارة، وترتّب عمليات الشركات والمحاسبة وسلاسل الإمداد.',
+          avoid: 'مش محتاج كتابة كود تقيل طول اليوم ولا تصميم جرافيك.',
+          cert: 'Odoo / Salesforce Trailhead / Google Project Management',
+          phases: [
+            { tag: 'الشهر 1', title: 'فهم البيزنس والعمليات', tasks: ['تجربة Odoo أو ERPNext محلياً/أونلاين (مبيعات + مخازن)', 'تعلم رسم Workflows وFlowcharts على Excalidraw', 'إتقان Excel للتقارير الإدارية والمالية'] },
+            { tag: 'الشهر 2', title: 'مشروع Business Case حقيقي', tasks: ['توثيق نظام لشركة وهمية (من الطلب للفاتورة)', 'إعداد ملف Requirements + جدول KPIs واضح', 'إضافة المشروع للـ CV والـ LinkedIn'] },
+            { tag: 'الشهر 3', title: 'شهادة + تجهيز التقديم', tasks: ['إنهاء مسار مجاني على Salesforce Trailhead أو HubSpot', 'تحضير إجابات STAR في Interview Prep', 'التقديم على تدريبات BIS/ERP في مصر'] }
+          ]
+        },
+        design: {
+          name: 'UI/UX & Product Design',
+          ar: 'تصميم واجهات وتجربة المستخدم (UI/UX)',
+          why: 'مناسب لو عينك بتلاحظ التفاصيل، وبتسرح في ترتيب الشاشات وجعل التطبيقات سهلة ومريحة.',
+          avoid: 'بعيد عن الحسابات الثقيلة وكتابة استعلامات Backend طويلة.',
+          cert: 'Google UX Design / Figma Essentials',
+          phases: [
+            { tag: 'الشهر 1', title: 'الأساسيات + Figma', tasks: ['إتقان Auto Layout وComponents في Figma', 'تحليل تجربة استخدام 3 تطبيقات مصرية مشهورة', 'تطبيق قواعد التباين والألوان والموبايل أولاً'] },
+            { tag: 'الشهر 2', title: 'Case Study كاملة', tasks: ['إعادة تصميم شاشة حقيقية (مشكلة ← Wireframe ← UI)', 'بناء Prototype تفاعلي قابل للتجربة', 'نشر الـ Case Study على Behance أو LinkedIn'] },
+            { tag: 'الشهر 3', title: 'بورتفوليو + إنترفيو', tasks: ['تجميع 2 Case Studies مرتبة برابط واحد', 'تجهيز شرح قرارات التصميم بأسلوب مختصر', 'التقديم على تدريبات UI/UX وProduct'] }
+          ]
+        },
+        security: {
+          name: 'Cybersecurity & Cloud',
+          ar: 'الأمن السيبراني والسحابة (Cyber & Cloud)',
+          why: 'مناسب لو فضولك بياخدك لفهم إزاي السيرفرات والشبكات بتشتغل وإزاي نحمي الأنظمة من الاختراق.',
+          avoid: 'بعيد عن المبيعات والتصميم البصري التقليدي.',
+          cert: 'Google Cybersecurity / Cisco NetAcad / AWS Cloud Practitioner',
+          phases: [
+            { tag: 'الشهر 1', title: 'الشبكات + أساسيات Linux', tasks: ['إنهاء أول جزء في Cisco Packet Tracer', 'التدرب على أوامر Linux الأساسية يومياً', 'فهم HTTP وHTTPS وDNS وCORS وHeaders'] },
+            { tag: 'الشهر 2', title: 'تطبيق عملي للحماية', tasks: ['فحص موقع تجريبي لـ Rate Limit وSecurity Headers', 'التمرن على أساسيات SQL Injection وXSS على بيئات تعليمية', 'توثيق تقرير فحص احترافي في GitHub'] },
+            { tag: 'الشهر 3', title: 'شهادة + جاهزية الشغل', tasks: ['استكمال شهادة من مبادرات مصر (ITI / NTI / DEPI) أو Google', 'تحديث CV بمشاريع Lab حقيقية', 'محاكاة أسئلة الشبكات والحماية في Interview Prep'] }
+          ]
+        }
+      };
+
+      const defaultState = {
+        answers: {},
+        track: 'data',
+        antiVision: '',
+        bottleneck: '',
+        bottleneckDate: '',
+        logs: {}, // { 'YYYY-MM-DD': minutes }
+        tasksDone: {} // { 'track_p_t': true }
+      };
+
+      let state = loadState();
+      function loadState() {
+        try {
+          const s = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
+          return Object.assign({}, defaultState, s || {});
+        } catch { return Object.assign({}, defaultState); }
+      }
+      function saveState() {
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {}
+        updateStats();
+      }
+
+      function todayKey(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() - offsetDays);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function getCertsXp() {
+        try {
+          const c = JSON.parse(localStorage.getItem(CERT_KEY) || '{}');
+          let xp = 0;
+          Object.values(c).forEach(v => {
+            if (v === 'done') xp += 100;
+            else if (v === 'doing') xp += 30;
+            else if (v === 'plan') xp += 10;
+          });
+          return xp;
+        } catch { return 0; }
+      }
+
+      function updateStats() {
+        const totalMin = Object.values(state.logs || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+        const taskXp = Object.values(state.tasksDone || {}).filter(Boolean).length * 25;
+        const totalXp = totalMin + taskXp + getCertsXp();
+
+        let streak = 0;
+        for (let i = 0; i < 365; i++) {
+          if ((state.logs || {})[todayKey(i)] > 0) streak++;
+          else if (i > 0) break;
+        }
+        document.getElementById('ccTotalXp').textContent = totalXp;
+        document.getElementById('ccStreak').textContent = streak;
+        document.getElementById('ccHours').textContent = (totalMin / 60).toFixed(1) + 'h';
+        renderHeat();
+      }
+
+      function renderHeat() {
+        const grid = document.getElementById('ccHeatGrid');
+        if (!grid) return;
+        let html = '';
+        for (let i = 13; i >= 0; i--) {
+          const k = todayKey(i);
+          const m = Number((state.logs || {})[k] || 0);
+          const cls = m >= 90 ? 'l3' : m >= 45 ? 'l2' : m > 0 ? 'l1' : '';
+          html += `<div class="heat-cell ${cls}" title="${esc(k)}: ${m} min"></div>`;
+        }
+        grid.innerHTML = html;
+      }
+
+      // Tabs
+      function switchTab(id) {
+        document.querySelectorAll('.ylh-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+      }
+      document.querySelectorAll('.ylh-tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('[data-goto-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.gotoTab)));
+
+      // Quiz option selection
+      document.querySelectorAll('.q-block').forEach(blk => {
+        const q = blk.dataset.q;
+        blk.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            blk.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('selected'));
+            btn.classList.add('selected');
+            state.answers[q] = btn.dataset.val;
+            saveState();
+          });
+          if (state.answers[q] === btn.dataset.val) btn.classList.add('selected');
+        });
+      });
+
+      function computeBestTrack() {
+        const scores = { data: 0, build: 0, systems: 0, design: 0, security: 0 };
+        ['flow', 'envy', 'tuesday'].forEach(k => {
+          const v = state.answers[k];
+          if (v && scores[v] !== undefined) scores[v] += 2;
+        });
+        const hate = state.answers.hate;
+        if (hate === 'coding') scores.build -= 2;
+        if (hate === 'numbers') scores.data -= 2;
+        if (hate === 'design') scores.design -= 2;
+        if (hate === 'sales') scores.systems -= 0.5;
+        let best = 'data', bestScore = -999;
+        Object.entries(scores).forEach(([k, v]) => { if (v > bestScore) { best = k; bestScore = v; } });
+        return best;
+      }
+
+      function renderQuizResult(aiText) {
+        const k = computeBestTrack();
+        state.track = k;
+        saveState();
+        const t = TRACKS[k];
+        const wrap = document.getElementById('ccResultWrap');
+        wrap.style.display = 'block';
+        wrap.innerHTML = `
+          <div class="result-card">
+            <span class="res-badge">أنسب مسار ليك بناءً على إجاباتك</span>
+            <h3 class="res-title">${esc(t.ar)}</h3>
+            <p class="res-desc">${esc(t.why)}<br><strong>استبعاد Inversion:</strong> ${esc(t.avoid)}<br><strong>شهادات مقترحة:</strong> ${esc(t.cert)}</p>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="ccLoadPlanBtn">افتح خطة الـ 90 يوم للمسار ده</button>
+              <a class="btn" href="roadmaps.html">خارطة الطريق ↗</a>
+              <a class="btn" href="certificates.html">الشهادات ↗</a>
+              <a class="btn" href="interview-prep.html">الإنترفيو ↗</a>
+            </div>
+            ${aiText ? `<div class="ai-out">${esc(aiText)}</div>` : ''}
+          </div>
+        `;
+        document.getElementById('ccLoadPlanBtn')?.addEventListener('click', () => {
+          document.getElementById('ccTrackSel').value = k;
+          renderPlan();
+          switchTab('plan90');
+        });
+      }
+
+      document.getElementById('ccCalcBtn').addEventListener('click', () => renderQuizResult(''));
+
+      async function askAi(prompt) {
+        const r = await fetch(AI_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: prompt,
+            context: 'Almohamady Hub Career Compass. Reply concisely in practical Egyptian Arabic with concrete steps for Egyptian students/graduates.'
+          })
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.reply) throw new Error(d.error || 'AI unavailable');
+        return d.reply;
+      }
+
+      document.getElementById('ccAiBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('ccAiBtn');
+        btn.disabled = true;
+        renderQuizResult('جاري تحليل إجاباتك بالـ AI...');
+        try {
+          const note = document.getElementById('ccExtraNote').value.trim();
+          const ans = JSON.stringify(state.answers);
+          const reply = await askAi(`بناءً على اختبار Career Compass ده: ${ans}\nملاحظة المستخدم: ${note || 'بدون'}\nاقترح أنسب مسار مهني واحد + سبب واضح (مع استبعاد اللي بيكرهه) + أول خطوتين يبدأهم النهاردة في أقل من 8 سطور.`);
+          renderQuizResult(reply);
+        } catch (e) {
+          renderQuizResult('تعذّر الاتصال بالـ AI حالياً — التوصية المحلية فوق شغالة وجاهزة تفتح بيها خطة الـ 90 يوم.');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Tab 2: Anti-Vision & Bottleneck & Progressive Overload
+      const antiInp = document.getElementById('ccAntiInput');
+      const antiPin = document.getElementById('ccAntiPin');
+      const botInp = document.getElementById('ccBottleInput');
+      const botDate = document.getElementById('ccBottleDate');
+      const botPin = document.getElementById('ccBottlePin');
+
+      function renderPins() {
+        if (state.antiVision) {
+          antiPin.style.display = 'block';
+          antiPin.textContent = 'تذكير Anti-Vision: ' + state.antiVision;
+        } else antiPin.style.display = 'none';
+
+        if (state.bottleneck) {
+          botPin.style.display = 'block';
+          botPin.textContent = 'العائق الواحد: ' + state.bottleneck + (state.bottleneckDate ? ' — الموعد: ' + state.bottleneckDate : '');
+        } else botPin.style.display = 'none';
+      }
+      antiInp.value = state.antiVision || '';
+      botInp.value = state.bottleneck || '';
+      botDate.value = state.bottleneckDate || '';
+      renderPins();
+
+      document.getElementById('ccSaveAntiBtn').addEventListener('click', () => {
+        state.antiVision = antiInp.value.trim();
+        saveState();
+        renderPins();
+      });
+      document.getElementById('ccSaveBottleBtn').addEventListener('click', () => {
+        state.bottleneck = botInp.value.trim();
+        state.bottleneckDate = botDate.value;
+        saveState();
+        renderPins();
+      });
+
+      function logMinutes(m) {
+        const mins = Math.max(1, Math.min(480, Number(m) || 0));
+        if (!mins) return;
+        const k = todayKey(0);
+        state.logs[k] = (Number(state.logs[k]) || 0) + mins;
+        saveState();
+        document.getElementById('ccTodayMsg').textContent = `إجمالي النهاردة: ${state.logs[k]} دقيقة (+${mins} XP)`;
+      }
+      document.querySelectorAll('[data-add-min]').forEach(b => b.addEventListener('click', () => logMinutes(b.dataset.addMin)));
+      document.getElementById('ccLogCustomBtn').addEventListener('click', () => {
+        const v = document.getElementById('ccCustomMin').value;
+        if (v) { logMinutes(v); document.getElementById('ccCustomMin').value = ''; }
+      });
+
+      // Tab 3: 90-Day Plan
+      const trackSel = document.getElementById('ccTrackSel');
+      trackSel.value = state.track || 'data';
+      trackSel.addEventListener('change', () => {
+        state.track = trackSel.value;
+        saveState();
+        renderPlan();
+      });
+
+      function renderPlan() {
+        const k = trackSel.value || 'data';
+        const t = TRACKS[k] || TRACKS.data;
+        const root = document.getElementById('ccPlanRoot');
+        let total = 0, done = 0;
+        root.innerHTML = t.phases.map((p, pi) => {
+          const rows = p.tasks.map((txt, ti) => {
+            total++;
+            const id = `${k}_${pi}_${ti}`;
+            const chk = !!state.tasksDone[id];
+            if (chk) done++;
+            return `<label class="task-row ${chk ? 'done' : ''}"><input type="checkbox" data-tid="${id}" ${chk ? 'checked' : ''} /><span>${esc(txt)}</span></label>`;
+          }).join('');
+          return `<div class="phase-card"><div class="phase-head"><strong>${esc(p.title)}</strong><span class="phase-tag">${esc(p.tag)}</span></div>${rows}</div>`;
+        }).join('');
+        root.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            state.tasksDone[cb.dataset.tid] = cb.checked;
+            saveState();
+            renderPlan();
+          });
+        });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('ccPlanFill').style.width = pct + '%';
+        document.getElementById('ccPlanPct').textContent = `${pct}% مكتمل (${done}/${total} مهام)`;
+      }
+      renderPlan();
+
+      document.getElementById('ccPlanAiBtn').addEventListener('click', async () => {
+        const out = document.getElementById('ccPlanAiOut');
+        const btn = document.getElementById('ccPlanAiBtn');
+        btn.disabled = true;
+        out.style.display = 'block';
+        out.textContent = 'جاري تخصيص خطتك بالـ AI...';
+        try {
+          const t = TRACKS[trackSel.value] || TRACKS.data;
+          const note = document.getElementById('ccExtraNote').value.trim();
+          const reply = await askAi(`اعمل نسخة سريعة وواقعية لخطة 90 يوم لمسار "${t.name}". العائق الحالي للمستخدم: "${state.bottleneck || 'غير محدد'}". ملاحظات وقته: "${note || 'ساعة يومياً'}". قسّمها لشهر 1 و2 و3 بنقاط قصيرة وعملية جداً.`);
+          out.textContent = reply;
+        } catch {
+          out.textContent = 'تعذّر الاتصال بالـ AI حالياً — جرّب تاني بعد شوية.';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Theme & Lang
+      if (localStorage.getItem(THEME_KEY) === 'light') document.documentElement.classList.remove('dark');
+      document.getElementById('themeBtn')?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      });
+      function applyLang(l) {
+        const en = l === 'en';
+        document.documentElement.lang = en ? 'en' : 'ar';
+        document.documentElement.dir = en ? 'ltr' : 'rtl';
+        document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+          el.innerHTML = el.getAttribute(en ? 'data-en' : 'data-ar');
+        });
+      }
+      if (localStorage.getItem(LANG_KEY) === 'en') applyLang('en');
+      window.addEventListener('ylh:langchange', e => applyLang((e.detail && e.detail.lang) || 'ar'));
+
+      updateStats();
+    })();
+  </script>
+</body>
+</html>

@@ -8,18 +8,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- [AR] ربط ملفات التصميم والمحرك المشترك (تشمل مساعد AI) | [EN] Link shared design system and Global AI Assistant engine -->
-  <link rel="stylesheet" href="shared.css?v=10" />
+  <link rel="stylesheet" href="shared.css?v=15" />
   <style>
     /* [AR] هوية الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Almohamady Hub Black & Red Palette */
     :root {
       --bg: #f4f5f7; --card: #ffffff; --card-2: #f9fafb; --ink: #0f172a; --muted: #4b5563; --border: #e5e7eb;
       --accent: #dc2626; --accent-dark: #b91c1c; --accent-soft: rgba(220,38,38,0.10); --accent-border: rgba(220,38,38,0.34);
-      --ok: #16a34a; --warn: #d97706; --radius: 14px;
+      --ok: #16a34a; --warn: #6b7280; --radius: 14px;
     }
     html.dark {
       --bg: #08090c; --card: #111318; --card-2: #171a21; --ink: #f8fafc; --muted: #9ca3af; --border: rgba(255,255,255,0.09);
       --accent: #ef233c; --accent-dark: #dc2626; --accent-soft: rgba(239,35,60,0.14); --accent-border: rgba(239,35,60,0.38);
-      --ok: #22c55e; --warn: #f59e0b;
+      --ok: #22c55e; --warn: #d1d5db;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Inter', 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
@@ -133,14 +133,14 @@ a.tb-back, a.home {
   font-weight: 800 !important;
   font-size: 0.84rem !important;
   text-decoration: none !important;
-  box-shadow: 0 4px 14px rgba(239, 35, 60, 0.35) !important;
+  box-shadow: none;!important;
   transition: background .15s ease, transform .15s ease, box-shadow .15s ease !important;
 }
 a.tb-back:hover, a.home:hover {
   background: #dc2626 !important;
   color: #ffffff !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 6px 20px rgba(239, 35, 60, 0.5) !important;
+  box-shadow: none;!important;
 }
 a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 
@@ -165,7 +165,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
   font-weight: 800 !important;
   font-size: 0.88rem !important;
   cursor: pointer !important;
-  box-shadow: 0 10px 28px rgba(239, 35, 60, 0.48) !important;
+  box-shadow: none;!important;
   visibility: visible !important;
   opacity: 1 !important;
 }
@@ -177,7 +177,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 @media print { #ylhAiFab, #ylhAiDrawer { display: none !important; } }
 
   
-    #ylhAiFab, .ylh-ai-fab { position:fixed !important; bottom:20px !important; left:20px !important; z-index:9999 !important; display:inline-flex !important; align-items:center !important; gap:8px !important; background:#ef233c !important; color:#ffffff !important; border:none !important; border-radius:999px !important; padding:12px 18px !important; font-size:14px !important; font-weight:800 !important; font-family:'Cairo','Inter',sans-serif !important; box-shadow:0 10px 28px rgba(239,35,60,0.45) !important; cursor:pointer !important; }
+    #ylhAiFab, .ylh-ai-fab { position:fixed !important; bottom:20px !important; left:20px !important; z-index:9999 !important; display:inline-flex !important; align-items:center !important; gap:8px !important; background:#ef233c !important; color:#ffffff !important; border:none !important; border-radius:999px !important; padding:12px 18px !important; font-size:14px !important; font-weight:800 !important; font-family:'Cairo','Inter',sans-serif !important; box-shadow: none;!important; cursor:pointer !important; }
     #ylhAiFab:hover, .ylh-ai-fab:hover { background:#dc2626 !important; transform:translateY(-2px); }
     #ylhAiFab .ylh-ico, .ylh-ai-fab .ylh-ico { width:18px !important; height:18px !important; stroke:#ffffff !important; }
     @media print { #ylhAiFab, .ylh-ai-fab { display:none !important; } }
@@ -281,7 +281,8 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       .tb-right {
         display: flex !important;
         flex-wrap: nowrap !important;
-        overflow-x: auto !important;
+        overflow-x: visible !important;
+        flex-wrap: wrap !important;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         gap: 6px !important;
@@ -783,8 +784,8 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
   </script>
   
   <!-- [AR] زر مساعد الذكاء الاصطناعي الموحّد (ثابت في كل الصفحات) | [EN] Unified Global AI Assistant FAB -->
-  <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow:0 10px 28px rgba(239,35,60,0.45);cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
-  <script src="shared.js?v=10"></script>
+  <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow: none;cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
+  <script src="shared.js?v=13"></script>
 
   <script>
   (function () {
@@ -1052,7 +1053,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       items.forEach((it, idx) => {
         const row = document.createElement('div');
         row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;border-radius:8px;border:1px solid var(--border-strong,rgba(255,255,255,.12));background:var(--card-2,rgba(255,255,255,.03));';
-        const color = it.status === 'Published' ? '#22c55e' : (it.status === 'Ready' ? '#f59e0b' : '#94a3b8');
+        const color = it.status === 'Published' ? '#22c55e' : (it.status === 'Ready' ? '#ef233c' : '#94a3b8');
         row.innerHTML = `<div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;"><strong style="color:${color};">[${it.status}]</strong> ${it.day}: ${it.title}</div>`;
         const del = document.createElement('button');
         del.type = 'button'; del.textContent = '✕';
@@ -1201,7 +1202,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     async function pushCloud(silent) {
       const token = getToken();
       if (!token) {
-        if (!silent) setStatus(isAr() ? 'سجّل دخول للمزامنة' : 'Sign in to sync', '#f59e0b');
+        if (!silent) setStatus(isAr() ? 'سجّل دخول للمزامنة' : 'Sign in to sync', '#ef233c');
         return;
       }
       try {
@@ -1219,7 +1220,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
           if (typeof window.ylhToast === 'function') window.ylhToast(d.error || 'Sync failed', 'error', 3500);
         }
       } catch (_) {
-        if (!silent) setStatus(isAr() ? 'أوفلاين' : 'Offline', '#f59e0b');
+        if (!silent) setStatus(isAr() ? 'أوفلاين' : 'Offline', '#ef233c');
       }
     }
 
@@ -1239,7 +1240,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
           if (Array.isArray(data.plan)) localStorage.setItem(PLAN_KEY, JSON.stringify(data.plan));
           setStatus(isAr() ? 'متزامن ✓' : 'Synced ✓', '#22c55e');
         } else if (m && m.setupRequired) {
-          setStatus(isAr() ? 'أضف الجدول' : 'Add SQL table', '#f59e0b');
+          setStatus(isAr() ? 'أضف الجدول' : 'Add SQL table', '#ef233c');
         }
       } catch (_) {}
     }

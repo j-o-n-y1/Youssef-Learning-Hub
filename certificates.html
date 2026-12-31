@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificates Hub · الشهادات المعتمدة | Almohamady Hub</title>
+  <meta name="description" content="دليل الشهادات المعتمدة في مصر (مجاني وبفلوس ومبادرات ITI/DEPI/NTI)، مع نظام XP وتقدم تفاعلي ومستشار AI يختارلك أنسب شهادة لمجالك." />
+  <link rel="canonical" href="https://j-o-n-y1.github.io/Youssef-Learning-Hub/certificates.html" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ef233c" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css?v=15" />
+  <style>
+    :root { --bg:#f4f5f7; --card:#ffffff; --card-2:#f9fafb; --ink:#0f172a; --muted:#4b5563; --border:#e5e7eb; --accent:#dc2626; --accent-dark:#b91c1c; --accent-soft:rgba(220,38,38,.09); --accent-border:rgba(220,38,38,.34); --ok:#16a34a; --warn: #6b7280; --blue:#2563eb; }
+    html.dark { --bg:#08090c; --card:#111318; --card-2:#171a21; --ink:#f8fafc; --muted:#9ca3af; --border:rgba(255,255,255,.09); --accent:#ef233c; --accent-dark:#dc2626; --accent-soft:rgba(239,35,60,.14); --accent-border:rgba(239,35,60,.38); --ok:#22c55e; --warn: #d1d5db; --blue:#60a5fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Cairo','Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; padding-bottom:118px; }
+    .topbar { position:sticky; top:0; z-index:50; background:var(--card); border-top:3px solid var(--accent); border-bottom:1px solid var(--border); padding:10px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .tb-brand { display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); }
+    .tb-brand img { width:30px; height:30px; border-radius:8px; }
+    .tb-title { font-weight:900; font-size:.96rem; }
+    .tb-sub { font-size:.73rem; color:var(--muted); font-weight:700; }
+    .tb-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .tb-pill { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.8rem; font-weight:800; cursor:pointer; font-family:inherit; text-decoration:none; }
+    .tb-pill:hover { border-color:var(--accent-border); color:var(--accent); }
+    .tb-home { background:var(--accent) !important; color:#fff !important; border-color:var(--accent) !important; }
+    .wrap { max-width:1120px; margin:0 auto; padding:20px 16px; }
+    .hero { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; margin-bottom:14px; position:relative; overflow:hidden; }
+    .hero::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--accent); }
+    .hero h1 { margin:0 0 6px; font-size:clamp(1.28rem,2.6vw,1.82rem); font-weight:900; }
+    .hero h1 span { color:var(--accent); }
+    .hero p { margin:0; color:var(--muted); font-size:.89rem; max-width:820px; }
+    .xp-bar-card { background:linear-gradient(135deg,var(--card),var(--card-2)); border:1px solid var(--accent-border); border-radius:16px; padding:15px 18px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .xp-left { display:flex; align-items:center; gap:12px; }
+    .xp-badge { width:48px; height:48px; border-radius:14px; background:var(--accent); color:#fff; font-weight:900; font-size:1.1rem; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: none; }
+    .xp-track-wrap { flex:1; min-width:200px; }
+    .xp-track { height:10px; border-radius:999px; background:var(--bg); border:1px solid var(--border); overflow:hidden; margin-top:5px; }
+    .xp-fill { height:100%; width:0%; background:var(--accent); transition:width .35s ease; }
+    .xp-stats { display:flex; gap:10px; flex-wrap:wrap; font-size:.78rem; font-weight:800; }
+    .xp-pill { padding:5px 11px; border-radius:999px; background:var(--card); border:1px solid var(--border); }
+    .quick-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-bottom:14px; }
+    .qs-card { display:flex; align-items:center; gap:9px; padding:11px 12px; border-radius:13px; border:1px solid var(--border); background:var(--card); color:var(--ink); text-align:right; cursor:pointer; font-family:inherit; }
+    html[dir="ltr"] .qs-card { text-align:left; }
+    .qs-card:hover { border-color:var(--accent-border); background:var(--accent-soft); }
+    .qs-num { width:26px; height:26px; border-radius:999px; background:var(--accent); color:#fff; font-weight:900; font-size:.82rem; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .qs-t { font-weight:800; font-size:.82rem; line-height:1.25; }
+    .qs-s { font-size:.72rem; color:var(--muted); line-height:1.25; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:14px; }
+    .filter-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:7px; margin-bottom:10px; }
+    .filt-btn { padding:8px 10px; border-radius:11px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.79rem; font-weight:800; cursor:pointer; font-family:inherit; text-align:center; transition:all .14s; }
+    .filt-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .inp { width:100%; padding:10px 13px; border-radius:11px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-family:inherit; font-size:.87rem; outline:none; }
+    .inp:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+    .cert-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+    .cert-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:9px; transition:transform .16s ease, border-color .16s ease; }
+    .cert-card:hover { transform:translateY(-2px); border-color:var(--accent-border); }
+    .cert-card.earned { border-color:rgba(34,197,94,.45); box-shadow:0 0 0 1px rgba(34,197,94,.18); }
+    .badges-row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .bdg { font-size:.69rem; font-weight:800; padding:2px 9px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); }
+    .bdg.free { color:var(--ok); border-color:rgba(34,197,94,.38); background:rgba(34,197,94,.12); }
+    .bdg.paid { color:var(--muted); border-color:var(--border); background:var(--card-2); }
+    .bdg.egypt { color:var(--blue); border-color:rgba(96,165,250,.4); background:rgba(96,165,250,.12); }
+    .bdg.top { color:var(--accent); border-color:var(--accent-border); background:var(--accent-soft); }
+    .cert-title { font-weight:900; font-size:1rem; line-height:1.35; margin:0; }
+    .cert-org { font-size:.79rem; color:var(--muted); font-weight:700; }
+    .cert-desc { font-size:.83rem; color:var(--muted); margin:0; }
+    .cert-meta { font-size:.76rem; color:var(--ink); font-weight:700; padding:7px 10px; border-radius:10px; background:var(--card-2); border:1px solid var(--border); }
+    .cert-acts { display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:4px; }
+    .st-btn { flex:1 1 auto; padding:7px 9px; border-radius:10px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.75rem; font-weight:800; cursor:pointer; font-family:inherit; text-align:center; }
+    .st-btn.active-plan { border-color:var(--blue); color:var(--blue); background:rgba(96,165,250,.12); }
+    .st-btn.active-doing { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+    .st-btn.active-done { border-color:var(--ok); color:var(--ok); background:rgba(34,197,94,.14); }
+    .go-link { display:inline-flex; align-items:center; justify-content:center; padding:8px 13px; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; font-size:.78rem; font-weight:800; }
+    .go-link:hover { background:var(--accent-dark); }
+    .primary-btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 16px; border-radius:11px; border:none; background:var(--accent); color:#fff; font-weight:800; font-size:.85rem; cursor:pointer; font-family:inherit; }
+    .primary-btn:disabled { opacity:.6; cursor:not-allowed; }
+    .ai-out { margin-top:10px; padding:12px 14px; border-radius:12px; border:1px solid var(--accent-border); background:var(--accent-soft); font-size:.85rem; line-height:1.7; }
+    @media (max-width:640px) {
+      .quick-steps { grid-template-columns:1fr; gap:7px; }
+      .filter-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .cert-grid { grid-template-columns:1fr; }
+      .topbar { padding:9px 12px; }
+      .tb-sub { display:none; }
+      .tb-pill { padding:6px 10px; font-size:.75rem; min-height:36px; }
+      .inp { font-size:16px; }
+      .xp-bar-card { flex-direction:column; align-items:stretch; gap:10px; }
+    }
+  
+    /* [AR] تنسيق ذاتي كامل للشريط العلوي والخطوات والتابات (يعمل حتى عند فتح الملف منفرداً) */
+    html, body { max-width: 100%; overflow-x: clip; }
+    .wrap, .container, main { max-width: 1080px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+    .hero, .card { max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
+    .ylh-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 auto 16px;
+      max-width: 1080px;
+      width: 100%;
+    }
+    .ylh-step {
+      background: var(--card, #111318);
+      border: 1px solid var(--border, rgba(255,255,255,0.1));
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ink, #f8fafc);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: inherit;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .ylh-step:hover, .ylh-step.active {
+      border-color: var(--accent, #ef233c);
+      background: var(--accent-soft, rgba(239,35,60,0.12));
+    }
+    .ylh-step b, .ylh-step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 999px;
+      background: var(--accent, #ef233c); color: #fff;
+      font-size: 0.76rem; font-weight: 900;
+    }
+    .ylh-step strong, .ylh-step span { color: var(--ink, #f8fafc); font-size: 0.84rem; line-height: 1.4; }
+    .ylh-step small { color: var(--muted, #9ca3af); font-size: 0.76rem; }
+    .ylh-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      width: 100%;
+      overflow: visible !important;
+    }
+    .ylh-tab-btn {
+      appearance: none;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--card, #111318);
+      color: var(--muted, #9ca3af);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.35;
+      transition: all 0.16s ease;
+    }
+    .ylh-tab-btn:hover { border-color: var(--accent, #ef233c); color: var(--ink, #f8fafc); }
+    .ylh-tab-btn.active {
+      background: var(--accent, #ef233c);
+      color: #ffffff;
+      border-color: var(--accent, #ef233c);
+    }
+    @media (max-width: 680px) {
+      .ylh-steps { grid-template-columns: 1fr; }
+      .ylh-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding: 16px 14px !important; }
+      .wrap { padding: 14px 12px 96px !important; }
+      .xp-box { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: 100% !important; gap: 6px !important; }
+      .xp-pill { padding: 8px 6px !important; min-width: 0 !important; }
+    }
+
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Almohamady Hub" />
+  <meta property="og:title" content="Certificates Hub | Almohamady Hub" />
+  <meta property="og:description" content="15 شهادة حقيقية تفرّق في سوق العمل المصري مع مستويات XP ومستشار شهادات بالـ AI." />
+  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/certificates.html" />
+  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.jpg?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="tb-brand" href="index.html">
+      <img src="icon-512.png" alt="Almohamady Hub" />
+      <div>
+        <div class="tb-title" id="topTitle">Certificates Hub</div>
+        <div class="tb-sub" id="topSub">الشهادات المعتمدة في مصر · مجاني وبفلوس</div>
+      </div>
+    </a>
+    <div class="tb-right">
+      <a class="tb-pill tb-home" href="index.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span id="homeLbl">الرئيسية</span>
+      </a>
+      <button class="tb-pill ylh-theme-btn" id="themeBtn" type="button" aria-label="Toggle dark or light theme" title="Dark / Light"><svg class="ylh-ico ylh-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="heroTitle">دليل <span>الشهادات المعتمدة</span> في سوق العمل المصري</h1>
+      <p id="heroSub">اكتشف أقوى الشهادات اللي تفرّق فعلاً في الـ CV والإنترفيو في مصر — إيه مجاني 100%، وإيه مدفوع أو ليه دعم مالي، وإيه مبادرات مصر (ITI · DEPI · NTI · مهارة-تك). اجمع نقاط XP كل ما تبدأ أو تاخد شهادة جديدة!</p>
+    </section>
+
+    <!-- Gamified Level & XP Bar -->
+    <section class="xp-bar-card" aria-label="Your certificate XP">
+      <div class="xp-left">
+        <div class="xp-badge" id="lvlBadge">L1</div>
+        <div>
+          <div style="font-weight:900;font-size:.94rem;" id="rankTitle">مستكشف مسارك</div>
+          <div style="font-size:.76rem;color:var(--muted);font-weight:700;" id="xpLabel">0 XP · باقي 150 XP للمستوى التالي</div>
+        </div>
+      </div>
+      <div class="xp-track-wrap">
+        <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+      <div class="xp-stats">
+        <span class="xp-pill" id="statPlan">أخطط: 0</span>
+        <span class="xp-pill" id="statDoing">جاري: 0</span>
+        <span class="xp-pill" id="statDone" style="border-color:rgba(34,197,94,.4);color:var(--ok);">مكتملة: 0</span>
+      </div>
+    </section>
+
+    <!-- 3-Step Quick Start -->
+    <section class="quick-steps" aria-label="How to use">
+      <button type="button" class="qs-card" data-jump="filtersCard">
+        <span class="qs-num">1</span>
+        <span><div class="qs-t">فلتر حسب مجالك</div><div class="qs-s">مجاني، بفلوس، أو مبادرات مصر</div></span>
+      </button>
+      <button type="button" class="qs-card" data-jump="certGrid">
+        <span class="qs-num">2</span>
+        <span><div class="qs-t">تابِع شهاداتك واكسب XP</div><div class="qs-s">علّم: أخطط / جاري / أخدتها</div></span>
+      </button>
+      <button type="button" class="qs-card" data-jump="aiAdvisorCard">
+        <span class="qs-num">3</span>
+        <span><div class="qs-t">اسأل مستشار الشهادات AI</div><div class="qs-s">يختارلك ترتيب الشهادات لهدفك</div></span>
+      </button>
+    </section>
+
+    <!-- Filters -->
+    <section class="card" id="filtersCard">
+      <div style="font-weight:800;font-size:.82rem;margin-bottom:6px;" id="priceFiltLbl">نوع الشهادة والتكلفة</div>
+      <div class="filter-grid" id="priceFilters">
+        <button type="button" class="filt-btn active" data-price="ALL">الكل</button>
+        <button type="button" class="filt-btn" data-price="FREE">مجانية 100%</button>
+        <button type="button" class="filt-btn" data-price="EGYPT">مبادرات مصر</button>
+        <button type="button" class="filt-btn" data-price="PAID">مدفوعة / دعم مالي</button>
+        <button type="button" class="filt-btn" data-price="TOP">الأقوى في السوق</button>
+      </div>
+      <div style="font-weight:800;font-size:.82rem;margin:10px 0 6px;" id="fieldFiltLbl">المجال</div>
+      <div class="filter-grid" id="fieldFilters">
+        <button type="button" class="filt-btn active" data-field="ALL">كل المجالات</button>
+        <button type="button" class="filt-btn" data-field="DATA">Data &amp; BI</button>
+        <button type="button" class="filt-btn" data-field="WEB">Web &amp; Dev</button>
+        <button type="button" class="filt-btn" data-field="BIZ">Business &amp; ERP</button>
+        <button type="button" class="filt-btn" data-field="FIN">Finance &amp; Excel</button>
+        <button type="button" class="filt-btn" data-field="SOFT">English &amp; Soft</button>
+      </div>
+      <input class="inp" id="searchInp" dir="auto" placeholder="ابحث باسم الشهادة أو الجهة (مثل: Google, Microsoft, ITI, Power BI)..." />
+    </section>
+
+    <!-- Certificates Grid -->
+    <section class="cert-grid" id="certGrid"></section>
+
+    <!-- AI Certificate Advisor -->
+    <section class="card" id="aiAdvisorCard" style="margin-top:16px;">
+      <div style="font-weight:900;font-size:.98rem;margin-bottom:4px;">مستشار الشهادات الذكي (AI)</div>
+      <div style="font-size:.82rem;color:var(--muted);margin-bottom:10px;">اكتب مستواك الجامعي أو مجالك وميزانيتك (مجاني فقط / متاح مدفوع) والـ AI يرتبلك أنسب 3 شهادات تبدأ بيهم في مصر بالترتيب.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input class="inp" id="aiGoalInp" dir="auto" style="flex:1;min-width:220px;" placeholder="مثلاً: طالب تالتة BIS عربي، عاوز أشتغل Data Analyst وميزانيتي مجاني حالياً" />
+        <button type="button" class="primary-btn" id="aiAdvBtn">اقترحلي خطتي</button>
+      </div>
+      <div id="aiAdvOut"></div>
+    </section>
+  </main>
+
+  <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow: none;cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
+  <script src="shared.js?v=13"></script>
+  <script>
+    const AI_URL = 'https://youssef-ai-proxy.jony-mohamed00000.workers.dev';
+    const THEME_KEY = 'ylh_theme';
+    const LANG_KEY = 'ylh_ui_lang';
+    const CERT_STATE_KEY = 'ylh_cert_progress_v1';
+
+    if (localStorage.getItem(THEME_KEY) === 'light') document.documentElement.classList.remove('dark');
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const d = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, d ? 'dark' : 'light');
+    });
+
+    const CERTS = [
+      { id:'iti', title:'منح معهد تكنولوجيا المعلومات (ITI)', org:'ITI · وزارة الاتصالات مصر', field:'WEB', price:'EGYPT', top:true, lang:'عربي / إنجليزي', cost:'مجانية 100%', xp:120, desc:'أقوى منحة تقنية في مصر (3 شهور مكثف أو 9 شهور) وتُعد علامة جودة حقيقية عند كل شركات السوفتوير والبنوك.', url:'https://iti.gov.eg' },
+      { id:'depi', title:'مبادرة رواد مصر الرقمية (DEPI)', org:'MCIT · مصر الرقمية', field:'DATA', price:'EGYPT', top:true, lang:'عربي / إنجليزي', cost:'مجانية 100%', xp:110, desc:'تغطي تحليل البيانات، البرمجة، الـ AI، والـ Digital Marketing بشهادات معتمدة ومشاريع حقيقية + English.', url:'https://depi.gov.eg' },
+      { id:'maharatech', title:'شهادات منصة مهارة-تك (Mahara-Tech)', org:'ITI · Mahara-Tech', field:'WEB', price:'FREE', top:true, lang:'عربي 100%', cost:'مجانية بالكامل', xp:70, desc:'أفضل منصة عربية مجانية تماماً بشهادات فورية من معهد ITI في SQL وPython وWeb وUX وأساسيات الأعمال.', url:'https://maharatech.gov.eg' },
+      { id:'nti', title:'مبادرات المعهد القومي للاتصالات (NTI)', org:'NTI · مصر', field:'BIZ', price:'EGYPT', top:true, lang:'عربي / إنجليزي', cost:'مجانية 100%', xp:100, desc:'تدريبات عملية متخصصة جداً في الشبكات، الأمن السيبراني، Cloud، وSAP/ERP مع شهادة معتمدة.', url:'https://www.nti.sci.eg' },
+      { id:'google_da', title:'Google Data Analytics Professional', org:'Google · Coursera', field:'DATA', price:'PAID', top:true, lang:'إنجليزي (ترجمة عربي)', cost:'مدفوعة / متاح دعم مالي 100%', xp:130, desc:'واحدة من أشهر شهادات البداية في تحليل البيانات عالمياً وفي مصر (Excel, SQL, Tableau, R).', url:'https://www.coursera.org/professional-certificates/google-data-analytics' },
+      { id:'ms_pl300', title:'Microsoft Power BI Data Analyst (PL-300)', org:'Microsoft Learn', field:'DATA', price:'PAID', top:true, lang:'إنجليزي (المذاكرة مجانية)', cost:'امتحان مدفوع (خصومات طلابية)', xp:150, desc:'أقوى شهادة متخصصة في Power BI تفتح أبواب وظائف BI وReporting في الشركات الكبيرة والبنوك بمصر.', url:'https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/' },
+      { id:'fcc_web', title:'freeCodeCamp Responsive Web & JS', org:'freeCodeCamp', field:'WEB', price:'FREE', top:true, lang:'إنجليزي سهل', cost:'مجانية 100%', xp:90, desc:'شهادات عملية مبنية على مشاريع حقيقية (HTML, CSS, JS, Backend APIs) ممتازة كـ Portfolio عملي.', url:'https://www.freecodecamp.org' },
+      { id:'ibm_excel', title:'IBM Excel Basics for Data Analysis', org:'IBM · Coursera', field:'FIN', price:'PAID', top:false, lang:'إنجليزي (ترجمة عربي)', cost:'مجانية للمشاهدة / دعم مالي للشهادة', xp:80, desc:'بداية ممتازة لتطبيق Excel في تقارير الأعمال والتحليل المالي وتجهيز الداتا.', url:'https://www.coursera.org/learn/excel-basics-data-analysis-ibm' },
+      { id:'cisco_sec', title:'Cisco Introduction to Cybersecurity', org:'Cisco Networking Academy', field:'BIZ', price:'FREE', top:false, lang:'عربي / إنجليزي', cost:'مجانية 100%', xp:60, desc:'شهادة تأسيسية قوية ومجانية من Cisco تفيد جداً طلاب BIS ونظم المعلومات.', url:'https://www.netacad.com' },
+      { id:'hubspot_crm', title:'HubSpot Digital Marketing / CRM', org:'HubSpot Academy', field:'BIZ', price:'FREE', top:true, lang:'إنجليزي (مبسّط)', cost:'مجانية 100%', xp:75, desc:'ممتازة لو مستهدف شغل Business Analyst أو CRM أو تسويق رقمي وتُقبل بقوة في LinkedIn.', url:'https://academy.hubspot.com' },
+      { id:'edraak_ar', title:'شهادات إدراك (محاسبة · Excel · Soft Skills)', org:'Edraak · مؤسسة الملكة رانيا', field:'FIN', price:'FREE', top:false, lang:'عربي 100%', cost:'مجانية 100%', xp:55, desc:'مناسبة جداً لتقوية الأساسيات بالعربي بسرعة وإضافة شهادات بداية في الـ CV.', url:'https://www.edraak.org' },
+      { id:'ef_set', title:'EF SET English Certificate (50 Min)', org:'EF SET Global', field:'SOFT', price:'FREE', top:true, lang:'إنجليزي', cost:'مجانية 100%', xp:65, desc:'اختبار رسمي مجاني بيحدد مستواك (B1 / B2 / C1) وتقدر تحطه مباشرة على LinkedIn بدل ما تكتب "Good English".', url:'https://www.efset.org' },
+      { id:'fmva', title:'CFI FMVA (Financial Modeling & Valuation)', org:'Corporate Finance Institute', field:'FIN', price:'PAID', top:true, lang:'إنجليزي', cost:'مدفوعة (أقوى شهادة مالية عملية)', xp:160, desc:'لو هدفك البنوك أو التحليل المالي (Corporate Finance / FP&A) دي من أعلى الشهادات قيمة في السوق.', url:'https://corporatefinanceinstitute.com' },
+      { id:'google_pm', title:'Google Project Management', org:'Google · Coursera', field:'BIZ', price:'PAID', top:true, lang:'إنجليزي (ترجمة عربي)', cost:'مدفوعة / دعم مالي متاح', xp:120, desc:'تشرح Agile وScrum وإدارة المشاريع — ممتازة لخريجي BIS والتجارة.', url:'https://www.coursera.org/professional-certificates/google-project-management' },
+      { id:'zoho_acc', title:'Zoho / Odoo Functional Basics', org:'Odoo eLearning', field:'BIZ', price:'FREE', top:false, lang:'إنجليزي / دعم عربي', cost:'مجانية للتعلّم الأساسي', xp:70, desc:'بتدخّلك عالم أنظمة الـ ERP والمحاسبة السحابية المطلوب جداً في شركات مصر حالياً.', url:'https://www.odoo.com/slides' }
+    ];
+
+    let curPrice = 'ALL';
+    let curField = 'ALL';
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(CERT_STATE_KEY) || '{}'); } catch {}
+
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function saveState() { try { localStorage.setItem(CERT_STATE_KEY, JSON.stringify(state)); } catch {} }
+
+    function updateXpUI() {
+      let xp = 0, cPlan = 0, cDoing = 0, cDone = 0;
+      CERTS.forEach(c => {
+        const st = state[c.id];
+        if (st === 'plan') { cPlan++; xp += 10; }
+        else if (st === 'doing') { cDoing++; xp += Math.round(c.xp * 0.35); }
+        else if (st === 'done') { cDone++; xp += c.xp; }
+      });
+      const level = Math.floor(xp / 150) + 1;
+      const inLvl = xp % 150;
+      const pct = Math.round((inLvl / 150) * 100);
+      const ranks = ['مستكشف مسارك', 'متعلم نشيط', 'طالب محترف', 'جاهز لسوق العمل', 'نخبة المهنيين'];
+      const rank = ranks[Math.min(level - 1, ranks.length - 1)];
+      document.getElementById('lvlBadge').textContent = 'L' + level;
+      document.getElementById('rankTitle').textContent = rank;
+      document.getElementById('xpLabel').textContent = `${xp} XP · باقي ${150 - inLvl} XP للمستوى L${level + 1}`;
+      document.getElementById('xpFill').style.width = pct + '%';
+      document.getElementById('statPlan').textContent = `أخطط: ${cPlan}`;
+      document.getElementById('statDoing').textContent = `جاري: ${cDoing}`;
+      document.getElementById('statDone').textContent = `مكتملة: ${cDone}`;
+    }
+
+    function renderCerts() {
+      const q = document.getElementById('searchInp').value.trim().toLowerCase();
+      const filtered = CERTS.filter(c => {
+        if (curPrice === 'FREE' && c.price !== 'FREE') return false;
+        if (curPrice === 'PAID' && c.price !== 'PAID') return false;
+        if (curPrice === 'EGYPT' && c.price !== 'EGYPT') return false;
+        if (curPrice === 'TOP' && !c.top) return false;
+        if (curField !== 'ALL' && c.field !== curField) return false;
+        if (q && !(c.title + ' ' + c.org + ' ' + c.desc + ' ' + c.field).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const grid = document.getElementById('certGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">مفيش شهادات مطابقة للفلتر ده — جرّب «الكل» أو غيّر كلمة البحث.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(c => {
+        const st = state[c.id] || '';
+        const pBadge = c.price === 'FREE'
+          ? '<span class="bdg free">مجانية 100%</span>'
+          : (c.price === 'EGYPT' ? '<span class="bdg egypt">مبادرة مصر</span>' : '<span class="bdg paid">مدفوعة / دعم مالي</span>');
+        return `<article class="cert-card ${st === 'done' ? 'earned' : ''}">
+          <div class="badges-row">
+            ${pBadge}
+            ${c.top ? '<span class="bdg top">⭐ قوية جداً</span>' : ''}
+            <span class="bdg">+${c.xp} XP</span>
+          </div>
+          <h3 class="cert-title">${esc(c.title)}</h3>
+          <div class="cert-org">${esc(c.org)}</div>
+          <p class="cert-desc">${esc(c.desc)}</p>
+          <div class="cert-meta">اللغة: ${esc(c.lang)} · التكلفة: ${esc(c.cost)}</div>
+          <div class="cert-acts">
+            <button type="button" class="st-btn ${st === 'plan' ? 'active-plan' : ''}" data-cid="${c.id}" data-st="plan">أخطط لها</button>
+            <button type="button" class="st-btn ${st === 'doing' ? 'active-doing' : ''}" data-cid="${c.id}" data-st="doing">جاري</button>
+            <button type="button" class="st-btn ${st === 'done' ? 'active-done' : ''}" data-cid="${c.id}" data-st="done">أخدتها ✓</button>
+            <a href="${esc(c.url)}" target="_blank" rel="noopener" class="go-link">افتح</a>
+          </div>
+        </article>`;
+      }).join('');
+
+      grid.querySelectorAll('.st-btn').forEach(btn => btn.addEventListener('click', () => {
+        const cid = btn.dataset.cid, st = btn.dataset.st;
+        if (state[cid] === st) delete state[cid];
+        else state[cid] = st;
+        saveState();
+        updateXpUI();
+        renderCerts();
+      }));
+    }
+
+    document.querySelectorAll('#priceFilters .filt-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#priceFilters .filt-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); curPrice = b.dataset.price; renderCerts();
+    }));
+    document.querySelectorAll('#fieldFilters .filt-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#fieldFilters .filt-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); curField = b.dataset.field; renderCerts();
+    }));
+    document.getElementById('searchInp').addEventListener('input', renderCerts);
+    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+      const el = document.getElementById(b.dataset.jump);
+      if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    }));
+
+    // AI Certificate Advisor
+    document.getElementById('aiAdvBtn').addEventListener('click', async () => {
+      const inp = document.getElementById('aiGoalInp').value.trim();
+      const out = document.getElementById('aiAdvOut');
+      const btn = document.getElementById('aiAdvBtn');
+      if (!inp) { out.innerHTML = '<div class="ai-out">اكتب مجالك وهدفك وميزانيتك الأول عشان أرتبلك أنسب 3 شهادات.</div>'; return; }
+      btn.disabled = true; out.innerHTML = '<div class="ai-out">جاري تحليل هدفك واختيار أنسب الشهادات في مصر...</div>';
+      try {
+        const res = await fetch(AI_URL, {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({
+            message: `أنا بسأل عن الشهادات في سوق العمل المصري: "${inp}". رشّحلي بالترتيب أنسب 3 شهادات (ابدأ بالمجاني ومبادرات مصر زي ITI/DEPI/Mahara-Tech لو مناسب)، ووضّح ليه كل واحدة قوية، وهل مجانية أو بفلوس، ومدة المذاكرة التقريبية.`,
+            context: 'Career mentor specialized in the Egyptian job market. Crisp Egyptian Arabic bullets.'
+          })
+        });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok || !d.reply) throw new Error('err');
+        out.innerHTML = `<div class="ai-out">${esc(d.reply).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br/>')}</div>`;
+      } catch (_) {
+        out.innerHTML = '<div class="ai-out">تعذّر الاتصال بالـ AI حالياً — استخدم الفلاتر فوق لاختيار شهادتك.</div>';
+      } finally { btn.disabled = false; }
+    });
+
+    updateXpUI();
+    renderCerts();
+  </script>
+</body>
+</html>

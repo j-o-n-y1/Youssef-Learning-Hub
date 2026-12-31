@@ -19,11 +19,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="shared.css?v=10" />
+  <link rel="stylesheet" href="shared.css?v=15" />
   <style>
     /* [AR] هوية الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Black & Red Brand Palette */
-    :root { --bg:#f4f5f7; --card:#ffffff; --card-2:#f9fafb; --ink:#0f172a; --muted:#4b5563; --border:#e5e7eb; --accent:#dc2626; --accent-soft:rgba(220,38,38,.10); --accent-border:rgba(220,38,38,.34); --ok:#16a34a; --warn:#d97706; }
-    html.dark { --bg:#08090c; --card:#111318; --card-2:#171a21; --ink:#f8fafc; --muted:#9ca3af; --border:rgba(255,255,255,.09); --accent:#ef233c; --accent-soft:rgba(239,35,60,.14); --accent-border:rgba(239,35,60,.38); --ok:#22c55e; --warn:#f59e0b; }
+    :root { --bg:#f4f5f7; --card:#ffffff; --card-2:#f9fafb; --ink:#0f172a; --muted:#4b5563; --border:#e5e7eb; --accent:#dc2626; --accent-soft:rgba(220,38,38,.10); --accent-border:rgba(220,38,38,.34); --ok:#16a34a; --warn: #6b7280; }
+    html.dark { --bg:#08090c; --card:#111318; --card-2:#171a21; --ink:#f8fafc; --muted:#9ca3af; --border:rgba(255,255,255,.09); --accent:#ef233c; --accent-soft:rgba(239,35,60,.14); --accent-border:rgba(239,35,60,.38); --ok:#22c55e; --warn: #d1d5db; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:'Inter','Cairo',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
     .ylh-ico { width:15px; height:15px; stroke:currentColor; flex-shrink:0; }
@@ -35,11 +35,11 @@
     .tb-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     .tb-pill { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.8rem; font-weight:700; cursor:pointer; font-family:inherit; text-decoration:none; }
     .tb-pill:hover { border-color:var(--accent-border); color:var(--accent); }
-    .tb-home { background:#ef233c !important; color:#fff !important; border-color:#ef233c !important; box-shadow:0 4px 14px rgba(239,35,60,.35); }
+    .tb-home { background:#ef233c !important; color:#fff !important; border-color:#ef233c !important; box-shadow: none; }
     .tb-home:hover { background:#dc2626 !important; color:#fff !important; }
     .container { max-width:1340px; margin:0 auto; padding:22px 18px 96px; }
     .hero { background:linear-gradient(135deg,var(--card),var(--card-2)); border:1px solid var(--border); border-radius:18px; padding:22px 24px; margin-bottom:18px; position:relative; overflow:hidden; }
-    .hero::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--accent),#f59e0b 65%,transparent); }
+    .hero::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--accent); }
     .hero h1 { margin:0 0 6px; font-size:clamp(1.3rem,2.4vw,1.9rem); font-weight:800; }
     .hero p { margin:0; color:var(--muted); font-size:.9rem; font-family:'Cairo','Inter',sans-serif; max-width:780px; }
     .controls { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
@@ -59,13 +59,13 @@
     .c-ar { font-size:.78rem; color:var(--accent); font-weight:700; font-family:'Cairo',sans-serif; margin-top:2px; }
     .c-use { font-size:.82rem; color:var(--muted); font-family:'Cairo','Inter',sans-serif; flex:1; }
     .badge { font-size:.66rem; font-weight:800; padding:2px 8px; border-radius:999px; border:1px solid rgba(34,197,94,.4); background:rgba(34,197,94,.12); color:var(--ok); }
-    .badge-fm { border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.12); color:var(--warn); }
+    .badge-fm { border-color:var(--border); background:var(--card-2); color:var(--muted); }
     .actions { display:flex; gap:7px; margin-top:4px; }
     .open-btn { flex:1; text-align:center; padding:8px 10px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-size:.79rem; font-weight:800; }
     .open-btn:hover { background:#dc2626; }
     .save-btn { padding:8px 11px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.76rem; font-weight:700; cursor:pointer; font-family:'Cairo','Inter',sans-serif; }
     .save-btn.saved { border-color:var(--ok); color:var(--ok); background:rgba(34,197,94,.12); }
-    #ylhAiFab, .ylh-ai-fab { position:fixed !important; bottom:20px !important; left:20px !important; z-index:9999 !important; display:inline-flex !important; align-items:center !important; gap:8px !important; background:#ef233c !important; color:#ffffff !important; border:none !important; border-radius:999px !important; padding:12px 18px !important; font-size:14px !important; font-weight:800 !important; font-family:'Cairo','Inter',sans-serif !important; box-shadow:0 10px 28px rgba(239,35,60,0.45) !important; cursor:pointer !important; }
+    #ylhAiFab, .ylh-ai-fab { position:fixed !important; bottom:20px !important; left:20px !important; z-index:9999 !important; display:inline-flex !important; align-items:center !important; gap:8px !important; background:#ef233c !important; color:#ffffff !important; border:none !important; border-radius:999px !important; padding:12px 18px !important; font-size:14px !important; font-weight:800 !important; font-family:'Cairo','Inter',sans-serif !important; box-shadow: none;!important; cursor:pointer !important; }
     #ylhAiFab:hover, .ylh-ai-fab:hover { background:#dc2626 !important; transform:translateY(-2px); }
     #ylhAiFab .ylh-ico, .ylh-ai-fab .ylh-ico { width:18px !important; height:18px !important; stroke:#ffffff !important; }
     @media print { #ylhAiFab, .ylh-ai-fab { display:none !important; } }
@@ -94,7 +94,7 @@
       </a>
       <button class="tb-pill" id="savedOnlyBtn" type="button">Saved · المحفوظة (<span id="savedCnt">0</span>)</button>
       <button class="tb-pill" id="langBtn" type="button">عربي / EN</button>
-      <button class="tb-pill" id="themeBtn" type="button">Theme</button>
+      <button class="tb-pill ylh-theme-btn" id="themeBtn" type="button" aria-label="Toggle dark or light theme" title="Dark / Light"><svg class="ylh-ico ylh-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
     </div>
   </header>
 
@@ -236,8 +236,8 @@
   </script>
 
   <!-- [AR] زر مساعد الذكاء الاصطناعي الموحّد (ثابت في كل الصفحات) | [EN] Unified Global AI Assistant FAB -->
-  <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow:0 10px 28px rgba(239,35,60,0.45);cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
-  <script src="shared.js?v=10"></script>
+  <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow: none;cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
+  <script src="shared.js?v=13"></script>
   <script>
     /* LIVE_CATALOG_HOOK_websites */
     window.onYlhLiveState = function() {

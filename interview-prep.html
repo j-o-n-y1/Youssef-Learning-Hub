@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Prep Studio | Almohamady Hub</title>
+  <meta name="description" content="استوديو تجهيز الإنترفيو الشامل على أسس HR: صوت، مطابقة CV بإعلان الوظيفة، بنك أسئلة متجدد، تقرير جاهزية نهائي PDF، وخطة 7 أيام." />
+  <link rel="canonical" href="https://j-o-n-y1.github.io/Youssef-Learning-Hub/interview-prep.html" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ef233c" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css?v=15" />
+  <style>
+    :root { --bg:#f4f5f7; --card:#ffffff; --card-2:#f9fafb; --ink:#0f172a; --muted:#4b5563; --border:#e5e7eb; --accent:#dc2626; --accent-dark:#b91c1c; --accent-soft:rgba(220,38,38,.09); --accent-border:rgba(220,38,38,.34); --ok:#16a34a; --warn: #6b7280; }
+    html.dark { --bg:#08090c; --card:#111318; --card-2:#171a21; --ink:#f8fafc; --muted:#9ca3af; --border:rgba(255,255,255,.09); --accent:#ef233c; --accent-dark:#dc2626; --accent-soft:rgba(239,35,60,.14); --accent-border:rgba(239,35,60,.38); --ok:#22c55e; --warn: #d1d5db; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Cairo','Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; padding-bottom:112px; }
+    .topbar { position:sticky; top:0; z-index:50; background:var(--card); border-top:3px solid var(--accent); border-bottom:1px solid var(--border); padding:10px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .tb-brand { display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); }
+    .tb-brand img { width:30px; height:30px; border-radius:8px; }
+    .tb-title { font-weight:900; font-size:.96rem; }
+    .tb-sub { font-size:.73rem; color:var(--muted); font-weight:700; }
+    .tb-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .tb-pill { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.8rem; font-weight:800; cursor:pointer; font-family:inherit; text-decoration:none; }
+    .tb-pill:hover { border-color:var(--accent-border); color:var(--accent); }
+    .tb-home { background:var(--accent) !important; color:#fff !important; border-color:var(--accent) !important; }
+    .wrap { max-width:1100px; margin:0 auto; padding:20px 16px; }
+    .hero { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; margin-bottom:16px; position:relative; overflow:hidden; }
+    .hero::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--accent); }
+    .hero h1 { margin:0 0 6px; font-size:clamp(1.28rem,2.6vw,1.82rem); font-weight:900; }
+    .hero h1 span { color:var(--accent); }
+    .hero p { margin:0; color:var(--muted); font-size:.89rem; max-width:820px; }
+    .quick-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-bottom:14px; }
+    .qs-card { display:flex; align-items:center; gap:9px; padding:11px 12px; border-radius:13px; border:1px solid var(--border); background:var(--card); color:var(--ink); text-align:right; cursor:pointer; font-family:inherit; transition:all .14s; }
+    html[dir="ltr"] .qs-card { text-align:left; }
+    .qs-card:hover { border-color:var(--accent-border); background:var(--accent-soft); }
+    .qs-num { width:26px; height:26px; border-radius:999px; background:var(--accent); color:#fff; font-weight:900; font-size:.82rem; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .qs-t { font-weight:800; font-size:.82rem; line-height:1.25; }
+    .qs-s { font-size:.72rem; color:var(--muted); line-height:1.25; }
+    @media (max-width:640px) { .quick-steps { grid-template-columns:1fr; gap:7px; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:14px; }
+    .role-pills, .filter-pills { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .role-btn, .filt-btn { padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.8rem; font-weight:800; cursor:pointer; font-family:inherit; transition:all .14s; }
+    .role-btn.active, .filt-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .inp, textarea.inp, select.inp { width:100%; padding:10px 13px; border-radius:11px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-family:inherit; font-size:.87rem; outline:none; }
+    .inp:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+    .tabs { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
+    .tabs::-webkit-scrollbar, .role-pills::-webkit-scrollbar { display:none; }
+    .tab-btn { flex:1 1 135px; padding:10px 11px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:.81rem; font-weight:800; cursor:pointer; font-family:inherit; transition:all .14s; }
+    .tab-btn.active { background:var(--accent-soft); border-color:var(--accent-border); color:var(--accent); }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .q-item { border:1px solid var(--border); background:var(--card-2); border-radius:13px; padding:14px; margin-bottom:10px; }
+    .q-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .q-tag { font-size:.7rem; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent); }
+    .q-tag.hr { background:rgba(59,130,246,.12); border-color:rgba(59,130,246,.35); color:#60a5fa; }
+    .q-tag.beh { background:var(--card-2); border-color:var(--border); color:var(--ink); }
+    .q-title { font-weight:800; font-size:.93rem; margin:6px 0; }
+    .q-ans { display:none; margin-top:8px; padding:10px 12px; border-radius:10px; background:var(--card); border-right:3px solid var(--accent); font-size:.84rem; color:var(--muted); }
+    html[dir="ltr"] .q-ans { border-right:none; border-left:3px solid var(--accent); }
+    .q-ans.show { display:block; }
+    .q-acts { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+    .mini-btn { padding:5px 11px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-size:.75rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .mini-btn:hover { border-color:var(--accent-border); color:var(--accent); }
+    .mini-btn.ok { border-color:var(--ok); color:var(--ok); background:rgba(34,197,94,.12); }
+    .mini-btn.warn { border-color:var(--warn); color:var(--warn); background:rgba(255,255,255,0.08); }
+    .primary-btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 16px; border-radius:11px; border:none; background:var(--accent); color:#fff; font-weight:800; font-size:.84rem; cursor:pointer; font-family:inherit; }
+    .primary-btn:hover:not(:disabled) { background:var(--accent-dark); }
+    .primary-btn:disabled { opacity:.6; cursor:not-allowed; }
+    .sec-btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 13px; border-radius:11px; border:1px solid var(--accent-border); background:var(--accent-soft); color:var(--accent); font-weight:800; font-size:.81rem; cursor:pointer; font-family:inherit; }
+    .sec-btn:hover:not(:disabled) { background:var(--accent); color:#fff; }
+    .mic-btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:9px 13px; border-radius:11px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-weight:800; font-size:.82rem; cursor:pointer; font-family:inherit; }
+    .mic-btn.rec { border-color:var(--accent); background:var(--accent); color:#fff; animation:pulse 1.1s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.65} }
+    .timer-pill { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; border:1px solid var(--border); background:var(--card-2); color:var(--ink); font-size:.78rem; font-weight:800; cursor:pointer; font-family:inherit; }
+    .timer-pill.run { border-color:var(--ok); color:var(--ok); background:rgba(34,197,94,.12); }
+    .timer-pill.warn { border-color:var(--warn); color:var(--warn); background:rgba(255,255,255,0.08); }
+    .timer-pill.over { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+    .score-box { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:14px; border-radius:14px; background:var(--card-2); border:1px solid var(--border); margin-bottom:14px; }
+    .score-num { font-size:2rem; font-weight:900; color:var(--accent); line-height:1; }
+    .bar-track { flex:1; min-width:160px; height:10px; border-radius:999px; background:var(--card); border:1px solid var(--border); overflow:hidden; }
+    .bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--accent),#22c55e); transition:width .25s ease; }
+    .chk-row { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:11px; border:1px solid var(--border); background:var(--card-2); margin-bottom:8px; cursor:pointer; font-size:.86rem; font-weight:700; }
+    .chk-row input { width:17px; height:17px; accent-color:var(--accent); cursor:pointer; }
+    .day-card { border:1px solid var(--border); background:var(--card-2); border-radius:12px; padding:12px 14px; margin-bottom:8px; font-size:.87rem; }
+    .day-card b { color:var(--accent); font-size:.84rem; }
+    .ai-box { min-height:220px; max-height:420px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--card-2); margin-bottom:10px; }
+    .ai-b { max-width:92%; padding:10px 13px; border-radius:12px; font-size:.87rem; line-height:1.65; word-break:break-word; }
+    .ai-b.bot { align-self:flex-start; background:var(--card); border:1px solid var(--border); }
+    .ai-b.usr { align-self:flex-end; background:var(--accent); color:#fff; font-weight:600; }
+    .hr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin-bottom:14px; }
+    .stage-card { border:1px solid var(--border); background:var(--card-2); border-radius:13px; padding:13px; }
+    .stage-num { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:999px; background:var(--accent); color:#fff; font-size:.76rem; font-weight:900; margin-bottom:6px; }
+    .stage-card h3 { margin:0 0 4px; font-size:.92rem; }
+    .stage-card p { margin:0; font-size:.8rem; color:var(--muted); }
+    .flag-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; margin-bottom:14px; }
+    .flag-box { border:1px solid var(--border); background:var(--card-2); border-radius:13px; padding:14px; }
+    .flag-box.green { border-color:rgba(34,197,94,.35); }
+    .flag-box.red { border-color:rgba(239,68,68,.38); }
+    .flag-box h3 { margin:0 0 8px; font-size:.92rem; }
+    .flag-box ul { margin:0; padding-inline-start:18px; font-size:.82rem; color:var(--muted); }
+    .flag-box li { margin-bottom:5px; }
+    .star-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:10px 0; }
+    .star-lbl { display:block; font-size:.78rem; font-weight:800; margin-bottom:4px; color:var(--accent); }
+    .note-box { border:1px solid var(--accent-border); background:var(--accent-soft); border-radius:12px; padding:12px 14px; font-size:.84rem; margin-top:10px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:10px 0; }
+    .kpi { border:1px solid var(--border); background:var(--card-2); border-radius:12px; padding:12px; text-align:center; }
+    .kpi .v { font-size:1.45rem; font-weight:900; color:var(--accent); line-height:1.2; }
+    .kpi .l { font-size:.73rem; color:var(--muted); font-weight:700; margin-top:3px; }
+    .print-card { border:2px solid var(--accent-border); background:var(--card-2); border-radius:14px; padding:16px; margin-top:12px; }
+    @media (max-width:640px) {
+      body { padding-bottom:124px; }
+      .topbar { padding:9px 12px; }
+      .tb-sub { display:none; }
+      .tb-pill { padding:6px 10px; font-size:.75rem; min-height:36px; }
+      .wrap { padding:14px 11px; }
+      .hero { padding:16px 14px; border-radius:14px; }
+      .card { padding:14px 12px; border-radius:14px; }
+      .tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; overflow:visible; }
+      .tab-btn { width:100%; font-size:.77rem; padding:9px 8px; border-radius:11px; text-align:center; line-height:1.25; }
+      .role-pills { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; overflow:visible; }
+      .role-btn { width:100%; font-size:.75rem; padding:8px 8px; border-radius:11px; text-align:center; line-height:1.25; }
+      .inp, textarea.inp, select.inp { font-size:16px; }
+      .primary-btn, .sec-btn, .mic-btn { min-height:42px; }
+      .ai-box { min-height:190px; max-height:340px; }
+      #mockForm { flex-direction:column; }
+      #mockForm .primary-btn, #mockForm .mic-btn { width:100%; }
+      .score-box { flex-direction:column; align-items:flex-start; gap:10px; }
+      .bar-track { width:100%; }
+    }
+    @media print {
+      .topbar, .tabs, #ylhAiFab, #pickCard, .no-print { display:none !important; }
+      body { background:#fff !important; color:#000 !important; padding:0 !important; }
+      .card, .print-card { border:1px solid #ccc !important; background:#fff !important; color:#000 !important; }
+      #panel-score { display:block !important; }
+    }
+  
+    /* [AR] تنسيق ذاتي كامل للشريط العلوي والخطوات والتابات (يعمل حتى عند فتح الملف منفرداً) */
+    html, body { max-width: 100%; overflow-x: clip; }
+    .wrap, .container, main { max-width: 1080px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+    .hero, .card { max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
+    .ylh-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 auto 16px;
+      max-width: 1080px;
+      width: 100%;
+    }
+    .ylh-step {
+      background: var(--card, #111318);
+      border: 1px solid var(--border, rgba(255,255,255,0.1));
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ink, #f8fafc);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: inherit;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .ylh-step:hover, .ylh-step.active {
+      border-color: var(--accent, #ef233c);
+      background: var(--accent-soft, rgba(239,35,60,0.12));
+    }
+    .ylh-step b, .ylh-step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 999px;
+      background: var(--accent, #ef233c); color: #fff;
+      font-size: 0.76rem; font-weight: 900;
+    }
+    .ylh-step strong, .ylh-step span { color: var(--ink, #f8fafc); font-size: 0.84rem; line-height: 1.4; }
+    .ylh-step small { color: var(--muted, #9ca3af); font-size: 0.76rem; }
+    .ylh-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      width: 100%;
+      overflow: visible !important;
+    }
+    .ylh-tab-btn {
+      appearance: none;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--card, #111318);
+      color: var(--muted, #9ca3af);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.35;
+      transition: all 0.16s ease;
+    }
+    .ylh-tab-btn:hover { border-color: var(--accent, #ef233c); color: var(--ink, #f8fafc); }
+    .ylh-tab-btn.active {
+      background: var(--accent, #ef233c);
+      color: #ffffff;
+      border-color: var(--accent, #ef233c);
+    }
+    @media (max-width: 680px) {
+      .ylh-steps { grid-template-columns: 1fr; }
+      .ylh-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding: 16px 14px !important; }
+      .wrap { padding: 14px 12px 96px !important; }
+      .xp-box { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: 100% !important; gap: 6px !important; }
+      .xp-pill { padding: 8px 6px !important; min-width: 0 !important; }
+    }
+
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Almohamady Hub" />
+  <meta property="og:title" content="Interview Prep Studio | Almohamady Hub" />
+  <meta property="og:description" content="تدريب مقابلات بالصوت والـ AI، صانع إجابات STAR، بنك أسئلة، ومطابقة CV بالوظيفة." />
+  <meta property="og:url" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/interview-prep.html" />
+  <meta property="og:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://j-o-n-y1.github.io/Youssef-Learning-Hub/og-preview.jpg?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="tb-brand" href="index.html">
+      <img src="icon-512.png" alt="Almohamady Hub" />
+      <div>
+        <div class="tb-title" id="topTitle">Interview Prep Studio</div>
+        <div class="tb-sub" id="topSub">أسس HR · صوت · مطابقة CV · تقرير PDF</div>
+      </div>
+    </a>
+    <div class="tb-right">
+      <a class="tb-pill tb-home" href="index.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span id="homeLbl">الرئيسية</span>
+      </a>
+      <button class="tb-pill ylh-theme-btn" id="themeBtn" type="button" aria-label="Toggle dark or light theme" title="Dark / Light"><svg class="ylh-ico ylh-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="heroTitle">استوديو <span>تجهيز الإنترفيو</span> الاحترافي (HR &amp; AI)</h1>
+      <p id="heroSub">منصة متكاملة لتجهيز أي مقابلة عمل: أسس الـ HR ومعادلة STAR، بنك أسئلة شامل (بما فيها السوق المصري وITI والبنوك)، محاكاة بالصوت والكتابة مع مؤقت 90 ثانية وتنبيه كلمات الحشو، مطابقة الـ CV مع إعلان الوظيفة، وتقرير جاهزية ختامي قابل للطباعة PDF.</p>
+    </section>
+
+    <section class="quick-steps no-print" aria-label="How to start">
+      <button type="button" class="qs-card" data-jump="pickCard">
+        <span class="qs-num">1</span>
+        <span><div class="qs-t">اختار وظيفتك</div><div class="qs-s">مجال جاهز أو اكتب أي شغلانة</div></span>
+      </button>
+      <button type="button" class="qs-card" data-jump-tab="mock">
+        <span class="qs-num">2</span>
+        <span><div class="qs-t">تدرّب مع الـ AI بالصوت</div><div class="qs-s">اسمع السؤال وجاوب وخد تقييم من 10</div></span>
+      </button>
+      <button type="button" class="qs-card" data-jump-tab="score">
+        <span class="qs-num">3</span>
+        <span><div class="qs-t">شوف نتيجتك واطبع PDF</div><div class="qs-s">نسبة جاهزيتك وخطة 7 أيام</div></span>
+      </button>
+    </section>
+
+    <section class="card" id="pickCard">
+      <div style="font-weight:800;font-size:.88rem;margin-bottom:8px;" id="pickLbl">1. اختار المجال أو اكتب اسم الوظيفة</div>
+      <div class="role-pills" id="rolePills"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
+        <input class="inp" id="customRoleInp" dir="auto" placeholder="أو اكتب أي وظيفة مخصصة (مثلاً: Junior Financial Analyst)..." />
+        <input class="inp" id="jdInp" dir="auto" placeholder="اختياري: أهم المهارات في إعلان الوظيفة (SQL, Excel, Power BI...)" />
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="hr" type="button" id="tabHr">أسس الـ HR</button>
+      <button class="tab-btn" data-tab="bank" type="button" id="tabBank">بنك الأسئلة</button>
+      <button class="tab-btn" data-tab="mock" type="button" id="tabMock">محاكاة بالصوت AI</button>
+      <button class="tab-btn" data-tab="match" type="button" id="tabMatch">مطابقة CV بالوظيفة</button>
+      <button class="tab-btn" data-tab="score" type="button" id="tabScore">الجاهزية والتقرير</button>
+      <button class="tab-btn" data-tab="plan" type="button" id="tabPlan">خطة 7 أيام</button>
+    </div>
+
+    <!-- TAB 1: HR & Interview Fundamentals -->
+    <section class="card panel active" id="panel-hr">
+      <div style="font-weight:900;font-size:.98rem;margin-bottom:10px;" id="stagesTitle">مراحل الإنترفيو الأربعة اللي بتعدّي بيها</div>
+      <div class="hr-grid" id="stagesGrid"></div>
+
+      <div class="flag-grid">
+        <div class="flag-box green">
+          <h3 id="greenTitle">Green Flags · اللي بيميّزك قدام الـ HR</h3>
+          <ul id="greenList"></ul>
+        </div>
+        <div class="flag-box red">
+          <h3 id="redTitle">Red Flags · أخطاء بتسقطك حتى لو شاطر</h3>
+          <ul id="redList"></ul>
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--card-2);margin-bottom:14px;">
+        <div style="font-weight:900;font-size:.95rem;margin-bottom:4px;" id="starTitle">صانع إجابات STAR السلوكية</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-bottom:8px;" id="starSub">لأي سؤال زي «احكيلي عن موقف صعب / مشكلة حليتها / خلاف في فريق»، الـ HR بيقيّمك على 4 عناصر بالترتيب:</div>
+        <div class="star-grid">
+          <div><label class="star-lbl" for="starS">S · الموقف (Situation)</label><textarea class="inp" id="starS" rows="2" placeholder="مثلاً: البيانات الشهرية للمبيعات كانت بتوصل فيها أخطاء وتكرار..."></textarea></div>
+          <div><label class="star-lbl" for="starT">T · المهمة (Task)</label><textarea class="inp" id="starT" rows="2" placeholder="مثلاً: كان مطلوب مني تنظيف الملف وتجهيز التقرير في يومين..."></textarea></div>
+          <div><label class="star-lbl" for="starA">A · الإجراء (Action)</label><textarea class="inp" id="starA" rows="2" placeholder="مثلاً: عملت خطوات Power Query تلقائية وراجعنا القواعد مع الفريق..."></textarea></div>
+          <div><label class="star-lbl" for="starR">R · النتيجة (Result)</label><textarea class="inp" id="starR" rows="2" placeholder="مثلاً: وقت التقرير قل 60% واختفت الأخطاء لمدة 3 شهور..."></textarea></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="primary-btn" id="buildStarBtn">ركّب إجابتي الجاهزة</button>
+          <button type="button" class="sec-btn" id="polishStarAiBtn">حسّنها بمعايير الـ HR بالـ AI</button>
+        </div>
+        <div id="starOut"></div>
+      </div>
+
+      <div class="flag-grid" style="margin-bottom:0;">
+        <div class="flag-box">
+          <h3 id="askHrTitle">أسئلة ذكية تسألها للمحاور في الآخر</h3>
+          <ul id="askHrList"></ul>
+        </div>
+        <div class="flag-box">
+          <h3 id="salTitle">قواعد التفاوض على الراتب</h3>
+          <ul id="salList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Question Bank -->
+    <section class="card panel" id="panel-bank">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <strong id="bankTitle">بنك الأسئلة والإجابات النموذجية</strong>
+          <div style="font-size:.78rem;color:var(--muted);" id="bankStats"></div>
+        </div>
+        <button type="button" class="sec-btn" id="genMoreQBtn">ولّد أسئلة زيادة بالـ AI</button>
+      </div>
+      <div class="filter-pills" id="bankFilters">
+        <button type="button" class="filt-btn active" data-filt="ALL">الكل</button>
+        <button type="button" class="filt-btn" data-filt="HR">HR</button>
+        <button type="button" class="filt-btn" data-filt="Behavioral">Behavioral (STAR)</button>
+        <button type="button" class="filt-btn" data-filt="Technical">Technical</button>
+      </div>
+      <div id="questionsList"></div>
+    </section>
+
+    <!-- TAB 3: AI Mock Interview (Voice + Timer + Filler Detection + Scorecard Tracking) -->
+    <section class="card panel" id="panel-mock">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <strong id="mockTitle">محاكاة إنترفيو حي (صوت + كتابة + تقييم HR)</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select class="inp" id="stageSel" style="width:auto;padding:8px 12px;font-size:.82rem;font-weight:700;">
+            <option value="hr_screen">المرحلة 1: HR Screening</option>
+            <option value="behavioral">المرحلة 2: سلوكي (STAR)</option>
+            <option value="technical">المرحلة 3: تقني (Technical)</option>
+            <option value="offer">المرحلة 4: مدير وتفاوض راتب</option>
+          </select>
+          <button type="button" class="timer-pill" id="ansTimerBtn" title="مؤقت إجابة 90 ثانية">⏱ 01:30</button>
+          <button type="button" class="mini-btn" id="speakLastBtn" title="قراءة آخر سؤال بالصوت">🔊 اسمع السؤال</button>
+          <button class="primary-btn" id="startMockBtn" type="button">ابدأ مقابلة جديدة</button>
+        </div>
+      </div>
+      <div class="note-box" style="margin-top:0;margin-bottom:10px;font-size:.79rem;" id="mockMetaBar">
+        أسئلة مُقيّمة: <strong id="metaCount">0</strong> · متوسط الدرجة: <strong id="metaAvg">—</strong> · كلمات الحشو المكتشفة: <strong id="metaFillers">0</strong>
+      </div>
+      <div class="ai-box" id="mockMsgs"></div>
+      <form id="mockForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input class="inp" id="mockInput" dir="auto" style="flex:1;min-width:200px;" placeholder="اكتب أو اضغط المايك وتكلم بإجابتك..." />
+        <button type="button" class="mic-btn" id="micBtn">🎤 تكلّم</button>
+        <button class="primary-btn" id="mockSendBtn" type="submit">إرسال الإجابة</button>
+      </form>
+      <div id="fillerWarn" style="font-size:.78rem;color:var(--warn);font-weight:700;margin-top:6px;"></div>
+    </section>
+
+    <!-- TAB 4: CV vs Job Description Match Analyzer -->
+    <section class="card panel" id="panel-match">
+      <div style="font-weight:900;font-size:.96rem;margin-bottom:4px;" id="matchTitle">مطابقة الـ CV مع إعلان الوظيفة (JD Match %)</div>
+      <div style="font-size:.81rem;color:var(--muted);margin-bottom:10px;" id="matchSub">الصق ملخص سيرتك الذاتية ومهاراتك مع نص إعلان الوظيفة عشان تعرف نسبة التطابق، الفجوات الناقصة، والأسئلة اللي غالباً هتتسألها.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+        <div>
+          <label class="star-lbl" for="cvPaste">ملخص الـ CV / المهارات والمشاريع</label>
+          <textarea class="inp" id="cvPaste" rows="6" dir="auto" placeholder="مثلاً: BIS Level 3, Excel (Pivot, XLOOKUP), SQL basics, Power BI project for sales dashboard, English B2..."></textarea>
+        </div>
+        <div>
+          <label class="star-lbl" for="jdPaste">وصف الوظيفة (Job Description)</label>
+          <textarea class="inp" id="jdPaste" rows="6" dir="auto" placeholder="الصق متطلبات الوظيفة من LinkedIn أو Wuzzuf هنا..."></textarea>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="primary-btn" id="runMatchBtn">حلّل نسبة التطابق بالـ AI</button>
+      </div>
+      <div id="matchOut" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- TAB 5: Readiness Score & Printable Final Scorecard Report (PDF) -->
+    <section class="card panel" id="panel-score">
+      <div class="score-box">
+        <div>
+          <div class="score-num" id="readyPct">0%</div>
+          <div style="font-size:.76rem;color:var(--muted);font-weight:700;" id="readyLbl">جاهزيتك الحالية</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="readyBar"></div></div>
+        <div id="readyAdvice" style="font-size:.84rem;font-weight:800;max-width:340px;">علّم على اللي إنت جاهز بيه</div>
+      </div>
+      <div id="checklistBox" class="no-print"></div>
+
+      <div class="print-card" id="scorecardReport">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <strong style="font-size:1rem;">تقرير الجاهزية النهائي (Interview Scorecard)</strong>
+          <button type="button" class="sec-btn no-print" id="printReportBtn">طباعة / حفظ PDF</button>
+        </div>
+        <div style="font-size:.8rem;color:var(--muted);" id="scMeta">الوظيفة: — · التاريخ: —</div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="v" id="scReady">0%</div><div class="l">Checklist Readiness</div></div>
+          <div class="kpi"><div class="v" id="scMockAvg">—</div><div class="l">متوسط المحاكاة (/10)</div></div>
+          <div class="kpi"><div class="v" id="scQDone">0</div><div class="l">أسئلة مُجاب عنها</div></div>
+          <div class="kpi"><div class="v" id="scFillers">0</div><div class="l">كلمات الحشو</div></div>
+        </div>
+        <div class="note-box" id="scDecision" style="margin-top:6px;">أجب على أسئلة في تاب «محاكاة بالصوت AI» وعلّم على قائمة الجاهزية عشان يظهر القرار النهائي هنا.</div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 7-Day Study Plan -->
+    <section class="card panel" id="panel-plan">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <strong id="planTitle">خطة مذاكرة سريعة (7 أيام)</strong>
+        <button class="primary-btn" id="aiPlanBtn" type="button">ولّد خطة مخصصة بالـ AI</button>
+      </div>
+      <div id="planBox"></div>
+      <div id="aiPlanOut" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow: none;cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
+  <script src="shared.js?v=13"></script>
+  <script>
+    const AI_URL = 'https://youssef-ai-proxy.jony-mohamed00000.workers.dev';
+    const THEME_KEY = 'ylh_theme';
+    const LANG_KEY = 'ylh_ui_lang';
+    const CHECK_KEY = 'ylh_interview_checks_v2';
+    const STATUS_KEY = 'ylh_interview_qstatus_v2';
+    const CUSTOM_Q_KEY = 'ylh_interview_customq_v1';
+    const STATS_KEY = 'ylh_interview_stats_v1';
+
+    if (localStorage.getItem(THEME_KEY) === 'light') document.documentElement.classList.remove('dark');
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const d = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, d ? 'dark' : 'light');
+    });
+
+    const HR_CONTENT = {
+      ar: {
+        stages: [
+          { t: 'مكالمة HR Screening', d: '10–20 دقيقة للتأكد من خلفيتك، مستوى الإنجليزي، الراتب المتوقع، ومدى مناسبتك لثقافة الشركة.' },
+          { t: 'مقابلة سلوكية (STAR)', d: 'الـ HR بيسألك عن مواقف حقيقية مريت بيها عشان يتنبأ بتصرفك في الشغل تحت الضغط وفي الفريق.' },
+          { t: 'المقابلة التقنية / Case', d: 'اختبار عملي لمهارات الوظيفة (SQL، Excel، كود، تحليل حالة) ومناقشة مشاريعك السابقة.' },
+          { t: 'المقابلة النهائية والعرض', d: 'مع مدير التوظيف لمناقشة التوقعات، النمو الوظيفي، وتفاصيل العرض المالي (Offer).' }
+        ],
+        green: [
+          'إجابات مختصرة ومنظمة بأرقام ونتائج ملموسة (STAR).',
+          'فاهم الشركة ومنتجاتها ورابط مهاراتك باحتياج الوظيفة.',
+          'أمانة مهنية: لو متعرفش حاجة بتقول بصراحة وإزاي هتجيب حلها.',
+          'بتسأل أسئلة ذكية في الآخر توضح شغفك ووعيك بالدور.'
+        ],
+        red: [
+          'تتكلم بالسوء عن مديرك أو فريقك أو شركتك السابقة.',
+          'تقول "معرفش" وتسكت أو تلف وتدور من غير إجابة واضحة.',
+          'إجابات محفوظة وعامة من غير أمثلة عملية أو أرقام.',
+          'مبالغة في الراتب أو عدم معرفة أساسيات إعلان الوظيفة.'
+        ],
+        askHr: [
+          'إيه شكل النجاح في أول 90 يوم للوظيفة دي؟',
+          'إيه أكبر تحدي بيواجه الفريق حالياً والوظيفة دي هتحله؟',
+          'الخطوات الجاية في التوظيف وهتردّوا خلال قد إيه؟',
+          'إيه نظام التقييم والتعلم والتطور جوه الشركة؟'
+        ],
+        salary: [
+          'متقولش رقم أولاً لو تقدر: اسأل عن الرينج المخصص للدور.',
+          'لو اتطلب رقم، ادّي Range واقعي مبني على بحثك في السوق المصري.',
+          'احسب الباكدج كاملة (صافي الراتب، تأمين، بونص، Remote/Hybrid).',
+          'متوافقش أو ترفض في نفس اللحظة: اطلب فرصة تراجع الـ Offer بهدوء.'
+        ]
+      },
+      en: {
+        stages: [
+          { t: 'HR Screening Call', d: '10–20 min check on your background, English fluency, salary range, notice period, and culture fit.' },
+          { t: 'Behavioral (STAR)', d: 'Real past-situation questions used to predict how you handle pressure, teamwork, and ownership.' },
+          { t: 'Technical / Case Test', d: 'Hands-on evaluation of job skills (SQL, Excel, code, or case study) plus deep-dive into your projects.' },
+          { t: 'Final Round & Offer', d: 'Hiring manager discussion covering expectations, growth path, and compensation package.' }
+        ],
+        green: [
+          'Concise, structured answers backed by measurable outcomes (STAR).',
+          'Clear research on the company tied directly to the role requirements.',
+          'Honesty & ownership when facing unknowns plus how you would solve them.',
+          'Thoughtful reverse questions that show business awareness.'
+        ],
+        red: [
+          'Bad-mouthing former managers, teammates, or employers.',
+          'Rambling without answering the actual question asked.',
+          'Generic memorized answers with zero real examples or metrics.',
+          'Unprepared on core JD requirements or unrealistic salary claims.'
+        ],
+        askHr: [
+          'What does success look like in the first 90 days of this role?',
+          'What is the biggest challenge the team is currently tackling?',
+          'What are the next steps and expected timeline in the process?',
+          'How does the company support learning and career growth?'
+        ],
+        salary: [
+          'Ask for the budgeted range first whenever possible.',
+          'If pressed, share a realistic market-backed range.',
+          'Evaluate total package: net pay, insurance, bonus, and hybrid/remote perks.',
+          'Take 24 hours to review any written offer calmly before accepting.'
+        ]
+      }
+    };
+
+    const ROLES = [
+      {
+        id: 'data',
+        ar: 'محلل بيانات · Data Analyst',
+        en: 'Data Analyst',
+        questions: [
+          { t: 'HR', q: 'عرّف نفسك في دقيقة واحدة (Tell me about yourself)', a: 'Present–Past–Future: خلفيتك ومهاراتك (Excel/SQL/Power BI) ← مشروع عملي بنتيجة واضحة ← ليه عاوز الدور ده في الشركة دي بالذات.' },
+          { t: 'Behavioral', q: 'احكيلي عن مشكلة قابلتك في البيانات وإزاي حليتها؟', a: 'STAR: الموقف (بيانات ناقصة/مكررة) ← المهمة ← الإجراء (تنظيف بـ Power Query أو SQL) ← النتيجة (تقرير دقيق وفّر 60% من وقت الفريق).' },
+          { t: 'Technical', q: 'إيه الفرق بين INNER JOIN و LEFT JOIN في SQL؟', a: 'INNER JOIN بيرجّع الصفوف المشتركة فقط. LEFT JOIN بيرجّع كل صفوف الجدول الشمال + المطابق من اليمين (أو NULL لو مفيش مطابق).' },
+          { t: 'Technical', q: 'إمتى تستخدم XLOOKUP بدل VLOOKUP؟', a: 'لأن XLOOKUP بيشتغل شمال ويمين، مش بيتكسر عند إضافة أعمدة، وفيه معالجة مدمجة لـ if_not_found.' }
+        ],
+        checks: [
+          'إتقان Pivot Tables و XLOOKUP و Power Query في Excel',
+          'كتابة استعلامات SQL (SELECT, JOIN, GROUP BY, CTE)',
+          'تصميم Dashboard واحدة على الأقل بـ Power BI',
+          'رفع مشروع على GitHub مع شرح النتائج بأرقام',
+          'تحضير تعريف بنفسك في 60 ثانية',
+          'تحضير قصتين STAR (مشكلة + عمل جماعي)',
+          'بحث عن الشركة وتجهيز 3 أسئلة ذكية للـ HR'
+        ],
+        plan: [
+          'اليوم 1: مراجعة أساسيات Excel + Power Query + تنظيف ملف بيانات حقيقي.',
+          'اليوم 2: SQL (SELECT, WHERE, GROUP BY, HAVING, INNER/LEFT JOIN).',
+          'اليوم 3: مسائل SQL متوسطة (Window Functions & Subqueries).',
+          'اليوم 4: Power BI — Data Model نظيف + أهم 5 معادلات DAX.',
+          'اليوم 5: تحضير قصتين STAR وشرح مشروعك في 3 دقائق.',
+          'اليوم 6: محاكاة HR Screening + Technical بالصوت والـ AI.',
+          'اليوم 7: بحث عن الشركة + مراجعة الرينج السعري + راحة.'
+        ]
+      },
+      {
+        id: 'web',
+        ar: 'مطور ويب · Web Developer',
+        en: 'Web Developer',
+        questions: [
+          { t: 'HR', q: 'إيه أكتر مشروع فخور بيه وواجهت فيه تحدي؟', a: 'ركّز على المشكلة التقنية، القرار اللي أخدته (ليه اخترت الأداة دي)، والنتيجة النهائية للمستخدم.' },
+          { t: 'Behavioral', q: 'احكيلي عن مرة اختلفت فيها مع زميل في كود أو تصميم؟', a: 'STAR: وضّح إنك استمعت لوجهة نظره، قارنت الحلين بالأداء والصيانة (مش برأي شخصي)، ووصلتوا لحل عملي.' },
+          { t: 'Technical', q: 'إيه الفرق بين == و === في JavaScript؟', a: '== بيقارن القيمة بعد تحويل النوع تلقائياً، أما === بيقارن القيمة ونوع البيانات مع بعض (الأكثر أماناً).' },
+          { t: 'Technical', q: 'إيه هو REST API وأشهر HTTP Methods؟', a: 'تواصل بين الواجهة والسيرفر عبر HTTP: GET للقراءة، POST للإنشاء، PUT/PATCH للتعديل، و DELETE للحذف.' }
+        ],
+        checks: [
+          'HTML Semantic + CSS Flexbox/Grid + Responsive',
+          'JavaScript ES6+ (Promises, async/await, fetch)',
+          'Git & GitHub (branches, PRs, commits)',
+          'مشروع Live على GitHub Pages أو Vercel',
+          'أساسيات REST APIs و HTTP Status Codes',
+          'قصتين STAR عن حل Bug أو عمل جماعي',
+          '3 أسئلة للمحاور عن الفريق والـ Tech Stack'
+        ],
+        plan: [
+          'اليوم 1: HTML/CSS/Responsive وأسئلة Box Model و Flexbox.',
+          'اليوم 2: JavaScript core (Closures, Scope, Array Methods, async/await).',
+          'اليوم 3: REST APIs + JSON + HTTP Codes + CORS.',
+          'اليوم 4: Git workflow + مراجعة كود أهم مشروع في البورتفوليو.',
+          'اليوم 5: أساسيات الأداء والأمان (XSS, SQLi, Validation).',
+          'اليوم 6: محاكاة HR Screening + Technical بالـ AI.',
+          'اليوم 7: تجربة فتح مشاريعك لايف ومراجعة الأسئلة الصعبة.'
+        ]
+      },
+      {
+        id: 'egypt_banks',
+        ar: 'بنوك واتصالات مصر · Banks/Telecom',
+        en: 'Egyptian Banks & Telecom',
+        questions: [
+          { t: 'HR', q: 'ليه عاوز تشتغل في البنك / شركة الاتصالات دي بالذات؟', a: 'اذكر معلومة حقيقية عن خدماتهم الرقمية أو انتشارهم في السوق المصري واربطها بتخصصك (BIS / تحليل / خدمة عملاء).' },
+          { t: 'Behavioral', q: 'لو عميل غاضب جداً بيشتكي من مشكلة في الحساب، هتتصرف إزاي؟', a: 'اسمعه بهدوء من غير مقاطعة ← اعتذر بصدق عن الموقف ← راجع البيانات وقدّم حل واضح بوقت محدد ← تابع معاه لحد ما يتحل.' },
+          { t: 'Technical', q: 'إيه الفرق بين الشمول المالي (Financial Inclusion) والتحول الرقمي؟', a: 'الشمول المالي هو توصيل الخدمات البنكية والمحافظ لكل فئات المجتمع. التحول الرقمي هو أتمتة العمليات وتقديم الخدمات عبر التطبيقات والإنترنت.' }
+        ],
+        checks: [
+          'قراءة نبذة عن البنك/الشركة وأحدث منتجاتها الرقمية في مصر',
+          'مراجعة أسئلة IQ & English Screening السريعة',
+          'تحضير إجابة قوية عن التعامل مع العميل الغاضب',
+          'معرفة أساسيات Excel والتقارير اليومية',
+          'الالتزام بالـ Dress Code الرسمي والمواعيد بدقة'
+        ],
+        plan: [
+          'اليوم 1: بحث عن البنك/الشركة + أهم 3 خدمات رقمية عندهم.',
+          'اليوم 2: تجهيز إجابات HR الكلاسيكية (تعريف بنفسك، نقاط قوة/ضعف).',
+          'اليوم 3: تدريبات IQ و Numerical Reasoning.',
+          'اليوم 4: مراجعة أسئلة خدمة العملاء والتعامل تحت الضغط.',
+          'اليوم 5: مراجعة أساسيات Excel (IF, VLOOKUP/XLOOKUP, Pivot).',
+          'اليوم 6: محاكاة HR بالصوت (عربي + إنجليزي).',
+          'اليوم 7: تجهيز الـ CV مطبوعاً + مراجعة سريعة قبل المقابلة.'
+        ]
+      },
+      {
+        id: 'iti',
+        ar: 'منح وتدريب ITI / DEPI',
+        en: 'ITI & DEPI Programs',
+        questions: [
+          { t: 'HR', q: 'ليه اخترت التراك ده بالتحديد وإيه خطتك بعد المنحة؟', a: 'وضّح شغفك العملي (مشاريع/كورسات بدأتها فعلاً)، وليه المنحة هتقفز بمستواك لسوق العمل المصري أو الـ Freelance.' },
+          { t: 'Behavioral', q: 'إزاي هتوازن بين ضغط المنحة الكثيف وحياتك اليومية؟', a: 'اذكر التزامك الكامل بالحضور والتاسكات، وإنك مفرّغ وقتك للمنحة وبتستخدم خطة أسبوعية واضحة.' },
+          { t: 'Technical', q: 'إيه الفرق بين Database و Excel؟ وإمتى نستخدم كل واحد؟', a: 'Excel مناسب للتحليل السريع والملفات الصغيرة. Database (زي SQL Server) بتستوعب ملايين الصفوف وتدعم تعدد المستخدمين والأمان والعلاقات.' }
+        ],
+        checks: [
+          'تجهيز إجابة واضحة لـ "ليه التراك ده؟"',
+          'مراجعة أساسيات الـ CS / OOP / SQL / English للتقييم',
+          'عرض مشروع أو خطوة عملية بدأتها لوحدك قبل المنحة',
+          'الاستعداد لمناقشة الـ English Interview بطلاقة بسيطة'
+        ],
+        plan: [
+          'اليوم 1: مراجعة أساسيات التراك (مفاهيم أساسية + مصطلحات إنجليزي).',
+          'اليوم 2: تدريب IQ و Problem Solving سريع.',
+          'اليوم 3: تجهيز مشروع صغير أو شرح كورس عملته فعلاً.',
+          'اليوم 4: تحضير إجابات أسئلة الشغف والالتزام والتعاون في فريق.',
+          'اليوم 5: محاكاة إنترفيو إنجليزي سريع بالصوت.',
+          'اليوم 6: محاكاة Soft Skills + Technical بالـ AI.',
+          'اليوم 7: مراجعة هادية وترتيب الأوراق والـ CV.'
+        ]
+      }
+    ];
+
+    let curRoleId = 'data';
+    let curFilter = 'ALL';
+    let uiLang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ar';
+    let checks = {};
+    let qStatus = {};
+    let customQs = {};
+    let stats = { scores: [], fillers: 0 };
+    let mockHistory = [];
+    let lastBotMsg = '';
+
+    try { checks = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}'); } catch {}
+    try { qStatus = JSON.parse(localStorage.getItem(STATUS_KEY) || '{}'); } catch {}
+    try { customQs = JSON.parse(localStorage.getItem(CUSTOM_Q_KEY) || '{}'); } catch {}
+    try { const s = JSON.parse(localStorage.getItem(STATS_KEY) || '{}'); if (Array.isArray(s.scores)) stats = s; } catch {}
+
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function fmtAi(s) {
+      return esc(s).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\n/g, '<br/>');
+    }
+    function getRoleObj() { return ROLES.find(r => r.id === curRoleId) || ROLES[0]; }
+    function getActiveRoleName() {
+      const custom = document.getElementById('customRoleInp').value.trim();
+      return custom || (uiLang === 'en' ? getRoleObj().en : getRoleObj().ar);
+    }
+
+    function countFillers(text) {
+      const pat = /(?:^|\s)(يعني|يعنى|امم|ممم|ااا|يعن|um|uh|like|actually|basically)(?=\s|$|[.,،])/gi;
+      const m = String(text || '').match(pat);
+      return m ? m.length : 0;
+    }
+
+    function extractScore(reply) {
+      const m = String(reply || '').match(/\b(10|[0-9](?:\.\d)?)\s*\/\s*10\b/);
+      return m ? parseFloat(m[1]) : null;
+    }
+
+    function updateMetaAndScorecard() {
+      const n = stats.scores.length;
+      const avg = n ? (stats.scores.reduce((a, b) => a + b, 0) / n).toFixed(1) : '—';
+      document.getElementById('metaCount').textContent = n;
+      document.getElementById('metaAvg').textContent = avg === '—' ? '—' : `${avg}/10`;
+      document.getElementById('metaFillers').textContent = stats.fillers;
+
+      const r = getRoleObj();
+      let done = 0;
+      r.checks.forEach((_, i) => { if (checks[`${r.id}_${i}`]) done++; });
+      const pct = r.checks.length ? Math.round((done / r.checks.length) * 100) : 0;
+
+      document.getElementById('scMeta').textContent = `${uiLang === 'en' ? 'Role' : 'الوظيفة'}: ${getActiveRoleName()} · ${new Date().toLocaleDateString('ar-EG')}`;
+      document.getElementById('scReady').textContent = pct + '%';
+      document.getElementById('scMockAvg').textContent = avg === '—' ? '—' : `${avg}/10`;
+      document.getElementById('scQDone').textContent = n;
+      document.getElementById('scFillers').textContent = stats.fillers;
+
+      const dec = document.getElementById('scDecision');
+      if (n === 0 && pct < 40) {
+        dec.textContent = uiLang === 'en' ? 'Complete checklist items & answer mock AI questions to unlock your final hiring verdict.' : 'أجب على أسئلة في تاب «محاكاة بالصوت AI» وعلّم على قائمة الجاهزية عشان يظهر القرار النهائي هنا.';
+      } else if ((avg !== '—' && parseFloat(avg) >= 7.5) && pct >= 70) {
+        dec.innerHTML = '<strong>القرار المبدئي: PASS (جاهز للتقديم والمقابلة ✅)</strong> — أداء قوي وجاهزية ممتازة.';
+      } else if ((avg !== '—' && parseFloat(avg) >= 5.5) || pct >= 45) {
+        dec.innerHTML = '<strong>القرار المبدئي: BORDERLINE (قريب من الجاهزية ⚠)</strong> — كمّل النقط الناقصة وراجع كلمات الحشو وجرّب جولة تانية.';
+      } else {
+        dec.innerHTML = '<strong>القرار المبدئي: NEED PREP (محتاج تجهيز أكتر)</strong> — التزم بخطة 7 أيام وبنك الأسئلة قبل المقابلة.';
+      }
+    }
+
+    function applyLang() {
+      const en = uiLang === 'en';
+      document.documentElement.lang = en ? 'en' : 'ar';
+      document.documentElement.dir = en ? 'ltr' : 'rtl';
+      document.getElementById('homeLbl').textContent = en ? 'Home' : 'الرئيسية';
+      document.getElementById('tabHr').textContent = en ? 'HR Guide' : 'أسس الـ HR';
+      document.getElementById('tabBank').textContent = en ? 'Questions' : 'بنك الأسئلة';
+      document.getElementById('tabMock').textContent = en ? 'Voice AI Mock' : 'محاكاة بالصوت AI';
+      document.getElementById('tabMatch').textContent = en ? 'CV vs JD Match' : 'مطابقة CV بالوظيفة';
+      document.getElementById('tabScore').textContent = en ? 'Scorecard PDF' : 'الجاهزية والتقرير';
+      document.getElementById('tabPlan').textContent = en ? '7-Day Plan' : 'خطة 7 أيام';
+      renderHrGuide();
+      renderRoles();
+      renderBank();
+      renderScore();
+      renderPlan();
+      updateMetaAndScorecard();
+    }
+
+    function renderHrGuide() {
+      const c = HR_CONTENT[uiLang] || HR_CONTENT.ar;
+      document.getElementById('stagesGrid').innerHTML = c.stages.map((s, i) =>
+        `<div class="stage-card"><div class="stage-num">${i+1}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`
+      ).join('');
+      document.getElementById('greenList').innerHTML = c.green.map(x => `<li>${esc(x)}</li>`).join('');
+      document.getElementById('redList').innerHTML = c.red.map(x => `<li>${esc(x)}</li>`).join('');
+      document.getElementById('askHrList').innerHTML = c.askHr.map(x => `<li>${esc(x)}</li>`).join('');
+      document.getElementById('salList').innerHTML = c.salary.map(x => `<li>${esc(x)}</li>`).join('');
+    }
+
+    function renderRoles() {
+      const box = document.getElementById('rolePills');
+      box.innerHTML = ROLES.map(r =>
+        `<button type="button" class="role-btn ${r.id === curRoleId ? 'active' : ''}" data-role="${r.id}">${esc(uiLang === 'en' ? r.en : r.ar)}</button>`
+      ).join('');
+      box.querySelectorAll('.role-btn').forEach(b => b.addEventListener('click', () => {
+        curRoleId = b.dataset.role;
+        renderRoles(); renderBank(); renderScore(); renderPlan(); updateMetaAndScorecard();
+      }));
+    }
+
+    function tagClass(t) {
+      const s = String(t || '').toLowerCase();
+      if (s.includes('hr')) return 'hr';
+      if (s.includes('beh')) return 'beh';
+      return '';
+    }
+
+    function renderBank() {
+      const r = getRoleObj();
+      const extra = Array.isArray(customQs[r.id]) ? customQs[r.id] : [];
+      const all = [...r.questions, ...extra];
+      let ready = 0;
+      all.forEach((_, i) => { if (qStatus[`${r.id}_${i}`] === 'ok') ready++; });
+      const shown = all.map((it, i) => ({ it, i })).filter(({ it }) => curFilter === 'ALL' || String(it.t || '').toLowerCase().includes(curFilter.toLowerCase()));
+      document.getElementById('questionsList').innerHTML = shown.map(({ it, i }) => {
+        const key = `${r.id}_${i}`;
+        const st = qStatus[key] || '';
+        return `<div class="q-item">
+          <div class="q-top"><span class="q-tag ${tagClass(it.t)}">${esc(it.t)}</span></div>
+          <div class="q-title">${esc(it.q)}</div>
+          <div class="q-acts">
+            <button type="button" class="mini-btn" data-toggle="${key}">${uiLang === 'en' ? 'Model Answer' : 'إجابة نموذجية'}</button>
+            <button type="button" class="mini-btn ${st==='ok'?'ok':''}" data-st="ok" data-key="${key}">${uiLang === 'en' ? 'Ready ✓' : 'جاهز ✓'}</button>
+            <button type="button" class="mini-btn ${st==='warn'?'warn':''}" data-st="warn" data-key="${key}">${uiLang === 'en' ? 'Need Practice' : 'محتاج مراجعة'}</button>
+          </div>
+          <div class="q-ans" id="ans_${key}">${esc(it.a)}</div>
+        </div>`;
+      }).join('') || '<div class="day-card">مفيش أسئلة في الفلتر ده حالياً.</div>';
+      document.getElementById('bankStats').textContent = `${ready} / ${all.length} ${uiLang === 'en' ? 'Ready' : 'جاهز'}`;
+      document.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => {
+        document.getElementById('ans_' + btn.dataset.toggle).classList.toggle('show');
+      }));
+      document.querySelectorAll('[data-st]').forEach(btn => btn.addEventListener('click', () => {
+        qStatus[btn.dataset.key] = btn.dataset.st;
+        try { localStorage.setItem(STATUS_KEY, JSON.stringify(qStatus)); } catch {}
+        renderBank();
+      }));
+    }
+
+    document.querySelectorAll('#bankFilters .filt-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('#bankFilters .filt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curFilter = btn.dataset.filt;
+      renderBank();
+    }));
+
+    function renderScore() {
+      const r = getRoleObj();
+      const box = document.getElementById('checklistBox');
+      let done = 0;
+      box.innerHTML = r.checks.map((txt, i) => {
+        const key = `${r.id}_${i}`;
+        const on = !!checks[key];
+        if (on) done++;
+        return `<label class="chk-row"><input type="checkbox" data-chk="${key}" ${on?'checked':''}/><span>${esc(txt)}</span></label>`;
+      }).join('');
+      const pct = r.checks.length ? Math.round((done / r.checks.length) * 100) : 0;
+      document.getElementById('readyPct').textContent = pct + '%';
+      document.getElementById('readyBar').style.width = pct + '%';
+      const adv = document.getElementById('readyAdvice');
+      if (pct >= 80) adv.textContent = uiLang === 'en' ? 'Strong readiness — run Mock AI & apply!' : 'جاهزيتك ممتازة — جرّب محاكاة AI وابدأ التقديم!';
+      else if (pct >= 45) adv.textContent = uiLang === 'en' ? 'Good start — finish the remaining gaps.' : 'بداية كويسة — كمّل النقط الباقية هذا الأسبوع.';
+      else adv.textContent = uiLang === 'en' ? 'Follow the 7-day plan before interviewing.' : 'ابدأ بخطة 7 أيام وأسس الـ HR قبل المقابلة.';
+      box.querySelectorAll('[data-chk]').forEach(inp => inp.addEventListener('change', () => {
+        checks[inp.dataset.chk] = inp.checked;
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(checks)); } catch {}
+        renderScore(); updateMetaAndScorecard();
+      }));
+    }
+
+    function renderPlan() {
+      const r = getRoleObj();
+      document.getElementById('planBox').innerHTML = r.plan.map((line, i) => `<div class="day-card"><b>#${i+1}</b> · ${esc(line)}</div>`).join('');
+    }
+
+    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+      const el = document.getElementById(b.dataset.jump);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    document.querySelectorAll('[data-jump-tab]').forEach(b => b.addEventListener('click', () => {
+      const t = document.querySelector(`.tab-btn[data-tab="${b.dataset.jumpTab}"]`);
+      if (t) { t.click(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }));
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'score') updateMetaAndScorecard();
+    }));
+
+    function addMockMsg(role, text) {
+      const box = document.getElementById('mockMsgs');
+      const div = document.createElement('div');
+      div.className = 'ai-b ' + (role === 'user' ? 'usr' : 'bot');
+      div.innerHTML = fmtAi(text);
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      if (role !== 'user') lastBotMsg = text;
+      return div;
+    }
+
+    async function callAi(message, sysContext, historyArr) {
+      const res = await fetch(AI_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, context: sysContext, history: historyArr || [] })
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok || !d.reply) throw new Error(d.error || 'AI Proxy error');
+      return d.reply;
+    }
+
+    // Voice Input (Web Speech API)
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let rec = null, isRec = false;
+    const micBtn = document.getElementById('micBtn');
+    micBtn.addEventListener('click', () => {
+      if (!SpeechRec) { alert('متصفحك لا يدعم الإدخال الصوتي — استخدم Chrome أو Edge.'); return; }
+      if (isRec && rec) { rec.stop(); return; }
+      rec = new SpeechRec();
+      rec.lang = uiLang === 'en' ? 'en-US' : 'ar-EG';
+      rec.interimResults = false;
+      rec.onstart = () => { isRec = true; micBtn.classList.add('rec'); micBtn.textContent = '⏹ إيقاف'; };
+      rec.onresult = (e) => {
+        const txt = Array.from(e.results).map(r => r[0].transcript).join(' ');
+        const inp = document.getElementById('mockInput');
+        inp.value = (inp.value ? inp.value + ' ' : '') + txt;
+      };
+      rec.onerror = () => { isRec = false; micBtn.classList.remove('rec'); micBtn.textContent = '🎤 تكلّم'; };
+      rec.onend = () => { isRec = false; micBtn.classList.remove('rec'); micBtn.textContent = '🎤 تكلّم'; };
+      rec.start();
+    });
+
+    // Speak Last Question (TTS)
+    document.getElementById('speakLastBtn').addEventListener('click', () => {
+      if (!('speechSynthesis' in window) || !lastBotMsg) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(lastBotMsg.replace(/\*/g, ''));
+      u.lang = /[\u0600-\u06FF]/.test(lastBotMsg) ? 'ar-EG' : 'en-US';
+      window.speechSynthesis.speak(u);
+    });
+
+    // 90s HR Answer Timer
+    let timerId = null, timerSec = 90, timerRunning = false;
+    const timerBtn = document.getElementById('ansTimerBtn');
+    function updateTimerUI() {
+      const m = String(Math.floor(Math.max(0, timerSec) / 60)).padStart(2, '0');
+      const r = String(Math.max(0, timerSec) % 60).padStart(2, '0');
+      timerBtn.textContent = `⏱ ${m}:${r}`;
+      timerBtn.classList.remove('run', 'warn', 'over');
+      if (timerRunning && timerSec > 30) timerBtn.classList.add('run');
+      else if (timerRunning && timerSec > 0) timerBtn.classList.add('warn');
+      else if (timerSec <= 0) timerBtn.classList.add('over');
+    }
+    timerBtn.addEventListener('click', () => {
+      if (timerRunning) { clearInterval(timerId); timerRunning = false; timerSec = 90; updateTimerUI(); return; }
+      if (timerSec <= 0) timerSec = 90;
+      timerRunning = true; updateTimerUI();
+      timerId = setInterval(() => { timerSec--; updateTimerUI(); if (timerSec <= 0) { clearInterval(timerId); timerRunning = false; } }, 1000);
+    });
+
+    // STAR Builder
+    function getStarText() {
+      const s = document.getElementById('starS').value.trim();
+      const t = document.getElementById('starT').value.trim();
+      const a = document.getElementById('starA').value.trim();
+      const r = document.getElementById('starR').value.trim();
+      return { s, t, a, r, combined: [s, t, a, r].filter(Boolean).join(' ') };
+    }
+    document.getElementById('buildStarBtn').addEventListener('click', () => {
+      const st = getStarText();
+      const out = document.getElementById('starOut');
+      if (!st.s && !st.a) { out.innerHTML = '<div class="note-box">اكتب الموقف (S) والإجراء (A) على الأقل الأول.</div>'; return; }
+      out.innerHTML = `<div class="note-box"><strong>إجابتك بصيغة STAR:</strong><br/>${esc(`في البداية، ${st.s} — وكان المطلوب مني: ${st.t || '...'}. لذلك قمت بـ: ${st.a}. والنتيجة كانت: ${st.r || 'حاول تضيف رقم أو نتيجة واضحة هنا'}.`)}</div>`;
+    });
+    document.getElementById('polishStarAiBtn').addEventListener('click', async () => {
+      const st = getStarText(), out = document.getElementById('starOut'), btn = document.getElementById('polishStarAiBtn');
+      if (!st.combined) { out.innerHTML = '<div class="note-box">اكتب تفاصيل موقفك الأول عشان الـ AI يحسّنها.</div>'; return; }
+      btn.disabled = true; out.innerHTML = '<div class="note-box">جاري صياغة الإجابة بمعايير الـ HR...</div>';
+      try {
+        const reply = await callAi(`حسّن قصة الإنترفيو دي بمعادلة STAR للوظيفة (${getActiveRoleName()}):\nS: ${st.s}\nT: ${st.t}\nA: ${st.a}\nR: ${st.r}\nاديني صياغة احترافية (45-60 ثانية) + درجة من 10 + نصيحة واحدة.`, 'Senior HR interviewer. Strictly use STAR framework.', []);
+        out.innerHTML = `<div class="note-box">${fmtAi(reply)}</div>`;
+      } catch (_) { out.innerHTML = '<div class="note-box">تعذّر الاتصال بـ AI حالياً.</div>'; }
+      finally { btn.disabled = false; }
+    });
+
+    // Generate extra AI questions
+    document.getElementById('genMoreQBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('genMoreQBtn'), r = getRoleObj();
+      btn.disabled = true; btn.textContent = 'جاري التوليد...';
+      try {
+        const prompt = `Return ONLY a valid JSON array (no markdown) of 3 interview questions for "${getActiveRoleName()}"${document.getElementById('jdInp').value.trim() ? ` focusing on (${document.getElementById('jdInp').value.trim()})` : ''}. Mix HR, Behavioral, Technical. Format: [{"t":"HR"|"Behavioral"|"Technical","q":"question","a":"strong concise Arabic answer"}]`;
+        const reply = await callAi(prompt, 'Output strictly valid JSON array only.', []);
+        const m = reply.replace(/```json|```/gi, '').match(/\[[\s\S]*\]/);
+        const arr = JSON.parse(m ? m[0] : reply);
+        if (Array.isArray(arr) && arr.length) {
+          customQs[r.id] = [...(customQs[r.id] || []), ...arr.filter(x => x && x.q && x.a)];
+          try { localStorage.setItem(CUSTOM_Q_KEY, JSON.stringify(customQs)); } catch {}
+          renderBank();
+        }
+      } catch (_) { alert('تعذّر توليد أسئلة جديدة دلوقتي — جرّب تاني.'); }
+      finally { btn.disabled = false; btn.textContent = 'ولّد أسئلة زيادة بالـ AI'; }
+    });
+
+    function stageInstruction(stage) {
+      return ({
+        hr_screen: 'Stage 1: HR Screening Call.',
+        behavioral: 'Stage 2: Behavioral Interview (strictly score using STAR).',
+        technical: 'Stage 3: Technical / Practical Interview.',
+        offer: 'Stage 4: Hiring Manager & Salary Negotiation.'
+      })[stage] || 'HR Screening Call.';
+    }
+
+    document.getElementById('startMockBtn').addEventListener('click', async () => {
+      const role = getActiveRoleName(), jd = document.getElementById('jdInp').value.trim(), stage = document.getElementById('stageSel').value;
+      mockHistory = []; document.getElementById('mockMsgs').innerHTML = '';
+      const w = addMockMsg('bot', 'جاري تجهيز أول سؤال حسب المرحلة...');
+      try {
+        const prompt = `ابدأ محاكاة إنترفيو لوظيفة: ${role}${jd ? ` (${jd})` : ''}. اسألني سؤال واحد فقط مناسب للمرحلة دي واستناني أجاوب.`;
+        const sys = `Real HR interviewer. ${stageInstruction(stage)} Ask 1 question at a time in Egyptian Arabic/English. For every user answer output Score (X/10), Decision (Pass / Borderline / Reject), 1 Strength, 1 Gap, a Stronger Answer, then ask the next single question.`;
+        const reply = await callAi(prompt, sys, []);
+        w.remove(); addMockMsg('bot', reply);
+        mockHistory.push({ role: 'user', text: prompt }, { role: 'assistant', text: reply });
+      } catch (_) { w.remove(); addMockMsg('bot', 'تعذّر الاتصال بـ AI حالياً — جرّب تاني.'); }
+    });
+
+    document.getElementById('mockForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('mockInput'), ans = inp.value.trim();
+      if (!ans) return;
+      const fc = countFillers(ans);
+      if (fc > 0) {
+        stats.fillers += fc;
+        document.getElementById('fillerWarn').textContent = `⚠ لاحظت ${fc} كلمة حشو (زي "يعني / امم / um") — حاول توقف ثانية صمت بدلها.`;
+      } else {
+        document.getElementById('fillerWarn').textContent = '';
+      }
+      inp.value = ''; addMockMsg('user', ans);
+      const w = addMockMsg('bot', 'جاري تقييم إجابتك بمعايير الـ HR...');
+      document.getElementById('mockSendBtn').disabled = true;
+      try {
+        const sys = `Real HR interviewer for ${getActiveRoleName()}. ${stageInstruction(document.getElementById('stageSel').value)} Always include score strictly formatted like 7/10, Decision (Pass / Borderline / Reject), rubric feedback (Clarity, STAR/Evidence, Fit), a stronger phrasing, then ONE next question.`;
+        const reply = await callAi(ans, sys, mockHistory.slice(-8));
+        w.remove(); addMockMsg('bot', reply);
+        mockHistory.push({ role: 'user', text: ans }, { role: 'assistant', text: reply });
+        const sc = extractScore(reply);
+        if (sc !== null) { stats.scores.push(sc); }
+        try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch {}
+        updateMetaAndScorecard();
+      } catch (_) { w.remove(); addMockMsg('bot', 'حصل خطأ في الاتصال بالـ AI — جرّب تاني.'); }
+      finally { document.getElementById('mockSendBtn').disabled = false; }
+    });
+
+    // CV vs JD Match Analyzer
+    document.getElementById('runMatchBtn').addEventListener('click', async () => {
+      const cv = document.getElementById('cvPaste').value.trim();
+      const jd = document.getElementById('jdPaste').value.trim();
+      const out = document.getElementById('matchOut');
+      const btn = document.getElementById('runMatchBtn');
+      if (!cv || !jd) { out.innerHTML = '<div class="note-box">اكتب ملخص الـ CV ووصف الوظيفة (JD) الاتنين الأول.</div>'; return; }
+      btn.disabled = true; out.innerHTML = '<div class="day-card">جاري تحليل التطابق والفجوات بالـ AI...</div>';
+      try {
+        const prompt = `قارن السيرة الذاتية دي بوصف الوظيفة:\n[CV]: ${cv}\n[JD]: ${jd}\nاديني: (1) نسبة التطابق %، (2) المهارات المتطابقة، (3) المهارات الناقصة المهمة، (4) 3 أسئلة إنترفيو متوقعة جداً من الفجوات دي، (5) تعديلين سريعين على الـ CV قبل التقديم.`;
+        const reply = await callAi(prompt, 'Expert ATS & HR recruiter. Crisp bullet points in Egyptian Arabic with English tech keywords.', []);
+        out.innerHTML = `<div class="note-box">${fmtAi(reply)}</div>`;
+      } catch (_) { out.innerHTML = '<div class="day-card">تعذّر الاتصال بالـ AI حالياً — جرّب تاني.</div>'; }
+      finally { btn.disabled = false; }
+    });
+
+    // Print Final Scorecard PDF
+    document.getElementById('printReportBtn').addEventListener('click', () => {
+      updateMetaAndScorecard();
+      window.print();
+    });
+
+    // Custom 7-day AI plan
+    document.getElementById('aiPlanBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('aiPlanBtn'), out = document.getElementById('aiPlanOut');
+      btn.disabled = true; out.innerHTML = '<div class="day-card">جاري تجهيز خطة مذاكرة مخصصة بالـ AI...</div>';
+      try {
+        const reply = await callAi(`اعملي خطة مذاكرة عملية 7 أيام (ساعة يومياً) لإنترفيو وظيفة: ${getActiveRoleName()}${document.getElementById('jdInp').value.trim() ? ` (${document.getElementById('jdInp').value.trim()})` : ''}. قسّمها على مراحل الـ HR الحقيقية.`, 'Senior HR & career coach.', []);
+        out.innerHTML = `<div class="day-card" style="border-color:var(--accent-border);">${fmtAi(reply)}</div>`;
+      } catch (_) { out.innerHTML = '<div class="day-card">تعذّر الاتصال بالـ AI — اعتمد على الخطة الجاهزة فوق.</div>'; }
+      finally { btn.disabled = false; }
+    });
+
+    window.addEventListener('ylh:langchange', (e) => { uiLang = (e.detail && e.detail.lang) || 'ar'; applyLang(); });
+    applyLang();
+    addMockMsg('bot', 'اختار المرحلة واضغط «ابدأ مقابلة جديدة» — تقدر تجاوب بالكتابة أو بـ 🎤 الصوت وتسمع السؤال بـ 🔊.');
+  </script>
+</body>
+</html>

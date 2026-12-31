@@ -94,8 +94,7 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;
 }
 .ylh-tabs {
-  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px;
-  scrollbar-width: thin;
+  display: flex; flex-wrap: wrap; gap: 8px; overflow-x: visible; padding-bottom: 4px; margin-bottom: 18px;
 }
 .ylh-tab-btn {
   flex: 0 0 auto; padding: 9px 15px; border-radius: 999px;
@@ -157,9 +156,8 @@ button { font-family: inherit; cursor: pointer; }
 }
 .ylh-ai-icon-btn:hover { color: var(--ink); border-color: var(--accent-border); }
 .ylh-ai-chips {
-  display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px;
+  display: flex; flex-wrap: wrap; gap: 6px; overflow-x: visible; padding: 8px 12px;
   border-bottom: 1px solid var(--border); background: var(--card);
-  scrollbar-width: none;
 }
 .ylh-ai-chip {
   flex: 0 0 auto; padding: 4px 10px; border-radius: 999px;
@@ -525,7 +523,7 @@ a.home,
   font-weight: 800 !important;
   font-size: 0.84rem !important;
   text-decoration: none !important;
-  box-shadow: 0 2px 10px rgba(239, 35, 60, 0.18);
+  box-shadow: none;
   transition: background .18s ease, color .18s ease, transform .15s ease, box-shadow .18s ease !important;
 }
 .tb-back:hover,
@@ -535,7 +533,7 @@ a.home:hover,
   background: var(--accent, #ef233c) !important;
   color: #ffffff !important;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(239, 35, 60, 0.36) !important;
+  box-shadow: none;!important;
 }
 .tb-back .ylh-ico,
 .side .home .ylh-ico,
@@ -548,7 +546,7 @@ a.home .ylh-ico {
   background: var(--accent, #ef233c) !important;
   color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow: 0 10px 28px rgba(239, 35, 60, 0.42) !important;
+  box-shadow: none;!important;
   z-index: 9990 !important;
 }
 .ylh-ai-fab:hover {
@@ -579,7 +577,7 @@ a.home .ylh-ico {
   font-weight: 800 !important;
   font-size: 0.88rem !important;
   cursor: pointer !important;
-  box-shadow: 0 10px 28px rgba(239, 35, 60, 0.48) !important;
+  box-shadow: none;!important;
   visibility: visible !important;
   opacity: 1 !important;
 }
@@ -630,7 +628,7 @@ html[data-theme="light"] .ylh-lang-switch {
   background: #ef233c;
   color: #ffffff;
   opacity: 1;
-  box-shadow: 0 3px 10px rgba(239, 35, 60, 0.35);
+  box-shadow: none;
 }
 .ylh-lang-switch.ylh-lang-float {
   position: fixed;
@@ -894,4 +892,484 @@ main, header, .topbar, .wrap, .container { position: relative; z-index: 1; }
 html[data-ylh-global-lang="1"] #dirToggleBtn,
 html[data-ylh-global-lang="1"] #dirBtn {
   display: none !important;
+}
+
+
+/* =====================================================================
+   v11 — GLOBAL MOBILE-FIRST DISCOVERABILITY & ZERO HIDDEN SCROLL SYSTEM
+   ===================================================================== */
+.ylh-quick-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  max-width: 1440px;
+  margin: 12px auto 0;
+  padding: 0 16px;
+}
+.ylh-qs-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+  background: var(--card, #111318);
+  color: var(--ink, #f8fafc);
+  text-align: start;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color .15s ease, background .15s ease, transform .12s ease;
+}
+.ylh-qs-card:hover {
+  border-color: var(--accent-border, rgba(239,35,60,0.4));
+  background: var(--accent-soft, rgba(239,35,60,0.12));
+  transform: translateY(-1px);
+}
+.ylh-qs-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--accent, #ef233c);
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ylh-qs-t { font-weight: 800; font-size: 0.82rem; line-height: 1.25; }
+.ylh-qs-s { font-size: 0.72rem; color: var(--muted, #9ca3af); line-height: 1.28; }
+
+.ylh-scroll-hint {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted, #9ca3af);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+  /* Kill hidden horizontal scroll on tabs & turn into visible 2-col grid */
+  .ylh-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    overflow: visible !important;
+  }
+  .ylh-tab-btn {
+    width: 100% !important;
+    white-space: normal !important;
+    text-align: center !important;
+    justify-content: center !important;
+    line-height: 1.25 !important;
+    padding: 9px 8px !important;
+    border-radius: 11px !important;
+    min-height: 40px !important;
+  }
+  .ylh-ai-chips {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+  }
+  .ylh-ai-chip {
+    white-space: normal !important;
+    min-height: 32px !important;
+  }
+  .ylh-quick-steps {
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
+    padding: 0 12px !important;
+    margin-top: 10px !important;
+  }
+  .ylh-scroll-hint { display: flex !important; }
+  /* Prevent iOS auto-zoom on input focus */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="url"],
+  input[type="number"],
+  input:not([type]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  /* Generous touch targets on mobile */
+  .tb-pill, .tb-back, .ylh-btn, .ylh-back-btn {
+    min-height: 38px;
+  }
+}
+
+/* [AR] تحسينات الموبايل المدمجة (امتداد آخر تاب فردي + تباعد الهيدر والكروت) | [EN] Merged mobile polish */
+@media (max-width: 768px) {
+  .ylh-tab-btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+  .ylh-topbar {
+    padding: 9px 12px !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+  .ylh-back, .ylh-chip {
+    min-height: 36px !important;
+    padding: 6px 11px !important;
+    font-size: 0.78rem !important;
+  }
+  .ylh-hero, .ylh-card {
+    padding: 15px 13px !important;
+    border-radius: 14px !important;
+  }
+}
+
+/* =====================================================================
+   v12 — MICRO-INTERACTIONS PACK (from UI Dictionary EP03)
+   Tactile Black & Red feedback across every button, card & input
+   ===================================================================== */
+:root {
+  --ylh-press-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Button Press (tactile down-press on click/tap) */
+button, .tb-pill, .tb-back, .btn, .btn-red, .btn-ghost, .pill-btn, .pill, .ylh-tab-btn, .ylh-qs-card, .suite-card, .act-btn, .mini-btn, .fmt-btn {
+  transition: transform 0.14s var(--ylh-press-ease), border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.18s ease, color 0.16s ease;
+}
+button:not(:disabled):active,
+.tb-pill:active,
+.tb-back:active,
+.btn:active,
+.btn-red:active,
+.pill-btn:active,
+.pill:active,
+.ylh-tab-btn:active,
+.ylh-qs-card:active,
+.suite-card:active {
+  transform: scale(0.965) translateY(1px) !important;
+}
+
+/* 2. Hover Lift (desktop cards elevate smoothly with subtle crimson glow) */
+@media (hover: hover) {
+  .suite-card:hover,
+  .course-card:not(.disabled):hover,
+  .rcard:hover,
+  .opp-card:hover,
+  .role-card:hover,
+  .ylh-qs-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(239, 35, 60, 0.55) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(239, 35, 60, 0.18);
+  }
+}
+
+/* 3. Ripple Click wave */
+.ylh-ripple-host { position: relative; overflow: hidden; }
+.ylh-ripple-dot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(239, 35, 60, 0.32);
+  transform: scale(0);
+  animation: ylhRippleAnim 0.48s ease-out forwards;
+}
+.tb-pill.solid .ylh-ripple-dot,
+.tb-home .ylh-ripple-dot,
+.btn-red .ylh-ripple-dot,
+.btn.primary .ylh-ripple-dot,
+.ylh-ai-fab .ylh-ripple-dot {
+  background: rgba(255, 255, 255, 0.35);
+}
+@keyframes ylhRippleAnim {
+  to { transform: scale(3.8); opacity: 0; }
+}
+
+/* 4. Shake on Error */
+@keyframes ylhShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.ylh-shake {
+  animation: ylhShake 0.36s ease;
+  border-color: #ef233c !important;
+  box-shadow: 0 0 0 3px rgba(239, 35, 60, 0.25) !important;
+}
+
+/* 5. Success Checkmark / Like Burst pop */
+@keyframes ylhPop {
+  0% { transform: scale(0.82); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.ylh-pop { animation: ylhPop 0.28s var(--ylh-press-ease); }
+.ylh-copied {
+  border-color: rgba(34, 197, 94, 0.65) !important;
+  color: #22c55e !important;
+  background: rgba(34, 197, 94, 0.14) !important;
+}
+
+/* 6. Global focus-visible ring (accessible keyboard + tactile feel) */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid rgba(239, 35, 60, 0.72);
+  outline-offset: 2px;
+}
+
+/* 7. Mobile: zero hidden horizontal scroll in headers/tabs/filters */
+@media (max-width: 768px) {
+  .tb-right, .pills, .chips, .ylh-ai-chips {
+    overflow-x: visible !important;
+    flex-wrap: wrap !important;
+  }
+  .tb-pill, .tb-back, .pill, .chip {
+    min-height: 36px;
+  }
+}
+
+
+/* =====================================================================
+   [AR] v13 — توحيد الهيدر + زر دارك/نهاري أيقونة مودرن + إزالة التوهج والأصفر
+   [EN] v13 — Unified Flat Header, Modern SVG Theme Toggle, Zero Glow
+   ===================================================================== */
+.topbar, header.topbar, .ylh-topbar {
+  border-top: 2px solid var(--accent, #ef233c) !important;
+  box-shadow: none !important;
+}
+.hero::before {
+  background: var(--accent, #ef233c) !important;
+  box-shadow: none !important;
+  height: 2px !important;
+}
+.tb-home, .tb-pill.solid, .ylh-lang-opt.active, #ylhAiFab, .ylh-ai-fab {
+  box-shadow: none !important;
+}
+body::before {
+  box-shadow: none !important;
+  height: 2px !important;
+}
+#ylhAiFab:hover, .ylh-ai-fab:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35) !important;
+}
+/* Crisp modern icon-only Dark/Light toggle button */
+#themeBtn, #themeToggle, .ylh-theme-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  line-height: 1 !important;
+}
+#themeBtn svg, #themeToggle svg, .ylh-theme-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke: currentColor !important;
+  display: block !important;
+}
+/* Unified header spacing & mobile visibility (zero hidden horizontal scroll) */
+@media (max-width: 768px) {
+  .topbar, header.topbar {
+    padding: 9px 12px !important;
+    gap: 8px !important;
+  }
+  .tb-right, .topbar-actions, .header-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 6px !important;
+    width: auto !important;
+    justify-content: flex-end !important;
+  }
+  .tb-pill {
+    padding: 6px 10px !important;
+    font-size: 0.76rem !important;
+  }
+}
+
+
+/* =====================================================================
+   [AR] v15 — لوجوهات المواقع والأدوات والفرص + معاينة الشهادات التفاعلية + مصغرات يوتيوب
+   [EN] v15 — Real Logos, Domain Trust Badges, YouTube Thumbnails & Certificate Mockup
+   ===================================================================== */
+.ylh-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 9px;
+  background: var(--card-2, #171a21);
+  border: 1px solid var(--border, rgba(255,255,255,0.12));
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ylh-logo-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+.ylh-logo-fallback {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--accent, #ef233c);
+  line-height: 1;
+}
+.ylh-brand-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ylh-domain-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted, #9ca3af);
+  direction: ltr;
+  margin-top: 2px;
+  opacity: 0.9;
+}
+.ylh-yt-thumb-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+  background: #0b0d12;
+  position: relative;
+  margin-bottom: 4px;
+}
+.ylh-yt-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ylh-yt-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.ylh-yt-play span {
+  width: 38px;
+  height: 28px;
+  border-radius: 7px;
+  background: #ef233c;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+.ylh-cert-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--accent-border, rgba(239,35,60,0.4));
+  background: var(--accent-soft, rgba(239,35,60,0.12));
+  color: var(--accent, #ef233c);
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ylh-cert-preview-btn:hover {
+  background: var(--accent, #ef233c);
+  color: #fff;
+}
+/* Certificate Live Preview Modal */
+#ylhCertModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99997;
+  background: rgba(4, 6, 10, 0.82);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#ylhCertModal.open { display: flex; }
+.ylh-cert-dialog {
+  width: min(700px, 96vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--card, #111318);
+  border: 1px solid var(--border, rgba(255,255,255,0.14));
+  border-radius: 18px;
+  padding: 18px;
+  color: var(--ink, #f8fafc);
+  font-family: 'Cairo', 'Inter', sans-serif;
+}
+.ylh-cert-paper {
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  border-top: 6px solid #ef233c;
+  border-radius: 10px;
+  padding: 26px 24px;
+  text-align: center;
+  position: relative;
+  margin-top: 12px;
+}
+.ylh-cert-paper::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.ylh-cert-issuer-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #334155;
+  margin-bottom: 10px;
+}
+.ylh-cert-name-preview {
+  font-size: clamp(1.35rem, 3.2vw, 1.95rem);
+  font-weight: 900;
+  color: #0f172a;
+  border-bottom: 2px solid #ef233c;
+  display: inline-block;
+  padding: 2px 18px 4px;
+  margin: 8px 0 12px;
+}
+.ylh-cert-title-preview {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #ef233c;
+  margin: 4px 0 14px;
+}
+.ylh-cert-meta-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.74rem;
+  color: #475569;
+  font-weight: 700;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 10px;
+  margin-top: 10px;
+  direction: ltr;
 }
