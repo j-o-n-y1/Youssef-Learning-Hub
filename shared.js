@@ -745,9 +745,9 @@
       #ylhNotifBadge {
         position: absolute; top: -4px; right: -4px;
         min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
-        background: #ef233c; color: #fff; font-size: 11px; font-weight: 800;
+        background: #111318; color: #fff; border: 2px solid #ef233c; font-size: 11px; font-weight: 800;
         display: none; align-items: center; justify-content: center;
-        box-shadow: 0 0 10px rgba(239,35,60,0.6);
+        box-shadow: 0 0 10px rgba(0,0,0,0.55);
       }
       #ylhNotifPanel {
         position: fixed; bottom: 76px; right: 20px; z-index: 9991;
@@ -772,17 +772,28 @@
       .ynp-item:hover { border-color: rgba(239,35,60,0.5); }
       .ynp-item b { display: block; margin-bottom: 2px; font-size: 12.5px; }
       .ynp-item span { color: #9ca3af; font-size: 11px; }
+      .ynp-sec-lbl {
+        font-size: 10.5px; font-weight: 800; color: #9ca3af;
+        padding: 4px 4px 2px; letter-spacing: 0.2px;
+      }
       .ynp-foot {
         padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.09);
-        display: flex; gap: 6px;
+        display: flex; flex-direction: column; gap: 7px;
+        background: #0d0f14;
       }
+      .ynp-foot-row { display: flex; gap: 6px; align-items: center; }
       .ynp-btn {
-        flex: 1; text-align: center; padding: 7px 10px; border-radius: 999px;
-        font-size: 11.5px; font-weight: 800; cursor: pointer; text-decoration: none;
-        border: 1px solid rgba(239,35,60,0.45); background: rgba(239,35,60,0.14); color: #ef233c;
-        font-family: inherit;
+        flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        text-align: center; min-height: 36px; padding: 7px 10px; border-radius: 10px;
+        font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none;
+        border: 1px solid rgba(255,255,255,0.14); background: #171a21; color: #f8fafc;
+        font-family: inherit; transition: border-color .15s ease, background .15s ease;
       }
+      .ynp-btn:hover { border-color: rgba(239,35,60,0.55); }
       .ynp-btn.solid { background: #ef233c; color: #fff; border-color: #ef233c; }
+      .ynp-btn.ok { background: rgba(16,185,129,0.14); color: #34d399; border-color: rgba(16,185,129,0.45); cursor: default; }
+      .ynp-btn.muted { background: #171a21; color: #9ca3af; border-color: rgba(255,255,255,0.09); cursor: default; }
+      .ynp-hint { font-size: 10.5px; color: #9ca3af; text-align: center; line-height: 1.35; }
       @media print { #ylhNotifBell, #ylhNotifPanel { display: none !important; } }
     `;
     document.head.appendChild(style);
@@ -795,12 +806,22 @@
 
     const panel = document.createElement('div');
     panel.id = 'ylhNotifPanel';
+    const initialNewsHtml = [
+      { t: 'جديد: Career Compass', s: 'اختبار 5 أسئلة لتحديد مسارك + خطة 2027', u: 'career-compass.html' },
+      { t: 'جديد: Interview Prep Studio', s: 'أسس HR + محاكاة بالصوت AI + تقرير PDF', u: 'interview-prep.html' },
+      { t: 'جديد: Certificates Hub', s: '15 شهادة لمصر (مجاني وبفلوس) + XP ومستويات', u: 'certificates.html' },
+      { t: 'تحديث: Cloud Sync للـ CV وLinkedIn', s: 'حفظ تلقائي ومزامنة مسوداتك على كل أجهزتك', u: 'cv-builder.html' },
+      { t: 'تحديث: تصميم الموبايل الموحّد', s: 'هيدر متناسق + جرس أحمر + بدون سكرول جانبي', u: 'linkedin-studio.html' }
+    ].map(n => `<a class="ynp-item" style="border-color:rgba(239,35,60,0.32);" href="${escH(n.u)}"><b style="color:#ef233c;">${escH(n.t)}</b><span>${escH(n.s)}</span></a>`).join('');
     panel.innerHTML = `
       <div class="ynp-head"><span>إشعارات وتحديثات المنصة</span><span style="color:#ef233c;font-size:11px;">تحديث حي</span></div>
-      <div class="ynp-list" id="ylhNotifList"><div style="color:#9ca3af;font-size:12px;text-align:center;padding:12px;">جاري تحميل أحدث الفرص...</div></div>
+      <div class="ynp-list" id="ylhNotifList">${initialNewsHtml}</div>
       <div class="ynp-foot">
-        <a href="opportunities.html" class="ynp-btn solid">كل الفرص</a>
-        <button type="button" class="ynp-btn" id="ylhEnablePushBtn">تفعيل التنبيهات</button>
+        <div class="ynp-foot-row">
+          <button type="button" class="ynp-btn solid" id="ylhEnablePushBtn">تفعيل إشعارات المتصفح</button>
+          <a href="opportunities.html" class="ynp-btn">الفرص والمنح ↗</a>
+        </div>
+        <div class="ynp-hint" id="ylhPushHint">صوت وإشعارات خارج الموقع لما تنزل فرصة أو تحديث جديد</div>
       </div>
     `;
 
@@ -825,11 +846,36 @@
       }
     });
 
-    panel.querySelector('#ylhEnablePushBtn').addEventListener('click', async () => {
-      if (!('Notification' in window)) return;
+    const pushBtn = panel.querySelector('#ylhEnablePushBtn');
+    const pushHint = panel.querySelector('#ylhPushHint');
+    function syncPushBtn() {
+      if (!('Notification' in window)) {
+        pushBtn.className = 'ynp-btn muted';
+        pushBtn.textContent = 'غير مدعوم بالمتصفح';
+        pushHint.textContent = 'الإشعارات هتفضل ظاهرة جوه الجرس ده دايماً';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        pushBtn.className = 'ynp-btn ok';
+        pushBtn.textContent = 'الإشعارات مفعّلة ✓';
+        pushHint.textContent = 'هيوصلك إشعار فوري بأي تحديث أو فرصة جديدة';
+      } else if (Notification.permission === 'denied') {
+        pushBtn.className = 'ynp-btn muted';
+        pushBtn.textContent = 'مقفولة من المتصفح';
+        pushHint.textContent = 'فعّلها من علامة القفل جنب رابط الموقع فوق';
+      } else {
+        pushBtn.className = 'ynp-btn solid';
+        pushBtn.textContent = 'تفعيل إشعارات المتصفح';
+        pushHint.textContent = 'صوت وإشعارات خارج الموقع لما تنزل فرصة أو تحديث جديد';
+      }
+    }
+    syncPushBtn();
+    pushBtn.addEventListener('click', async () => {
+      if (!('Notification' in window) || Notification.permission !== 'default') return;
       const perm = await Notification.requestPermission();
+      syncPushBtn();
       if (perm === 'granted') {
-        new Notification('Almohamady Hub', { body: 'تم تفعيل إشعارات المنح والكورسات الجديدة!' });
+        new Notification('Almohamady Hub', { body: 'تم تفعيل إشعارات المنصة والفرص الجديدة!' });
       }
     });
   }
@@ -859,17 +905,20 @@
       const list = document.getElementById('ylhNotifList');
       if (list) {
         const platformNews = [
+          { t: 'جديد: Career Compass', s: 'اختبار 5 أسئلة لتحديد مسارك + خطة 2027', u: 'career-compass.html' },
           { t: 'جديد: Interview Prep Studio', s: 'أسس HR + محاكاة بالصوت AI + تقرير PDF', u: 'interview-prep.html' },
-          { t: 'جديد: Certificates Hub', s: 'شهادات مصر (مجاني وبفلوس) + XP ومستويات', u: 'certificates.html' },
-          { t: 'تحديث: CV Builder & LinkedIn', s: 'مقاسات موبايل محسّنة + 3 خطوات واضحة', u: 'cv-builder.html' }
+          { t: 'جديد: Certificates Hub', s: '15 شهادة لمصر (مجاني وبفلوس) + XP ومستويات', u: 'certificates.html' },
+          { t: 'تحديث: Cloud Sync للـ CV وLinkedIn', s: 'حفظ تلقائي ومزامنة مسوداتك على كل أجهزتك', u: 'cv-builder.html' },
+          { t: 'تحديث: تصميم الموبايل الموحّد', s: 'هيدر متناسق + جرس أحمر + بدون سكرول جانبي', u: 'linkedin-studio.html' }
         ];
-        const newsHtml = platformNews.map(n => `<a class="ynp-item" style="border-color:rgba(239,35,60,0.32);" href="${escH(n.u)}"><b style="color:#ef233c;">${escH(n.t)}</b><span>${escH(n.s)}</span></a>`).join('');
-        list.innerHTML = newsHtml + latestItems.slice(0, 5).map(x => {
+        const newsHtml = `<div class="ynp-sec-lbl">تحديثات وإضافات المنصة</div>` + platformNews.map(n => `<a class="ynp-item" style="border-color:rgba(239,35,60,0.32);" href="${escH(n.u)}"><b style="color:#ef233c;">${escH(n.t)}</b><span>${escH(n.s)}</span></a>`).join('');
+        const oppHtml = latestItems.length ? `<div class="ynp-sec-lbl" style="margin-top:4px;">أحدث الفرص والمنح</div>` + latestItems.slice(0, 4).map(x => {
           const title = x.TitleAr || x.titleAr || x.TitleEn || x.titleEn || '';
           const org = x.Organization || x.organization || '';
           const url = x.ApplyUrl || x.applyUrl || 'opportunities.html';
           return `<a class="ynp-item" href="${escH(url)}" target="_blank" rel="noopener"><b>${escH(title)}</b><span>${escH(org)}</span></a>`;
-        }).join('');
+        }).join('') : '';
+        list.innerHTML = newsHtml + oppHtml;
       }
 
       // Browser native notification for genuinely new opportunities
@@ -1007,3 +1056,196 @@
       return added;
     } catch (_) { return 0; }
   };
+
+/* [AR] متابع التغييرات الحي للمنصة (يرصد أي إضافة أو إخفاء أو إعلان أو امتحان أو عنصر كتالوج جديد ويضيفه للجرس)
+   [EN] Live Global Platform Change Tracker feeding the Red Notification Bell */
+(function initYlhGlobalChangeFeed() {
+  if (/admin\.html/i.test(location.pathname)) return;
+  const SNAP_KEY = 'ylh_platform_snapshot_v1';
+  const FEED_KEY = 'ylh_platform_feed_v1';
+  const STATE_URL = 'https://youssefhub.tryasp.net/api/public/portal-state';
+
+  function escH(s) {
+    return String(s ?? '').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function loadJson(k, fb) {
+    try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fb; } catch (_) { return fb; }
+  }
+  function saveJson(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+  }
+
+  function makeSnap(d) {
+    const cc = (d && d.customCatalog) || {};
+    return {
+      anns: (d.announcements || []).map(function (a) { return String(a.AnnouncementId ?? a.announcementId ?? '') + '|' + String(a.TitleAr ?? a.titleAr ?? ''); }),
+      exams: (d.exams || []).map(function (e) { return String(e.ExamId ?? e.examId ?? '') + '|' + String(e.TitleAr ?? e.titleAr ?? '') + '|' + String(e.ExamDate ?? e.examDate ?? ''); }),
+      hidden: (d.hiddenCourses || []).map(function (k) { return String(k).toLowerCase(); }),
+      web: (cc.websites || []).map(function (x) { return String(x.id || x.name || ''); }),
+      res: (cc.resources || []).map(function (x) { return String(x.id || x.title || ''); }),
+      tools: (cc.tools || []).map(function (x) { return String(x.id || x.name || ''); }),
+      road: (cc.roadmaps || []).map(function (x) { return String(x.id || x.title || ''); })
+    };
+  }
+
+  function diffFeed(prev, curr) {
+    const events = [];
+    const nowLabel = new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+    if (!prev) return events;
+
+    const pAnns = new Set(prev.anns || []);
+    (curr.anns || []).forEach(function (x) {
+      if (!pAnns.has(x)) {
+        const title = x.split('|')[1] || 'إعلان جديد';
+        events.push({ t: 'إعلان جديد: ' + title, s: 'تم نشره من الإدارة · ' + nowLabel, u: 'index.html', kind: 'add' });
+      }
+    });
+
+    const pEx = new Set(prev.exams || []);
+    (curr.exams || []).forEach(function (x) {
+      if (!pEx.has(x)) {
+        const parts = x.split('|');
+        events.push({ t: 'تحديث امتحان: ' + (parts[1] || 'مادة'), s: 'الموعد: ' + (parts[2] || '') + ' · ' + nowLabel, u: 'index.html', kind: 'exam' });
+      }
+    });
+
+    const pHid = new Set(prev.hidden || []);
+    const cHid = new Set(curr.hidden || []);
+    (curr.hidden || []).forEach(function (k) {
+      if (!pHid.has(k)) events.push({ t: 'تم إخفاء/نقص مادة: ' + k, s: 'اتحدثت من لوحة الأدمن · ' + nowLabel, u: 'index.html', kind: 'remove' });
+    });
+    (prev.hidden || []).forEach(function (k) {
+      if (!cHid.has(k)) events.push({ t: 'تمت إعادة نشر مادة: ' + k, s: 'رجعت ظاهرة على المنصة · ' + nowLabel, u: 'index.html', kind: 'add' });
+    });
+
+    [
+      ['web', 'موقع مفيد', 'websites.html'],
+      ['res', 'مصدر/كورس', 'resources.html'],
+      ['tools', 'أداة جديدة', 'tools.html'],
+      ['road', 'مسار Roadmap', 'roadmaps.html']
+    ].forEach(function (meta) {
+      const key = meta[0], label = meta[1], url = meta[2];
+      const pSet = new Set(prev[key] || []);
+      const cSet = new Set(curr[key] || []);
+      (curr[key] || []).forEach(function (id) {
+        if (id && !pSet.has(id)) events.push({ t: 'اتضاف ' + label + ': ' + id, s: 'تحديث حي على المنصة · ' + nowLabel, u: url, kind: 'add' });
+      });
+      (prev[key] || []).forEach(function (id) {
+        if (id && !cSet.has(id)) events.push({ t: 'اتشال ' + label + ': ' + id, s: 'اتعدل من لوحة الأدمن · ' + nowLabel, u: url, kind: 'remove' });
+      });
+    });
+
+    return events;
+  }
+
+  function renderFeedIntoBell() {
+    const list = document.getElementById('ylhNotifList');
+    if (!list) return;
+    const feed = loadJson(FEED_KEY, []);
+    if (!feed.length) return;
+    const existing = list.querySelector('#ylhLiveFeedBlock');
+    const html = feed.slice(0, 6).map(function (ev) {
+      const col = ev.kind === 'remove' ? '#f59e0b' : '#ef233c';
+      return '<a class="ynp-item" style="border-color:rgba(239,35,60,0.28);" href="' + escH(ev.u) + '"><b style="color:' + col + ';">' + escH(ev.t) + '</b><span>' + escH(ev.s) + '</span></a>';
+    }).join('');
+    if (existing) {
+      existing.innerHTML = html;
+    } else {
+      const wrap = document.createElement('div');
+      wrap.id = 'ylhLiveFeedBlock';
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+      wrap.innerHTML = html;
+      list.insertBefore(wrap, list.firstChild);
+    }
+  }
+
+  async function checkPlatformChanges() {
+    try {
+      const r = await fetch(STATE_URL + '?_t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json();
+      const prev = loadJson(SNAP_KEY, null);
+      const curr = makeSnap(d);
+      const newEvents = diffFeed(prev, curr);
+      saveJson(SNAP_KEY, curr);
+
+      if (newEvents.length) {
+        const oldFeed = loadJson(FEED_KEY, []);
+        const merged = newEvents.concat(oldFeed).slice(0, 15);
+        saveJson(FEED_KEY, merged);
+        const badge = document.getElementById('ylhNotifBadge');
+        if (badge) {
+          badge.textContent = newEvents.length > 9 ? '9+' : String(newEvents.length);
+          badge.style.display = 'inline-flex';
+        }
+      }
+      renderFeedIntoBell();
+    } catch (_) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(renderFeedIntoBell, 150);
+      setTimeout(checkPlatformChanges, 700);
+    });
+  } else {
+    setTimeout(renderFeedIntoBell, 150);
+    setTimeout(checkPlatformChanges, 700);
+  }
+  setInterval(checkPlatformChanges, 90000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) checkPlatformChanges();
+  });
+})();
+
+
+/* [AR] توحيد وتصغير أزرار الهيدر في كل صفحات المنصة على الموبايل بشكل مرتب ومنظم
+   [EN] Global Compact Header Normalizer across all pages on mobile */
+(function injectCompactHeaderCss() {
+  if (document.getElementById('ylhCompactHeaderCss')) return;
+  const st = document.createElement('style');
+  st.id = 'ylhCompactHeaderCss';
+  st.textContent = `
+    @media (max-width: 768px) {
+      header.topbar, .topbar {
+        padding: 7px 10px !important;
+        gap: 6px !important;
+        box-sizing: border-box !important;
+      }
+      .tb-back, .tb-pill, .tb-home {
+        height: 32px !important;
+        padding: 0 9px !important;
+        font-size: 0.72rem !important;
+        gap: 4px !important;
+        line-height: 1 !important;
+        border-radius: 999px !important;
+        box-sizing: border-box !important;
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      .tb-back svg, .tb-pill svg, .tb-home svg {
+        width: 14px !important;
+        height: 14px !important;
+      }
+      .tb-right {
+        gap: 5px !important;
+        align-items: center !important;
+      }
+      .ylh-lang-switch {
+        height: 32px !important;
+        padding: 2px !important;
+      }
+      .ylh-lang-opt {
+        height: 26px !important;
+        padding: 0 8px !important;
+        font-size: 0.71rem !important;
+        line-height: 1 !important;
+      }
+    }
+  `;
+  document.head.appendChild(st);
+})();
