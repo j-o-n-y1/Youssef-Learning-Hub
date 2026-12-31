@@ -373,6 +373,60 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     #ylhAiFab:hover, .ylh-ai-fab:hover { background:#dc2626 !important; transform:translateY(-2px); }
     #ylhAiFab .ylh-ico, .ylh-ai-fab .ylh-ico { width:18px !important; height:18px !important; stroke:#ffffff !important; }
     @media print { #ylhAiFab, .ylh-ai-fab { display:none !important; } }
+  
+    /* [AR] أدوات CV Builder المتقدمة: مقياس الخط والمسافات والنسخ وترتيب الأقسام */
+    #a4Preview {
+      font-size: calc(10.5pt * var(--cv-font-scale, 1));
+    }
+    #a4Preview .cv-sec {
+      margin-bottom: calc(14px * var(--cv-sec-gap, 1)) !important;
+    }
+    .pro-tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .pro-slider-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .pro-slider-wrap input[type="range"] { width: 100%; accent-color: var(--accent, #ef233c); cursor: pointer; }
+    .sec-order-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .sec-order-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 8px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--card-2);
+      font-size: 0.74rem; font-weight: 700; color: var(--ink);
+    }
+    .sec-order-chip button {
+      border: none; background: transparent; color: var(--muted);
+      cursor: pointer; padding: 0 2px; font-size: 0.8rem; line-height: 1;
+    }
+    .sec-order-chip button:hover { color: var(--accent, #ef233c); }
+    .pro-mini-select {
+      width: 100%; padding: 7px 9px; border-radius: 9px;
+      border: 1px solid var(--border-strong); background: var(--card-2);
+      color: var(--ink); font-family: inherit; font-size: 0.8rem;
+    }
+    .pro-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+
+  
+    /* [AR] مؤشر عدد صفحات A4 وخط نهاية الصفحة الأولى */
+    .cv-page-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      width: 100%; max-width: 210mm; margin: 0 auto 10px;
+      padding: 7px 12px; border-radius: 10px;
+      background: var(--card, #111318); border: 1px solid var(--border-strong);
+      font-size: 0.78rem; font-weight: 700; color: var(--ink);
+    }
+    .cv-page-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+    .cv-page-pill.ok { background: rgba(34,197,94,0.14); color: #22c55e; border: 1px solid rgba(34,197,94,0.35); }
+    .cv-page-pill.warn { background: rgba(239,35,60,0.14); color: #ef233c; border: 1px solid rgba(239,35,60,0.40); }
+    #a4Preview { position: relative; }
+    #a4PageBreakLine {
+      display: none; position: absolute; left: 0; right: 0; top: 1122px;
+      border-top: 2px dashed rgba(239, 35, 60, 0.85); pointer-events: none; z-index: 5;
+    }
+    #a4PageBreakLine span {
+      position: absolute; right: 12px; top: -11px;
+      background: #ef233c; color: #fff; font-size: 10px; font-weight: 800;
+      padding: 1px 7px; border-radius: 999px; font-family: Arial, sans-serif;
+    }
+    @media print { .cv-page-bar, #a4PageBreakLine { display: none !important; } }
+
   </style>
   <!-- [AR] وسوم مشاركة الروابط الكاملة (WhatsApp/Facebook/LinkedIn) | [EN] Complete Open Graph & Twitter Card tags -->
   <meta property="og:type" content="website" />
@@ -422,6 +476,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       </label>
       <button type="button" class="tb-pill" id="dirToggleBtn">EN (LTR)</button>
       <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
+      <button type="button" class="tb-pill" id="exportWordBtn" title="Export editable Word (.doc) CV">Word (.doc)</button>
       <button type="button" class="tb-pill solid" id="printPdfBtn">
         <svg class="ylh-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
         Download PDF
@@ -451,19 +506,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 
       <!-- TAB 1: BUILD CV -->
       <section class="tab-pane active" id="pane-edit">
-        <div class="panel-card" style="border:1px dashed var(--accent-border);background:var(--accent-soft);">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <div>
-              <div style="font-size:0.86rem;font-weight:800;color:var(--accent);">Import Old CV (PDF / Word / TXT)</div>
-              <div style="font-size:0.74rem;color:var(--muted);">Auto-extract your info locally in the browser, review &amp; test ATS score instantly.</div>
-            </div>
-            <label class="mini-btn" style="margin:0;cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent);padding:7px 12px;">
-              Choose File
-              <input type="file" id="importDocCardInp" accept=".pdf,.docx,.txt" hidden />
-            </label>
-          </div>
-          <div id="importStatusMsg" style="display:none;margin-top:8px;font-size:0.74rem;font-weight:700;color:var(--ink);"></div>
-        </div>
+        <div id="importStatusMsg" style="display:none;margin:0 0 10px;padding:8px 12px;border-radius:10px;font-size:0.8rem;font-weight:700;background:var(--accent-soft);border:1px solid var(--accent-border);"></div>
         <div class="panel-card">
           <h2>Template &amp; Style · القالب والألوان</h2>
           <div class="row-2">
@@ -490,6 +533,68 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
             <button type="button" class="swatch" data-c="#1e3a8a" style="background:#1e3a8a" title="Corporate Navy"></button>
             <button type="button" class="swatch" data-c="#0f766e" style="background:#0f766e" title="Teal"></button>
           </div>
+        </div>
+
+                <!-- [AR] 1. نسخ الـ CV المحفوظة + ضبط الخط والمسافات + ترتيب الأقسام -->
+        <div class="panel-card" id="cvProCard">
+          <h2>Pro Controls · تحكم احترافي</h2>
+          <label for="cvProfileSelect">CV Versions · نسخ الـ CV المحفوظة</label>
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+            <select id="cvProfileSelect" class="pro-mini-select" style="flex:1;"></select>
+            <button type="button" class="mini-btn" id="cvNewProfileBtn" title="Save as new version" style="white-space:nowrap;padding:7px 9px;">+ New</button>
+            <button type="button" class="mini-btn danger" id="cvDelProfileBtn" title="Delete version" style="padding:7px 9px;">✕</button>
+          </div>
+
+          <div class="pro-tools-row">
+            <div class="pro-slider-wrap">
+              <label for="cvFontScale">Font Size <span id="cvFontScaleVal">100%</span></label>
+              <input type="range" id="cvFontScale" min="82" max="112" value="100" />
+            </div>
+            <div class="pro-slider-wrap">
+              <label for="cvSecGap">Spacing <span id="cvSecGapVal">100%</span></label>
+              <input type="range" id="cvSecGap" min="70" max="135" value="100" />
+            </div>
+          </div>
+          <div style="margin-top:6px;">
+            <button type="button" class="mini-btn" id="cvFitOnePageBtn" style="width:100%;padding:6px 10px;">Fit to 1 Page · ضبط لصفحة واحدة</button>
+          </div>
+
+          <label style="margin-top:10px;display:block;">Reorder Sections · ترتيب الأقسام</label>
+          <div class="sec-order-list" id="cvSecOrderList"></div>
+        </div>
+
+        <!-- [AR] 2. قوالب جاهزة حسب التخصص + مساعد الكتابة بالـ AI -->
+        <div class="panel-card" id="cvAssistCard">
+          <h2>Templates &amp; AI Helper · قوالب ومساعد AI</h2>
+          <label for="cvTrackPreset">Choose Track · اختر التخصص</label>
+          <select id="cvTrackPreset" class="pro-mini-select">
+            <option value="data">Data Analyst / BI · تحليل بيانات</option>
+            <option value="bis">Fresh Grad / BIS · خريج نظم معلومات</option>
+            <option value="sales">Business / Sales · بيزنس ومبيعات</option>
+            <option value="finance">Accounting / Finance · محاسبة وتمويل</option>
+            <option value="web">Web / Software Dev · برمجة وويب</option>
+            <option value="ops">Operations / Support · عمليات وخدمة عملاء</option>
+          </select>
+          <div class="pro-btn-grid">
+            <button type="button" class="mini-btn" id="cvInsertSummaryBtn">+ Insert Summary</button>
+            <button type="button" class="mini-btn" id="cvInsertBulletsBtn">+ Insert Bullets</button>
+          </div>
+
+          <label for="cvAiSection" style="margin-top:10px;display:block;">AI Writing Assistant · لو مش عارف تكتب</label>
+          <div style="display:flex;gap:6px;">
+            <select id="cvAiSection" class="pro-mini-select" style="flex:1;">
+              <option value="summary">Professional Summary · الملخص</option>
+              <option value="bullets">Experience Bullets · نقاط الخبرة</option>
+              <option value="skills">Skills List · المهارات</option>
+              <option value="full">Full ATS Rewrite · إعادة صياغة كاملة</option>
+            </select>
+          </div>
+          <input type="text" id="cvAiContext" placeholder="اكتب لمحة سريعة (مثلاً: عملت في جوميا مبيعات سنة أو مشروع تخرج SQL)" style="width:100%;margin-top:6px;padding:8px 10px;border-radius:9px;border:1px solid var(--border-strong);background:var(--card-2);color:var(--ink);font-family:inherit;font-size:0.8rem;" />
+          <div class="pro-btn-grid">
+            <button type="button" class="mini-btn" id="cvCopyAiHelperBtn" style="background:var(--accent);color:#fff;border-color:var(--accent);">Copy AI Prompt</button>
+            <button type="button" class="mini-btn" id="cvOpenAiHelperBtn">Open AI Assistant</button>
+          </div>
+          <div id="cvAiHelperMsg" style="display:none;margin-top:6px;font-size:0.75rem;color:#22c55e;font-weight:700;"></div>
         </div>
 
         <div class="panel-card">
@@ -655,7 +760,16 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 
     <!-- [AR] معاينة صفحة A4 الحية | [EN] Live A4 Printable Preview -->
     <section class="preview-shell">
+      <div class="cv-page-bar" id="cvPageBar">
+        <span class="cv-page-pill ok" id="cvPagePill">1 / 1 Page</span>
+        <span id="cvCloudStatus" style="font-size:0.73rem;color:var(--muted);">Local save active</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="mini-btn" id="cvQuickFitBtn" style="display:none;padding:4px 9px;font-size:0.72rem;">Fit 1 Page</button>
+          <button type="button" class="mini-btn" id="cvCloudSyncBtn" style="padding:4px 9px;font-size:0.72rem;">Sync Cloud</button>
+        </div>
+      </div>
       <article class="a4-page tpl-modern" id="a4Preview" dir="ltr">
+        <div id="a4PageBreakLine"><span>Page 1 End (A4)</span></div>
         <header class="cv-head">
           <h1 class="cv-name" id="pName"></h1>
           <div class="cv-role" id="pRole"></div>
@@ -974,7 +1088,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       const numHits = (data.exp.map(e => e.desc).join(' ').match(/\d+%?|\+\d+/g) || []).length;
       const verbHits = ACTION_VERBS.filter(v => new RegExp('\\b' + v, 'i').test(data.exp.map(e => e.desc).join(' '))).length;
 
-      const uiAr = document.documentElement.lang === 'ar' || isAr;
+      const uiAr = document.documentElement.lang === 'ar' || (typeof data !== 'undefined' && data && data.dir === 'rtl');
       const summaryWords = data.summary.trim() ? data.summary.trim().split(/\s+/).length : 0;
       const checks = [
         {
@@ -1680,7 +1794,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
           if (!p) return NodeFilter.FILTER_REJECT;
           const tag = p.tagName;
           if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
-          if (p.closest('#cvPaper')) return NodeFilter.FILTER_REJECT;
+          if (p.closest('#a4Preview')) return NodeFilter.FILTER_REJECT;
           if (p.id === 'dirToggleBtn') return NodeFilter.FILTER_REJECT;
           const t = norm(node.nodeValue || '');
           if (!t) return NodeFilter.FILTER_REJECT;
@@ -1753,5 +1867,492 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
   })();
   </script>
 
+
+  <script>
+  (function () {
+    // [AR] محرك الأدوات الاحترافية: نسخ متعددة + ضبط الخط والمسافات + ترتيب الأقسام + Word + قوالب + مساعد AI
+    const PROFILES_KEY = 'ylh_cv_profiles_v1';
+    const SEC_IDS = ['secSummary', 'secExp', 'secEdu', 'secCert', 'secSkills', 'secLangs'];
+    const SEC_LABELS = {
+      secSummary: { en: 'Summary', ar: 'الملخص' },
+      secExp:     { en: 'Experience', ar: 'الخبرات' },
+      secEdu:     { en: 'Education', ar: 'التعليم' },
+      secCert:    { en: 'Certs', ar: 'الشهادات' },
+      secSkills:  { en: 'Skills', ar: 'المهارات' },
+      secLangs:   { en: 'Languages', ar: 'اللغات' }
+    };
+
+    const TRACK_TEMPLATES = {
+      data: {
+        summary: 'Analytical Business Information Systems candidate skilled in SQL, Excel modeling, and Power BI dashboards. Experienced in cleaning raw datasets and turning KPIs into clear decisions.',
+        bullets: '• Cleaned and analyzed 10,000+ rows of sales data in Excel and SQL to highlight top revenue drivers.\n• Built interactive Power BI dashboards tracking weekly KPIs, reducing manual reporting time by 35%.\n• Presented data-backed recommendations clearly to non-technical stakeholders.'
+      },
+      bis: {
+        summary: 'Business Information Systems undergraduate bridging management, financial fundamentals, and practical tech tools. Eager to contribute structured problem-solving and fast execution in an entry-level role.',
+        bullets: '• Designed a normalized relational database schema and wrote SQL queries for a university business case.\n• Collaborated in a 4-person team to deliver a full project roadmap, documentation, and presentation ahead of deadline.\n• Automated tracking spreadsheets with formulas and pivot tables to save 3+ hours weekly.'
+      },
+      sales: {
+        summary: 'Target-driven sales and business development professional skilled in customer communication, objection handling, and CRM tracking. Consistently meets monthly KPIs in fast-paced environments.',
+        bullets: '• Managed 60+ daily outbound customer calls, achieving 105% of monthly conversion targets.\n• Maintained accurate CRM pipeline records to improve follow-up speed and retention.\n• Resolved customer inquiries calmly, keeping satisfaction scores consistently high.'
+      },
+      finance: {
+        summary: 'Detail-oriented accounting and finance candidate trained in financial statements, Excel modeling, and variance analysis. Strong accuracy with reconciliation, reporting, and budgeting workflows.',
+        bullets: '• Prepared monthly expense summaries and variance analyses in Excel with 99%+ reconciliation accuracy.\n• Assisted in reviewing invoices, journal entries, and cash-flow logs according to accounting standards.\n• Built automated summary sheets using VLOOKUP/XLOOKUP and pivot tables to speed up closing checks.'
+      },
+      web: {
+        summary: 'Practical web developer focused on clean HTML, CSS, JavaScript, and responsive user interfaces. Builds fast, mobile-friendly projects with attention to usability and maintainability.',
+        bullets: '• Developed responsive web pages using HTML5, CSS3, and vanilla JavaScript with zero runtime errors.\n• Improved page load speed and mobile layout clarity by simplifying DOM structure and styling.\n• Managed code versions and deployments cleanly using Git and GitHub Pages.'
+      },
+      ops: {
+        summary: 'Reliable operations and customer support specialist experienced in SOP compliance, inventory accuracy, and fast issue resolution. Thrives under tight deadlines while maintaining quality standards.',
+        bullets: '• Processed high-volume daily orders following strict SOPs with 99%+ accuracy.\n• Tracked discrepancies proactively and coordinated with team leads to prevent delays.\n• Delivered responsive support while keeping queue times and SLA targets on track.'
+      }
+    };
+
+    const isArUi = () => document.documentElement.lang === 'ar';
+
+    function loadProfiles() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PROFILES_KEY) || 'null');
+        if (raw && Array.isArray(raw.items) && raw.items.length) return raw;
+      } catch (_) {}
+      const snap = (typeof data !== 'undefined' && data) ? JSON.parse(JSON.stringify(data)) : {};
+      return { active: 'Default CV', items: [{ name: 'Default CV', data: snap }] };
+    }
+    function saveProfiles(store) {
+      try { localStorage.setItem(PROFILES_KEY, JSON.stringify(store)); } catch (_) {}
+    }
+    function syncInputsFromData() {
+      if (typeof data === 'undefined' || !data) return;
+      ['fName','fRole','fEmail','fPhone','fLoc','fLink','fSummary','fSkills','fLangs'].forEach((id, i) => {
+        const keys = ['name','role','email','phone','loc','link','summary','skills','langs'];
+        const el = document.getElementById(id);
+        if (el) el.value = data[keys[i]] || '';
+      });
+      if (typeof renderEditors === 'function') renderEditors();
+      if (typeof renderPreview === 'function') renderPreview();
+    }
+
+    function renderProfileSelect() {
+      const sel = document.getElementById('cvProfileSelect');
+      if (!sel) return;
+      const store = loadProfiles();
+      sel.innerHTML = '';
+      store.items.forEach(it => {
+        const opt = document.createElement('option');
+        opt.value = it.name;
+        opt.textContent = it.name;
+        if (it.name === store.active) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function applyTypography() {
+      const paper = document.getElementById('a4Preview');
+      if (!paper || typeof data === 'undefined' || !data) return;
+      const fs = Number(data.fontScale || 100);
+      const sg = Number(data.secGap || 100);
+      paper.style.setProperty('--cv-font-scale', (fs / 100).toFixed(2));
+      paper.style.setProperty('--cv-sec-gap', (sg / 100).toFixed(2));
+      const fInp = document.getElementById('cvFontScale');
+      const sInp = document.getElementById('cvSecGap');
+      const fVal = document.getElementById('cvFontScaleVal');
+      const sVal = document.getElementById('cvSecGapVal');
+      if (fInp) fInp.value = String(fs);
+      if (sInp) sInp.value = String(sg);
+      if (fVal) fVal.textContent = fs + '%';
+      if (sVal) sVal.textContent = sg + '%';
+    }
+
+    function applySectionOrder() {
+      const paper = document.getElementById('a4Preview');
+      if (!paper || typeof data === 'undefined' || !data) return;
+      const order = Array.isArray(data.sectionOrder) && data.sectionOrder.length === SEC_IDS.length
+        ? data.sectionOrder : SEC_IDS.slice();
+      order.forEach(id => {
+        const sec = document.getElementById(id);
+        if (sec) paper.appendChild(sec);
+      });
+      const list = document.getElementById('cvSecOrderList');
+      if (!list) return;
+      list.innerHTML = '';
+      order.forEach((id, idx) => {
+        const chip = document.createElement('span');
+        chip.className = 'sec-order-chip';
+        const lbl = SEC_LABELS[id] ? (isArUi() ? SEC_LABELS[id].ar : SEC_LABELS[id].en) : id;
+        chip.innerHTML = `<span>${lbl}</span>`;
+        if (idx > 0) {
+          const up = document.createElement('button');
+          up.type = 'button'; up.textContent = '↑'; up.title = 'Move up';
+          up.onclick = () => {
+            const next = order.slice();
+            [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+            data.sectionOrder = next;
+            if (typeof save === 'function') save();
+            applySectionOrder();
+          };
+          chip.appendChild(up);
+        }
+        if (idx < order.length - 1) {
+          const dn = document.createElement('button');
+          dn.type = 'button'; dn.textContent = '↓'; dn.title = 'Move down';
+          dn.onclick = () => {
+            const next = order.slice();
+            [next[idx], next[idx + 1]] = [next[idx + 1], next[idx]];
+            data.sectionOrder = next;
+            if (typeof save === 'function') save();
+            applySectionOrder();
+          };
+          chip.appendChild(dn);
+        }
+        list.appendChild(chip);
+      });
+    }
+
+    function exportWordDoc() {
+      const paper = document.getElementById('a4Preview');
+      if (!paper) return;
+      const dir = (typeof data !== 'undefined' && data && data.dir === 'rtl') ? 'rtl' : 'ltr';
+      const title = ((data && data.name) ? data.name : 'CV').replace(/[^a-zA-Z0-9؀-ۿ_-]+/g, '_');
+      const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40' dir='${dir}'>
+<head><meta charset='utf-8'><title>${title}</title>
+<style>
+  body { font-family: Arial, Calibri, sans-serif; color:#111; line-height:1.45; margin:18pt; }
+  h1 { font-size:20pt; margin:0 0 4pt; }
+  h2 { font-size:12pt; margin:12pt 0 4pt; border-bottom:1.5pt solid #111; padding-bottom:2pt; text-transform:uppercase; }
+  p, li { font-size:10.5pt; margin:2pt 0; }
+  ul { margin:4pt 0 4pt 16pt; }
+</style></head><body>${paper.innerHTML}
+
+</body></html>`;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = title + '_ATS_CV.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+      if (typeof showCvToast === 'function') showCvToast(isArUi() ? 'تم تحميل ملف Word' : 'Word (.doc) exported');
+    }
+
+    function buildAiPrompt() {
+      const sec = document.getElementById('cvAiSection')?.value || 'summary';
+      const ctx = (document.getElementById('cvAiContext')?.value || '').trim();
+      const role = (data && data.role) || 'target role';
+      const name = (data && data.name) || '';
+      const curSkills = (data && data.skills) || '';
+      const curSummary = (data && data.summary) || '';
+      const ar = isArUi();
+      if (sec === 'summary') {
+        return ar
+          ? `اكتبلي ملخص مهني احترافي ومتوافق مع أنظمة ATS من 2 لـ 3 سطور (حوالي 35-55 كلمة) لوظيفة: ${role}.\nمعلومات عني: ${ctx || curSummary || 'طالب/خريج جديد'}.\nالمهارات: ${curSkills}.\nاديني نسخة إنجليزي قوية + نسخة عربي، بدون مبالغة.`
+          : `Write a crisp ATS-friendly professional CV summary (2-3 lines, 35-55 words) for a ${role}. Background: ${ctx || curSummary || 'student/early-career candidate'}. Skills: ${curSkills}. Avoid clichés and highlight concrete value.`;
+      }
+      if (sec === 'bullets') {
+        return ar
+          ? `حوّل الخبرة دي لـ 3-4 نقاط قوية متوافقة مع ATS تبدأ بأفعال قوية (Action Verbs) وفيها أرقام/نتائج واقعية لوظيفة ${role}:\n${ctx || (data.exp && data.exp[0] ? data.exp[0].desc : '')}`
+          : `Rewrite this experience into 3-4 concise ATS-optimized CV bullets starting with strong action verbs and measurable impact for a ${role}:\n${ctx || (data.exp && data.exp[0] ? data.exp[0].desc : '')}`;
+      }
+      if (sec === 'skills') {
+        return ar
+          ? `اقترح عليا أهم 12 مهارة (Hard + Soft Skills) مطلوبة فعلاً في إعلانات الوظائف لوظيفة ${role} عشان أضيفها في الـ CV، مفصولين بفاصلة جاهزين للنسخ.\nخلفيتي: ${ctx || curSkills}`
+          : `Suggest the top 12 ATS-ranked technical and soft skills for a ${role}, formatted as a single comma-separated line ready to paste into a CV. Current skills: ${ctx || curSkills}`;
+      }
+      return ar
+        ? `راجع الـ CV ده بالكامل كخبير توظيف وATS لوظيفة ${role}، وطلّع لي: (1) أقوى تعديلات للقبول، (2) صياغة محسّنة للملخص والخبرات، (3) أي كلمات مفتاحية ناقصة.\nالاسم: ${name}\nالملخص: ${curSummary}\nالمهارات: ${curSkills}\nملاحظات: ${ctx}`
+        : `Review and rewrite this CV for maximum ATS score for a ${role}. Return: (1) top gaps, (2) improved summary & bullets, (3) missing keywords. Summary: ${curSummary}. Skills: ${curSkills}. Notes: ${ctx}`;
+    }
+
+    function initPro() {
+      // Save current snapshot into active profile
+      const persistActiveProfile = () => {
+        if (typeof data === 'undefined' || !data) return;
+        const store = loadProfiles();
+        const found = store.items.find(x => x.name === store.active);
+        if (found) found.data = JSON.parse(JSON.stringify(data));
+        else store.items.push({ name: store.active, data: JSON.parse(JSON.stringify(data)) });
+        saveProfiles(store);
+      };
+
+      renderProfileSelect();
+      applyTypography();
+      applySectionOrder();
+
+      document.getElementById('cvProfileSelect')?.addEventListener('change', (e) => {
+        persistActiveProfile();
+        const store = loadProfiles();
+        const picked = store.items.find(x => x.name === e.target.value);
+        if (picked) {
+          store.active = picked.name;
+          saveProfiles(store);
+          data = JSON.parse(JSON.stringify(picked.data));
+          if (typeof save === 'function') save();
+          syncInputsFromData();
+          applyTypography();
+          applySectionOrder();
+        }
+      });
+
+      document.getElementById('cvNewProfileBtn')?.addEventListener('click', () => {
+        persistActiveProfile();
+        const nm = prompt(isArUi() ? 'اكتب اسم نسخة الـ CV الجديدة (مثلاً: Data Analyst):' : 'Name this new CV version (e.g., Data Analyst):');
+        if (!nm || !nm.trim()) return;
+        const clean = nm.trim().slice(0, 40);
+        const store = loadProfiles();
+        if (store.items.some(x => x.name.toLowerCase() === clean.toLowerCase())) {
+          alert(isArUi() ? 'الاسم ده موجود بالفعل.' : 'A version with that name already exists.');
+          return;
+        }
+        store.items.push({ name: clean, data: JSON.parse(JSON.stringify(data || {})) });
+        store.active = clean;
+        saveProfiles(store);
+        renderProfileSelect();
+        if (typeof showCvToast === 'function') showCvToast(isArUi() ? 'تم حفظ نسخة جديدة' : 'New CV version saved');
+      });
+
+      document.getElementById('cvDelProfileBtn')?.addEventListener('click', () => {
+        const store = loadProfiles();
+        if (store.items.length <= 1) {
+          alert(isArUi() ? 'لازم تفضل نسخة واحدة على الأقل.' : 'Keep at least one CV version.');
+          return;
+        }
+        if (!confirm(isArUi() ? `حذف نسخة "${store.active}"؟` : `Delete version "${store.active}"?`)) return;
+        store.items = store.items.filter(x => x.name !== store.active);
+        store.active = store.items[0].name;
+        saveProfiles(store);
+        data = JSON.parse(JSON.stringify(store.items[0].data));
+        if (typeof save === 'function') save();
+        renderProfileSelect();
+        syncInputsFromData();
+        applyTypography();
+        applySectionOrder();
+      });
+
+      document.getElementById('cvFontScale')?.addEventListener('input', (e) => {
+        if (!data) return;
+        data.fontScale = Number(e.target.value);
+        if (typeof save === 'function') save();
+        applyTypography();
+      });
+
+      document.getElementById('cvSecGap')?.addEventListener('input', (e) => {
+        if (!data) return;
+        data.secGap = Number(e.target.value);
+        if (typeof save === 'function') save();
+        applyTypography();
+      });
+
+      document.getElementById('cvFitOnePageBtn')?.addEventListener('click', () => {
+        if (!data) return;
+        data.fontScale = 90;
+        data.secGap = 78;
+        if (typeof save === 'function') save();
+        applyTypography();
+        if (typeof showCvToast === 'function') showCvToast(isArUi() ? 'تم ضبط الـ CV لصفحة واحدة' : 'Adjusted to fit 1 page');
+      });
+
+      document.getElementById('exportWordBtn')?.addEventListener('click', exportWordDoc);
+
+      document.getElementById('cvInsertSummaryBtn')?.addEventListener('click', () => {
+        const k = document.getElementById('cvTrackPreset')?.value || 'data';
+        const tpl = TRACK_TEMPLATES[k];
+        if (!tpl || !data) return;
+        data.summary = tpl.summary;
+        const el = document.getElementById('fSummary');
+        if (el) el.value = tpl.summary;
+        if (typeof save === 'function') save();
+        if (typeof renderPreview === 'function') renderPreview();
+        if (typeof showCvToast === 'function') showCvToast(isArUi() ? 'تم إدراج الملخص الجاهز' : 'Template summary inserted');
+      });
+
+      document.getElementById('cvInsertBulletsBtn')?.addEventListener('click', () => {
+        const k = document.getElementById('cvTrackPreset')?.value || 'data';
+        const tpl = TRACK_TEMPLATES[k];
+        if (!tpl || !data) return;
+        if (!Array.isArray(data.exp) || !data.exp.length) {
+          data.exp = [{ title: 'Role / Project Title', org: 'Company / Organization', date: '2025 – Present', desc: tpl.bullets }];
+        } else {
+          data.exp[0].desc = (data.exp[0].desc ? data.exp[0].desc.trim() + '\n' : '') + tpl.bullets;
+        }
+        if (typeof save === 'function') save();
+        if (typeof renderEditors === 'function') renderEditors();
+        if (typeof renderPreview === 'function') renderPreview();
+        if (typeof showCvToast === 'function') showCvToast(isArUi() ? 'تم إضافة نقط الخبرة الجاهزة' : 'Template bullets added');
+      });
+
+      const msgEl = document.getElementById('cvAiHelperMsg');
+      document.getElementById('cvCopyAiHelperBtn')?.addEventListener('click', async () => {
+        const promptTxt = buildAiPrompt();
+        try { await navigator.clipboard.writeText(promptTxt); } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = promptTxt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+        if (msgEl) {
+          msgEl.style.display = 'block';
+          msgEl.textContent = isArUi() ? 'تم نسخ البرومبت — الصقه في مساعد AI أو ChatGPT' : 'Prompt copied — paste into AI Assistant';
+          setTimeout(() => { msgEl.style.display = 'none'; }, 3500);
+        }
+      });
+
+      document.getElementById('cvOpenAiHelperBtn')?.addEventListener('click', () => {
+        const fab = document.getElementById('ylhAiFab') || document.querySelector('.ylh-ai-fab');
+        if (fab) fab.click();
+        else window.open('https://gemini.google.com/', '_blank', 'noopener');
+      });
+
+      window.addEventListener('ylh:langchange', () => setTimeout(applySectionOrder, 80));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initPro, 140));
+  })();
+  </script>
+
+
+  <script>
+  (function () {
+    // [AR] مؤشر عدد صفحات A4 الحي + خط فاصل الصفحة الأولى + مزامنة نسخ الـ CV على SQL Server
+    const API_BASE = 'https://youssefhub.tryasp.net';
+    const A4_PX = 1122; // 297mm @ 96dpi
+    const PROFILES_KEY = 'ylh_cv_profiles_v1';
+    const AUTH_KEY = 'ylh_auth_v1';
+    const isAr = () => document.documentElement.lang === 'ar';
+
+    function getAuthToken() {
+      try {
+        const a = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+        if (a && a.token) return a.token;
+      } catch (_) {}
+      // fallback scan for auth key
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && /auth/i.test(k)) {
+            const v = JSON.parse(localStorage.getItem(k) || 'null');
+            if (v && v.token) return v.token;
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function updatePageCounter() {
+      const paper = document.getElementById('a4Preview');
+      const pill = document.getElementById('cvPagePill');
+      const line = document.getElementById('a4PageBreakLine');
+      const quickFit = document.getElementById('cvQuickFitBtn');
+      if (!paper || !pill) return;
+      const h = paper.scrollHeight;
+      const pages = Math.max(1, Math.ceil((h - 14) / A4_PX));
+      if (pages === 1) {
+        pill.className = 'cv-page-pill ok';
+        pill.textContent = isAr() ? '1 / 1 صفحة ✓' : '1 / 1 Page ✓';
+        if (line) line.style.display = 'none';
+        if (quickFit) quickFit.style.display = 'none';
+      } else {
+        pill.className = 'cv-page-pill warn';
+        pill.textContent = isAr() ? `${pages} صفحات — أطول من A4` : `${pages} Pages — Over 1 A4`;
+        if (line) {
+          line.style.display = 'block';
+          const lbl = line.querySelector('span');
+          if (lbl) lbl.textContent = isAr() ? 'نهاية الصفحة 1 (A4)' : 'Page 1 End (A4)';
+        }
+        if (quickFit) {
+          quickFit.style.display = 'inline-flex';
+          quickFit.textContent = isAr() ? 'ضبط لصفحة واحدة' : 'Fit 1 Page';
+        }
+      }
+    }
+
+    function setCloudStatus(txt, color) {
+      const el = document.getElementById('cvCloudStatus');
+      if (!el) return;
+      el.textContent = txt;
+      if (color) el.style.color = color;
+    }
+
+    async function pushCloudProfiles(silent) {
+      const token = getAuthToken();
+      if (!token) {
+        if (!silent) setCloudStatus(isAr() ? 'سجّل دخول من الرئيسية للمزامنة' : 'Sign in on Home to sync', '#f59e0b');
+        return;
+      }
+      let payload = localStorage.getItem(PROFILES_KEY) || '';
+      if (!payload && typeof data !== 'undefined') {
+        payload = JSON.stringify({ active: 'Default CV', items: [{ name: 'Default CV', data }] });
+      }
+      if (!payload) return;
+      try {
+        const res = await fetch(API_BASE + '/api/cv/profiles', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ payloadJson: payload })
+        });
+        if (res.ok) {
+          setCloudStatus(isAr() ? 'متزامن على SQL Server ✓' : 'Synced to SQL Server ✓', '#22c55e');
+        } else if (!silent) {
+          const d = await res.json().catch(() => ({}));
+          setCloudStatus(d.error || (isAr() ? 'تعذرت المزامنة' : 'Sync failed'), '#ef233c');
+        }
+      } catch (_) {
+        if (!silent) setCloudStatus(isAr() ? 'أوفلاين — محفوظ محلياً' : 'Offline — saved locally', '#f59e0b');
+      }
+    }
+
+    async function pullCloudProfiles() {
+      const token = getAuthToken();
+      if (!token) {
+        setCloudStatus(isAr() ? 'حفظ محلي نشط' : 'Local save active', 'var(--muted)');
+        return;
+      }
+      try {
+        const res = await fetch(API_BASE + '/api/cv/profiles?_t=' + Date.now(), {
+          headers: { Authorization: 'Bearer ' + token },
+          cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const m = await res.json();
+        if (m && m.payloadJson) {
+          localStorage.setItem(PROFILES_KEY, m.payloadJson);
+          setCloudStatus(isAr() ? 'متزامن على SQL Server ✓' : 'Synced to SQL Server ✓', '#22c55e');
+        } else if (m && m.setupRequired) {
+          setCloudStatus(isAr() ? 'محلي (أضف جدول UserCvProfiles)' : 'Local (add UserCvProfiles table)', '#f59e0b');
+        }
+      } catch (_) {}
+    }
+
+    let pushTimer = null;
+    function scheduleCloudPush() {
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(() => pushCloudProfiles(true), 2200);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const paper = document.getElementById('a4Preview');
+      if (paper) {
+        setTimeout(updatePageCounter, 220);
+        try {
+          new ResizeObserver(updatePageCounter).observe(paper);
+        } catch (_) {}
+        try {
+          new MutationObserver(() => {
+            updatePageCounter();
+            scheduleCloudPush();
+          }).observe(paper, { childList: true, subtree: true, characterData: true, attributes: true });
+        } catch (_) {}
+      }
+      document.getElementById('cvQuickFitBtn')?.addEventListener('click', () => {
+        document.getElementById('cvFitOnePageBtn')?.click();
+        setTimeout(updatePageCounter, 100);
+      });
+      document.getElementById('cvCloudSyncBtn')?.addEventListener('click', () => pushCloudProfiles(false));
+      window.addEventListener('ylh:langchange', () => setTimeout(updatePageCounter, 90));
+      setTimeout(pullCloudProfiles, 300);
+    });
+  })();
+  </script>
 </body>
 </html>
