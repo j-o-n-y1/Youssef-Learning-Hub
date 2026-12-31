@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="shared.css?v=8" />
+  <link rel="stylesheet" href="shared.css?v=9" />
   <style>
     /* [AR] هوية الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Black & Red Brand Palette */
     :root { --bg:#f4f5f7; --card:#ffffff; --card-2:#f9fafb; --ink:#0f172a; --muted:#4b5563; --border:#e5e7eb; --accent:#dc2626; --accent-soft:rgba(220,38,38,.10); --accent-border:rgba(220,38,38,.34); --ok:#16a34a; --warn:#d97706; }
@@ -105,7 +105,7 @@
     </section>
 
     <section class="controls">
-      <input class="search-input" id="searchInput" type="search" placeholder="Search websites (e.g. PDF, ترجمة, وظائف, فحص رابط, صور, بدائل برامج)..." />
+      <input class="search-input" id="searchInput" type="search" dir="auto" placeholder="ابحث عن موقع (PDF، ترجمة، وظائف، صور)..." />
       <div class="pills" id="catPills"></div>
     </section>
 
@@ -139,6 +139,7 @@
     function applyLang() {
       const ar = uiLang === 'ar';
       document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      const si = document.getElementById('searchInput'); if (si) si.placeholder = ar ? 'ابحث عن موقع (PDF، ترجمة، وظائف، صور)...' : 'Search sites (PDF, translation, jobs)...';
       document.getElementById('heroTitle').textContent = ar ? 'مواقع هتحتاجها في شغلك وحياتك' : 'Useful Websites for Work, Study & Everyday Life';
       document.getElementById('langBtn').textContent = uiLang === 'ar' ? 'EN Mode' : (uiLang === 'en' ? 'عربي + EN' : 'عربي فقط');
     }

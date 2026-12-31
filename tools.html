@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="shared.css?v=8" />
+  <link rel="stylesheet" href="shared.css?v=9" />
   <style>
     :root { --bg:#f4f5f7; --card:#ffffff; --card-2:#f9fafb; --ink:#0f172a; --muted:#4b5563; --border:#e5e7eb; --accent:#dc2626; --accent-soft:rgba(220,38,38,.10); --accent-border:rgba(220,38,38,.34); --ok:#16a34a; --warn:#d97706; }
     html.dark { --bg:#08090c; --card:#111318; --card-2:#171a21; --ink:#f8fafc; --muted:#9ca3af; --border:rgba(255,255,255,.09); --accent:#ef233c; --accent-soft:rgba(239,35,60,.14); --accent-border:rgba(239,35,60,.38); --ok:#22c55e; --warn:#f59e0b; }
@@ -116,7 +116,7 @@
     </section>
 
     <section class="controls">
-      <input class="search-input" id="searchInput" type="search" placeholder="Search tools or use-cases (e.g. SQL, Docker, Power BI, مونتاج, باسوردات)..." />
+      <input class="search-input" id="searchInput" type="search" dir="auto" placeholder="ابحث عن برنامج أو أداة (SQL, Docker, مونتاج)..." />
       <div class="pills" id="catPills"></div>
     </section>
 
@@ -149,6 +149,7 @@
 
     function applyLang() {
       document.documentElement.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+      const si = document.getElementById('searchInput'); if (si) si.placeholder = uiLang === 'en' ? 'Search tools (SQL, Docker, Power BI)...' : 'ابحث عن برنامج أو أداة (SQL, Docker, مونتاج)...';
       document.getElementById('langBtn').textContent = uiLang === 'ar' ? 'EN Mode' : (uiLang === 'en' ? 'عربي + EN' : 'عربي فقط');
     }
 

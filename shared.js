@@ -571,10 +571,7 @@
   function applySeasonalMode(mode) {
     const m = String(mode || localStorage.getItem(SEASON_KEY) || 'normal').toLowerCase().trim();
     const valid = (m && m !== 'normal' && YLH_SEASONS[m]) ? m : 'normal';
-    document.documentElement.setAttribute('data-season', 'normal');
-    document.getElementById('ylhSeasonDecor')?.remove();
-    document.getElementById('ylhGarland')?.remove();
-    document.getElementById('ylhCharm')?.remove();
+    document.documentElement.setAttribute('data-season', valid);
     const oldBadge = document.getElementById('ylhSeasonStrip');
     if (oldBadge) oldBadge.remove();
     const cfg = YLH_SEASONS[valid];
@@ -582,99 +579,7 @@
       document.documentElement.style.removeProperty('--season-accent');
       return;
     }
-    showSeasonDecor(valid);
-  }
-
-  // زينة المواسم: خلفية هادية + فوانيس من فوق + تعليقة على اللوجو
-  const YLH_ART = {
-    wrench: '<path d="M30 6a11 11 0 0 0-10 15L6 35a4.5 4.5 0 0 0 7 7l14-14a11 11 0 0 0 15-10l-7 6-7-2-2-7z"/>',
-    crescent: '<path fill="currentColor" d="M24 3a21 21 0 1 0 16 33A17 17 0 0 1 24 3z"/><path fill="currentColor" stroke="none" d="M31 16q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7z" />',
-    hilal: '<path fill="currentColor" d="M24 3a21 21 0 1 0 17 32A19 19 0 0 1 24 3z"/>',
-    kahk: '<circle cx="24" cy="24" r="19" fill="currentColor" stroke-width="3" stroke-dasharray="4 3"/><g stroke="#5b3f12" stroke-width="1.5"><circle cx="24" cy="24" r="12" /><path d="M24 14v20M14 24h20M17 17l14 14M31 17L17 31" /></g>',
-    star8: '<g fill="currentColor"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/></g><circle cx="24" cy="24" r="7" fill="#0d0f15" stroke="none"/><circle cx="24" cy="24" r="3" fill="currentColor"/>',
-    doll: '<circle cx="24" cy="19" r="15" stroke-width="6" stroke-dasharray="3 2.9"/><path fill="#e94f6a" stroke="none" d="M24 22L12 46h24z" /><circle cx="24" cy="19" r="5" fill="#f3d2a8" stroke="none"/><path fill="#f5c451" stroke="none" d="M19 15l1-7 4 4 4-4 1 7z" />',
-    tag: '<rect x="3" y="3" width="42" height="22" rx="11" fill="currentColor"/><text x="24" y="19" font-size="13" font-weight="800" font-family="Cairo,Arial" text-anchor="middle" fill="#0d0f15" stroke="none">%T</text>',
-    flag: '<path fill="#ce1126" stroke="none" d="M11 10h26v9H11z" /><path fill="#fff" stroke="none" d="M11 19h26v9H11z" /><path fill="#111" stroke="none" d="M11 28h26v9H11z" /><path d="M24 2v8M9 10h30M11 10v27h26V10" /><circle cx="24" cy="23.5" r="3" fill="#c09300" stroke="none"/>',
-    egg: '<path fill="#f472b6" stroke="none" d="M24 3c9 0 15 16 15 26a15 15 0 0 1-30 0C9 19 15 3 24 3z" /><path d="M11 23l6-4 7 4 7-4 6 4" stroke="#fff" stroke-width="2.5"/><path d="M10 33h28" stroke="#fde047" stroke-width="3"/>',
-    cap: '<path fill="currentColor" d="M2 17L24 7l22 10-22 10z"/><path d="M12 23v10q12 9 24 0V23M40 20v15" /><circle cx="40" cy="37" r="3" fill="currentColor"/>',
-    hourglass: '<path d="M12 5h24M12 43h24M14 5c0 12 8 15 8 19s-8 7-8 19M34 5c0 12-8 15-8 19s8 7 8 19" stroke-width="2.4"/><path fill="currentColor" stroke="none" d="M18 14h12l-6 8zM15 42q9-14 18 0z" />',
-    sun: '<circle cx="24" cy="24" r="11" fill="currentColor"/><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9 9l5 5M34 34l5 5M39 9l-5 5M14 34l-5 5" stroke-width="3"/>',
-    gear: '<circle cx="24" cy="24" r="16" stroke-width="7" stroke-dasharray="6 6.55"/><circle cx="24" cy="24" r="11" stroke-width="5"/><circle cx="24" cy="24" r="3" fill="currentColor"/>',
-    lantern: '<path d="M24 3v6M18 16q6-12 12 0zM15 17h18l-3 24H18zM24 17v24M18 42h12l-2 4h-8z" />',
-    star: '<path d="M24 4Q24 24 42 24Q24 24 24 44Q24 24 6 24Q24 24 24 4Z" fill="currentColor"/>',
-    burst: '<path d="M24 4v10M24 34v10M4 24h10M34 24h10M10 10l7 7M31 31l7 7M38 10l-7 7M17 31l-7 7" />',
-    pennant: '<path fill="#ce1126" stroke="none" d="M8 5h32L24 44z" /><path d="M6 5h36" />',
-    flower: '<circle cx="24" cy="13" r="7" /><circle cx="34" cy="21" r="7" /><circle cx="30" cy="33" r="7" /><circle cx="18" cy="33" r="7" /><circle cx="14" cy="21" r="7" /><circle cx="24" cy="24" r="4" fill="currentColor"/>',
-    moon: '<path fill="currentColor" d="M30 5a20 20 0 1 0 13 32A17 17 0 0 1 30 5z"/>',
-    balloons: '<ellipse cx="11" cy="17" rx="8" ry="10"/><path d="M11 27q-4 8 13 17" /><ellipse cx="25" cy="10" rx="8" ry="10"/><path d="M25 20q-4 8 -1 24" /><ellipse cx="38" cy="19" rx="8" ry="10"/><path d="M38 29q-4 8 -14 15" />',
-    sheep: '<path d="M13 31a7 7 0 0 1 1-13 8 8 0 0 1 14-2 7 7 0 0 1 8 8 7 7 0 0 1-5 11 8 8 0 0 1-12 1 7 7 0 0 1-6-5zM17 36v8M28 36v8M35 19a5 6 0 1 1 5 9" />',
-    dome: '<path d="M6 45h36M11 45V34h26v11M11 34C8 21 22 17 24 9c2 8 16 12 13 25M24 9V3M21 45v-6q3-4 6 0v6" />',
-    camels: '<path d="M1 44q12-6 24-1t22-3" /><g transform="translate(0 19) scale(.5)"><path d="M6 40l3-13q0-9 8-7 4-10 10 0 6 3 8-2l1-9h7l2 4-5 1-2 12-6 5 1 11M27 31l-2 11M14 29l3 13" stroke-width="2.4"/></g><g transform="translate(23 17) scale(.5)"><path d="M6 40l3-13q0-9 8-7 4-10 10 0 6 3 8-2l1-9h7l2 4-5 1-2 12-6 5 1 11M27 31l-2 11M14 29l3 13" stroke-width="2.4"/></g>',
-    pyramids: '<path d="M2 42h44M4 42l14-24 14 24M27 34l8-13 11 21M18 18l4 24" /><circle cx="38" cy="10" r="5" />',
-    branch: '<path d="M4 46Q20 34 24 10M17 31q-9 1-12-7 9-2 12 7zM22 21q9 0 12-8-10-1-12 8z" /><circle cx="24" cy="8" r="3" /><circle cx="36" cy="30" r="3" /><circle cx="10" cy="13" r="3" />',
-    book: '<path d="M24 12q-8-6-19-3v29q11-3 19 3 8-6 19-3V9q-11-3-19 3v29" />',
-    clock: '<circle cx="24" cy="24" r="20" /><path d="M24 11v13l9 6M24 4v3M24 41v3M4 24h3M41 24h3" />',
-    palm: '<path d="M24 40q-2-16 4-28M28 12q-12-6-18 4M28 12q-4-10-16-7M28 12q8-9 16-3M28 12q12-1 14 10M4 42q5-5 10 0t10 0 10 0 10 0" />',
-    rocket: '<path d="M24 4q12 12 8 30H16Q12 16 24 4zM16 26l-7 12 9-3M32 26l7 12-9-3M21 39l3 7 3-7" /><circle cx="24" cy="19" r="4" />',
-  };
-  // [اللون، تعليقة اللوجو، رسمة الخلفية، المعلقات، الرسمة تحت]
-  const YLH_DECOR = {
-    ramadan: ['#e3b45c', 'crescent', 'moon', 'lantern', 0],
-    eid_fitr: ['#e3b45c', 'kahk', 'balloons', 'star', 1],
-    eid_adha: ['#e3b45c', 'star8', 'sheep', 'star', 1],
-    mawlid: ['#4fbf98', 'doll', 'dome', 'lantern', 1],
-    hijri_new_year: ['#c9ae6e', 'hilal', 'camels', 'star', 1],
-    new_year: ['#e9c46a', 'tag', 'burst', 'burst', 0],
-    national_day: ['#d4a84f', 'flag', 'pyramids', 'pennant', 1],
-    sham_el_nessim: ['#6fbf78', 'egg', 'branch', 'flower', 1],
-    new_semester: ['#5fa8d8', 'cap', 'book', 'star', 1],
-    exams: ['#94a3b8', 'hourglass', 'clock', 'star', 0],
-    summer_break: ['#eea542', 'sun', 'palm', 'star', 1],
-    update: ['#ff5a6a', 'tag', 'rocket', 'star', 0],
-    maintenance: ['#e0a93f', 'gear', 'wrench', 'gear', 0],
-  };
-  function showSeasonDecor(m) {
-    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', () => applySeasonalMode(m), { once: true }); return; }
-    const d = YLH_DECOR[m]; if (!d) return;
-    const [color, charm, big, hang, low] = d;
-    const now = new Date();
-    const tagText = m === 'update' ? (document.documentElement.lang === 'en' ? 'NEW' : 'جديد') : now.getFullYear() + (now.getMonth() > 5 ? 1 : 0);
-    const svg = (n, cls, style) => '<svg class="' + (cls || '') + '" style="' + (style || '') + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + YLH_ART[n] + '</svg>';
-    if (!document.getElementById('ylhDecorCss')) {
-      const st = document.createElement('style'); st.id = 'ylhDecorCss';
-      st.textContent = `
-body{isolation:isolate}
-#ylhSeasonDecor,#ylhGarland{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-#ylhSeasonDecor{z-index:-1}
-#ylhGarland{z-index:121;opacity:.75}
-#ylhGarland .big{position:absolute;inset-inline-end:60px;top:62px;width:130px;height:130px;margin:0;stroke-width:.5;fill:currentColor;fill-opacity:.08;opacity:.5}
-#ylhGarland .big.low{top:auto;bottom:84px;width:170px;height:170px;inset-inline-end:20px;opacity:.32}
-#ylhSeasonDecor .s{position:absolute;width:11px;height:11px;fill:currentColor;opacity:.55}
-#ylhGarland .h{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;width:30px}
-#ylhGarland i,#ylhCharm i{display:block;width:1px;background:currentColor;opacity:.6}
-#ylhGarland svg{width:var(--s);height:var(--s);margin-top:-3px;fill:currentColor;fill-opacity:.15}
-#ylhCharm{position:absolute;z-index:122;pointer-events:none;display:flex;flex-direction:column;align-items:center;width:42px;transform-origin:top center;animation:ylhSway 4s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px currentColor)}
-#ylhCharm i{height:10px}
-#ylhCharm svg{width:42px;height:42px;margin-top:-6px}
-@keyframes ylhSway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-@media(max-width:700px){#ylhGarland .h{display:none}#ylhCharm svg{width:26px;height:26px;margin-top:-4px}#ylhCharm i{height:3px}#ylhGarland .big{inset-inline-end:14px;top:120px;width:84px;height:84px}#ylhGarland .big.low{top:auto;width:96px;height:96px}}
-@media(prefers-reduced-motion:reduce){#ylhCharm{animation:none}}
-@media print{#ylhSeasonDecor,#ylhGarland,#ylhCharm{display:none}}`;
-      document.head.appendChild(st);
-    }
-    const layer = (id, html) => { const el = document.createElement('div'); el.id = id; el.dir = document.documentElement.dir || 'ltr'; el.setAttribute('aria-hidden', 'true'); el.style.color = color; el.innerHTML = html; document.body.appendChild(el); };
-    const drop = (pos, len, size) => '<span class="h" style="' + pos + ';--s:' + size + 'px"><i style="height:' + len + 'px"></i>' + svg(hang) + '</span>';
-    layer('ylhSeasonDecor', [[12,22],[30,9],[55,16],[72,7],[88,34],[6,62]].map(p => svg('star', 's', 'left:' + p[0] + '%;top:' + p[1] + '%')).join(''));
-    layer('ylhGarland', svg(big, low ? 'big low' : 'big') + drop('inset-inline-end:6px', 90, 40) + drop('inset-inline-start:6px', 150, 34));
-    const logo = document.querySelector('.brand-logo, .tb-brand > :first-child, .sb-logo');
-    if (!logo) return;
-    const host = logo.parentElement;
-    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
-    const c = document.createElement('span'); c.id = 'ylhCharm'; c.setAttribute('aria-hidden', 'true'); c.style.color = color;
-    c.style.left = (logo.offsetLeft + logo.offsetWidth / 2 - 21) + 'px';
-    c.style.top = (logo.offsetTop + logo.offsetHeight - 3) + 'px';
-    c.innerHTML = '<i></i>' + svg(charm).replace('%T', tagText);
-    host.appendChild(c);
+    document.documentElement.style.setProperty('--season-accent', cfg.accent);
   }
 
   function applyPortalStateObject(d) {
@@ -787,11 +692,6 @@ body{isolation:isolate}
 
   window.ylhSyncGlobalState = syncGlobalState;
   window.ylhApplySeasonalMode = applySeasonalMode;
-  // إعادة ضبط الزينة لو اللغة أو عرض الشاشة اتغير
-  const redoSeason = () => applySeasonalMode(localStorage.getItem(SEASON_KEY));
-  let seasonWidth = window.innerWidth;
-  window.addEventListener('resize', () => { if (window.innerWidth !== seasonWidth) { seasonWidth = window.innerWidth; redoSeason(); } });
-  new MutationObserver(redoSeason).observe(document.documentElement, { attributeFilter: ['dir', 'lang'] });
   function bootWithCache() {
     try {
       const cached = JSON.parse(localStorage.getItem(STATE_CACHE_KEY) || 'null');
