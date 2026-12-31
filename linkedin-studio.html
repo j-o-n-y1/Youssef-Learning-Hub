@@ -184,8 +184,8 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
   
     /* [AR] محاكاة دقيقة لشكل بوست وتطبيق LinkedIn الحقيقي */
     .li-real-card {
-      background: #ffffff;
-      color: rgba(0, 0, 0, 0.9);
+      background: #ffffff !important;
+      color: rgba(0, 0, 0, 0.9) !important;
       border: 1px solid rgba(0, 0, 0, 0.14);
       border-radius: 8px;
       padding: 12px 16px 6px;
@@ -195,8 +195,8 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       transition: max-width 0.25s ease;
     }
     html.dark .li-real-card, body.dark .li-real-card {
-      background: #1b1f23;
-      color: rgba(255, 255, 255, 0.9);
+      background: #1b1f23 !important;
+      color: rgba(255, 255, 255, 0.9) !important;
       border-color: rgba(255, 255, 255, 0.14);
     }
     .li-real-head {
@@ -423,7 +423,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     <aside class="li-card">
       <div class="li-real-card" id="liRealCard">
         <div class="li-real-head">
-          <div class="li-real-ava" id="liAuthorAva">Y</div>
+          <div class="li-real-ava" id="liAuthorAva" style="background:#0a66c2;"><svg viewBox="0 0 24 24" width="26" height="26" fill="#ffffff" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
           <div class="li-real-meta">
             <div class="li-real-name"><span id="liAuthorName">Your Name</span><span class="li-real-deg">• 1st</span></div>
             <div class="li-real-sub" id="liAuthorHeadline">Business &amp; Tech • Building projects that matter</div>
@@ -1019,27 +1019,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
   (function () {
     // [AR] ربط صورة واسم الحساب الحقيقي + زر اللايك + معاينة أول كومنت جوه كارت LinkedIn
     document.addEventListener('DOMContentLoaded', () => {
-      // Pull logged-in user name & photo if available
-      try {
-        let auth = null;
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && /auth/i.test(k)) {
-            const v = JSON.parse(localStorage.getItem(k) || 'null');
-            if (v && v.displayName) { auth = v; break; }
-          }
-        }
-        if (auth) {
-          const nameEl = document.getElementById('liAuthorName');
-          const avaEl = document.getElementById('liAuthorAva');
-          if (nameEl) nameEl.textContent = auth.displayName;
-          if (avaEl) {
-            const img = auth.avatarImage || (auth.email ? localStorage.getItem('ylh_avatar_img_' + auth.email.toLowerCase()) : '');
-            if (img) avaEl.innerHTML = `<img src="${img}" alt="${auth.displayName}" />`;
-            else avaEl.textContent = (auth.displayName || 'U').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-          }
-        }
-      } catch (_) {}
+      // [AR] عرض عام بدون سحب الاسم أو الصورة الشخصية للحفاظ على الخصوصية
 
       // Interactive Like button
       let liked = false;
