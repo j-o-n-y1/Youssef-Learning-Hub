@@ -1702,7 +1702,43 @@
         'الثانية': 'Level 2',
         'الإجراءات السريعة': 'Quick Actions',
         'نمو الطلاب': 'Student Growth',
-        'حالة المنصة': 'Platform Status'
+        'حالة المنصة': 'Platform Status',
+        'الفرص والأتمتة': 'Opportunities & Automation',
+        'المواسم والمظهر': 'Seasons & Theme',
+        'الكتالوج الحي': 'Live Catalog',
+        'الشكاوى والملاحظات': 'Feedback & Reports',
+        'الحسابات النشطة': 'Active Accounts',
+        'جدد آخر 7 أيام': 'New (Last 7d)',
+        'دروس مكتملة': 'Completed Lessons',
+        'توزيع الدفعات · By Level': 'By Level',
+        'توزيع الشعب · Arabic vs English': 'Arabic vs English',
+        'نمو الطلاب (آخر 30 يوم) · 30-Day Growth': '30-Day Student Growth',
+        'أكثر المواد مذاكرة · Top Courses': 'Top Courses',
+        'توزيع الدفعات': 'By Level',
+        'توزيع الشعب': 'Arabic vs English',
+        'غير محدد': 'Unspecified',
+        'عربي (AR)': 'Arabic (AR)',
+        'إنجليزي (EN)': 'English (EN)',
+        '+ طالب': '+ Student',
+        '+ إعلان': '+ Announcement',
+        '+ امتحان': '+ Exam',
+        '+ مادة': '+ Course',
+        'مساعد AI': 'AI Assistant',
+        'الفرص والأتمتة · Opportunities': 'Opportunities & Automation',
+        'المواسم والمظهر · Seasons': 'Seasons & Theme',
+        'الكتالوج الحي · Live Catalog': 'Live Catalog',
+        'الشكاوى والملاحظات · Feedback': 'Feedback & Reports',
+        'الفرص المنشورة': 'Published Opportunities',
+        'تحديث الآن': 'Sync Now',
+        'تفعيل للجميع': 'Apply to All',
+        'إضافة فرصة جديدة': 'Add New Opportunity',
+        'حفظ ونشر': 'Save & Publish',
+        'الوضع العادي': 'Default Theme',
+        'لا توجد بيانات بعد': 'No data yet',
+        'لا توجد شكاوى حالياً': 'No feedback reports yet',
+        'لا توجد إعلانات منشورة': 'No announcements published',
+        'لا توجد امتحانات قادمة': 'No upcoming exams',
+        'جاري التحميل...': 'Loading...'
       };
       const REV = {};
       Object.keys(DICT).forEach(k => { REV[DICT[k]] = k; });
@@ -1720,6 +1756,22 @@
           if (!trimmed) continue;
           if (map[trimmed]) {
             node.nodeValue = raw.replace(trimmed, map[trimmed]);
+          } else if (lang === 'en') {
+            let t = trimmed
+              .replace(/^(\d+)\s*مادة منشورة$/, '$1 Published')
+              .replace(/^(\d+)\s*مادة مخفية$/, '$1 Hidden')
+              .replace(/^(\d+)\s*امتحان قادم$/, '$1 Upcoming Exams')
+              .replace(/^(\d+)\s*طالب جديد$/, '$1 New Students')
+              .replace(/^(\d+)\s*طالب$/, '$1 Students');
+            if (t !== trimmed) node.nodeValue = raw.replace(trimmed, t);
+          } else {
+            let t = trimmed
+              .replace(/^(\d+)\s*Published$/, '$1 مادة منشورة')
+              .replace(/^(\d+)\s*Hidden$/, '$1 مادة مخفية')
+              .replace(/^(\d+)\s*Upcoming Exams$/, '$1 امتحان قادم')
+              .replace(/^(\d+)\s*New Students$/, '$1 طالب جديد')
+              .replace(/^(\d+)\s*Students$/, '$1 طالب');
+            if (t !== trimmed) node.nodeValue = raw.replace(trimmed, t);
           }
         }
       }
@@ -1734,6 +1786,7 @@
           const lbl = document.getElementById('admLangLabel');
           if (lbl) lbl.textContent = isEn ? 'عربي' : 'EN';
           localStorage.setItem('ylh_lang', isEn ? 'en' : 'ar');
+          localStorage.setItem('ylh_ui_lang', isEn ? 'en' : 'ar');
           translateNode(document.body, isEn ? 'en' : 'ar');
         } finally {
           busy = false;
