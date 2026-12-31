@@ -1663,17 +1663,27 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
           return;
         }
         const parsed = parseRawCvText(raw);
-        if (parsed.name) data.name = parsed.name;
-        if (parsed.role) data.role = parsed.role;
-        if (parsed.email) data.email = parsed.email;
-        if (parsed.phone) data.phone = parsed.phone;
-        if (parsed.link) data.link = parsed.link;
-        if (parsed.summary) data.summary = parsed.summary;
-        if (parsed.skills) data.skills = parsed.skills;
-        if (parsed.langs) data.langs = parsed.langs;
-        if (parsed.certs.length) data.certs = parsed.certs;
-        if (parsed.exp.length) data.exp = parsed.exp;
-        if (parsed.edu.length) data.edu = parsed.edu;
+        // [AR] استبدال كامل للبيانات القديمة عشان سكور الـ ATS يتحسب للملف المرفوع فعلاً مش يفضل ثابت
+        data = {
+          dir: data.dir || 'ltr',
+          tpl: data.tpl || 'modern',
+          color: data.color || '#111827',
+          fontScale: data.fontScale || 100,
+          secGap: data.secGap || 100,
+          sectionOrder: data.sectionOrder,
+          name: parsed.name || '',
+          role: parsed.role || '',
+          email: parsed.email || '',
+          phone: parsed.phone || '',
+          loc: parsed.loc || '',
+          link: parsed.link || '',
+          summary: parsed.summary || '',
+          skills: parsed.skills || '',
+          langs: parsed.langs || '',
+          certs: Array.isArray(parsed.certs) ? parsed.certs : [],
+          exp: Array.isArray(parsed.exp) ? parsed.exp : [],
+          edu: Array.isArray(parsed.edu) ? parsed.edu : []
+        };
 
         save();
         ['fName','fRole','fEmail','fPhone','fLoc','fLink','fSummary','fSkills','fLangs'].forEach((id, i) => {
