@@ -568,149 +568,18 @@
   };
   window.YLH_SEASONS = YLH_SEASONS;
 
-  const YLH_SEASON_ART = {
-    ramadan: (c) => `
-      <svg class="sa-tl" viewBox="0 0 180 180" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round">
-        <path d="M98 22a52 52 0 1 0 38 86A42 42 0 0 1 98 22z" fill="${c}" fill-opacity="0.06"/>
-        <path d="M138 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="${c}" fill-opacity="0.35"/>
-        <path d="M40 58l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
-        <path d="M36 0v32M22 44h28l-4 28H26z" stroke-opacity="0.55"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.5">
-        <path d="M60 10v16M44 36h32l6 28-22 30-22-30z" fill="${c}" fill-opacity="0.06"/>
-        <circle cx="60" cy="60" r="8" fill="${c}" fill-opacity="0.22"/>
-      </svg>`,
-    eid_fitr: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="#eab308" stroke-width="1.6">
-        <circle cx="50" cy="50" r="28" fill="${c}" fill-opacity="0.14"/>
-        <path d="M50 28l6 15 16 2-12 11 3 16-13-8-13 8 3-16-12-11 16-2z" fill="#eab308" fill-opacity="0.25"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="#eab308" stroke-width="1.8">
-        <path d="M70 102C42 82 22 64 22 42a22 22 0 0 1 42-8 6 6 0 0 0 12 0 22 22 0 0 1 42 8c0 22-20 40-48 60z" fill="#eab308" fill-opacity="0.07"/>
-      </svg>`,
-    eid_adha: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.6">
-        <path d="M50 14l9 18 20 3-14 14 3 20-18-9-18 9 3-20-14-14 20-3z" fill="${c}" fill-opacity="0.12"/>
-        <circle cx="50" cy="48" r="14" stroke="#f59e0b"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.5">
-        <path d="M24 88h72M36 88V54a24 24 0 0 1 48 0v34" fill="${c}" fill-opacity="0.07"/>
-        <path d="M60 16v14M52 24h16"/>
-      </svg>`,
-    mawlid: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 120" fill="none" stroke="${c}" stroke-width="1.6">
-        <path d="M50 0v20M34 32h32l8 26-24 28-24-28z" fill="${c}" fill-opacity="0.12"/>
-        <circle cx="50" cy="54" r="9" fill="#f8fafc" fill-opacity="0.22"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.5">
-        <path d="M62 20a38 38 0 1 0 32 62A30 30 0 0 1 62 20z" fill="${c}" fill-opacity="0.08"/>
-      </svg>`,
-    hijri_new_year: (c) => `
-      <svg class="sa-tl" viewBox="0 0 160 160" fill="none" stroke="#eab308" stroke-width="1.6">
-        <path d="M74 22a42 42 0 1 0 36 68A34 34 0 0 1 74 22z" fill="#eab308" fill-opacity="0.1"/>
-        <path d="M122 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="${c}" fill-opacity="0.5"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="#eab308" stroke-width="1.5">
-        <path d="M22 92h96M38 92V66a22 22 0 0 1 44 0v26M92 92V48h12v44" fill="${c}" fill-opacity="0.08"/>
-      </svg>`,
-    new_year: (c) => `
-      <svg class="sa-tl" viewBox="0 0 160 160" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round">
-        <path d="M80 18v26M80 116v26M18 80h26M116 80h26M36 36l18 18M106 106l18 18M124 36l-18 18M54 106l-18 18"/>
-        <circle cx="80" cy="80" r="10" fill="${c}" fill-opacity="0.18"/>
-      </svg>
-      <svg class="sa-tr" viewBox="0 0 100 80" fill="none">
-        <rect x="8" y="18" width="84" height="40" rx="12" fill="${c}" fill-opacity="0.14" stroke="${c}" stroke-width="1.5"/>
-        <text x="50" y="45" text-anchor="middle" fill="${c}" font-family="Inter,sans-serif" font-size="22" font-weight="900">2027</text>
-      </svg>`,
-    national_day: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="#eab308" stroke-width="1.7">
-        <rect x="20" y="16" width="60" height="16" fill="#ef233c" fill-opacity="0.35"/>
-        <rect x="20" y="32" width="60" height="16" fill="#f8fafc" fill-opacity="0.18"/>
-        <rect x="20" y="48" width="60" height="16" fill="#000000" fill-opacity="0.45"/>
-        <circle cx="50" cy="40" r="5" fill="#eab308"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="${c}" stroke-width="1.8">
-        <path d="M18 92c28-24 56-48 104-60M28 104c28-20 52-40 94-50" stroke-opacity="0.5"/>
-      </svg>`,
-    sham_el_nessim: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
-        <path d="M50 14c18 0 30 28 30 44a30 30 0 0 1-60 0c0-16 12-44 30-44z" fill="${c}" fill-opacity="0.14"/>
-        <path d="M23 58h54M29 44q21 10 42 0" stroke="#ec4899" stroke-opacity="0.75"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.6">
-        <path d="M60 104V48M60 72c-18 0-28-14-28-28 16 0 28 10 28 28zM60 62c18 0 28-14 28-28-16 0-28 10-28 28z" fill="${c}" fill-opacity="0.1"/>
-      </svg>`,
-    new_semester: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
-        <path d="M14 42l36-18 36 18-36 18z" fill="${c}" fill-opacity="0.18"/>
-        <path d="M28 50v18c0 6 10 10 22 10s22-4 22-10V50"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="${c}" stroke-width="1.5">
-        <path d="M20 40c18-6 36-4 50 6 14-10 32-12 50-6v52c-18-6-36-4-50 6-14-10-32-12-50-6z" fill="${c}" fill-opacity="0.08"/>
-        <path d="M70 46v52"/>
-      </svg>`,
-    exams: (c) => `
-      <svg class="sa-tl" viewBox="0 0 150 150" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.6">
-        <circle cx="72" cy="72" r="46"/>
-        <path d="M72 40v34l22 14"/>
-      </svg>
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
-        <path d="M30 20h40M30 80h40M34 20c0 22 16 26 16 30s-16 8-16 30M66 20c0 22-16 26-16 30s16 8 16 30" fill="${c}" fill-opacity="0.12"/>
-      </svg>`,
-    summer_break: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.8">
-        <circle cx="50" cy="50" r="20" fill="${c}" fill-opacity="0.24"/>
-        <path d="M50 14v10M50 76v10M14 50h10M76 50h10M24 24l8 8M68 68l8 8M76 24l-8 8M32 68l-8 8"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 140 100" fill="none" stroke="${c}" stroke-width="1.7">
-        <path d="M12 64c18-16 36-16 54 0s36 16 62 0M12 80c18-16 36-16 54 0s36 16 62 0" stroke-opacity="0.55"/>
-      </svg>`,
-    update: (c) => `
-      <svg class="sa-tl" viewBox="0 0 140 150" fill="none" stroke="${c}" stroke-width="1.5">
-        <path d="M70 18c18 16 26 42 26 68H44c0-26 8-52 26-68z" fill="${c}" fill-opacity="0.08"/>
-        <circle cx="70" cy="56" r="8"/>
-        <path d="M44 74l-14 18h18M96 74l14 18H92"/>
-      </svg>
-      <svg class="sa-tr" viewBox="0 0 100 70" fill="none">
-        <rect x="10" y="16" width="80" height="36" rx="10" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.5"/>
-        <text x="50" y="40" text-anchor="middle" fill="#fff" font-family="Cairo,Inter,sans-serif" font-size="16" font-weight="900">NEW</text>
-      </svg>`,
-    maintenance: (c) => `
-      <svg class="sa-tl" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="1.6">
-        <circle cx="56" cy="56" r="24" fill="${c}" fill-opacity="0.1"/>
-        <circle cx="56" cy="56" r="9"/>
-        <circle cx="98" cy="86" r="15" stroke-opacity="0.65"/>
-      </svg>
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
-        <circle cx="50" cy="50" r="24" fill="${c}" fill-opacity="0.16"/>
-        <path d="M50 34v18l12 8"/>
-      </svg>`
-  };
-
   function applySeasonalMode(mode) {
     const m = String(mode || localStorage.getItem(SEASON_KEY) || 'normal').toLowerCase().trim();
     const valid = (m && m !== 'normal' && YLH_SEASONS[m]) ? m : 'normal';
     document.documentElement.setAttribute('data-season', valid);
     const oldBadge = document.getElementById('ylhSeasonStrip');
     if (oldBadge) oldBadge.remove();
-    let artEl = document.getElementById('ylhSeasonArt');
     const cfg = YLH_SEASONS[valid];
     if (!cfg || valid === 'normal') {
       document.documentElement.style.removeProperty('--season-accent');
-      if (artEl) artEl.remove();
       return;
     }
     document.documentElement.style.setProperty('--season-accent', cfg.accent);
-    const renderFn = YLH_SEASON_ART[valid];
-    if (renderFn && document.body) {
-      if (!artEl) {
-        artEl = document.createElement('div');
-        artEl.id = 'ylhSeasonArt';
-        artEl.setAttribute('aria-hidden', 'true');
-        document.body.insertBefore(artEl, document.body.firstChild);
-      }
-      artEl.innerHTML = renderFn(cfg.accent);
-    }
   }
 
   function applyPortalStateObject(d) {
@@ -865,14 +734,14 @@
     style.textContent = `
       #ylhNotifBell {
         position: fixed; bottom: 20px; right: 20px; z-index: 9990;
-        width: 46px; height: 46px; border-radius: 50%;
-        background: #111318; color: #f8fafc;
-        border: 1.5px solid rgba(239, 35, 60, 0.55);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        width: 48px; height: 48px; border-radius: 50%;
+        background: #ef233c; color: #ffffff;
+        border: 1.5px solid rgba(255, 255, 255, 0.28);
+        box-shadow: 0 10px 26px rgba(239, 35, 60, 0.52);
         display: inline-flex; align-items: center; justify-content: center;
-        cursor: pointer; transition: transform .16s ease, border-color .16s ease;
+        cursor: pointer; transition: transform .16s ease, filter .16s ease;
       }
-      #ylhNotifBell:hover { transform: translateY(-2px); border-color: #ef233c; }
+      #ylhNotifBell:hover { transform: translateY(-2px); filter: brightness(1.08); }
       #ylhNotifBadge {
         position: absolute; top: -4px; right: -4px;
         min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
@@ -927,7 +796,7 @@
     const panel = document.createElement('div');
     panel.id = 'ylhNotifPanel';
     panel.innerHTML = `
-      <div class="ynp-head"><span>الفرص والمنح الجديدة</span><span style="color:#ef233c;font-size:11px;">تحديث حي</span></div>
+      <div class="ynp-head"><span>إشعارات وتحديثات المنصة</span><span style="color:#ef233c;font-size:11px;">تحديث حي</span></div>
       <div class="ynp-list" id="ylhNotifList"><div style="color:#9ca3af;font-size:12px;text-align:center;padding:12px;">جاري تحميل أحدث الفرص...</div></div>
       <div class="ynp-foot">
         <a href="opportunities.html" class="ynp-btn solid">كل الفرص</a>
@@ -938,7 +807,16 @@
     document.body.appendChild(bell);
     document.body.appendChild(panel);
 
-    bell.addEventListener('click', () => {
+    panel.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', () => {
+      if (panel.classList.contains('open')) panel.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel.classList.contains('open')) panel.classList.remove('open');
+    });
+
+    bell.addEventListener('click', (e) => {
+      e.stopPropagation();
       const open = panel.classList.toggle('open');
       if (open && latestItems.length) {
         try { localStorage.setItem(SEEN_KEY, JSON.stringify(latestItems.map(x => x.OpportunityId || x.opportunityId))); } catch {}
@@ -980,7 +858,13 @@
 
       const list = document.getElementById('ylhNotifList');
       if (list) {
-        list.innerHTML = latestItems.slice(0, 6).map(x => {
+        const platformNews = [
+          { t: 'جديد: Interview Prep Studio', s: 'أسس HR + محاكاة بالصوت AI + تقرير PDF', u: 'interview-prep.html' },
+          { t: 'جديد: Certificates Hub', s: 'شهادات مصر (مجاني وبفلوس) + XP ومستويات', u: 'certificates.html' },
+          { t: 'تحديث: CV Builder & LinkedIn', s: 'مقاسات موبايل محسّنة + 3 خطوات واضحة', u: 'cv-builder.html' }
+        ];
+        const newsHtml = platformNews.map(n => `<a class="ynp-item" style="border-color:rgba(239,35,60,0.32);" href="${escH(n.u)}"><b style="color:#ef233c;">${escH(n.t)}</b><span>${escH(n.s)}</span></a>`).join('');
+        list.innerHTML = newsHtml + latestItems.slice(0, 5).map(x => {
           const title = x.TitleAr || x.titleAr || x.TitleEn || x.titleEn || '';
           const org = x.Organization || x.organization || '';
           const url = x.ApplyUrl || x.applyUrl || 'opportunities.html';
@@ -1123,467 +1007,3 @@
       return added;
     } catch (_) { return 0; }
   };
-
-/* =====================================================================
-   [AR] محرك الإشعارات الموحّد (Toasts) لكل صفحات المنصة
-   [EN] Unified Global Toast Engine — offline/online, copy, lang, API errors
-   ===================================================================== */
-(function () {
-  if (window.ylhToast) return;
-
-  const isAr = () => (document.documentElement.lang === 'ar') || (localStorage.getItem('ylh_lang_v1') === 'ar');
-
-  function ensureStack() {
-    let stack = document.getElementById('ylhToastStack');
-    if (!stack) {
-      stack = document.createElement('div');
-      stack.id = 'ylhToastStack';
-      stack.setAttribute('role', 'status');
-      stack.setAttribute('aria-live', 'polite');
-      document.body.appendChild(stack);
-    }
-    return stack;
-  }
-
-  let lastMsg = '';
-  let lastTs = 0;
-
-  window.ylhToast = function (msg, type = 'info', ms = 3200) {
-    if (!msg || !document.body) return;
-    const now = Date.now();
-    if (msg === lastMsg && now - lastTs < 900) return; // dedupe rapid repeats
-    lastMsg = msg;
-    lastTs = now;
-
-    const stack = ensureStack();
-    const el = document.createElement('div');
-    el.className = 'ylh-toast ' + type;
-    el.textContent = String(msg);
-    const dismiss = () => {
-      el.classList.add('out');
-      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 220);
-    };
-    el.addEventListener('click', dismiss);
-    stack.appendChild(el);
-    // keep max 3 toasts visible cleanly
-    while (stack.children.length > 3) stack.removeChild(stack.firstChild);
-    setTimeout(dismiss, ms);
-  };
-
-  // Mark global language toggle active so duplicate per-page EN/AR buttons stay hidden
-  document.addEventListener('DOMContentLoaded', () => {
-    const hasGlobalLang = Boolean(
-      document.getElementById('ylhLangToggle') ||
-      document.querySelector('.ylh-lang-switch, .ylh-lang-toggle, [data-ylh-lang]')
-    );
-    if (hasGlobalLang) {
-      document.documentElement.setAttribute('data-ylh-global-lang', '1');
-    }
-  });
-
-  // 1) Offline / Online notifications
-  window.addEventListener('offline', () => {
-    window.ylhToast(isAr() ? 'انقطع الاتصال بالإنترنت — شغّال محلياً' : 'You are offline — working locally', 'warn', 4200);
-  });
-  window.addEventListener('online', () => {
-    window.ylhToast(isAr() ? 'رجع الاتصال بالإنترنت ✓' : 'Back online ✓', 'success', 2800);
-  });
-
-  // 2) Language switch notification
-  let langInitDone = false;
-  setTimeout(() => { langInitDone = true; }, 600);
-  window.addEventListener('ylh:langchange', (ev) => {
-    if (!langInitDone) return;
-    const l = (ev && ev.detail && (ev.detail.lang || ev.detail)) || 'ar';
-    window.ylhToast(l === 'ar' ? 'تم التبديل للعربية' : 'Switched to English', 'info', 2000);
-  });
-
-  // 3) Clipboard copy confirmation toast (wraps writeText cleanly)
-  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-    const origWrite = navigator.clipboard.writeText.bind(navigator.clipboard);
-    navigator.clipboard.writeText = async function (text) {
-      const res = await origWrite(text);
-      window.ylhToast(isAr() ? 'تم النسخ للحافظة ✓' : 'Copied to clipboard ✓', 'success', 1900);
-      return res;
-    };
-  }
-
-  // 4) Friendly API error toast for youssefhub.tryasp.net only (never exposes raw traces)
-  if (typeof window.fetch === 'function') {
-    const origFetch = window.fetch.bind(window);
-    let lastNetToast = 0;
-    window.fetch = async function (...args) {
-      const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url) || '';
-      const isApi = url.includes('youssefhub.tryasp.net');
-      try {
-        const resp = await origFetch(...args);
-        if (isApi && resp.status >= 500) {
-          const now = Date.now();
-          if (now - lastNetToast > 6000) {
-            lastNetToast = now;
-            window.ylhToast(isAr() ? 'السيرفر بياخد نفسه — جرّب بعد لحظة' : 'Server is warming up — try again shortly', 'warn', 4000);
-          }
-        }
-        return resp;
-      } catch (err) {
-        if (isApi) {
-          const now = Date.now();
-          if (now - lastNetToast > 6000) {
-            lastNetToast = now;
-            window.ylhToast(isAr() ? 'تعذّر الاتصال بالسيرفر — شغّال أوفلاين مؤقتاً' : 'Cannot reach server — offline mode', 'error', 4200);
-          }
-        }
-        throw err;
-      }
-    };
-  }
-})();
-
-/* =====================================================================
-   [AR] محرك الـ Micro-interactions الموحّد (موجة ضغط + نسخ بصح + هزّة خطأ + لف العداد)
-   [EN] Unified v12 Micro-interactions Engine (Ripple, Copy Check, Shake, Counter Roll)
-   ===================================================================== */
-(function initYlhMicroInteractions() {
-  if (window.__YLH_MICRO_V12__) return;
-  window.__YLH_MICRO_V12__ = true;
-
-  // 1. Ripple click feedback on tactile controls
-  const RIPPLE_SEL = 'button, .tb-pill, .tb-back, .btn, .btn-red, .pill-btn, .ylh-tab-btn, .ylh-qs-card, .suite-card, .ylh-ai-fab';
-  document.addEventListener('pointerdown', (e) => {
-    const el = e.target && e.target.closest ? e.target.closest(RIPPLE_SEL) : null;
-    if (!el || el.disabled) return;
-    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
-    el.classList.add('ylh-ripple-host');
-    const rect = el.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height) * 0.45;
-    const dot = document.createElement('span');
-    dot.className = 'ylh-ripple-dot';
-    dot.style.width = dot.style.height = size + 'px';
-    dot.style.left = (e.clientX - rect.left - size / 2) + 'px';
-    dot.style.top = (e.clientY - rect.top - size / 2) + 'px';
-    el.appendChild(dot);
-    setTimeout(() => dot.remove(), 520);
-  }, { passive: true });
-
-  // 2. Public helpers: Copy check flash, Shake on error, Counter Roll
-  window.ylhFlashCopy = function (el, doneLabel) {
-    if (!el) return;
-    const oldTxt = el.textContent;
-    el.classList.add('ylh-copied', 'ylh-pop');
-    if (doneLabel) el.textContent = doneLabel;
-    setTimeout(() => {
-      el.classList.remove('ylh-copied', 'ylh-pop');
-      if (doneLabel) el.textContent = oldTxt;
-    }, 1500);
-  };
-
-  window.ylhShakeError = function (el) {
-    if (!el) return;
-    el.classList.remove('ylh-shake');
-    void el.offsetWidth;
-    el.classList.add('ylh-shake');
-    setTimeout(() => el.classList.remove('ylh-shake'), 420);
-  };
-
-  window.ylhRollNumber = function (el, target, suffix = '', duration = 650) {
-    if (!el) return;
-    const end = Number(target) || 0;
-    const start = Math.max(0, parseInt(el.textContent, 10) || 0);
-    if (start === end) { el.textContent = end + suffix; return; }
-    const t0 = performance.now();
-    function step(now) {
-      const p = Math.min(1, (now - t0) / duration);
-      const ease = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(start + (end - start) * ease) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  };
-})();
-
-
-/* [AR] v12 — توحيد أيقونة الوضع الليلي/النهاري SVG مودرن بدون إيموجي في كل الصفحات
-   [EN] v12 — Unified Modern SVG Sun/Moon Theme Icon Sync (Zero Emojis) */
-(function initYlhModernThemeIcons() {
-  if (window.__YLH_THEME_ICON_V12__) return;
-  window.__YLH_THEME_ICON_V12__ = true;
-
-  const SUN_SVG = '<svg class="ylh-ico ylh-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
-  const MOON_SVG = '<svg class="ylh-ico ylh-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
-
-  function isDarkNow() {
-    const html = document.documentElement;
-    if (html.getAttribute('data-theme') === 'light') return false;
-    if (html.getAttribute('data-theme') === 'dark') return true;
-    return html.classList.contains('dark');
-  }
-
-  function syncButtons() {
-    const dark = isDarkNow();
-    const btns = document.querySelectorAll('#themeBtn, #themeToggle, .ylh-theme-btn');
-    btns.forEach(btn => {
-      if (btn.id === 'themeToggle' && btn.querySelector('#themeIcon')) {
-        const ic = btn.querySelector('#themeIcon');
-        ic.innerHTML = dark ? SUN_SVG : MOON_SVG;
-        return;
-      }
-      btn.classList.add('ylh-theme-btn');
-      btn.innerHTML = dark ? SUN_SVG : MOON_SVG;
-      btn.setAttribute('title', dark ? 'Switch to Light Mode · الوضع النهاري' : 'Switch to Dark Mode · الوضع الليلي');
-      btn.setAttribute('aria-label', dark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      syncButtons();
-      document.addEventListener('click', (e) => {
-        if (e.target && e.target.closest('#themeBtn, #themeToggle, .ylh-theme-btn')) {
-          setTimeout(syncButtons, 20);
-        }
-      });
-    });
-  } else {
-    syncButtons();
-    document.addEventListener('click', (e) => {
-      if (e.target && e.target.closest('#themeBtn, #themeToggle, .ylh-theme-btn')) {
-        setTimeout(syncButtons, 20);
-      }
-    });
-  }
-  const mo = new MutationObserver(syncButtons);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
-})();
-
-
-/* =====================================================================
-   [AR] v13 — محرك اللوجوهات الحقيقية + مصغرات يوتيوب + معاينة الشهادات التفاعلية
-   [EN] v13 — Automatic Official Logos, YouTube Thumbnails & Live Cert Mockup
-   ===================================================================== */
-(function initYlhVisualCards() {
-  if (window.__YLH_VISUAL_V13__) return;
-  window.__YLH_VISUAL_V13__ = true;
-
-  function getHost(url) {
-    try { return new URL(url).hostname.replace(/^www\./, ''); } catch (_) { return ''; }
-  }
-  function getYtId(url) {
-    try {
-      const m = String(url || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
-      return m ? m[1] : '';
-    } catch (_) { return ''; }
-  }
-  function makeLogoNode(url, label) {
-    const host = getHost(url);
-    const wrap = document.createElement('span');
-    wrap.className = 'ylh-logo-wrap';
-    wrap.setAttribute('aria-hidden', 'true');
-    const initials = String(label || host || '•').trim().slice(0, 2).toUpperCase();
-    if (!host) {
-      wrap.innerHTML = '<span class="ylh-logo-fallback"></span>';
-      wrap.firstChild.textContent = initials;
-      return wrap;
-    }
-    const img = document.createElement('img');
-    img.className = 'ylh-logo-img';
-    img.loading = 'lazy';
-    img.alt = '';
-    img.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=64';
-    img.onerror = function () {
-      const fb = document.createElement('span');
-      fb.className = 'ylh-logo-fallback';
-      fb.textContent = initials;
-      wrap.innerHTML = '';
-      wrap.appendChild(fb);
-    };
-    wrap.appendChild(img);
-    return wrap;
-  }
-
-  function ensureCertModal() {
-    let m = document.getElementById('ylhCertModal');
-    if (m) return m;
-    m = document.createElement('div');
-    m.id = 'ylhCertModal';
-    m.setAttribute('role', 'dialog');
-    m.setAttribute('aria-modal', 'true');
-    m.innerHTML =
-      '<div class="ylh-cert-dialog">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">' +
-          '<strong style="font-size:0.98rem;">معاينة شكل الشهادة (تجريبي)</strong>' +
-          '<button type="button" id="ylhCertClose" style="background:var(--card-2,#171a21);border:1px solid var(--border,rgba(255,255,255,0.14));color:inherit;width:32px;height:32px;border-radius:999px;cursor:pointer;font-size:1.1rem;">×</button>' +
-        '</div>' +
-        '<label style="display:block;font-size:0.78rem;color:var(--muted,#9ca3af);margin-bottom:5px;font-weight:700;">اكتب اسمك وشوفه على الشهادة:</label>' +
-        '<input id="ylhCertNameInp" type="text" placeholder="Your Full Name" value="Your Name Here" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.15));background:var(--card-2,#171a21);color:inherit;font-family:inherit;font-size:0.9rem;font-weight:700;" />' +
-        '<div class="ylh-cert-paper">' +
-          '<div class="ylh-cert-issuer-row" id="ylhCertIssuerRow"></div>' +
-          '<div style="font-size:0.76rem;letter-spacing:0.14em;text-transform:uppercase;color:#64748b;font-weight:800;">Certificate of Completion</div>' +
-          '<div style="font-size:0.84rem;color:#475569;margin-top:8px;">This certifies that</div>' +
-          '<div class="ylh-cert-name-preview" id="ylhCertNameOut">Your Name Here</div>' +
-          '<div style="font-size:0.82rem;color:#475569;">has completed the official program</div>' +
-          '<div class="ylh-cert-title-preview" id="ylhCertTitleOut"></div>' +
-          '<div class="ylh-cert-meta-row">' +
-            '<span id="ylhCertDateOut"></span>' +
-            '<span id="ylhCertIdOut"></span>' +
-          '</div>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">' +
-          '<a id="ylhCertGoBtn" target="_blank" rel="noopener noreferrer" style="background:#ef233c;color:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;font-size:0.82rem;font-weight:800;">افتح رابط الشهادة الرسمي ↗</a>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(m);
-    m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
-    m.querySelector('#ylhCertClose').addEventListener('click', () => m.classList.remove('open'));
-    m.querySelector('#ylhCertNameInp').addEventListener('input', (e) => {
-      m.querySelector('#ylhCertNameOut').textContent = e.target.value.trim() || 'Your Name Here';
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && m.classList.contains('open')) m.classList.remove('open');
-    });
-    return m;
-  }
-
-  function openCertPreview(title, org, url) {
-    const m = ensureCertModal();
-    const issuerRow = m.querySelector('#ylhCertIssuerRow');
-    issuerRow.innerHTML = '';
-    issuerRow.appendChild(makeLogoNode(url, org));
-    const span = document.createElement('span');
-    span.textContent = org || getHost(url) || 'Official Issuer';
-    issuerRow.appendChild(span);
-    m.querySelector('#ylhCertTitleOut').textContent = title || 'Professional Certificate';
-    const d = new Date();
-    m.querySelector('#ylhCertDateOut').textContent = 'Sample Preview · ' + d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-    const code = 'ALMH-' + Math.abs((title || 'X').split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString(36).toUpperCase().slice(0, 6);
-    m.querySelector('#ylhCertIdOut').textContent = 'ID: ' + code;
-    const go = m.querySelector('#ylhCertGoBtn');
-    if (url) { go.href = url; go.style.display = 'inline-flex'; } else { go.style.display = 'none'; }
-    m.classList.add('open');
-  }
-  window.ylhOpenCertPreview = openCertPreview;
-
-  function enhanceAllCards() {
-    const path = (location.pathname || '').toLowerCase();
-
-    // 1. tools.html & websites.html — add official logo + domain trust pill
-    if (path.includes('tools.html') || path.includes('websites.html')) {
-      document.querySelectorAll('.card').forEach(card => {
-        if (card.dataset.ylhVis === '1') return;
-        const link = card.querySelector('a[href^="http"]');
-        const top = card.querySelector('.c-top');
-        const nameEl = card.querySelector('.c-name');
-        if (!link || !top || !nameEl) return;
-        card.dataset.ylhVis = '1';
-        const url = link.getAttribute('href');
-        const host = getHost(url);
-        const titleBlock = nameEl.parentElement;
-        if (titleBlock && !titleBlock.classList.contains('ylh-brand-head')) {
-          const wrap = document.createElement('div');
-          wrap.className = 'ylh-brand-head';
-          wrap.appendChild(makeLogoNode(url, nameEl.textContent));
-          titleBlock.parentNode.insertBefore(wrap, titleBlock);
-          wrap.appendChild(titleBlock);
-        }
-        if (host && titleBlock && !titleBlock.querySelector('.ylh-domain-pill')) {
-          const dp = document.createElement('div');
-          dp.className = 'ylh-domain-pill';
-          dp.textContent = host;
-          titleBlock.appendChild(dp);
-        }
-      });
-    }
-
-    // 2. opportunities.html — add real organization logo next to org-badge
-    if (path.includes('opportunities.html')) {
-      document.querySelectorAll('.opp-card').forEach(card => {
-        if (card.dataset.ylhVis === '1') return;
-        const link = card.querySelector('a[href^="http"]');
-        const badge = card.querySelector('.org-badge');
-        if (!link || !badge) return;
-        card.dataset.ylhVis = '1';
-        const logo = makeLogoNode(link.getAttribute('href'), badge.textContent);
-        logo.style.width = '24px'; logo.style.height = '24px'; logo.style.minWidth = '24px';
-        logo.style.marginInlineEnd = '6px';
-        badge.style.display = 'inline-flex';
-        badge.style.alignItems = 'center';
-        badge.style.gap = '6px';
-        badge.prepend(logo);
-      });
-    }
-
-    // 3. certificates.html — add issuer logo + "معاينة الشهادة" live mockup button
-    if (path.includes('certificates.html')) {
-      document.querySelectorAll('#certGrid article, #certGrid .card, #certGrid .cert-card').forEach(card => {
-        if (card.dataset.ylhVis === '1') return;
-        const link = card.querySelector('a[href^="http"]');
-        const h = card.querySelector('h3, h4, .c-title');
-        if (!link || !h) return;
-        card.dataset.ylhVis = '1';
-        const url = link.getAttribute('href');
-        const orgEl = card.querySelector('.org, .c-org, .muted, small');
-        const orgName = orgEl ? orgEl.textContent.trim() : getHost(url);
-        const head = document.createElement('div');
-        head.className = 'ylh-brand-head';
-        head.style.marginBottom = '6px';
-        head.appendChild(makeLogoNode(url, orgName));
-        h.parentNode.insertBefore(head, h);
-        head.appendChild(h);
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ylh-cert-preview-btn';
-        btn.textContent = 'معاينة الشهادة';
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          openCertPreview(h.textContent.trim(), orgName, url);
-        });
-        link.parentNode.insertBefore(btn, link);
-      });
-    }
-
-    // 4. resources.html — add real YouTube 16:9 thumbnail or platform logo
-    if (path.includes('resources.html')) {
-      document.querySelectorAll('.card, .res-card, article').forEach(card => {
-        if (card.dataset.ylhVis === '1') return;
-        const link = card.querySelector('a[href^="http"]');
-        if (!link) return;
-        card.dataset.ylhVis = '1';
-        const url = link.getAttribute('href');
-        const ytId = getYtId(url);
-        if (ytId) {
-          const tw = document.createElement('div');
-          tw.className = 'ylh-yt-thumb-wrap';
-          tw.innerHTML = '<img loading="lazy" alt="YouTube video preview" src="https://i.ytimg.com/vi/' + ytId + '/mqdefault.jpg" /><div class="ylh-yt-play"><span>▶</span></div>';
-          card.prepend(tw);
-        } else {
-          const titleEl = card.querySelector('h3, h4, .r-name, .c-name, strong');
-          if (titleEl && !titleEl.parentElement.classList.contains('ylh-brand-head')) {
-            const head = document.createElement('div');
-            head.className = 'ylh-brand-head';
-            head.style.marginBottom = '6px';
-            head.appendChild(makeLogoNode(url, titleEl.textContent));
-            titleEl.parentNode.insertBefore(head, titleEl);
-            head.appendChild(titleEl);
-          }
-        }
-      });
-    }
-  }
-
-  let timer = null;
-  function scheduleEnhance() {
-    clearTimeout(timer);
-    timer = setTimeout(enhanceAllCards, 120);
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      scheduleEnhance();
-      const mo = new MutationObserver(scheduleEnhance);
-      mo.observe(document.body, { childList: true, subtree: true });
-    });
-  } else {
-    scheduleEnhance();
-    const mo = new MutationObserver(scheduleEnhance);
-    mo.observe(document.body, { childList: true, subtree: true });
-  }
-})();
