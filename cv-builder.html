@@ -427,6 +427,22 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     }
     @media print { .cv-page-bar, #a4PageBreakLine { display: none !important; } }
 
+  
+    /* [AR] هوامش الصفحة + مؤشر فرق السكور + كود QR اختياري */
+    #a4Preview { padding: var(--cv-pad, 14mm 16mm) !important; }
+    #a4Preview .cv-sec { break-inside: avoid; page-break-inside: avoid; }
+    #atsDiffBadge {
+      display: none; margin-inline-start: 6px; padding: 1px 7px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; vertical-align: middle;
+    }
+    #atsDiffBadge.up { display: inline-block; background: rgba(34,197,94,0.16); color: #22c55e; border: 1px solid rgba(34,197,94,0.4); }
+    #atsDiffBadge.down { display: inline-block; background: rgba(239,35,60,0.16); color: #ef233c; border: 1px solid rgba(239,35,60,0.4); }
+    #cvQrImg {
+      display: none; width: 58px; height: 58px; border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.12); background: #fff; padding: 2px;
+      position: absolute; top: 12mm; inset-inline-end: 14mm;
+    }
+
   </style>
   <!-- [AR] وسوم مشاركة الروابط الكاملة (WhatsApp/Facebook/LinkedIn) | [EN] Complete Open Graph & Twitter Card tags -->
   <meta property="og:type" content="website" />
@@ -491,7 +507,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       <div class="score-hero">
         <div class="score-ring" id="atsRing">0</div>
         <div>
-          <div style="font-weight:800;font-size:0.96rem;">ATS Readiness Score <span id="atsGrade" style="color:var(--accent);"></span></div>
+          <div style="font-weight:800;font-size:0.96rem;">ATS Readiness Score <span id="atsGrade" style="color:var(--accent);"></span><span id="atsDiffBadge"></span></div>
           <div style="font-size:0.78rem;color:var(--muted);" id="atsHint">Fill your sections to maximize ATS parse quality and recruiter impact.</div>
         </div>
       </div>
@@ -557,6 +573,20 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
           </div>
           <div style="margin-top:6px;">
             <button type="button" class="mini-btn" id="cvFitOnePageBtn" style="width:100%;padding:6px 10px;">Fit to 1 Page · ضبط لصفحة واحدة</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:8px;">
+            <div>
+              <label for="cvMarginPreset" style="display:block;font-size:0.74rem;">Margins · هوامش الصفحة</label>
+              <select id="cvMarginPreset" class="pro-mini-select">
+                <option value="compact">Compact · ضيق</option>
+                <option value="normal" selected>Normal · متوسط</option>
+                <option value="spacious">Spacious · مريح</option>
+              </select>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.76rem;font-weight:700;cursor:pointer;padding:7px 9px;border-radius:9px;border:1px solid var(--border-strong);background:var(--card-2);margin:0;">
+              <input type="checkbox" id="cvQrToggle" />
+              QR
+            </label>
           </div>
 
           <label style="margin-top:10px;display:block;">Reorder Sections · ترتيب الأقسام</label>
@@ -771,6 +801,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       <article class="a4-page tpl-modern" id="a4Preview" dir="ltr">
         <div id="a4PageBreakLine"><span>Page 1 End (A4)</span></div>
         <header class="cv-head">
+          <img id="cvQrImg" alt="Portfolio QR" crossorigin="anonymous" />
           <h1 class="cv-name" id="pName"></h1>
           <div class="cv-role" id="pRole"></div>
           <div class="cv-contact" id="pContact"></div>
@@ -2354,5 +2385,74 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     });
   })();
   </script>
+
+  <script>
+  (function () {
+    // [AR] مؤشر فرق درجة ATS + تحكم الهوامش + كود QR اختياري للرابط
+    const MARGINS = { compact: '10mm 12mm', normal: '14mm 16mm', spacious: '20mm 22mm' };
+    let prevScore = null;
+    let diffTimer = null;
+
+    function applyMargin(val) {
+      const paper = document.getElementById('a4Preview');
+      if (paper) paper.style.setProperty('--cv-pad', MARGINS[val] || MARGINS.normal);
+      try { localStorage.setItem('ylh_cv_margin_v1', val); } catch (_) {}
+    }
+
+    function updateQr() {
+      const chk = document.getElementById('cvQrToggle');
+      const img = document.getElementById('cvQrImg');
+      if (!chk || !img) return;
+      try { localStorage.setItem('ylh_cv_qr_v1', chk.checked ? '1' : '0'); } catch (_) {}
+      if (!chk.checked) { img.style.display = 'none'; return; }
+      const rawLink = (typeof data !== 'undefined' && data && data.link ? data.link : '').split('|')[0].trim();
+      if (!rawLink) { img.style.display = 'none'; return; }
+      const fullUrl = /^https?:\/\//i.test(rawLink) ? rawLink : ('https://' + rawLink);
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=2&data=' + encodeURIComponent(fullUrl);
+      img.style.display = 'block';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const mSel = document.getElementById('cvMarginPreset');
+      const savedM = localStorage.getItem('ylh_cv_margin_v1') || 'normal';
+      if (mSel) {
+        mSel.value = savedM;
+        mSel.addEventListener('change', (e) => applyMargin(e.target.value));
+      }
+      applyMargin(savedM);
+
+      const qChk = document.getElementById('cvQrToggle');
+      if (qChk) {
+        qChk.checked = localStorage.getItem('ylh_cv_qr_v1') === '1';
+        qChk.addEventListener('change', updateQr);
+      }
+      document.getElementById('fLink')?.addEventListener('input', updateQr);
+      setTimeout(updateQr, 300);
+
+      // Live ATS score diff watcher
+      const ring = document.getElementById('atsRing');
+      const badge = document.getElementById('atsDiffBadge');
+      if (ring && badge) {
+        const check = () => {
+          const cur = parseInt((ring.textContent || '0').trim(), 10);
+          if (isNaN(cur)) return;
+          if (prevScore !== null && cur !== prevScore) {
+            const d = cur - prevScore;
+            badge.textContent = (d > 0 ? '+' : '') + d;
+            badge.className = d > 0 ? 'up' : 'down';
+            clearTimeout(diffTimer);
+            diffTimer = setTimeout(() => { badge.className = ''; badge.textContent = ''; }, 4500);
+          }
+          prevScore = cur;
+        };
+        setTimeout(check, 400);
+        try {
+          new MutationObserver(check).observe(ring, { childList: true, characterData: true, subtree: true });
+        } catch (_) {}
+      }
+    });
+  })();
+  </script>
+
 </body>
 </html>

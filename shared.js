@@ -1123,3 +1123,118 @@
       return added;
     } catch (_) { return 0; }
   };
+
+/* =====================================================================
+   [AR] محرك الإشعارات الموحّد (Toasts) لكل صفحات المنصة
+   [EN] Unified Global Toast Engine — offline/online, copy, lang, API errors
+   ===================================================================== */
+(function () {
+  if (window.ylhToast) return;
+
+  const isAr = () => (document.documentElement.lang === 'ar') || (localStorage.getItem('ylh_lang_v1') === 'ar');
+
+  function ensureStack() {
+    let stack = document.getElementById('ylhToastStack');
+    if (!stack) {
+      stack = document.createElement('div');
+      stack.id = 'ylhToastStack';
+      stack.setAttribute('role', 'status');
+      stack.setAttribute('aria-live', 'polite');
+      document.body.appendChild(stack);
+    }
+    return stack;
+  }
+
+  let lastMsg = '';
+  let lastTs = 0;
+
+  window.ylhToast = function (msg, type = 'info', ms = 3200) {
+    if (!msg || !document.body) return;
+    const now = Date.now();
+    if (msg === lastMsg && now - lastTs < 900) return; // dedupe rapid repeats
+    lastMsg = msg;
+    lastTs = now;
+
+    const stack = ensureStack();
+    const el = document.createElement('div');
+    el.className = 'ylh-toast ' + type;
+    el.textContent = String(msg);
+    const dismiss = () => {
+      el.classList.add('out');
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 220);
+    };
+    el.addEventListener('click', dismiss);
+    stack.appendChild(el);
+    // keep max 3 toasts visible cleanly
+    while (stack.children.length > 3) stack.removeChild(stack.firstChild);
+    setTimeout(dismiss, ms);
+  };
+
+  // Mark global language toggle active so duplicate per-page EN/AR buttons stay hidden
+  document.addEventListener('DOMContentLoaded', () => {
+    const hasGlobalLang = Boolean(
+      document.getElementById('ylhLangToggle') ||
+      document.querySelector('.ylh-lang-switch, .ylh-lang-toggle, [data-ylh-lang]')
+    );
+    if (hasGlobalLang) {
+      document.documentElement.setAttribute('data-ylh-global-lang', '1');
+    }
+  });
+
+  // 1) Offline / Online notifications
+  window.addEventListener('offline', () => {
+    window.ylhToast(isAr() ? 'انقطع الاتصال بالإنترنت — شغّال محلياً' : 'You are offline — working locally', 'warn', 4200);
+  });
+  window.addEventListener('online', () => {
+    window.ylhToast(isAr() ? 'رجع الاتصال بالإنترنت ✓' : 'Back online ✓', 'success', 2800);
+  });
+
+  // 2) Language switch notification
+  let langInitDone = false;
+  setTimeout(() => { langInitDone = true; }, 600);
+  window.addEventListener('ylh:langchange', (ev) => {
+    if (!langInitDone) return;
+    const l = (ev && ev.detail && (ev.detail.lang || ev.detail)) || 'ar';
+    window.ylhToast(l === 'ar' ? 'تم التبديل للعربية' : 'Switched to English', 'info', 2000);
+  });
+
+  // 3) Clipboard copy confirmation toast (wraps writeText cleanly)
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    const origWrite = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = async function (text) {
+      const res = await origWrite(text);
+      window.ylhToast(isAr() ? 'تم النسخ للحافظة ✓' : 'Copied to clipboard ✓', 'success', 1900);
+      return res;
+    };
+  }
+
+  // 4) Friendly API error toast for youssefhub.tryasp.net only (never exposes raw traces)
+  if (typeof window.fetch === 'function') {
+    const origFetch = window.fetch.bind(window);
+    let lastNetToast = 0;
+    window.fetch = async function (...args) {
+      const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url) || '';
+      const isApi = url.includes('youssefhub.tryasp.net');
+      try {
+        const resp = await origFetch(...args);
+        if (isApi && resp.status >= 500) {
+          const now = Date.now();
+          if (now - lastNetToast > 6000) {
+            lastNetToast = now;
+            window.ylhToast(isAr() ? 'السيرفر بياخد نفسه — جرّب بعد لحظة' : 'Server is warming up — try again shortly', 'warn', 4000);
+          }
+        }
+        return resp;
+      } catch (err) {
+        if (isApi) {
+          const now = Date.now();
+          if (now - lastNetToast > 6000) {
+            lastNetToast = now;
+            window.ylhToast(isAr() ? 'تعذّر الاتصال بالسيرفر — شغّال أوفلاين مؤقتاً' : 'Cannot reach server — offline mode', 'error', 4200);
+          }
+        }
+        throw err;
+      }
+    };
+  }
+})();

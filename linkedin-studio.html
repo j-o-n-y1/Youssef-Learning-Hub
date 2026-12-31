@@ -250,7 +250,73 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
         <div class="hook-list" id="hookList"></div>
       </div>
 
-      <div class="card">
+      <div class="card" style="margin-top:14px;" id="liAiCard">
+      <h2 style="font-size:0.96rem;margin:0 0 8px;">AI Post Helper · مساعد كتابة البوست بالـ AI</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <select id="liPostType" style="padding:8px 10px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-family:inherit;font-size:0.82rem;">
+          <option value="lesson">Lesson / Value · درس مفيد</option>
+          <option value="story">Personal Story · قصة شخصية</option>
+          <option value="project">Project Launch · إطلاق مشروع</option>
+          <option value="job">Open to Work · بحث عن شغل</option>
+        </select>
+        <button type="button" class="mini-btn" id="liInsertTplBtn" style="padding:8px 10px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-weight:700;cursor:pointer;font-size:0.82rem;">+ Insert Skeleton</button>
+      </div>
+      <input type="text" id="liAiIdea" placeholder="اكتب فكرة البوست في سطر واحد (مثلاً: أول مشروع SQL خلصته)" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-family:inherit;font-size:0.83rem;margin-bottom:8px;" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" id="liCopyAiBtn" style="padding:9px 10px;border-radius:10px;border:none;background:var(--accent,#ef233c);color:#fff;font-weight:800;cursor:pointer;font-family:inherit;font-size:0.82rem;">Copy AI Prompt</button>
+        <button type="button" id="liOpenAiBtn" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-weight:700;cursor:pointer;font-family:inherit;font-size:0.82rem;">Open AI Assistant</button>
+      </div>
+      <button type="button" id="liCarouselBtn" style="width:100%;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px dashed var(--accent-border,rgba(239,35,60,.45));background:rgba(239,35,60,.08);color:var(--ink,#fff);font-weight:700;cursor:pointer;font-family:inherit;font-size:0.82rem;">+ Generate Carousel Outline · هيكل كاروسيل</button>
+      <div id="liAiMsg" style="display:none;margin-top:6px;font-size:0.76rem;color:#22c55e;font-weight:700;"></div>
+    </div>
+
+    <!-- [AR] مولّد أول كومنت + مقارنة هوكين A/B + متابعة حالة البوست -->
+    <div class="card" style="margin-top:14px;" id="liProExtrasCard">
+      <h2 style="font-size:0.96rem;margin:0 0 8px;">First Comment, Hook A/B &amp; Status · أدوات الاحتراف</h2>
+
+      <label for="liFirstCommentBox" style="display:block;font-size:0.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">First Comment (حط الروابط هنا عشان الـ Reach)</label>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input type="text" id="liFirstCommentBox" placeholder="مثال: رابط المشروع أو الـ CV..." style="flex:1;padding:8px 10px;border-radius:9px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-family:inherit;font-size:0.81rem;" />
+        <button type="button" id="liCopyCommentBtn" style="padding:8px 12px;border-radius:9px;border:none;background:var(--accent,#ef233c);color:#fff;font-weight:800;font-size:0.78rem;cursor:pointer;white-space:nowrap;">Copy</button>
+      </div>
+
+      <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">Hook A / B Comparator (الأفضل أقل من 210 حرف)</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <textarea id="liHookA" rows="2" placeholder="Hook A..." style="width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-family:inherit;font-size:0.78rem;resize:vertical;"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--muted);">
+            <span id="liHookACount">0 / 210</span>
+            <button type="button" id="liUseHookABtn" style="padding:3px 8px;border-radius:7px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-weight:700;cursor:pointer;font-size:0.72rem;">Use A</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <textarea id="liHookB" rows="2" placeholder="Hook B..." style="width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-family:inherit;font-size:0.78rem;resize:vertical;"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--muted);">
+            <span id="liHookBCount">0 / 210</span>
+            <button type="button" id="liUseHookBBtn" style="padding:3px 8px;border-radius:7px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-weight:700;cursor:pointer;font-size:0.72rem;">Use B</button>
+          </div>
+        </div>
+      </div>
+
+      <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">Content Planner · حالة البوست وخطة الأسبوع</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+        <select id="liStatusSel" style="padding:7px 9px;border-radius:9px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-family:inherit;font-size:0.79rem;">
+          <option value="Idea">Idea · فكرة</option>
+          <option value="Ready">Ready · جاهز للنشر</option>
+          <option value="Published">Published · تم النشر</option>
+        </select>
+        <select id="liDaySel" style="padding:7px 9px;border-radius:9px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-family:inherit;font-size:0.79rem;">
+          <option value="Sun">Sunday · الأحد</option>
+          <option value="Tue">Tuesday · الثلاثاء</option>
+          <option value="Thu">Thursday · الخميس</option>
+          <option value="Sat">Saturday · السبت</option>
+        </select>
+        <button type="button" id="liAddPlanBtn" style="padding:7px 11px;border-radius:9px;border:none;background:var(--accent,#ef233c);color:#fff;font-weight:800;font-size:0.78rem;cursor:pointer;">+ Save to Plan</button>
+      </div>
+      <div id="liPlanList" style="display:flex;flex-direction:column;gap:5px;font-size:0.77rem;"></div>
+    </div>
+
+    <div class="card">
         <h2>Headline Generator · مولّد عنوان البروفايل</h2>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <input id="hlRole" placeholder="Target Role · الوظيفة (مثال: Data Analyst)" />
@@ -285,6 +351,12 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
         <span class="score-pill" id="postScore">0 / 100</span>
       </div>
       <ul class="checks" id="scoreChecks"></ul>
+      <div style="display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+        <button type="button" id="liViewMobileBtn" style="padding:5px 10px;border-radius:8px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-size:0.75rem;font-weight:700;cursor:pointer;">Mobile Feed</button>
+        <button type="button" id="liViewDesktopBtn" style="padding:5px 10px;border-radius:8px;border:1px solid var(--accent,#ef233c);background:var(--accent,#ef233c);color:#fff;font-size:0.75rem;font-weight:700;cursor:pointer;">Desktop Feed</button>
+        <button type="button" id="liToggleSeeMoreBtn" style="padding:5px 10px;border-radius:8px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-size:0.75rem;font-weight:700;cursor:pointer;">Toggle ...see more</button>
+      </div>
+      <div id="liReachBox" style="margin-top:10px;padding:9px 11px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.12));background:var(--card-2,rgba(255,255,255,.03));font-size:0.78rem;line-height:1.55;"></div>
     </aside>
   </main>
 
@@ -353,11 +425,15 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     document.getElementById('bulletBtn').onclick = () => { inp.value += (inp.value.endsWith('\n') || !inp.value ? '' : '\n') + '• '; inp.focus(); update(); };
     document.getElementById('arrowBtn').onclick = () => { inp.value += (inp.value.endsWith('\n') || !inp.value ? '' : '\n') + '→ '; inp.focus(); update(); };
     document.getElementById('ctaBtn').onclick = () => { inp.value += '\n\nWhat do you think — which step helped you the most? Drop it below!'; update(); };
-    document.getElementById('clearBtn').onclick = () => { inp.value = ''; update(); };
+    document.getElementById('clearBtn').onclick = () => {
+      if (!inp.value.trim()) return;
+      const ar = document.documentElement.lang === 'ar';
+      if (!confirm(ar ? 'مسح البوست بالكامل؟' : 'Clear the current post?')) return;
+      inp.value = ''; update();
+    };
     document.getElementById('dirBtn').onclick = () => {
-      inp.dir = inp.dir === 'rtl' ? 'ltr' : 'rtl';
-      document.getElementById('previewBefore').dir = inp.dir;
-      document.getElementById('previewAfter').dir = inp.dir;
+      const nextLang = (document.documentElement.lang === 'ar') ? 'en' : 'ar';
+      if (typeof window.applyLiUiLang === 'function') window.applyLiUiLang(nextLang);
     };
 
     /* Hashtags chips */
@@ -485,5 +561,334 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
   <!-- [AR] زر مساعد الذكاء الاصطناعي الموحّد (ثابت في كل الصفحات) | [EN] Unified Global AI Assistant FAB -->
   <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow:0 10px 28px rgba(239,35,60,0.45);cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
   <script src="shared.js?v=10"></script>
+
+  <script>
+  (function () {
+    // [AR] محرك الترجمة الكامل عربي/إنجليزي + مساعد AI + قوالب البوستات الجاهزة
+    const MAP = [
+      ['Home', 'الرئيسية'],
+      ['LinkedIn Posts', 'استوديو بوستات LinkedIn'],
+      ['Save Draft', 'حفظ مسودة'],
+      ['Light', 'فاتح'],
+      ['Dark', 'داكن'],
+      ['Copy Post', 'نسخ البوست'],
+      ['• Bullet', '• نقطة'],
+      ['→ Step', '→ خطوة'],
+      ['+ CTA Question', '+ سؤال تفاعل'],
+      ['Clear', 'مسح'],
+      ['+ Insert Skeleton', '+ إدراج قالب جاهز'],
+      ['Copy AI Prompt', 'نسخ برومبت AI'],
+      ['Open AI Assistant', 'فتح مساعد AI'],
+      ['English Hooks', 'هوكات إنجليزية'],
+      ['Generate 3 Headlines', 'توليد 3 عناوين'],
+      ['Load', 'تحميل'],
+      ['Del', 'حذف']
+    ];
+    const norm = s => s.replace(/\s+/g, ' ').trim();
+    const enToAr = new Map(MAP.map(([e, a]) => [norm(e), a]));
+    const origText = new WeakMap();
+
+    const SKELETONS = {
+      ar: {
+        lesson: 'معظم الناس بتقع في غلطة واحدة في [الموضوع]...\n\nبعد تجربة عملية الأسبوع ده، ده اللي فعلاً بيفرق:\n\n→ الخطوة 1: ...\n→ الخطوة 2: ...\n→ الخطوة 3: ...\n\nالخلاصة: [جملة واحدة مركزة].\n\nإنت بتعمل إيه لما تقابلك المشكلة دي؟ شاركني في الكومنتات 👇',
+        story: 'من كام شهر كنت واقف عند نفس النقطة دي...\n\n[اكتب الموقف أو المشكلة في سطرين].\n\nبس أول ما قررت أجرّب [الحل]:\n• النتيجة الأولى: ...\n• النتيجة التانية: ...\n\nالدرس اللي طلعت بيه: [درس واضح].\n\nمرّيت بنفس التجربة قبل كده؟',
+        project: 'فرحان إني أشارككم مشروع جديد خلصته: [اسم المشروع] 🚀\n\nالمشكلة اللي بيحلها:\n[سطر واحد واضح].\n\nإيه اللي بنيته:\n• ميزة 1\n• ميزة 2\n• النتيجة / الأداء\n\nالأدوات: [SQL / Excel / HTML / ...].\n\nلو عندك أي ملاحظة أو نصيحة للتطوير هيسعدني أسمعها!',
+        job: 'جاهز للخطوة الجاية في مجالي 🎯\n\nأنا [اسمك / تخصصك] وبدور حالياً على فرصة في [المسمى الوظيفي].\n\nاللي أقدر أقدّمه لفريقك:\n• مهارة 1 + مثال عملي\n• مهارة 2 + مثال عملي\n• مهارة 3 + مثال عملي\n\nلو تعرف فرصة مناسبة أو تقدر تعمل Share للبوست، شكراً ليك مقدماً!'
+      },
+      en: {
+        lesson: 'Most beginners make one simple mistake with [Topic]...\n\nAfter testing it this week, here is what actually works:\n\n→ Step 1: ...\n→ Step 2: ...\n→ Step 3: ...\n\nBottom line: [One sharp takeaway].\n\nWhat is your approach to this? Let me know below 👇',
+        story: 'A few months ago, I was stuck at the exact same point...\n\n[Describe the challenge in 2 short lines].\n\nThen I changed one thing: [Action].\n• Outcome 1\n• Outcome 2\n\nMy biggest lesson: [Clear takeaway].\n\nHave you been through something similar?',
+        project: 'Excited to share a new project I just built: [Project Name] 🚀\n\nThe problem it solves:\n[One crisp sentence].\n\nWhat I built:\n• Feature 1\n• Feature 2\n• Measurable result\n\nStack: [SQL / Excel / JS / ...].\n\nFeedback and ideas are always welcome!',
+        job: 'Open to my next opportunity in [Target Role] 🎯\n\nI am a [Major / Role] focused on practical execution and measurable results.\n\nWhat I bring to the team:\n• Skill 1 + proof\n• Skill 2 + proof\n• Skill 3 + proof\n\nIf you know of an opening or can share this post, I would truly appreciate it!'
+      }
+    };
+
+    function applyTextLang(lang) {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          if (['SCRIPT', 'STYLE', 'TEXTAREA'].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
+          if (p.id === 'previewBefore' || p.id === 'previewAfter' || p.id === 'dirBtn') return NodeFilter.FILTER_REJECT;
+          if (!norm(node.nodeValue || '')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!origText.has(n)) origText.set(n, n.nodeValue);
+        const raw = origText.get(n);
+        const k = norm(raw);
+        if (enToAr.has(k)) {
+          n.nodeValue = lang === 'ar'
+            ? raw.replace(raw.trim(), enToAr.get(k))
+            : raw.replace(raw.trim(), k);
+        } else if (k.includes(' · ')) {
+          const [enP, arP] = k.split(' · ');
+          if (enP && arP) {
+            n.nodeValue = lang === 'ar'
+              ? raw.replace(raw.trim(), arP)
+              : raw.replace(raw.trim(), enP);
+          }
+        }
+      }
+    }
+
+    function applyLiUiLang(lang) {
+      const next = lang === 'ar' ? 'ar' : 'en';
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+      try { localStorage.setItem('ylh_lang_v1', next); } catch (_) {}
+      const postDir = next === 'ar' ? 'rtl' : 'ltr';
+      ['postInput', 'previewBefore', 'previewAfter'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.dir = postDir;
+      });
+      const dirBtn = document.getElementById('dirBtn');
+      if (dirBtn) dirBtn.textContent = next === 'ar' ? 'AR (RTL)' : 'EN (LTR)';
+      applyTextLang(next);
+    }
+
+    window.applyLiUiLang = applyLiUiLang;
+    window.addEventListener('ylh:langchange', (ev) => {
+      const l = (ev && ev.detail && (ev.detail.lang || ev.detail)) || 'en';
+      applyLiUiLang(l === 'ar' ? 'ar' : 'en');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Wire Insert Skeleton
+      document.getElementById('liInsertTplBtn')?.addEventListener('click', () => {
+        const lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+        const t = document.getElementById('liPostType')?.value || 'lesson';
+        const inp = document.getElementById('postInput');
+        if (!inp) return;
+        inp.value = SKELETONS[lang][t] || SKELETONS[lang].lesson;
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+
+      // Wire Copy AI Prompt
+      const msg = document.getElementById('liAiMsg');
+      document.getElementById('liCopyAiBtn')?.addEventListener('click', async () => {
+        const ar = document.documentElement.lang === 'ar';
+        const type = document.getElementById('liPostType')?.value || 'lesson';
+        const idea = (document.getElementById('liAiIdea')?.value || '').trim() || 'تجربة عملية أو مهارة اتعلمتها مؤخراً';
+        const prompt = ar
+          ? `اكتبلي بوست LinkedIn احترافي بأسلوب طبيعي (بدون كليشيهات AI) من نوع "${type}" عن: ${idea}.\nالشروط: هوك قوي في أول سطرين قبل "عرض المزيد"، فقرات قصيرة سهلة القراءة على الموبايل، سؤال تفاعل في الآخر، و3-4 هاشتاجات مناسبة بس.`
+          : `Write a natural, human-sounding LinkedIn post (no AI clichés) of type "${type}" about: ${idea}.\nRules: strong 2-line hook before "see more", crisp scannable lines for mobile, engaging closing question, and 3-4 relevant hashtags only.`;
+        try { await navigator.clipboard.writeText(prompt); } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = prompt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+        if (msg) {
+          msg.style.display = 'block';
+          msg.textContent = ar ? 'تم نسخ البرومبت — الصقه في مساعد AI' : 'Prompt copied — paste into AI Assistant';
+          setTimeout(() => { msg.style.display = 'none'; }, 3500);
+        }
+      });
+
+      // Wire Open AI Assistant
+      document.getElementById('liOpenAiBtn')?.addEventListener('click', () => {
+        const fab = document.getElementById('ylhAiFab') || document.querySelector('.ylh-ai-fab');
+        if (fab) fab.click();
+        else window.open('https://gemini.google.com/', '_blank', 'noopener');
+      });
+
+      let init = 'en';
+      try {
+        const s = localStorage.getItem('ylh_lang_v1');
+        if (s === 'ar' || s === 'en') init = s;
+      } catch (_) {}
+      setTimeout(() => applyLiUiLang(init), 80);
+    });
+  })();
+  </script>
+
+
+  <script>
+  (function () {
+    // [AR] إضافات 10/10 لاستوديو LinkedIn: فحص الـ Reach الذكي + معاينة موبايل/ديسكتوب + زر عرض المزيد + هيكل كاروسيل
+    const isAr = () => document.documentElement.lang === 'ar';
+    const AI_CLICHES = [
+      'in today\'s fast-paced world', 'game-changer', 'game changer', 'delve', 'unlock your potential',
+      'leverage', 'synergy', 'testament to', 'في عالمنا المتسارع', 'رحلة ملهمة', 'مفتاح النجاح السحري'
+    ];
+
+    function runReachCheck() {
+      const box = document.getElementById('liReachBox');
+      const inp = document.getElementById('postInput');
+      if (!box || !inp) return;
+      const txt = inp.value || '';
+      const ar = isAr();
+      if (!txt.trim()) {
+        box.innerHTML = `<span style="color:var(--muted);">${ar ? 'اكتب بوستك عشان نفحص الـ Reach والجودة فوراً.' : 'Start typing to run live Reach & quality checks.'}</span>`;
+        return;
+      }
+      const tips = [];
+      const hasUrl = /https?:\/\//i.test(txt);
+      const tags = (txt.match(/#[\p{L}0-9_]+/gu) || []).length;
+      const firstBlock = txt.slice(0, 210);
+      const hasQuestion = /[?؟]/.test(txt);
+      const hitCliche = AI_CLICHES.find(c => txt.toLowerCase().includes(c));
+
+      if (hasUrl) tips.push(ar ? '⚠️ فيه رابط خارجي جوه البوست — LinkedIn بيقلّل الوصول، حطه في أول كومنت أحسن.' : '⚠️ External link detected — consider moving it to the first comment for better reach.');
+      if (tags > 5) tips.push(ar ? `⚠️ عندك ${tags} هاشتاج — الأفضل بين 3 و5 بس.` : `⚠️ ${tags} hashtags found — stick to 3–5 focused hashtags.`);
+      if (!hasQuestion) tips.push(ar ? '💡 مفيش سؤال في الآخر — أضف سؤال بسيط يشجّع الكومنتات.' : '💡 No closing question — add a short question to boost comments.');
+      if (hitCliche) tips.push(ar ? `🤖 لقينا جملة شبه AI ("${hitCliche}") — غيّرها بأسلوبك الطبيعي.` : `🤖 Possible AI cliché ("${hitCliche}") — rewrite in your natural voice.`);
+      if (firstBlock.length >= 200 && !/\n/.test(firstBlock.slice(0, 140))) {
+        tips.push(ar ? '📏 أول سطرين طوال — اقسمهم سطر قصير قبل "عرض المزيد".' : '📏 Dense opening — add a line break inside the first 2 lines before "...see more".');
+      }
+
+      if (!tips.length) {
+        box.innerHTML = `<span style="color:#22c55e;font-weight:700;">${ar ? '✓ بوست ممتاز وجاهز للنشر (هوك نظيف، بدون روابط مضرّة، وفيه تفاعل).' : '✓ Great reach structure (clean hook, safe links, engagement cue).'}</span>`;
+      } else {
+        box.innerHTML = tips.map(t => `<div style="margin-bottom:3px;">${t}</div>`).join('');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const inp = document.getElementById('postInput');
+      const after = document.getElementById('previewAfter');
+      const fold = document.getElementById('foldLine');
+      const mobBtn = document.getElementById('liViewMobileBtn');
+      const deskBtn = document.getElementById('liViewDesktopBtn');
+      const seeBtn = document.getElementById('liToggleSeeMoreBtn');
+      const previewCard = (after && after.closest('.card, .preview-card, section')) || (after && after.parentElement);
+
+      let expanded = false;
+      function syncSeeMore() {
+        if (!after) return;
+        after.style.display = expanded ? 'block' : 'none';
+        if (seeBtn) seeBtn.textContent = isAr()
+          ? (expanded ? 'إخفاء التكملة' : 'عرض المزيد ...')
+          : (expanded ? 'Show less' : 'Toggle ...see more');
+      }
+      if (seeBtn) {
+        seeBtn.addEventListener('click', () => { expanded = !expanded; syncSeeMore(); });
+      }
+      if (fold) {
+        fold.style.cursor = 'pointer';
+        fold.addEventListener('click', () => { expanded = !expanded; syncSeeMore(); });
+      }
+
+      mobBtn?.addEventListener('click', () => {
+        if (previewCard) { previewCard.style.maxWidth = '360px'; previewCard.style.margin = '0 auto'; }
+        mobBtn.style.background = 'var(--accent,#ef233c)'; mobBtn.style.color = '#fff'; mobBtn.style.borderColor = 'var(--accent,#ef233c)';
+        if (deskBtn) { deskBtn.style.background = 'var(--card-2,#181b22)'; deskBtn.style.color = 'var(--ink,#fff)'; deskBtn.style.borderColor = 'var(--border-strong,rgba(255,255,255,.16))'; }
+      });
+      deskBtn?.addEventListener('click', () => {
+        if (previewCard) { previewCard.style.maxWidth = ''; previewCard.style.margin = ''; }
+        deskBtn.style.background = 'var(--accent,#ef233c)'; deskBtn.style.color = '#fff'; deskBtn.style.borderColor = 'var(--accent,#ef233c)';
+        if (mobBtn) { mobBtn.style.background = 'var(--card-2,#181b22)'; mobBtn.style.color = 'var(--ink,#fff)'; mobBtn.style.borderColor = 'var(--border-strong,rgba(255,255,255,.16))'; }
+      });
+
+      document.getElementById('liCarouselBtn')?.addEventListener('click', () => {
+        const idea = (document.getElementById('liAiIdea')?.value || '').trim() || (isAr() ? 'موضوعك الأساسي' : 'Your Main Topic');
+        const ar = isAr();
+        const outline = ar
+          ? `Slide 1 (Hook): عنوان قوي عن ${idea} يوقف السكرول\nSlide 2 (المشكلة): ليه معظم الناس بتغلط هنا؟\nSlide 3 (الخطوة 1): أول حل عملي واضح\nSlide 4 (الخطوة 2): تاني خطوة مع مثال أو رقم\nSlide 5 (الخطوة 3): أداة أو نصيحة سريعة\nSlide 6 (الخلاصة): أهم جملة يحفظوها\nSlide 7 (CTA): احفظ البوست وشارك رأيك في الكومنتات`
+          : `Slide 1 (Hook): Bold promise about ${idea}\nSlide 2 (Problem): The common mistake most people make\nSlide 3 (Step 1): First actionable move\nSlide 4 (Step 2): Second move with a concrete example\nSlide 5 (Step 3): Quick tool or shortcut\nSlide 6 (Summary): One-line takeaway\nSlide 7 (CTA): Save this post & comment your take`;
+        if (inp) {
+          inp.value = outline;
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      });
+
+      inp?.addEventListener('input', runReachCheck);
+      window.addEventListener('ylh:langchange', () => setTimeout(() => { runReachCheck(); syncSeeMore(); }, 90));
+      setTimeout(() => { runReachCheck(); }, 180);
+    });
+  })();
+  </script>
+
+
+  <script>
+  (function () {
+    // [AR] أدوات LinkedIn الاحترافية: أول كومنت + مقارنة هوكين A/B + تقويم النشر الأسبوعي
+    const PLAN_KEY = 'ylh_li_plan_v1';
+    const isAr = () => document.documentElement.lang === 'ar';
+
+    function loadPlan() {
+      try { const a = JSON.parse(localStorage.getItem(PLAN_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+      catch (_) { return []; }
+    }
+    function savePlan(arr) {
+      try { localStorage.setItem(PLAN_KEY, JSON.stringify(arr)); } catch (_) {}
+    }
+    function renderPlan() {
+      const box = document.getElementById('liPlanList');
+      if (!box) return;
+      const items = loadPlan();
+      if (!items.length) {
+        box.innerHTML = `<span style="color:var(--muted);">${isAr() ? 'لسه ما حفظتش خطة نشر.' : 'No planned posts yet.'}</span>`;
+        return;
+      }
+      box.innerHTML = '';
+      items.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;border-radius:8px;border:1px solid var(--border-strong,rgba(255,255,255,.12));background:var(--card-2,rgba(255,255,255,.03));';
+        const color = it.status === 'Published' ? '#22c55e' : (it.status === 'Ready' ? '#f59e0b' : '#94a3b8');
+        row.innerHTML = `<div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;"><strong style="color:${color};">[${it.status}]</strong> ${it.day}: ${it.title}</div>`;
+        const del = document.createElement('button');
+        del.type = 'button'; del.textContent = '✕';
+        del.style.cssText = 'border:none;background:none;color:var(--muted);cursor:pointer;font-size:0.8rem;';
+        del.onclick = () => { const arr = loadPlan(); arr.splice(idx, 1); savePlan(arr); renderPlan(); };
+        row.appendChild(del);
+        box.appendChild(row);
+      });
+    }
+
+    function applyHook(txt) {
+      const inp = document.getElementById('postInput');
+      if (!inp || !txt.trim()) return;
+      const parts = inp.value.split(/\n\n+/);
+      if (parts.length > 1) parts[0] = txt.trim();
+      else parts.unshift(txt.trim());
+      inp.value = parts.join('\n\n');
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      if (typeof window.ylhToast === 'function') window.ylhToast(isAr() ? 'تم تطبيق الهوك ✓' : 'Hook applied ✓', 'success', 2000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('liCopyCommentBtn')?.addEventListener('click', async () => {
+        const val = (document.getElementById('liFirstCommentBox')?.value || '').trim();
+        if (!val) return;
+        try { await navigator.clipboard.writeText(val); } catch (_) {}
+        if (typeof window.ylhToast === 'function') window.ylhToast(isAr() ? 'تم نسخ أول كومنت ✓' : 'First comment copied ✓', 'success', 2200);
+      });
+
+      const hA = document.getElementById('liHookA');
+      const hB = document.getElementById('liHookB');
+      const cA = document.getElementById('liHookACount');
+      const cB = document.getElementById('liHookBCount');
+      const updCount = (el, out) => {
+        if (!el || !out) return;
+        const len = (el.value || '').length;
+        out.textContent = len + ' / 210';
+        out.style.color = len > 210 ? '#ef233c' : (len > 0 ? '#22c55e' : 'var(--muted)');
+      };
+      hA?.addEventListener('input', () => updCount(hA, cA));
+      hB?.addEventListener('input', () => updCount(hB, cB));
+      document.getElementById('liUseHookABtn')?.addEventListener('click', () => applyHook(hA?.value || ''));
+      document.getElementById('liUseHookBBtn')?.addEventListener('click', () => applyHook(hB?.value || ''));
+
+      document.getElementById('liAddPlanBtn')?.addEventListener('click', () => {
+        const inp = document.getElementById('postInput');
+        const firstLine = ((inp?.value || '').trim().split('\n')[0] || 'LinkedIn Post').slice(0, 48);
+        const status = document.getElementById('liStatusSel')?.value || 'Idea';
+        const day = document.getElementById('liDaySel')?.value || 'Sun';
+        const arr = loadPlan();
+        arr.unshift({ title: firstLine, status, day });
+        savePlan(arr.slice(0, 20));
+        renderPlan();
+        if (typeof window.ylhToast === 'function') window.ylhToast(isAr() ? 'تمت الإضافة لخطة النشر ✓' : 'Added to content plan ✓', 'success', 2000);
+      });
+
+      renderPlan();
+    });
+  })();
+  </script>
+
 </body>
 </html>
