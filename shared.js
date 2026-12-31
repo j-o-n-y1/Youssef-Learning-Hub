@@ -570,50 +570,16 @@
 
   function applySeasonalMode(mode) {
     const m = String(mode || localStorage.getItem(SEASON_KEY) || 'normal').toLowerCase().trim();
-    document.documentElement.setAttribute('data-season', YLH_SEASONS[m] ? m : 'normal');
+    const valid = (m && m !== 'normal' && YLH_SEASONS[m]) ? m : 'normal';
+    document.documentElement.setAttribute('data-season', valid);
     const oldBadge = document.getElementById('ylhSeasonStrip');
-    const cfg = YLH_SEASONS[m];
-    if (!cfg || m === 'normal') {
-      if (oldBadge) oldBadge.remove();
+    if (oldBadge) oldBadge.remove();
+    const cfg = YLH_SEASONS[valid];
+    if (!cfg || valid === 'normal') {
       document.documentElement.style.removeProperty('--season-accent');
       return;
     }
     document.documentElement.style.setProperty('--season-accent', cfg.accent);
-    const dismissKey = 'ylh_season_dismissed_' + m;
-    if (sessionStorage.getItem(dismissKey) === '1') {
-      if (oldBadge) oldBadge.remove();
-      return;
-    }
-    let strip = oldBadge;
-    if (!strip) {
-      strip = document.createElement('div');
-      strip.id = 'ylhSeasonStrip';
-      strip.className = 'ylh-season-strip';
-      strip.setAttribute('role', 'status');
-      document.body.insertBefore(strip, document.body.firstChild);
-    }
-    const isEn = (document.documentElement.lang || 'ar').toLowerCase().startsWith('en');
-    strip.setAttribute('dir', isEn ? 'ltr' : 'rtl');
-    strip.style.setProperty('--s-accent', cfg.accent);
-    strip.style.setProperty('--s-bg', cfg.bg);
-    strip.style.setProperty('--s-border', cfg.border);
-    strip.innerHTML =
-      '<div class="ylh-season-inner">' +
-        '<span class="ylh-season-ico" aria-hidden="true">' +
-          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + cfg.icon + '</svg>' +
-        '</span>' +
-        '<span class="ylh-season-text">' + (isEn ? cfg.en : cfg.ar) + '</span>' +
-        '<button type="button" class="ylh-season-close" aria-label="Close" title="إخفاء">' +
-          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
-        '</button>' +
-      '</div>';
-    const closeBtn = strip.querySelector('.ylh-season-close');
-    if (closeBtn) {
-      closeBtn.onclick = () => {
-        try { sessionStorage.setItem(dismissKey, '1'); } catch (_) {}
-        strip.remove();
-      };
-    }
   }
 
   function applyPortalStateObject(d) {
@@ -967,7 +933,7 @@
       status.style.color = '#9aa3b2';
       status.textContent = 'جاري الإرسال...';
       try {
-        const token = localStorage.getItem('ylh_auth_token') || localStorage.getItem('ylh_token') || '';
+        const token = (function(){ try { var a = JSON.parse(localStorage.getItem('bis_portal_auth_v1') || 'null'); if (a && a.token) return a.token; } catch(_) {} return localStorage.getItem('ylh_auth_token') || localStorage.getItem('ylh_token') || ''; })();
         const headers = { 'Content-Type': 'application/json' };
         if (token) headers['Authorization'] = 'Bearer ' + token;
         const r = await fetch(FB_API, {
@@ -1014,7 +980,7 @@
     try {
       const state = window.__YLH_LIVE_STATE__ || JSON.parse(localStorage.getItem('ylh_portal_state_cache_v1') || 'null');
       const extras = state && state.customCatalog && Array.isArray(state.customCatalog[kind]) ? state.customCatalog[kind] : [];
-      if (!extras.length) return baseArr;
+      if (!extras.length) return 0;
       const seen = new Set(baseArr.map(x => String(x && x.id || '').toLowerCase()));
       let added = 0;
       extras.forEach(item => {

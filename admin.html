@@ -321,6 +321,14 @@
       z-index: 120; pointer-events: none;
     }
       #ylhLangSwitch { display: none !important; }
+
+    html[data-season]:not([data-season="normal"]) {
+      --red: var(--accent);
+      --red-soft: var(--accent-soft);
+      --red-border: var(--accent-border);
+      --panel: var(--card);
+    }
+
   </style>
   <link rel="stylesheet" href="shared.css?v=8" />
 <meta property="og:type" content="website" />
@@ -374,6 +382,7 @@
         <button type="button" class="sb-btn" data-view="exams"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> الامتحانات</button>
         <button type="button" class="sb-btn" data-view="courses"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> المواد</button>
         <button type="button" class="sb-btn" data-view="opportunities"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>الفرص والأتمتة</span></button>
+        <button type="button" class="sb-btn" data-view="seasons"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>المواسم والمظهر</span></button>
         <button type="button" class="sb-btn" data-view="catalog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>الكتالوج الحي</span></button>
         <button type="button" class="sb-btn" data-view="feedback"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>الشكاوي والملاحظات</span></button>
           <button type="button" class="sb-btn" data-view="audit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> سجل النشاط</button>
@@ -519,39 +528,6 @@
 
         <!-- VIEW 3: ANNOUNCEMENTS -->
         <section id="view-announcements" style="display:none;">
-          <!-- [AR] تحكم فوري في وضع الموسم (Remote Config) | [EN] Instant Remote Config Seasonal Mode -->
-          <div class="panel" style="margin-bottom:14px;">
-            <div class="panel-head">
-              <h2>وضع الموسم · Seasonal Mode (Remote Config)</h2>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-              <select id="admSeasonSelect" class="sel" style="max-width:300px;">
-                <option value="normal">الوضع العادي · Normal Mode</option>
-                <optgroup label="المناسبات الدينية والاجتماعية">
-                  <option value="ramadan">رمضان كريم · Ramadan Mubarak</option>
-                  <option value="eid_fitr">عيد الفطر المبارك · Eid Al-Fitr</option>
-                  <option value="eid_adha">عيد الأضحى المبارك · Eid Al-Adha</option>
-                  <option value="mawlid">المولد النبوي الشريف · Mawlid Al-Nabi</option>
-                  <option value="hijri_new_year">رأس السنة الهجرية · Hijri New Year</option>
-                  <option value="new_year">رأس السنة الميلادية · Happy New Year</option>
-                </optgroup>
-                <optgroup label="المناسبات الوطنية والموسمية">
-                  <option value="national_day">يوم الفخر والمناسبات الوطنية · National Day</option>
-                  <option value="sham_el_nessim">الربيع وشم النسيم · Spring Season</option>
-                </optgroup>
-                <optgroup label="مواسم الدراسة والمنصة">
-                  <option value="new_semester">بداية الترم الجديد · New Semester</option>
-                  <option value="exams">موسم الامتحانات · Exams Season</option>
-                  <option value="summer_break">إجازة الصيف وتطوير المهارات · Summer Break</option>
-                  <option value="update">تحديث جديد على المنصة · New Update Live</option>
-                  <option value="maintenance">صيانة وتحديث سريع · Maintenance Notice</option>
-                </optgroup>
-              </select>
-              <button type="button" class="act-btn primary" id="admSeasonSaveBtn">تفعيل للجميع</button>
-              <span id="admSeasonMsg" style="font-size:0.82rem;color:var(--muted);">يتحفظ على السيرفر ويسمّع فوراً عند كل المستخدمين</span>
-            </div>
-            <div id="admSeasonPreview" style="margin-top:12px;display:none;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);"></div>
-          </div>
           <div class="panel">
             <div class="panel-head">
               <h2 id="annFormHeading">نشر إعلان أو عرض جديد</h2>
@@ -710,6 +686,24 @@
         </section>
 
 
+
+                <!-- VIEW: SEASONAL THEMES (SEPARATE FROM ANNOUNCEMENTS) -->
+        <section id="view-seasons" style="display:none;">
+          <div class="panel">
+            <div class="panel-head" style="flex-wrap:wrap;gap:10px;">
+              <div>
+                <h2>المواسم والمظهر · Seasonal Themes</h2>
+                <p style="margin:4px 0 0;font-size:0.82rem;color:var(--muted);">بيغيّر ألوان وخلفية وتوهّج <strong>كل صفحات المنصة بالكامل</strong> بدون شريط فوق.</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span id="admSeasonMsg" style="font-size:0.8rem;color:var(--muted);">اختر مظهر للمعاينة أو اضغط تفعيل للجميع</span>
+                <button type="button" class="act-btn primary" id="admSeasonSaveBtn">تفعيل للجميع</button>
+              </div>
+            </div>
+            <div id="admSeasonGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px;"></div>
+            <select id="admSeasonSelect" style="display:none;"></select>
+          </div>
+        </section>
 
         <section id="view-catalog" style="display:none;">
           <div class="panel">
@@ -1445,6 +1439,7 @@
       courses: 'المواد الدراسية · Courses',
       opportunities: 'الفرص والأتمتة · Opportunities',
       catalog: 'الكتالوج الحي · Live Catalog',
+      seasons: 'المواسم والمظهر · Seasonal Themes',
       feedback: 'الشكاوي والملاحظات · Feedback',
       audit: 'سجل النشاط · Audit Log'
     };
@@ -1907,43 +1902,116 @@
   
   // [AR] حفظ ومعاينة وتطبيق أوضاع المناسبات (Remote Config) | [EN] Occasions & Seasonal Mode handler
   (function initSeasonCtrl() {
-    const sel = document.getElementById('admSeasonSelect');
+    const grid = document.getElementById('admSeasonGrid');
     const btn = document.getElementById('admSeasonSaveBtn');
     const msg = document.getElementById('admSeasonMsg');
-    const prev = document.getElementById('admSeasonPreview');
-    if (!sel || !btn) return;
-    const PREVIEW_META = {
-      ramadan: { ar: 'رمضان كريم — نظّم وقت مذاكرتك بهدوء وثبات', accent: '#f59e0b', bg: 'rgba(245,158,11,0.13)', border: 'rgba(245,158,11,0.45)' },
-      eid_fitr: { ar: 'عيد الفطر المبارك — كل عام وأنتم بخير وسعادة', accent: '#10b981', bg: 'rgba(16,185,129,0.13)', border: 'rgba(16,185,129,0.45)' },
-      eid_adha: { ar: 'عيد الأضحى المبارك — أعاده الله عليكم بالخير واليمن', accent: '#d97706', bg: 'rgba(217,119,6,0.14)', border: 'rgba(217,119,6,0.48)' },
-      mawlid: { ar: 'المولد النبوي الشريف — كل عام والأمة بخير', accent: '#14b8a6', bg: 'rgba(20,184,166,0.13)', border: 'rgba(20,184,166,0.45)' },
-      hijri_new_year: { ar: 'عام هجري سعيد — بداية جديدة مليئة بالتوفيق والإنجاز', accent: '#818cf8', bg: 'rgba(129,140,248,0.14)', border: 'rgba(129,140,248,0.45)' },
-      new_year: { ar: 'عام ميلادي جديد سعيد — خطوة جديدة نحو أهدافك', accent: '#eab308', bg: 'rgba(234,179,8,0.13)', border: 'rgba(234,179,8,0.48)' },
-      national_day: { ar: 'يوم الفخر والمناسبات الوطنية — تحية لكل طموح يصنع المستقبل', accent: '#ef233c', bg: 'rgba(239,35,60,0.15)', border: 'rgba(239,35,60,0.52)' },
-      sham_el_nessim: { ar: 'ربيع سعيد — طاقة متجددة وبداية فصل جديد', accent: '#22c55e', bg: 'rgba(34,197,94,0.13)', border: 'rgba(34,197,94,0.44)' },
-      new_semester: { ar: 'أهلاً ببداية الترم الجديد — خطتك جاهزة من اليوم الأول', accent: '#38bdf8', bg: 'rgba(56,189,248,0.13)', border: 'rgba(56,189,248,0.45)' },
-      exams: { ar: 'موسم الامتحانات شغال — ركّز وابدأ بخطة مراجعة يومية', accent: '#ef233c', bg: 'rgba(239,35,60,0.16)', border: 'rgba(239,35,60,0.52)' },
-      summer_break: { ar: 'إجازة الصيف — وقت مثالي لتطوير مهاراتك وبناء الـ CV', accent: '#f97316', bg: 'rgba(249,115,22,0.13)', border: 'rgba(249,115,22,0.45)' },
-      update: { ar: 'تحديث جديد متاح على Almohamady Hub — استكشف الإضافات الآن', accent: '#ef233c', bg: 'rgba(239,35,60,0.14)', border: 'rgba(239,35,60,0.48)' },
-      maintenance: { ar: 'تنبيه: يجري تحديث وصيانة سريعة — قد تتأخر بعض البيانات لحظياً', accent: '#f59e0b', bg: 'rgba(245,158,11,0.15)', border: 'rgba(245,158,11,0.50)' }
+    if (!grid || !btn) return;
+
+    const THEMES = [
+      { id: 'normal',         ar: 'الوضع العادي',           en: 'Default Obsidian',  bg: '#08090c', card: '#111318', accent: '#ef233c' },
+      { id: 'ramadan',        ar: 'رمضان كريم',             en: 'Ramadan Mubarak',   bg: '#060916', card: '#0c1226', accent: '#f59e0b' },
+      { id: 'eid_fitr',       ar: 'عيد الفطر المبارك',      en: 'Eid Al-Fitr',       bg: '#05110d', card: '#0b1e17', accent: '#10b981' },
+      { id: 'eid_adha',       ar: 'عيد الأضحى المبارك',     en: 'Eid Al-Adha',       bg: '#0c0805', card: '#17100b', accent: '#d97706' },
+      { id: 'mawlid',         ar: 'المولد النبوي الشريف',   en: 'Mawlid Al-Nabi',    bg: '#051113', card: '#0a1e22', accent: '#14b8a6' },
+      { id: 'hijri_new_year', ar: 'رأس السنة الهجرية',      en: 'Hijri New Year',    bg: '#070817', card: '#10122a', accent: '#818cf8' },
+      { id: 'new_year',       ar: 'رأس السنة الميلادية',    en: 'Happy New Year',    bg: '#08090d', card: '#11131b', accent: '#eab308' },
+      { id: 'national_day',   ar: 'المناسبات الوطنية',      en: 'National Day',      bg: '#090607', card: '#140d0f', accent: '#ef233c' },
+      { id: 'sham_el_nessim', ar: 'الربيع وشم النسيم',      en: 'Spring Season',     bg: '#06100a', card: '#0c1d13', accent: '#22c55e' },
+      { id: 'new_semester',   ar: 'بداية الترم الجديد',     en: 'New Semester',      bg: '#050c16', card: '#0b1627', accent: '#38bdf8' },
+      { id: 'exams',          ar: 'موسم الامتحانات',        en: 'Exams Season',      bg: '#070709', card: '#101015', accent: '#ef233c' },
+      { id: 'summer_break',   ar: 'إجازة الصيف',            en: 'Summer Break',      bg: '#0f0906', card: '#1b110b', accent: '#f97316' },
+      { id: 'update',         ar: 'تحديث جديد على المنصة',  en: 'New Update Live',   bg: '#07070f', card: '#101020', accent: '#f43f5e' },
+      { id: 'maintenance',    ar: 'صيانة وتحديث سريع',      en: 'Maintenance',       bg: '#0d0a06', card: '#18130b', accent: '#f59e0b' }
+    ];
+
+    let selected = localStorage.getItem('ylh_seasonal_mode_v1') || 'normal';
+    const getTok = () => {
+      try { const a = JSON.parse(localStorage.getItem('bis_portal_auth_v1') || 'null'); if (a && a.token) return a.token; } catch(_) {}
+      return localStorage.getItem('ylh_auth_token') || localStorage.getItem('ylh_token') || localStorage.getItem('token') || '';
     };
-    function renderPreview(val) {
-      if (!prev) return;
-      const m = PREVIEW_META[val];
-      if (!m) { prev.style.display = 'none'; prev.innerHTML = ''; return; }
-      prev.style.display = 'block';
-      prev.style.borderColor = m.border;
-      prev.style.background = m.bg;
-      prev.innerHTML = '<div style="padding:8px 14px;text-align:center;font-weight:800;font-size:0.8rem;color:#f8fafc;">' +
-        '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + m.accent + ';margin-left:8px;vertical-align:middle;"></span>' +
-        'معاينة الشريط: ' + m.ar + '</div>';
+
+    function renderGrid() {
+      grid.innerHTML = THEMES.map(t => {
+        const active = selected === t.id;
+        return `<button type="button" data-theme-id="${t.id}" style="
+          text-align:right;cursor:pointer;font-family:inherit;color:#f8fafc;
+          background:${t.card};border:2px solid ${active ? t.accent : 'rgba(255,255,255,0.1)'};
+          border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;
+          box-shadow:${active ? '0 0 0 3px ' + t.accent + '33' : 'none'};
+          transition:transform .14s ease,border-color .14s ease;">
+          <div style="height:56px;border-radius:10px;background:radial-gradient(ellipse 80% 70% at 50% 0%, ${t.accent}44, transparent 70%), ${t.bg};border:1px solid rgba(255,255,255,0.08);position:relative;overflow:hidden;">
+            <div style="height:4px;background:${t.accent};width:100%;"></div>
+            <div style="display:flex;gap:5px;padding:10px;">
+              <span style="width:16px;height:16px;border-radius:5px;background:${t.accent};display:inline-block;"></span>
+              <span style="flex:1;height:10px;border-radius:4px;background:${t.card};border:1px solid rgba(255,255,255,0.12);align-self:center;"></span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <div>
+              <div style="font-size:0.88rem;font-weight:800;line-height:1.3;">${t.ar}</div>
+              <div style="font-size:0.72rem;color:#9ca3af;">${t.en}</div>
+            </div>
+            ${active ? `<span style="font-size:0.68rem;font-weight:800;color:#fff;background:${t.accent};padding:2px 8px;border-radius:999px;">محدد</span>` : ''}
+          </div>
+        </button>`;
+      }).join('');
+      grid.querySelectorAll('[data-theme-id]').forEach(el => {
+        el.addEventListener('click', () => {
+          selected = el.getAttribute('data-theme-id');
+          document.documentElement.setAttribute('data-season', selected);
+          renderGrid();
+          msg.style.color = 'var(--muted)';
+          msg.textContent = 'معاينة مباشرة شغالة — اضغط "تفعيل للجميع" عشان يتطبق عند كل الطلاب';
+        });
+      });
     }
-    sel.value = localStorage.getItem('ylh_seasonal_mode_v1') || 'normal';
-    renderPreview(sel.value);
-    sel.addEventListener('change', () => renderPreview(sel.value));
-    (async () => {
+
+    async function loadCurrent() {
       try {
-        const token = (function(){ try { var a = JSON.parse(localStorage.getItem('bis_portal_auth_v1') || 'null'); if (a && a.token) return a.token; } catch(_) {} return localStorage.getItem('ylh_auth_token') || localStorage.getItem('ylh_token') || localStorage.getItem('token') || ''; })();
+        const token = getTok();
+        const r = await fetch('https://youssefhub.tryasp.net/api/admin/config/seasonalMode', {
+          headers: token ? { Authorization: 'Bearer ' + token } : {}
+        });
+        if (!r.ok) return;
+        const d = await r.json();
+        const mode = (d && d.value && d.value.mode) || 'normal';
+        selected = mode;
+        document.documentElement.setAttribute('data-season', selected);
+        try { localStorage.setItem('ylh_seasonal_mode_v1', selected); } catch (_) {}
+        renderGrid();
+      } catch (_) {}
+    }
+
+    btn.addEventListener('click', async () => {
+      const mode = selected || 'normal';
+      btn.disabled = true;
+      msg.textContent = 'جاري الحفظ والتطبيق...';
+      try {
+        const token = getTok();
+        const r = await fetch('https://youssefhub.tryasp.net/api/admin/config/seasonalMode', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+          body: JSON.stringify({ value: { mode } })
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        try {
+          localStorage.setItem('ylh_seasonal_mode_v1', mode);
+          localStorage.setItem('ylh_admin_sync_v1', String(Date.now()));
+        } catch (_) {}
+        document.documentElement.setAttribute('data-season', mode);
+        msg.style.color = '#34d399';
+        msg.textContent = 'تم تفعيل المظهر على كل صفحات المنصة للجميع!';
+      } catch (e) {
+        msg.style.color = '#fb7185';
+        msg.textContent = 'فشل الحفظ (' + (e.message || 'خطأ') + ') — تأكد إنك مسجّل دخول أدمن وإن remote_config_setup.sql متنفذ.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    renderGrid();
+    loadCurrent();
+  })();
         const r = await fetch('https://youssefhub.tryasp.net/api/admin/config/seasonalMode', {
           headers: token ? { Authorization: 'Bearer ' + token } : {}
         });
