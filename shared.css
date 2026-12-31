@@ -1020,3 +1020,31 @@ html.dark[data-season="maintenance"], html[data-season="maintenance"] {
     font-size: 0.84rem !important;
   }
 }
+
+
+/* =====================================================================
+   [AR] زخارف زوايا الثيمات الموسمية المطابقة لـ all-modes-preview.png
+   [EN] Subtle corner SVG artwork layer for all 13 seasonal themes
+   ===================================================================== */
+#ylhSeasonArt {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#ylhSeasonArt svg {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.78;
+  filter: drop-shadow(0 0 18px var(--accent-soft, rgba(239, 35, 60, 0.2)));
+}
+#ylhSeasonArt .sa-tl { top: 44px; left: 6px; width: clamp(92px, 14vw, 170px); height: auto; }
+#ylhSeasonArt .sa-tr { top: 44px; right: 6px; width: clamp(56px, 8vw, 96px); height: auto; }
+#ylhSeasonArt .sa-bl { bottom: 64px; left: 8px; width: clamp(76px, 11vw, 130px); height: auto; }
+#ylhSeasonArt .sa-br { bottom: 64px; right: 8px; width: clamp(72px, 10vw, 120px); height: auto; }
+@media (max-width: 640px) {
+  #ylhSeasonArt svg { opacity: 0.45; }
+}
+@media print { #ylhSeasonArt { display: none !important; } }
+main, header, .topbar, .wrap, .container { position: relative; z-index: 1; }

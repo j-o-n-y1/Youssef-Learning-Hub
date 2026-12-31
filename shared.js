@@ -568,18 +568,149 @@
   };
   window.YLH_SEASONS = YLH_SEASONS;
 
+  const YLH_SEASON_ART = {
+    ramadan: (c) => `
+      <svg class="sa-tl" viewBox="0 0 180 180" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round">
+        <path d="M98 22a52 52 0 1 0 38 86A42 42 0 0 1 98 22z" fill="${c}" fill-opacity="0.06"/>
+        <path d="M138 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="${c}" fill-opacity="0.35"/>
+        <path d="M40 58l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+        <path d="M36 0v32M22 44h28l-4 28H26z" stroke-opacity="0.55"/>
+      </svg>
+      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.5">
+        <path d="M60 10v16M44 36h32l6 28-22 30-22-30z" fill="${c}" fill-opacity="0.06"/>
+        <circle cx="60" cy="60" r="8" fill="${c}" fill-opacity="0.22"/>
+      </svg>`,
+    eid_fitr: (c) => `
+      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="#eab308" stroke-width="1.6">
+        <circle cx="50" cy="50" r="28" fill="${c}" fill-opacity="0.14"/>
+        <path d="M50 28l6 15 16 2-12 11 3 16-13-8-13 8 3-16-12-11 16-2z" fill="#eab308" fill-opacity="0.25"/>
+      </svg>
+      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="#eab308" stroke-width="1.8">
+        <path d="M70 102C42 82 22 64 22 42a22 22 0 0 1 42-8 6 6 0 0 0 12 0 22 22 0 0 1 42 8c0 22-20 40-48 60z" fill="#eab308" fill-opacity="0.07"/>
+      </svg>`,
+    eid_adha: (c) => `
+      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.6">
+        <path d="M50 14l9 18 20 3-14 14 3 20-18-9-18 9 3-20-14-14 20-3z" fill="${c}" fill-opacity="0.12"/>
+        <circle cx="50" cy="48" r="14" stroke="#f59e0b"/>
+      </svg>
+      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.5">
+        <path d="M24 88h72M36 88V54a24 24 0 0 1 48 0v34" fill="${c}" fill-opacity="0.07"/>
+        <path d="M60 16v14M52 24h16"/>
+      </svg>`,
+    mawlid: (c) => `
+      <svg class="sa-tr" viewBox="0 0 100 120" fill="none" stroke="${c}" stroke-width="1.6">
+        <path d="M50 0v20M34 32h32l8 26-24 28-24-28z" fill="${c}" fill-opacity="0.12"/>
+        <circle cx="50" cy="54" r="9" fill="#f8fafc" fill-opacity="0.22"/>
+      </svg>
+      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.5">
+        <path d="M62 20a38 38 0 1 0 32 62A30 30 0 0 1 62 20z" fill="${c}" fill-opacity="0.08"/>
+      </svg>`,
+    hijri_new_year: (c) => `
+      <svg class="sa-tl" viewBox="0 0 160 160" fill="none" stroke="#eab308" stroke-width="1.6">
+        <path d="M74 22a42 42 0 1 0 36 68A34 34 0 0 1 74 22z" fill="#eab308" fill-opacity="0.1"/>
+        <path d="M122 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="${c}" fill-opacity="0.5"/>
+      </svg>
+      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="#eab308" stroke-width="1.5">
+        <path d="M22 92h96M38 92V66a22 22 0 0 1 44 0v26M92 92V48h12v44" fill="${c}" fill-opacity="0.08"/>
+      </svg>`,
+    new_year: (c) => `
+      <svg class="sa-tl" viewBox="0 0 160 160" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round">
+        <path d="M80 18v26M80 116v26M18 80h26M116 80h26M36 36l18 18M106 106l18 18M124 36l-18 18M54 106l-18 18"/>
+        <circle cx="80" cy="80" r="10" fill="${c}" fill-opacity="0.18"/>
+      </svg>
+      <svg class="sa-tr" viewBox="0 0 100 80" fill="none">
+        <rect x="8" y="18" width="84" height="40" rx="12" fill="${c}" fill-opacity="0.14" stroke="${c}" stroke-width="1.5"/>
+        <text x="50" y="45" text-anchor="middle" fill="${c}" font-family="Inter,sans-serif" font-size="22" font-weight="900">2027</text>
+      </svg>`,
+    national_day: (c) => `
+      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="#eab308" stroke-width="1.7">
+        <rect x="20" y="16" width="60" height="16" fill="#ef233c" fill-opacity="0.35"/>
+        <rect x="20" y="32" width="60" height="16" fill="#f8fafc" fill-opacity="0.18"/>
+        <rect x="20" y="48" width="60" height="16" fill="#000000" fill-opacity="0.45"/>
+        <circle cx="50" cy="40" r="5" fill="#eab308"/>
+      </svg>
+      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="${c}" stroke-width="1.8">
+        <path d="M18 92c28-24 56-48 104-60M28 104c28-20 52-40 94-50" stroke-opacity="0.5"/>
+      </svg>`,
+    sham_el_nessim: (c) => `
+      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
+        <path d="M50 14c18 0 30 28 30 44a30 30 0 0 1-60 0c0-16 12-44 30-44z" fill="${c}" fill-opacity="0.14"/>
+        <path d="M23 58h54M29 44q21 10 42 0" stroke="#ec4899" stroke-opacity="0.75"/>
+      </svg>
+      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.6">
+        <path d="M60 104V48M60 72c-18 0-28-14-28-28 16 0 28 10 28 28zM60 62c18 0 28-14 28-28-16 0-28 10-28 28z" fill="${c}" fill-opacity="0.1"/>
+      </svg>`,
+    new_semester: (c) => `
+      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
+        <path d="M14 42l36-18 36 18-36 18z" fill="${c}" fill-opacity="0.18"/>
+        <path d="M28 50v18c0 6 10 10 22 10s22-4 22-10V50"/>
+      </svg>
+      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="${c}" stroke-width="1.5">
+        <path d="M20 40c18-6 36-4 50 6 14-10 32-12 50-6v52c-18-6-36-4-50 6-14-10-32-12-50-6z" fill="${c}" fill-opacity="0.08"/>
+        <path d="M70 46v52"/>
+      </svg>`,
+    exams: (c) => `
+      <svg class="sa-tl" viewBox="0 0 150 150" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.6">
+        <circle cx="72" cy="72" r="46"/>
+        <path d="M72 40v34l22 14"/>
+      </svg>
+      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
+        <path d="M30 20h40M30 80h40M34 20c0 22 16 26 16 30s-16 8-16 30M66 20c0 22-16 26-16 30s16 8 16 30" fill="${c}" fill-opacity="0.12"/>
+      </svg>`,
+    summer_break: (c) => `
+      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.8">
+        <circle cx="50" cy="50" r="20" fill="${c}" fill-opacity="0.24"/>
+        <path d="M50 14v10M50 76v10M14 50h10M76 50h10M24 24l8 8M68 68l8 8M76 24l-8 8M32 68l-8 8"/>
+      </svg>
+      <svg class="sa-bl" viewBox="0 0 140 100" fill="none" stroke="${c}" stroke-width="1.7">
+        <path d="M12 64c18-16 36-16 54 0s36 16 62 0M12 80c18-16 36-16 54 0s36 16 62 0" stroke-opacity="0.55"/>
+      </svg>`,
+    update: (c) => `
+      <svg class="sa-tl" viewBox="0 0 140 150" fill="none" stroke="${c}" stroke-width="1.5">
+        <path d="M70 18c18 16 26 42 26 68H44c0-26 8-52 26-68z" fill="${c}" fill-opacity="0.08"/>
+        <circle cx="70" cy="56" r="8"/>
+        <path d="M44 74l-14 18h18M96 74l14 18H92"/>
+      </svg>
+      <svg class="sa-tr" viewBox="0 0 100 70" fill="none">
+        <rect x="10" y="16" width="80" height="36" rx="10" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.5"/>
+        <text x="50" y="40" text-anchor="middle" fill="#fff" font-family="Cairo,Inter,sans-serif" font-size="16" font-weight="900">NEW</text>
+      </svg>`,
+    maintenance: (c) => `
+      <svg class="sa-tl" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="1.6">
+        <circle cx="56" cy="56" r="24" fill="${c}" fill-opacity="0.1"/>
+        <circle cx="56" cy="56" r="9"/>
+        <circle cx="98" cy="86" r="15" stroke-opacity="0.65"/>
+      </svg>
+      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
+        <circle cx="50" cy="50" r="24" fill="${c}" fill-opacity="0.16"/>
+        <path d="M50 34v18l12 8"/>
+      </svg>`
+  };
+
   function applySeasonalMode(mode) {
     const m = String(mode || localStorage.getItem(SEASON_KEY) || 'normal').toLowerCase().trim();
     const valid = (m && m !== 'normal' && YLH_SEASONS[m]) ? m : 'normal';
     document.documentElement.setAttribute('data-season', valid);
     const oldBadge = document.getElementById('ylhSeasonStrip');
     if (oldBadge) oldBadge.remove();
+    let artEl = document.getElementById('ylhSeasonArt');
     const cfg = YLH_SEASONS[valid];
     if (!cfg || valid === 'normal') {
       document.documentElement.style.removeProperty('--season-accent');
+      if (artEl) artEl.remove();
       return;
     }
     document.documentElement.style.setProperty('--season-accent', cfg.accent);
+    const renderFn = YLH_SEASON_ART[valid];
+    if (renderFn && document.body) {
+      if (!artEl) {
+        artEl = document.createElement('div');
+        artEl.id = 'ylhSeasonArt';
+        artEl.setAttribute('aria-hidden', 'true');
+        document.body.insertBefore(artEl, document.body.firstChild);
+      }
+      artEl.innerHTML = renderFn(cfg.accent);
+    }
   }
 
   function applyPortalStateObject(d) {

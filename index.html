@@ -3411,6 +3411,7 @@
             safeSet(AVATAR_COLOR_KEY, c.key);
             renderAccountUI();
             setStatus('تم تغيير لون الأفاتار إلى ' + c.label + ' ✓', 'ok');
+            saveAvatarChoice(auth.avatarKey || 'initials', { avatarColor: c.key });
           });
           row.appendChild(b);
         });
@@ -3445,11 +3446,18 @@
         const remBtn = document.getElementById('accRemovePhotoBtn');
         if (remBtn) remBtn.style.display = (auth && getSavedAvatarImage(auth.email)) ? 'inline-flex' : 'none';
       }
-      async function saveAvatarChoice(avatarKey) {
+      async function saveAvatarChoice(avatarKey, extra) {
         const auth = getAuth();
         if (!auth || !auth.token) return;
-        auth.avatarKey = avatarKey;
+        const payload = {
+          avatarKey: avatarKey || auth.avatarKey || 'initials',
+          avatarColor: (extra && extra.avatarColor !== undefined) ? extra.avatarColor : (auth.avatarColor || safeGet(AVATAR_COLOR_KEY, 'crimson') || 'crimson'),
+          avatarImage: (extra && extra.avatarImage !== undefined) ? extra.avatarImage : (getSavedAvatarImage(auth.email) || '')
+        };
+        auth.avatarKey = payload.avatarKey;
+        auth.avatarColor = payload.avatarColor;
         safeSet(AUTH_KEY, JSON.stringify(auth));
+        safeSet(AVATAR_COLOR_KEY, payload.avatarColor);
         renderAccountUI();
         try {
           const res = await fetch(getApiBase() + '/api/profile/avatar', {
@@ -3458,12 +3466,17 @@
               'Content-Type': 'application/json',
               Authorization: 'Bearer ' + auth.token
             },
-            body: JSON.stringify({ avatarKey })
+            body: JSON.stringify(payload)
           });
           if (res.status === 401) { forceLogout(); return; }
-          if (res.ok) setStatus('تم حفظ أيقونة حسابك ✓ · Avatar updated', 'ok');
+          if (res.ok) {
+            if (!extra || !extra.silent) setStatus('تم حفظ بيانات حسابك في كل المتصفحات ✓', 'ok');
+          } else {
+            const err = await res.json().catch(() => ({}));
+            if (err && err.error) setStatus(err.error, 'err');
+          }
         } catch (_) {
-          setStatus('تم تغيير الأيقونة محلياً — هتتحفظ في الداتابيز أول ما السيرفر يتحدث.', '');
+          setStatus('تم التغيير محلياً — هتتحفظ في الداتابيز أول ما السيرفر يتحدث.', '');
         }
       }
       function isAdminUser(auth) {
@@ -3501,19 +3514,33 @@
           if (!silent) setStatus('تعذّر حفظ المستوى والشعبة، تأكد من الاتصال بالسيرفر.', 'err');
         }
       }
+      function applyServerAvatarState(auth, m) {
+        if (!auth || !m) return;
+        if (m.avatarKey) auth.avatarKey = m.avatarKey;
+        if (m.avatarColor) {
+          auth.avatarColor = m.avatarColor;
+          safeSet(AVATAR_COLOR_KEY, m.avatarColor);
+        }
+        if (m.avatarImage !== undefined) {
+          const imgKey = 'ylh_avatar_img_' + String(auth.email || '').toLowerCase();
+          if (m.avatarImage) safeSet(imgKey, m.avatarImage);
+          else { try { localStorage.removeItem(imgKey); } catch (_) {} }
+        }
+      }
       async function syncProfileMeta() {
         const auth = getAuth();
         if (!auth || !auth.token) return;
         try {
-          const res = await fetch(getApiBase() + '/api/profile/meta', {
-            headers: { Authorization: 'Bearer ' + auth.token }
+          const res = await fetch(getApiBase() + '/api/profile/meta?_t=' + Date.now(), {
+            headers: { Authorization: 'Bearer ' + auth.token },
+            cache: 'no-store'
           });
           if (!res.ok) { syncAvatarFromServer(); return; }
           const m = await res.json();
-          auth.avatarKey = m.avatarKey || auth.avatarKey || 'initials';
-          auth.studyLevel = m.studyLevel ?? auth.studyLevel ?? null;
-          auth.lang = m.lang || auth.lang || null;
-          auth.roles = m.roles || 'student';
+          applyServerAvatarState(auth, m);
+          if (m.studyLevel !== undefined && m.studyLevel !== null) auth.studyLevel = m.studyLevel;
+          if (m.lang) auth.lang = m.lang;
+          if (m.roles) auth.roles = m.roles;
           safeSet(AUTH_KEY, JSON.stringify(auth));
           renderAccountUI();
         } catch (_) { syncAvatarFromServer(); }
@@ -3863,12 +3890,12 @@
       const openAccBtnAuto = document.getElementById('openAccountBtn');
       if (openAccBtnAuto) {
         openAccBtnAuto.addEventListener('click', () => {
-          if (typeof syncAvatarFromServer === 'function') syncAvatarFromServer();
+          if (typeof syncProfileMeta === 'function') syncProfileMeta(); else if (typeof syncAvatarFromServer === 'function') syncAvatarFromServer();
         });
       }
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && typeof syncAvatarFromServer === 'function') {
-          syncAvatarFromServer();
+        if (document.visibilityState === 'visible' && typeof syncProfileMeta === 'function') {
+          syncProfileMeta();
         }
       });
 
@@ -3946,16 +3973,15 @@
         const auth = getAuth();
         if (!auth || !auth.token) return;
         try {
-          const res = await fetch(getApiBase() + '/api/profile/avatar', {
-            headers: { Authorization: 'Bearer ' + auth.token }
+          const res = await fetch(getApiBase() + '/api/profile/avatar?_t=' + Date.now(), {
+            headers: { Authorization: 'Bearer ' + auth.token },
+            cache: 'no-store'
           });
           if (!res.ok) return;
           const data = await res.json();
-          if (data.avatarKey && data.avatarKey !== auth.avatarKey) {
-            auth.avatarKey = data.avatarKey;
-            safeSet(AUTH_KEY, JSON.stringify(auth));
-            renderAccountUI();
-          }
+          applyServerAvatarState(auth, data);
+          safeSet(AUTH_KEY, JSON.stringify(auth));
+          renderAccountUI();
         } catch (_) {}
       }
       // [AR] توليد حروف أولى للأيقونة الدائرية جنب اسم المستخدم (بدون رفع صور تقيلة) | [EN] Auto-generate initials avatar
@@ -4340,7 +4366,7 @@
           reader.onload = (ev) => {
             const img = new Image();
             img.onload = () => {
-              const size = 192;
+              const size = 160;
               const canvas = document.createElement('canvas');
               canvas.width = size; canvas.height = size;
               const ctx = canvas.getContext('2d');
@@ -4348,10 +4374,10 @@
               const sx = (img.width - minSide) / 2;
               const sy = (img.height - minSide) / 2;
               ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-              const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
               safeSet('ylh_avatar_img_' + String(auth.email || '').toLowerCase(), dataUrl);
               renderAccountUI();
-              setStatus('تم رفع صورتك الشخصية وحفظها ✓', 'ok');
+              saveAvatarChoice(auth.avatarKey || 'initials', { avatarImage: dataUrl });
             };
             img.src = ev.target.result;
           };
@@ -4364,7 +4390,7 @@
           if (!auth) return;
           try { localStorage.removeItem('ylh_avatar_img_' + String(auth.email || '').toLowerCase()); } catch (_) {}
           renderAccountUI();
-          setStatus('تمت إزالة الصورة والرجوع للأفاتار ✓', 'ok');
+          saveAvatarChoice(auth.avatarKey || 'initials', { avatarImage: '' });
         });
       }
 
