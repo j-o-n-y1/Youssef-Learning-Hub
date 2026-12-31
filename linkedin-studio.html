@@ -526,53 +526,120 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     }
     .li-prev-btn {
       border: none; background: transparent; color: var(--muted, #9aa3b2);
-      padding: 4px 10px; border-radius: 999px; font-size: 0.71rem; font-weight: 800;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
       cursor: pointer; font-family: inherit; transition: background .15s ease, color .15s ease;
     }
     .li-prev-btn.active {
       background: #0a66c2; color: #ffffff;
     }
-    /* Force authentic LinkedIn Light Mode regardless of site theme */
-    .li-real-card.li-force-light {
+
+    /* High-specificity overrides so White/Dark ALWAYS win over html.dark & shared.css */
+    html .li-real-card.li-force-light,
+    html.dark .li-real-card.li-force-light,
+    body .li-real-card.li-force-light,
+    body.dark .li-real-card.li-force-light {
       background: #ffffff !important;
-      color: rgba(0, 0, 0, 0.9) !important;
-      border-color: rgba(0, 0, 0, 0.14) !important;
+      color: #191919 !important;
+      border: 1px solid #d9dce0 !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14) !important;
     }
-    .li-real-card.li-force-light .li-real-sub,
-    .li-real-card.li-force-light .li-real-time,
-    .li-real-card.li-force-light .li-real-more-icons,
-    .li-real-card.li-force-light .li-real-stats,
-    .li-real-card.li-force-light .li-act-btn,
-    .li-real-card.li-force-light .fold-line {
-      color: rgba(0, 0, 0, 0.62) !important;
+    html .li-real-card.li-force-light .li-real-name,
+    html.dark .li-real-card.li-force-light .li-real-name,
+    html .li-real-card.li-force-light .li-body,
+    html.dark .li-real-card.li-force-light .li-body {
+      color: #191919 !important;
+      background: transparent !important;
     }
-    .li-real-card.li-force-light .li-real-stats {
-      border-bottom-color: rgba(0, 0, 0, 0.1) !important;
+    html .li-real-card.li-force-light .li-real-sub,
+    html.dark .li-real-card.li-force-light .li-real-sub,
+    html .li-real-card.li-force-light .li-real-time,
+    html.dark .li-real-card.li-force-light .li-real-time,
+    html .li-real-card.li-force-light .li-real-more-icons,
+    html.dark .li-real-card.li-force-light .li-real-more-icons,
+    html .li-real-card.li-force-light .li-real-stats,
+    html.dark .li-real-card.li-force-light .li-real-stats,
+    html .li-real-card.li-force-light .li-act-btn,
+    html.dark .li-real-card.li-force-light .li-act-btn,
+    html .li-real-card.li-force-light .fold-line,
+    html.dark .li-real-card.li-force-light .fold-line {
+      color: #5e5e5e !important;
     }
-    .li-real-card.li-force-light .li-comment-preview {
-      background: #f2f2f2 !important;
-      color: rgba(0, 0, 0, 0.88) !important;
+    html .li-real-card.li-force-light .li-real-deg,
+    html.dark .li-real-card.li-force-light .li-real-deg {
+      color: #666666 !important;
     }
-    /* Force authentic LinkedIn Dark Mode regardless of site theme */
-    .li-real-card.li-force-dark {
+    html .li-real-card.li-force-light .li-act-btn svg,
+    html.dark .li-real-card.li-force-light .li-act-btn svg {
+      stroke: #5e5e5e !important;
+    }
+    html .li-real-card.li-force-light .li-real-stats,
+    html.dark .li-real-card.li-force-light .li-real-stats {
+      border-bottom: 1px solid #e5e5e5 !important;
+    }
+    html .li-real-card.li-force-light .li-comment-preview,
+    html.dark .li-real-card.li-force-light .li-comment-preview {
+      background: #f3f2ef !important;
+      color: #191919 !important;
+    }
+    html .li-real-card.li-force-light .fold-line,
+    html.dark .li-real-card.li-force-light .fold-line {
+      background: transparent !important;
+      border: none !important;
+      text-transform: lowercase !important;
+      font-weight: 600 !important;
+    }
+    html .li-real-card.li-force-light .fold-line:hover,
+    html.dark .li-real-card.li-force-light .fold-line:hover {
+      color: #0a66c2 !important;
+    }
+
+    /* Authentic LinkedIn Dark App Mode */
+    html .li-real-card.li-force-dark,
+    html.dark .li-real-card.li-force-dark,
+    body .li-real-card.li-force-dark,
+    body.dark .li-real-card.li-force-dark {
       background: #1b1f23 !important;
-      color: rgba(255, 255, 255, 0.9) !important;
-      border-color: rgba(255, 255, 255, 0.14) !important;
+      color: rgba(255, 255, 255, 0.92) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4) !important;
     }
-    .li-real-card.li-force-dark .li-real-sub,
-    .li-real-card.li-force-dark .li-real-time,
-    .li-real-card.li-force-dark .li-real-more-icons,
-    .li-real-card.li-force-dark .li-real-stats,
-    .li-real-card.li-force-dark .li-act-btn,
-    .li-real-card.li-force-dark .fold-line {
-      color: rgba(255, 255, 255, 0.65) !important;
+    html .li-real-card.li-force-dark .li-real-name,
+    html.dark .li-real-card.li-force-dark .li-real-name,
+    html .li-real-card.li-force-dark .li-body,
+    html.dark .li-real-card.li-force-dark .li-body {
+      color: rgba(255, 255, 255, 0.92) !important;
+      background: transparent !important;
     }
-    .li-real-card.li-force-dark .li-real-stats {
-      border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+    html .li-real-card.li-force-dark .li-real-sub,
+    html.dark .li-real-card.li-force-dark .li-real-sub,
+    html .li-real-card.li-force-dark .li-real-time,
+    html.dark .li-real-card.li-force-dark .li-real-time,
+    html .li-real-card.li-force-dark .li-real-more-icons,
+    html.dark .li-real-card.li-force-dark .li-real-more-icons,
+    html .li-real-card.li-force-dark .li-real-stats,
+    html.dark .li-real-card.li-force-dark .li-real-stats,
+    html .li-real-card.li-force-dark .li-act-btn,
+    html.dark .li-real-card.li-force-dark .li-act-btn,
+    html .li-real-card.li-force-dark .fold-line,
+    html.dark .li-real-card.li-force-dark .fold-line {
+      color: #b0b7bf !important;
     }
-    .li-real-card.li-force-dark .li-comment-preview {
-      background: rgba(255, 255, 255, 0.08) !important;
-      color: rgba(255, 255, 255, 0.9) !important;
+    html .li-real-card.li-force-dark .li-real-deg,
+    html.dark .li-real-card.li-force-dark .li-real-deg {
+      color: #9ba3ab !important;
+    }
+    html .li-real-card.li-force-dark .li-act-btn svg,
+    html.dark .li-real-card.li-force-dark .li-act-btn svg {
+      stroke: #b0b7bf !important;
+    }
+    html .li-real-card.li-force-dark .li-real-stats,
+    html.dark .li-real-card.li-force-dark .li-real-stats {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    }
+    html .li-real-card.li-force-dark .li-comment-preview,
+    html.dark .li-real-card.li-force-dark .li-comment-preview {
+      background: #293038 !important;
+      color: rgba(255, 255, 255, 0.92) !important;
     }
   </style>
 </head>

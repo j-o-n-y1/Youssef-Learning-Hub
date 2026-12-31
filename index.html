@@ -1582,6 +1582,65 @@
       }
     }
   </style>
+
+  <style id="ylhThemeLangSepFix">
+    /* Keep Theme (نهاري/ليلي) & Language (EN/عربي) cleanly separated as crisp pills on BOTH laptop and phone */
+    .header-actions .hdr-mini-pair {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      flex-shrink: 0 !important;
+      flex-wrap: nowrap !important;
+      width: auto !important;
+      min-width: 0 !important;
+    }
+    .header-actions #themeToggle,
+    .header-actions #indexLangToggle {
+      position: static !important;
+      margin: 0 !important;
+      width: auto !important;
+      min-width: max-content !important;
+      flex: 0 0 auto !important;
+      height: 34px !important;
+      padding: 0 12px !important;
+      border-radius: 999px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+      font-size: 0.75rem !important;
+      font-weight: 800 !important;
+      line-height: 1 !important;
+      background: var(--pill-bg, rgba(255, 255, 255, 0.06)) !important;
+      border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.16)) !important;
+    }
+    .header-actions #indexLangToggle {
+      border-color: rgba(239, 35, 60, 0.5) !important;
+      color: var(--red, #ef233c) !important;
+    }
+    .header-actions #indexLangToggle:hover {
+      background: #ef233c !important;
+      color: #ffffff !important;
+      border-color: #ef233c !important;
+    }
+    .header-actions #themeToggle svg,
+    .header-actions #indexLangToggle svg {
+      width: 14px !important;
+      height: 14px !important;
+      flex-shrink: 0 !important;
+    }
+    @media (max-width: 640px) {
+      .header-actions .hdr-mini-pair { gap: 6px !important; }
+      .header-actions #themeToggle,
+      .header-actions #indexLangToggle {
+        height: 32px !important;
+        padding: 0 10px !important;
+        font-size: 0.72rem !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
