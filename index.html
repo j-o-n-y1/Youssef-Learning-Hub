@@ -1934,6 +1934,7 @@
             <div class="acc-profile-meta">
               <div class="acc-profile-name" id="accUserName">—</div>
               <div class="acc-profile-email" id="accUserEmail">—</div>
+              <div class="acc-profile-email" id="accUserPhone" style="display:none;direction:ltr;"></div>
               <div class="acc-online-badge">
                 <span class="acc-online-dot"></span>
                 <span>مزامنة تلقائية مفعّلة</span>
@@ -1962,6 +1963,29 @@
             </div>
             <button type="button" class="acc-meta-save-btn" id="accSaveMetaBtn" style="display:none;">حفظ</button>
           </div>
+
+          <details class="acc-pw-box" id="accEditProfileBox" style="margin:0 0 12px;border:1px solid var(--border-strong);border-radius:14px;padding:10px 12px;background:var(--card-2);">
+            <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;list-style:none;">
+              <svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>تعديل بيانات الحساب · Edit Profile ▾</span>
+            </summary>
+            <div style="margin-top:12px;display:grid;gap:8px;">
+              <div>
+                <label for="accEditName" style="display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">الاسم الكامل · Full Name</label>
+                <input id="accEditName" type="text" maxlength="100" placeholder="اكتب اسمك الكامل" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);color:var(--ink);font-size:.86rem;" />
+              </div>
+              <div>
+                <label for="accEditEmail" style="display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">البريد الإلكتروني · Email</label>
+                <input id="accEditEmail" type="email" maxlength="180" placeholder="example@gmail.com" dir="ltr" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);color:var(--ink);font-size:.86rem;" />
+              </div>
+              <div>
+                <label for="accEditPhone" style="display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">رقم الهاتف · Phone (اختياري)</label>
+                <input id="accEditPhone" type="tel" maxlength="32" placeholder="010xxxxxxxx" dir="ltr" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);color:var(--ink);font-size:.86rem;" />
+              </div>
+              <button type="button" class="acc-meta-save-btn" id="accEditProfileSaveBtn" style="width:100%;justify-content:center;padding:10px 14px;">حفظ التعديلات</button>
+              <div id="accEditProfileStatus" style="display:none;font-size:.78rem;text-align:center;font-weight:700;padding:6px 8px;border-radius:8px;"></div>
+            </div>
+          </details>
 
           <details class="acc-pw-box" style="margin:0 0 12px;border:1px solid var(--border-strong);border-radius:14px;padding:10px 12px;background:var(--card-2);">
             <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;list-style:none;">
@@ -3537,6 +3561,14 @@
           });
           if (!res.ok) { syncAvatarFromServer(); return; }
           const m = await res.json();
+          const oldEmail = auth.email;
+          if (m.displayName) auth.displayName = m.displayName;
+          if (m.email && m.email !== oldEmail) {
+            const oldImg = getSavedAvatarImage(oldEmail);
+            auth.email = m.email;
+            if (oldImg && !getSavedAvatarImage(m.email)) safeSet('ylh_avatar_img_' + m.email.toLowerCase(), oldImg);
+          }
+          if (m.phone !== undefined && m.phone !== null) auth.phone = m.phone;
           applyServerAvatarState(auth, m);
           if (m.studyLevel !== undefined && m.studyLevel !== null) auth.studyLevel = m.studyLevel;
           if (m.lang) auth.lang = m.lang;
@@ -3544,6 +3576,56 @@
           safeSet(AUTH_KEY, JSON.stringify(auth));
           renderAccountUI();
         } catch (_) { syncAvatarFromServer(); }
+      }
+      const editProfileSaveBtn = document.getElementById('accEditProfileSaveBtn');
+      if (editProfileSaveBtn) {
+        editProfileSaveBtn.addEventListener('click', async () => {
+          const auth = getAuth();
+          if (!auth || !auth.token) return;
+          const st = document.getElementById('accEditProfileStatus');
+          const showSt = (msg, ok) => {
+            if (!st) return;
+            st.style.display = 'block';
+            st.textContent = msg;
+            st.style.color = ok ? '#22c55e' : '#ef233c';
+            st.style.background = ok ? 'rgba(34,197,94,0.12)' : 'rgba(239,35,60,0.12)';
+          };
+          const displayName = (document.getElementById('accEditName')?.value || '').trim();
+          const email = (document.getElementById('accEditEmail')?.value || '').trim();
+          const phone = (document.getElementById('accEditPhone')?.value || '').trim();
+          if (displayName.length < 2) { showSt('الاسم لازم يكون حرفين على الأقل.', false); return; }
+          if (!email.includes('@') || !email.includes('.')) { showSt('اكتب بريد إلكتروني صحيح.', false); return; }
+          editProfileSaveBtn.disabled = true;
+          editProfileSaveBtn.textContent = 'جاري الحفظ...';
+          try {
+            const res = await fetch(getApiBase() + '/api/profile/update', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + auth.token },
+              body: JSON.stringify({ displayName, email, phone })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              showSt(data.error || 'تعذّر حفظ التعديلات. جرّب تاني.', false);
+            } else {
+              const oldEmail = auth.email;
+              auth.displayName = data.displayName || displayName;
+              auth.email = data.email || email;
+              if (oldEmail && auth.email !== oldEmail) {
+                const oldImg = getSavedAvatarImage(oldEmail);
+                if (oldImg && !getSavedAvatarImage(auth.email)) safeSet('ylh_avatar_img_' + auth.email.toLowerCase(), oldImg);
+              }
+              if (data.phoneSupported !== false) auth.phone = data.phone || '';
+              safeSet(AUTH_KEY, JSON.stringify(auth));
+              renderAccountUI();
+              showSt(data.phoneSupported === false ? 'تم حفظ الاسم والإيميل (شغّل كود T-SQL لإضافة عمود رقم الهاتف).' : 'تم حفظ تعديلات حسابك بنجاح وتوحيدها على كل المتصفحات.', true);
+            }
+          } catch (_) {
+            showSt('تعذّر الاتصال بالسيرفر.', false);
+          } finally {
+            editProfileSaveBtn.disabled = false;
+            editProfileSaveBtn.textContent = 'حفظ التعديلات';
+          }
+        });
       }
       function renderBarList(el, rows, total, labelFn) {
         if (!el) return;
@@ -4016,6 +4098,17 @@
           const nameParts = displayName.trim().split(/\s+/).filter(Boolean);
           userNameEl.textContent = displayName;
           userEmailEl.textContent = auth.email || '';
+          const userPhoneEl = document.getElementById('accUserPhone');
+          if (userPhoneEl) {
+            userPhoneEl.textContent = auth.phone || '';
+            userPhoneEl.style.display = auth.phone ? 'block' : 'none';
+          }
+          const editNameInp = document.getElementById('accEditName');
+          const editEmailInp = document.getElementById('accEditEmail');
+          const editPhoneInp = document.getElementById('accEditPhone');
+          if (editNameInp && document.activeElement !== editNameInp) editNameInp.value = auth.displayName || '';
+          if (editEmailInp && document.activeElement !== editEmailInp) editEmailInp.value = auth.email || '';
+          if (editPhoneInp && document.activeElement !== editPhoneInp) editPhoneInp.value = auth.phone || '';
           const avatarColor = auth.avatarColor || safeGet(AVATAR_COLOR_KEY, 'crimson') || 'crimson';
           const customImg = getSavedAvatarImage(auth.email);
           if (userAvatarEl) {
