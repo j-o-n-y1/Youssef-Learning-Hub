@@ -1006,7 +1006,7 @@
       background: linear-gradient(135deg, var(--red), var(--red-dark));
       box-shadow: var(--red-glow);
       transition: transform 0.14s ease, opacity 0.14s ease, filter 0.14s ease;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center;
     }
     .acc-submit-btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
     .acc-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
@@ -1964,9 +1964,8 @@
           </div>
 
           <details class="acc-pw-box" style="margin:0 0 12px;border:1px solid var(--border-strong);border-radius:14px;padding:10px 12px;background:var(--card-2);">
-            <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:space-between;list-style:none;">
-              <span>تغيير الصورة أو الأيقونة</span>
-              <span class="acc-label-en" style="margin:0;">Avatar Studio ▾</span>
+            <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;list-style:none;">
+              <span>تغيير الصورة أو الأيقونة · Avatar Studio ▾</span>
             </summary>
             <div class="acc-picker-wrap" style="margin-top:12px;padding:0;border:none;background:transparent;">
             <div class="acc-picker-title">
@@ -1991,14 +1990,13 @@
           <div class="acc-actions">
             <button type="button" class="acc-btn-row primary" id="accPushBackupBtn" style="display:none;">رفع بيانات هذا الجهاز</button>
                                     <details class="acc-pw-box" id="accProgressDetails" style="margin:6px 0;border:1px solid var(--border-strong);border-radius:12px;padding:10px 12px;background:var(--card-2,rgba(255,255,255,.03));">
-              <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:space-between;list-style:none;">
-                <span>المواد اللي فتحتها وتقدّمي</span>
-                <span class="acc-label-en" style="margin:0;">My Progress ▾</span>
+              <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;list-style:none;">
+                <span>المواد اللي فتحتها وتقدّمي · My Progress ▾</span>
               </summary>
               <div id="accCoursesProgList" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:.83rem;color:var(--muted);">اضغط لعرض المواد وتقدّمك...</div>
             </details>
             <details class="acc-pw-box" style="margin:8px 0;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--card-2,rgba(255,255,255,.03));">
-              <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);list-style:none;">تغيير كلمة المرور · Change Password</summary>
+              <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;list-style:none;">تغيير كلمة المرور · Change Password</summary>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
                 <input type="password" id="accCurPw" autocomplete="current-password" placeholder="كلمة المرور الحالية · Current password" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card,#111318);color:var(--ink,#fff);font-family:inherit;font-size:.84rem;" />
                 <input type="password" id="accNewPw" autocomplete="new-password" placeholder="كلمة المرور الجديدة (6+ حروف) · New password" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card,#111318);color:var(--ink,#fff);font-family:inherit;font-size:.84rem;" />
@@ -2007,7 +2005,7 @@
             </details>
             <button type="button" class="acc-btn-row" id="accOpenAdminBtn" hidden style="border-color:var(--red-border);color:var(--red);">لوحة الأدمن · Admin Analytics</button>
                         <details class="acc-pw-box" style="margin:6px 0;border:1px solid rgba(239,35,60,.38);border-radius:12px;padding:10px 12px;background:rgba(239,35,60,.05);">
-              <summary style="cursor:pointer;font-weight:800;font-size:.85rem;color:var(--red,#ef233c);list-style:none;">حذف الحساب نهائياً · Delete Account</summary>
+              <summary style="cursor:pointer;font-weight:800;font-size:.85rem;color:var(--red,#ef233c);display:flex;align-items:center;justify-content:center;text-align:center;list-style:none;">حذف الحساب نهائياً · Delete Account</summary>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
                 <div style="font-size:.76rem;color:var(--muted);line-height:1.5;">هيمسح حسابك وكل بياناتك وتقدمك من الداتابيز نهائياً (مفيش تراجع).</div>
                 <input type="password" id="accDelPw" autocomplete="current-password" placeholder="اكتب كلمة المرور للتأكيد" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(239,35,60,.4);background:var(--card,#111318);color:var(--ink,#fff);font-family:inherit;font-size:.84rem;" />
