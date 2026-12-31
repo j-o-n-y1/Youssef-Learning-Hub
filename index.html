@@ -1929,18 +1929,35 @@
         </div>
 
         <div id="accUserView" style="display:none;">
-          <div class="acc-profile-card">
-            <div class="acc-avatar" id="accUserAvatar" aria-hidden="true">ST</div>
-            <div class="acc-profile-meta">
-              <div class="acc-profile-name" id="accUserName">—</div>
-              <div class="acc-profile-email" id="accUserEmail">—</div>
-              <div class="acc-profile-email" id="accUserPhone" style="display:none;direction:ltr;"></div>
-              <div class="acc-online-badge">
-                <span class="acc-online-dot"></span>
-                <span>مزامنة تلقائية مفعّلة</span>
+          <div class="acc-profile-card" style="position:relative;gap:12px;align-items:center;">
+            <div style="position:relative;flex-shrink:0;">
+              <div class="acc-avatar" id="accUserAvatar" aria-hidden="true">ST</div>
+              <button type="button" id="accToggleAvatarBtn" title="تغيير الصورة أو الأيقونة" aria-label="تغيير الصورة أو الأيقونة" style="position:absolute;bottom:-3px;left:-3px;width:26px;height:26px;border-radius:50%;border:2px solid var(--card,#111318);background:var(--accent,#ef233c);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.45);">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              </button>
+            </div>
+            <div class="acc-profile-meta" style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div class="acc-profile-name" id="accUserName" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</div>
+                <button type="button" id="accToggleEditBtn" title="تعديل بيانات الحساب" aria-label="تعديل بيانات الحساب" style="flex-shrink:0;width:26px;height:26px;border-radius:8px;border:1px solid var(--border-strong);background:var(--card-2);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </button>
               </div>
-              <span class="acc-meta-pill" id="accMetaBadge" style="display:none;">—</span>
-              <div class="acc-last-sync" id="accLastSync" style="display:none;"></div>
+              <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                <div class="acc-profile-email" id="accUserEmail" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;">—</div>
+                <button type="button" id="accCopyEmailBtn" title="نسخ الإيميل" aria-label="نسخ الإيميل" style="flex-shrink:0;width:22px;height:22px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+              <div class="acc-profile-email" id="accUserPhone" style="display:none;direction:ltr;"></div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;">
+                <div class="acc-online-badge" style="margin:0;">
+                  <span class="acc-online-dot"></span>
+                  <span>مزامنة تلقائية</span>
+                </div>
+                <span class="acc-meta-pill" id="accMetaBadge" style="display:none;margin:0;">—</span>
+                <div class="acc-last-sync" id="accLastSync" style="display:none;margin:0;"></div>
+              </div>
             </div>
           </div>
 
@@ -1964,79 +1981,94 @@
             <button type="button" class="acc-meta-save-btn" id="accSaveMetaBtn" style="display:none;">حفظ</button>
           </div>
 
-          <details class="acc-pw-box" id="accEditProfileBox" style="margin:0 0 12px;border:1px solid var(--border-strong);border-radius:14px;padding:10px 12px;background:var(--card-2);">
-            <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;list-style:none;">
-              <svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              <span>تعديل بيانات الحساب · Edit Profile ▾</span>
-            </summary>
-            <div style="margin-top:12px;display:grid;gap:8px;">
-              <div>
-                <label for="accEditName" style="display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">الاسم الكامل · Full Name</label>
-                <input id="accEditName" type="text" maxlength="100" placeholder="اكتب اسمك الكامل" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);color:var(--ink);font-size:.86rem;" />
-              </div>
-              <div>
-                <label for="accEditEmail" style="display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">البريد الإلكتروني · Email</label>
-                <input id="accEditEmail" type="email" maxlength="180" placeholder="example@gmail.com" dir="ltr" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);color:var(--ink);font-size:.86rem;" />
-              </div>
-              <div>
-                <label for="accEditPhone" style="display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">رقم الهاتف · Phone (اختياري)</label>
-                <input id="accEditPhone" type="tel" maxlength="32" placeholder="010xxxxxxxx" dir="ltr" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);color:var(--ink);font-size:.86rem;" />
-              </div>
-              <button type="button" class="acc-meta-save-btn" id="accEditProfileSaveBtn" style="width:100%;justify-content:center;padding:10px 14px;">حفظ التعديلات</button>
-              <div id="accEditProfileStatus" style="display:none;font-size:.78rem;text-align:center;font-weight:700;padding:6px 8px;border-radius:8px;"></div>
+          <!-- [AR] فورم تعديل بيانات الحساب (يفتح بأيقونة القلم فوق) -->
+          <div class="acc-pw-box" id="accEditProfileBox" style="display:none;margin:0 0 10px;border:1px solid var(--border-strong);border-radius:14px;padding:12px;background:var(--card-2);">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <strong style="font-size:.84rem;color:var(--ink);">تعديل بيانات الحساب</strong>
+              <button type="button" id="accCloseEditBtn" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;line-height:1;padding:2px 6px;">✕</button>
             </div>
-          </details>
+            <div style="display:grid;gap:8px;">
+              <div>
+                <label for="accEditName" style="display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:3px;">الاسم الكامل · Full Name</label>
+                <input id="accEditName" type="text" maxlength="100" placeholder="اكتب اسمك الكامل" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);color:var(--ink);font-size:.85rem;" />
+              </div>
+              <div>
+                <label for="accEditEmail" style="display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:3px;">البريد الإلكتروني · Email</label>
+                <input id="accEditEmail" type="email" maxlength="180" placeholder="example@gmail.com" dir="ltr" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);color:var(--ink);font-size:.85rem;" />
+              </div>
+              <div>
+                <label for="accEditPhone" style="display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:3px;">رقم الهاتف · Phone (اختياري)</label>
+                <input id="accEditPhone" type="tel" maxlength="32" placeholder="010xxxxxxxx" dir="ltr" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);color:var(--ink);font-size:.85rem;" />
+              </div>
+              <button type="button" class="acc-meta-save-btn" id="accEditProfileSaveBtn" style="width:100%;justify-content:center;padding:9px 14px;">حفظ التعديلات</button>
+              <div id="accEditProfileStatus" style="display:none;font-size:.77rem;text-align:center;font-weight:700;padding:6px 8px;border-radius:8px;"></div>
+            </div>
+          </div>
 
-          <details class="acc-pw-box" style="margin:0 0 12px;border:1px solid var(--border-strong);border-radius:14px;padding:10px 12px;background:var(--card-2);">
-            <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;list-style:none;">
-              <span>تغيير الصورة أو الأيقونة · Avatar Studio ▾</span>
-            </summary>
-            <div class="acc-picker-wrap" style="margin-top:12px;padding:0;border:none;background:transparent;">
-            <div class="acc-picker-title">
-              <span>استوديو صورة الحساب (18 أيقونة + 8 ألوان + رفع صورة)</span>
-              <span class="acc-label-en">Avatar Studio</span>
+          <!-- [AR] استوديو الصورة والأيقونة (يفتح بأيقونة الكاميرا على الأفاتار) -->
+          <div class="acc-pw-box" id="accAvatarStudioBox" style="display:none;margin:0 0 10px;border:1px solid var(--border-strong);border-radius:14px;padding:12px;background:var(--card-2);">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <strong style="font-size:.84rem;color:var(--ink);">الصورة والأيقونة واللون</strong>
+              <button type="button" id="accCloseAvatarBtn" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;line-height:1;padding:2px 6px;">✕</button>
             </div>
-            <div class="acc-upload-row">
-              <label class="acc-upload-btn" for="accAvatarUploadInp"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> رفع صورة شخصية من جهازك</label>
-              <input type="file" id="accAvatarUploadInp" accept="image/*" hidden />
-              <button type="button" class="acc-remove-photo-btn" id="accRemovePhotoBtn" style="display:none;">✕ إزالة الصورة</button>
-            </div>
-            <div class="acc-color-row" id="accAvatarColorPicker" role="group" aria-label="اختيار لون الأفاتار"></div>
+            <div class="acc-picker-wrap" style="margin:0;padding:0;border:none;background:transparent;">
+              <div class="acc-upload-row">
+                <label class="acc-upload-btn" for="accAvatarUploadInp"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> رفع صورة شخصية من جهازك</label>
+                <input type="file" id="accAvatarUploadInp" accept="image/*" hidden />
+                <button type="button" class="acc-remove-photo-btn" id="accRemovePhotoBtn" style="display:none;">✕ إزالة الصورة</button>
+              </div>
+              <div class="acc-color-row" id="accAvatarColorPicker" role="group" aria-label="اختيار لون الأفاتار"></div>
               <div class="acc-picker-grid expanded" id="accAvatarPicker" role="group" aria-label="اختيار أيقونة الحساب"></div>
             </div>
-          </details>
+          </div>
 
           <div class="acc-dash-grid" id="accDashSummary" style="display:none;">
             <div class="acc-stat"><strong id="accDashDone">0</strong><span>دروس مكتملة · Completed</span></div>
             <div class="acc-stat"><strong id="accDashStreak">0</strong><span>أيام متتالية · Streak</span></div>
           </div>
 
-          <div class="acc-actions">
+          <div class="acc-actions" style="display:flex;flex-direction:column;gap:8px;">
             <button type="button" class="acc-btn-row primary" id="accPushBackupBtn" style="display:none;">رفع بيانات هذا الجهاز</button>
-                                    <details class="acc-pw-box" id="accProgressDetails" style="margin:6px 0;border:1px solid var(--border-strong);border-radius:12px;padding:10px 12px;background:var(--card-2,rgba(255,255,255,.03));">
-              <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;list-style:none;">
+
+            <details class="acc-pw-box" id="accProgressDetails" style="margin:0;border:1px solid var(--border-strong);border-radius:12px;padding:9px 12px;background:var(--card-2,rgba(255,255,255,.03));">
+              <summary style="cursor:pointer;font-weight:800;font-size:.84rem;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;list-style:none;">
                 <span>المواد اللي فتحتها وتقدّمي · My Progress ▾</span>
               </summary>
               <div id="accCoursesProgList" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:.83rem;color:var(--muted);">اضغط لعرض المواد وتقدّمك...</div>
             </details>
-            <details class="acc-pw-box" style="margin:8px 0;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--card-2,rgba(255,255,255,.03));">
-              <summary style="cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;list-style:none;">تغيير كلمة المرور · Change Password</summary>
-              <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+
+            <!-- [AR] صف مدمج: كلمة المرور + لوحة الأدمن جنب بعض -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">
+              <button type="button" class="acc-btn-row" id="accTogglePwBtn" style="justify-content:center;gap:6px;font-size:.82rem;padding:9px 10px;">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>كلمة المرور</span>
+              </button>
+              <button type="button" class="acc-btn-row" id="accOpenAdminBtn" hidden style="border-color:var(--red-border);color:var(--red);justify-content:center;gap:6px;font-size:.82rem;padding:9px 10px;">لوحة الأدمن · Admin</button>
+            </div>
+
+            <div class="acc-pw-box" id="accPwBox" style="display:none;margin:0;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--card-2,rgba(255,255,255,.03));">
+              <div style="display:flex;flex-direction:column;gap:8px;">
                 <input type="password" id="accCurPw" autocomplete="current-password" placeholder="كلمة المرور الحالية · Current password" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card,#111318);color:var(--ink,#fff);font-family:inherit;font-size:.84rem;" />
                 <input type="password" id="accNewPw" autocomplete="new-password" placeholder="كلمة المرور الجديدة (6+ حروف) · New password" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card,#111318);color:var(--ink,#fff);font-family:inherit;font-size:.84rem;" />
                 <button type="button" id="accSavePwBtn" style="padding:9px 12px;border-radius:10px;border:none;background:var(--accent,#ef233c);color:#fff;font-weight:800;font-size:.84rem;cursor:pointer;font-family:inherit;">حفظ كلمة المرور · Update Password</button>
               </div>
-            </details>
-            <button type="button" class="acc-btn-row" id="accOpenAdminBtn" hidden style="border-color:var(--red-border);color:var(--red);">لوحة الأدمن · Admin Analytics</button>
-                        <details class="acc-pw-box" style="margin:6px 0;border:1px solid rgba(239,35,60,.38);border-radius:12px;padding:10px 12px;background:rgba(239,35,60,.05);">
-              <summary style="cursor:pointer;font-weight:800;font-size:.85rem;color:var(--red,#ef233c);display:flex;align-items:center;justify-content:center;text-align:center;list-style:none;">حذف الحساب نهائياً · Delete Account</summary>
-              <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+            </div>
+
+            <!-- [AR] صف أخير منظّم: تسجيل خروج + أيقونة حذف الحساب منفصلة -->
+            <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+              <button type="button" class="acc-btn-row danger" id="accLogoutBtn" style="flex:1;justify-content:center;gap:6px;"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> تسجيل خروج · Sign Out</button>
+              <button type="button" id="accToggleDelBtn" title="حذف الحساب نهائياً" aria-label="حذف الحساب نهائياً" style="flex-shrink:0;width:42px;height:42px;border-radius:10px;border:1px solid rgba(239,35,60,.38);background:rgba(239,35,60,.08);color:var(--red,#ef233c);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              </button>
+            </div>
+
+            <div class="acc-pw-box" id="accDelBox" style="display:none;margin:0;border:1px solid rgba(239,35,60,.38);border-radius:12px;padding:10px 12px;background:rgba(239,35,60,.05);">
+              <div style="display:flex;flex-direction:column;gap:8px;">
                 <div style="font-size:.76rem;color:var(--muted);line-height:1.5;">هيمسح حسابك وكل بياناتك وتقدمك من الداتابيز نهائياً (مفيش تراجع).</div>
                 <input type="password" id="accDelPw" autocomplete="current-password" placeholder="اكتب كلمة المرور للتأكيد" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(239,35,60,.4);background:var(--card,#111318);color:var(--ink,#fff);font-family:inherit;font-size:.84rem;" />
                 <button type="button" id="accDeleteAccountBtn" style="padding:9px 12px;border-radius:10px;border:none;background:#dc2626;color:#fff;font-weight:800;font-size:.84rem;cursor:pointer;font-family:inherit;">تأكيد حذف الحساب</button>
               </div>
-            </details>
-            <button type="button" class="acc-btn-row danger" id="accLogoutBtn"><svg class="ylh-ico ylh-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> تسجيل خروج · Sign Out</button>
+            </div>
           </div>
         </div>
 
@@ -3627,6 +3659,36 @@
           }
         });
       }
+      // [AR] أزرار الأيقونات المدمجة في قائمة حسابي (كاميرا / قلم / نسخ الإيميل / كلمة المرور / حذف)
+      (function wireAccountCompactToggles() {
+        const toggleBox = (id, closeOthers) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const open = el.style.display === 'none' || !el.style.display;
+          (closeOthers || []).forEach(oid => {
+            const o = document.getElementById(oid);
+            if (o) o.style.display = 'none';
+          });
+          el.style.display = open ? 'block' : 'none';
+        };
+        const allBoxes = ['accEditProfileBox', 'accAvatarStudioBox', 'accPwBox', 'accDelBox'];
+        document.getElementById('accToggleEditBtn')?.addEventListener('click', () => toggleBox('accEditProfileBox', allBoxes.filter(x => x !== 'accEditProfileBox')));
+        document.getElementById('accCloseEditBtn')?.addEventListener('click', () => { const e = document.getElementById('accEditProfileBox'); if (e) e.style.display = 'none'; });
+        document.getElementById('accToggleAvatarBtn')?.addEventListener('click', () => toggleBox('accAvatarStudioBox', allBoxes.filter(x => x !== 'accAvatarStudioBox')));
+        document.getElementById('accCloseAvatarBtn')?.addEventListener('click', () => { const e = document.getElementById('accAvatarStudioBox'); if (e) e.style.display = 'none'; });
+        document.getElementById('accTogglePwBtn')?.addEventListener('click', () => toggleBox('accPwBox', allBoxes.filter(x => x !== 'accPwBox')));
+        document.getElementById('accToggleDelBtn')?.addEventListener('click', () => toggleBox('accDelBox', allBoxes.filter(x => x !== 'accDelBox')));
+        const copyBtn = document.getElementById('accCopyEmailBtn');
+        copyBtn?.addEventListener('click', async () => {
+          const txt = (document.getElementById('accUserEmail')?.textContent || '').trim();
+          if (!txt || txt === '—') return;
+          try { await navigator.clipboard.writeText(txt); } catch (_) {}
+          const old = copyBtn.innerHTML;
+          copyBtn.style.color = '#22c55e';
+          copyBtn.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+          setTimeout(() => { copyBtn.innerHTML = old; copyBtn.style.color = 'var(--muted)'; }, 1400);
+        });
+      })();
       function renderBarList(el, rows, total, labelFn) {
         if (!el) return;
         el.innerHTML = '';
