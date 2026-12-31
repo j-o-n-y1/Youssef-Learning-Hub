@@ -181,6 +181,93 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     #ylhAiFab:hover, .ylh-ai-fab:hover { background:#dc2626 !important; transform:translateY(-2px); }
     #ylhAiFab .ylh-ico, .ylh-ai-fab .ylh-ico { width:18px !important; height:18px !important; stroke:#ffffff !important; }
     @media print { #ylhAiFab, .ylh-ai-fab { display:none !important; } }
+  
+    /* [AR] محاكاة دقيقة لشكل بوست وتطبيق LinkedIn الحقيقي */
+    .li-real-card {
+      background: #ffffff;
+      color: rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 8px;
+      padding: 12px 16px 6px;
+      margin-bottom: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+      transition: max-width 0.25s ease;
+    }
+    html.dark .li-real-card, body.dark .li-real-card {
+      background: #1b1f23;
+      color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .li-real-head {
+      display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;
+    }
+    .li-real-ava {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      background: #0a66c2; color: #fff; font-weight: 800; font-size: 1.05rem;
+      display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .li-real-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .li-real-meta { flex: 1; min-width: 0; line-height: 1.3; }
+    .li-real-name { font-weight: 700; font-size: 0.92rem; display: flex; align-items: center; gap: 5px; }
+    .li-real-deg { font-weight: 400; font-size: 0.78rem; color: rgba(0,0,0,0.58); }
+    html.dark .li-real-deg, body.dark .li-real-deg { color: rgba(255,255,255,0.6); }
+    .li-real-sub { font-size: 0.76rem; color: rgba(0,0,0,0.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html.dark .li-real-sub, body.dark .li-real-sub { color: rgba(255,255,255,0.65); }
+    .li-real-time { font-size: 0.73rem; color: rgba(0,0,0,0.58); display: inline-flex; align-items: center; gap: 4px; margin-top: 1px; }
+    html.dark .li-real-time, body.dark .li-real-time { color: rgba(255,255,255,0.6); }
+    .li-real-more-icons { display: inline-flex; gap: 8px; color: rgba(0,0,0,0.62); font-size: 1.05rem; flex-shrink: 0; padding-top: 2px; }
+    html.dark .li-real-more-icons, body.dark .li-real-more-icons { color: rgba(255,255,255,0.7); }
+    .li-real-card .li-body {
+      background: transparent !important; border: none !important; padding: 0 !important;
+      color: inherit !important; font-size: 0.89rem !important; line-height: 1.48 !important;
+      white-space: pre-wrap; word-break: break-word; min-height: 0 !important;
+    }
+    .li-real-card .fold-line {
+      background: transparent !important; border: none !important; padding: 2px 0 0 !important;
+      margin: 0 !important; text-align: end !important; font-size: 0.84rem !important;
+      font-weight: 600 !important; color: rgba(0,0,0,0.58) !important; cursor: pointer;
+    }
+    html.dark .li-real-card .fold-line, body.dark .li-real-card .fold-line { color: rgba(255,255,255,0.65) !important; }
+    .li-real-card .fold-line:hover { color: #0a66c2 !important; text-decoration: underline; }
+    .li-real-stats {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0; margin-top: 8px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      font-size: 0.74rem; color: rgba(0,0,0,0.6);
+    }
+    html.dark .li-real-stats, body.dark .li-real-stats {
+      border-bottom-color: rgba(255,255,255,0.12); color: rgba(255,255,255,0.65);
+    }
+    .li-react-stack { display: inline-flex; align-items: center; gap: 5px; }
+    .li-react-dots { display: inline-flex; align-items: center; }
+    .li-react-dot {
+      width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-inline-start: -4px;
+    }
+    .li-react-dot:first-child { margin-inline-start: 0; }
+    html.dark .li-react-dot, body.dark .li-react-dot { border-color: #1b1f23; }
+    .li-real-actions {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 4px 0;
+    }
+    .li-act-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 4px; border: none; border-radius: 6px; background: transparent;
+      color: rgba(0,0,0,0.66); font-size: 0.79rem; font-weight: 600; cursor: pointer;
+      font-family: inherit; transition: background 0.15s ease, color 0.15s ease;
+    }
+    html.dark .li-act-btn, body.dark .li-act-btn { color: rgba(255,255,255,0.75); }
+    .li-act-btn:hover { background: rgba(0,0,0,0.06); }
+    html.dark .li-act-btn:hover, body.dark .li-act-btn:hover { background: rgba(255,255,255,0.08); }
+    .li-act-btn.liked { color: #0a66c2 !important; }
+    .li-act-btn.liked svg { fill: #0a66c2; stroke: #0a66c2; }
+    .li-comment-preview {
+      margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+      background: rgba(0,0,0,0.05); font-size: 0.78rem; display: none;
+    }
+    html.dark .li-comment-preview, body.dark .li-comment-preview { background: rgba(255,255,255,0.06); }
+
   </style>
   <!-- [AR] وسوم مشاركة الروابط الكاملة (WhatsApp/Facebook/LinkedIn) | [EN] Complete Open Graph & Twitter Card tags -->
   <meta property="og:type" content="website" />
@@ -334,17 +421,54 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 
     <!-- Right: Live LinkedIn Preview + "See More" Fold + Live Post Scorer -->
     <aside class="li-card">
-      <div class="li-head">
-        <div class="li-ava">Y</div>
-        <div>
-          <div style="font-weight:800;font-size:0.95rem;">Youssef Almohamady</div>
-          <div style="font-size:0.76rem;color:var(--muted);">BIS · Almohamady Hub · Just now</div>
+      <div class="li-real-card" id="liRealCard">
+        <div class="li-real-head">
+          <div class="li-real-ava" id="liAuthorAva">Y</div>
+          <div class="li-real-meta">
+            <div class="li-real-name"><span id="liAuthorName">Your Name</span><span class="li-real-deg">• 1st</span></div>
+            <div class="li-real-sub" id="liAuthorHeadline">Business &amp; Tech • Building projects that matter</div>
+            <div class="li-real-time"><span>Just now</span><span>•</span><svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 7 7 7 7 0 0 0-7-7zM3 8a5 5 0 0 1 .1-.9H5c0 .3 0 .6 0 .9s0 .6 0 .9H3.1A5 5 0 0 1 3 8zm.6 2.1h1.6a10 10 0 0 0 .8 2.4A5 5 0 0 1 3.6 10.1zm1.6-4.2H3.6A5 5 0 0 1 6 3.5a10 10 0 0 0-.8 2.4zM8 13c-.7 0-1.4-1.1-1.7-2.9h3.4C9.4 11.9 8.7 13 8 13zm1.9-4.1H6.1a8 8 0 0 1 0-1.8h3.8a8 8 0 0 1 0 1.8zm.1 3.6a10 10 0 0 0 .8-2.4h1.6a5 5 0 0 1-2.4 2.4zM9.7 5.9H6.3C6.6 4.1 7.3 3 8 3s1.4 1.1 1.7 2.9zm1.3 0a10 10 0 0 0-.8-2.4 5 5 0 0 1 2.4 2.4zm0 3c0-.3 0-.6 0-.9s0-.6 0-.9h1.9a5 5 0 0 1 0 1.8z"/></svg></div>
+          </div>
+          <div class="li-real-more-icons" aria-hidden="true"><span>•••</span><span>✕</span></div>
         </div>
-      </div>
 
-      <div class="li-body" id="previewBefore"></div>
-      <div class="fold-line" id="foldLine">...see more fold (~210 chars)</div>
-      <div class="li-body" id="previewAfter" style="min-height:40px;opacity:0.92;display:none;"></div>
+        <div class="li-body" id="previewBefore"></div>
+        <div class="fold-line" id="foldLine">...see more</div>
+        <div class="li-body" id="previewAfter" style="display:none;"></div>
+
+        <div class="li-real-stats">
+          <span class="li-react-stack">
+            <span class="li-react-dots">
+              <span class="li-react-dot" style="background:#378fe9;"><svg viewBox="0 0 16 16" width="9" height="9" fill="#fff"><path d="M10.5 7.5H13l-.7 4.5H6V7l3.2-4.2c.4-.5 1.1-.1 1 .6L9.8 6.5h.7zM4.5 7H2.8v5h1.7z"/></svg></span>
+              <span class="li-react-dot" style="background:#6dae4f;"><svg viewBox="0 0 16 16" width="9" height="9" fill="#fff"><path d="M8 1.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg></span>
+              <span class="li-react-dot" style="background:#df704d;"><svg viewBox="0 0 16 16" width="9" height="9" fill="#fff"><path d="M8 13.5l-1-.9C3.4 9.4 1 7.2 1 4.5 1 2.5 2.5 1 4.5 1c1.1 0 2.2.5 2.9 1.3L8 3l.6-.7A3.8 3.8 0 0 1 11.5 1C13.5 1 15 2.5 15 4.5c0 2.7-2.4 4.9-6 8.1z"/></svg></span>
+            </span>
+            <span id="liLikeCount">48</span>
+          </span>
+          <span>12 comments • 4 reposts</span>
+        </div>
+
+        <div class="li-real-actions">
+          <button type="button" class="li-act-btn" id="liMockLikeBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+            <span>Like</span>
+          </button>
+          <button type="button" class="li-act-btn" id="liMockCommentBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Comment</span>
+          </button>
+          <button type="button" class="li-act-btn" id="liMockRepostBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span>Repost</span>
+          </button>
+          <button type="button" class="li-act-btn" id="liMockSendBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span>Send</span>
+          </button>
+        </div>
+
+        <div class="li-comment-preview" id="liCommentPreview"></div>
+      </div>
 
       <div class="score-row">
         <strong style="font-size:0.92rem;">Post Score · تقييم جودة البوست</strong>
@@ -886,6 +1010,72 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       });
 
       renderPlan();
+    });
+  })();
+  </script>
+
+
+  <script>
+  (function () {
+    // [AR] ربط صورة واسم الحساب الحقيقي + زر اللايك + معاينة أول كومنت جوه كارت LinkedIn
+    document.addEventListener('DOMContentLoaded', () => {
+      // Pull logged-in user name & photo if available
+      try {
+        let auth = null;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && /auth/i.test(k)) {
+            const v = JSON.parse(localStorage.getItem(k) || 'null');
+            if (v && v.displayName) { auth = v; break; }
+          }
+        }
+        if (auth) {
+          const nameEl = document.getElementById('liAuthorName');
+          const avaEl = document.getElementById('liAuthorAva');
+          if (nameEl) nameEl.textContent = auth.displayName;
+          if (avaEl) {
+            const img = auth.avatarImage || (auth.email ? localStorage.getItem('ylh_avatar_img_' + auth.email.toLowerCase()) : '');
+            if (img) avaEl.innerHTML = `<img src="${img}" alt="${auth.displayName}" />`;
+            else avaEl.textContent = (auth.displayName || 'U').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+          }
+        }
+      } catch (_) {}
+
+      // Interactive Like button
+      let liked = false;
+      const likeBtn = document.getElementById('liMockLikeBtn');
+      const countEl = document.getElementById('liLikeCount');
+      likeBtn?.addEventListener('click', () => {
+        liked = !liked;
+        likeBtn.classList.toggle('liked', liked);
+        if (countEl) countEl.textContent = liked ? '49' : '48';
+      });
+
+      // Mirror First Comment live inside the LinkedIn card
+      const fcInp = document.getElementById('liFirstCommentBox');
+      const fcPrev = document.getElementById('liCommentPreview');
+      const syncComment = () => {
+        if (!fcPrev || !fcInp) return;
+        const v = (fcInp.value || '').trim();
+        if (v) {
+          fcPrev.style.display = 'block';
+          fcPrev.innerHTML = '<strong>First comment:</strong> ' + v.replace(/</g, '&lt;');
+        } else {
+          fcPrev.style.display = 'none';
+        }
+      };
+      fcInp?.addEventListener('input', syncComment);
+      document.getElementById('liMockCommentBtn')?.addEventListener('click', () => fcInp?.focus());
+      document.getElementById('liMockSendBtn')?.addEventListener('click', () => document.getElementById('copyBtn')?.click());
+
+      // Ensure Mobile / Desktop buttons resize the authentic card directly
+      const realCard = document.getElementById('liRealCard');
+      document.getElementById('liViewMobileBtn')?.addEventListener('click', () => {
+        if (realCard) { realCard.style.maxWidth = '360px'; realCard.style.margin = '0 auto 12px'; }
+      });
+      document.getElementById('liViewDesktopBtn')?.addEventListener('click', () => {
+        if (realCard) { realCard.style.maxWidth = ''; realCard.style.margin = '0 0 12px'; }
+      });
     });
   })();
   </script>
