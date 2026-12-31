@@ -757,250 +757,42 @@ body.light-mode .ylh-season-close {
 
 
 /* =====================================================================
-   [AR] نظام ثيمات المواسم الكامل للصفحات (يغيّر ألوان وخلفية وتوهج الموقع كله بدون شريط مزعج)
-   [EN] Full-Page Seasonal Theme System — transforms entire page palette, aurora & surfaces
+   [AR] نظام الثيمات الموسمية النظيف — يحافظ على الأسود والأحمر الأساسي
+        ويضيف فقط زخارف الزوايا SVG وخط التوهج العلوي الهادئ (مطابق للمعاينة)
+   [EN] Clean Seasonal Theme System — preserves core Black & Red UI,
+        adding only subtle corner SVG art and a thin top accent line
    ===================================================================== */
 #ylhSeasonStrip, .ylh-season-strip { display: none !important; }
 
 html[data-season]:not([data-season="normal"]) body {
-  transition: background-color 0.35s ease, color 0.35s ease;
-  background-color: var(--bg) !important;
-  background-image: var(--season-bg-image, none) !important;
-  background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+/* Thin subtle top bar matching the active season accent (UI stays Black & Red) */
 html[data-season]:not([data-season="normal"]) body::before {
   content: "";
   position: fixed;
-  top: 0; left: 0; right: 0; height: 4px;
-  background: linear-gradient(90deg, var(--accent-dark, var(--accent)) 0%, var(--accent) 50%, var(--accent-dark, var(--accent)) 100%) !important;
-  box-shadow: 0 2px 22px var(--accent-border) !important;
-  z-index: 120; pointer-events: none;
-}
-html[data-season]:not([data-season="normal"]) #ylhAiFab,
-html[data-season]:not([data-season="normal"]) .ylh-ai-fab,
-html[data-season]:not([data-season="normal"]) .tb-home,
-html[data-season]:not([data-season="normal"]) .tb-pill.solid {
-  background: var(--accent) !important;
-  border-color: var(--accent) !important;
-  box-shadow: 0 10px 28px var(--accent-border) !important;
-}
-html[data-season]:not([data-season="normal"]) .ylh-lang-opt.active,
-html[data-season]:not([data-season="normal"]) .tab-btn.active,
-html[data-season]:not([data-season="normal"]) .pill.active,
-html[data-season]:not([data-season="normal"]) .chip.active {
-  background: var(--accent) !important;
-  border-color: var(--accent) !important;
-  color: #ffffff !important;
-}
-html[data-season]:not([data-season="normal"]) .topbar,
-html[data-season]:not([data-season="normal"]) .ylh-topbar {
-  border-top-color: var(--accent) !important;
-}
-html[data-season]:not([data-season="normal"]) #ylhNotifBell {
-  border-color: var(--accent-border) !important;
-}
-html[data-season]:not([data-season="normal"]) #ylhNotifBadge {
-  background: var(--accent) !important;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--s-accent, #ef233c) 50%, transparent 100%);
+  box-shadow: 0 1px 14px var(--s-glow, rgba(239, 35, 60, 0.32));
+  z-index: 120;
+  pointer-events: none;
 }
 
-/* RAMADAN — Royal Night Indigo & Warm Lantern Gold */
-html.dark[data-season="ramadan"], html[data-season="ramadan"] {
-  --bg: #060916;
-  --card: #0c1226;
-  --card-2: #121a36;
-  --border: rgba(245, 158, 11, 0.22);
-  --accent: #f59e0b;
-  --accent-dark: #d97706;
-  --accent-soft: rgba(245, 158, 11, 0.14);
-  --accent-border: rgba(245, 158, 11, 0.45);
-  --season-bg-image:
-    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(245, 158, 11, 0.18), transparent 72%),
-    radial-gradient(circle at 12% 85%, rgba(99, 102, 241, 0.16), transparent 45%),
-    radial-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 1px);
-}
-html.dark[data-season="ramadan"] body, html[data-season="ramadan"] body { background-size: 100% 100%, 100% 100%, 30px 30px; }
-
-/* EID AL-FITR — Emerald Night & Festive Gold */
-html.dark[data-season="eid_fitr"], html[data-season="eid_fitr"] {
-  --bg: #05110d;
-  --card: #0b1e17;
-  --card-2: #112920;
-  --border: rgba(16, 185, 129, 0.24);
-  --accent: #10b981;
-  --accent-dark: #059669;
-  --accent-soft: rgba(16, 185, 129, 0.14);
-  --accent-border: rgba(16, 185, 129, 0.46);
-  --season-bg-image:
-    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(16, 185, 129, 0.20), transparent 70%),
-    radial-gradient(circle at 88% 82%, rgba(234, 179, 8, 0.12), transparent 44%),
-    radial-gradient(rgba(16, 185, 129, 0.07) 1px, transparent 1px);
-}
-
-/* EID AL-ADHA — Warm Amber Bronze & Deep Charcoal */
-html.dark[data-season="eid_adha"], html[data-season="eid_adha"] {
-  --bg: #0c0805;
-  --card: #17100b;
-  --card-2: #211710;
-  --border: rgba(217, 119, 6, 0.24);
-  --accent: #d97706;
-  --accent-dark: #b45309;
-  --accent-soft: rgba(217, 119, 6, 0.15);
-  --accent-border: rgba(217, 119, 6, 0.48);
-  --season-bg-image:
-    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(217, 119, 6, 0.18), transparent 70%),
-    radial-gradient(circle at 18% 80%, rgba(245, 158, 11, 0.11), transparent 42%);
-}
-
-/* MAWLID — Serene Teal & Pearl */
-html.dark[data-season="mawlid"], html[data-season="mawlid"] {
-  --bg: #051113;
-  --card: #0a1e22;
-  --card-2: #102a30;
-  --border: rgba(20, 184, 166, 0.24);
-  --accent: #14b8a6;
-  --accent-dark: #0d9488;
-  --accent-soft: rgba(20, 184, 166, 0.14);
-  --accent-border: rgba(20, 184, 166, 0.45);
-  --season-bg-image:
-    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(20, 184, 166, 0.18), transparent 70%),
-    radial-gradient(circle at 80% 85%, rgba(56, 189, 248, 0.10), transparent 45%);
-}
-
-/* HIJRI NEW YEAR — Starry Indigo & Moonlight */
-html.dark[data-season="hijri_new_year"], html[data-season="hijri_new_year"] {
-  --bg: #070817;
-  --card: #10122a;
-  --card-2: #171a3b;
-  --border: rgba(129, 140, 248, 0.24);
-  --accent: #818cf8;
-  --accent-dark: #6366f1;
-  --accent-soft: rgba(129, 140, 248, 0.15);
-  --accent-border: rgba(129, 140, 248, 0.46);
-  --season-bg-image:
-    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(129, 140, 248, 0.20), transparent 70%),
-    radial-gradient(rgba(199, 210, 254, 0.08) 1px, transparent 1px);
-}
-
-/* NEW YEAR — Midnight Obsidian & Celebration Gold */
-html.dark[data-season="new_year"], html[data-season="new_year"] {
-  --bg: #08090d;
-  --card: #11131b;
-  --card-2: #181b26;
-  --border: rgba(234, 179, 8, 0.24);
-  --accent: #eab308;
-  --accent-dark: #ca8a04;
-  --accent-soft: rgba(234, 179, 8, 0.14);
-  --accent-border: rgba(234, 179, 8, 0.48);
-  --season-bg-image:
-    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(234, 179, 8, 0.18), transparent 70%),
-    radial-gradient(circle at 15% 20%, rgba(234, 179, 8, 0.10), transparent 36%),
-    radial-gradient(circle at 86% 78%, rgba(239, 35, 60, 0.10), transparent 40%);
-}
-
-/* NATIONAL DAY — Pride Crimson & Warm Gold */
-html.dark[data-season="national_day"], html[data-season="national_day"] {
-  --bg: #090607;
-  --card: #140d0f;
-  --card-2: #1d1316;
-  --border: rgba(239, 35, 60, 0.28);
-  --accent: #ef233c;
-  --accent-dark: #b91c1c;
-  --accent-soft: rgba(239, 35, 60, 0.16);
-  --accent-border: rgba(239, 35, 60, 0.50);
-  --season-bg-image:
-    radial-gradient(ellipse 72% 40% at 50% 0%, rgba(239, 35, 60, 0.22), transparent 68%),
-    radial-gradient(circle at 85% 90%, rgba(234, 179, 8, 0.12), transparent 42%);
-}
-
-/* SPRING / SHAM EL NESSIM — Fresh Forest & Green Glow */
-html.dark[data-season="sham_el_nessim"], html[data-season="sham_el_nessim"] {
-  --bg: #06100a;
-  --card: #0c1d13;
-  --card-2: #132a1c;
-  --border: rgba(34, 197, 94, 0.24);
-  --accent: #22c55e;
-  --accent-dark: #16a34a;
-  --accent-soft: rgba(34, 197, 94, 0.14);
-  --accent-border: rgba(34, 197, 94, 0.45);
-  --season-bg-image:
-    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(34, 197, 94, 0.18), transparent 70%),
-    radial-gradient(circle at 82% 85%, rgba(163, 230, 53, 0.09), transparent 42%);
-}
-
-/* NEW SEMESTER — Electric Sky Blue & Slate */
-html.dark[data-season="new_semester"], html[data-season="new_semester"] {
-  --bg: #050c16;
-  --card: #0b1627;
-  --card-2: #112138;
-  --border: rgba(56, 189, 248, 0.24);
-  --accent: #38bdf8;
-  --accent-dark: #0284c7;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --accent-border: rgba(56, 189, 248, 0.45);
-  --season-bg-image:
-    radial-gradient(ellipse 72% 40% at 50% 0%, rgba(56, 189, 248, 0.19), transparent 70%),
-    linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-}
-
-/* EXAMS — Deep Focus Graphite & Sharp Crimson */
-html.dark[data-season="exams"], html[data-season="exams"] {
-  --bg: #070709;
-  --card: #101015;
-  --card-2: #17171f;
-  --border: rgba(239, 35, 60, 0.30);
-  --accent: #ef233c;
-  --accent-dark: #dc2626;
-  --accent-soft: rgba(239, 35, 60, 0.16);
-  --accent-border: rgba(239, 35, 60, 0.52);
-  --season-bg-image:
-    radial-gradient(ellipse 68% 36% at 50% 0%, rgba(239, 35, 60, 0.20), transparent 68%);
-}
-
-/* SUMMER BREAK — Sunset Tangerine & Deep Dusk */
-html.dark[data-season="summer_break"], html[data-season="summer_break"] {
-  --bg: #0f0906;
-  --card: #1b110b;
-  --card-2: #261810;
-  --border: rgba(249, 115, 22, 0.24);
-  --accent: #f97316;
-  --accent-dark: #ea580c;
-  --accent-soft: rgba(249, 115, 22, 0.14);
-  --accent-border: rgba(249, 115, 22, 0.46);
-  --season-bg-image:
-    radial-gradient(ellipse 72% 42% at 50% 0%, rgba(249, 115, 22, 0.20), transparent 70%),
-    radial-gradient(circle at 86% 80%, rgba(250, 204, 21, 0.09), transparent 44%);
-}
-
-/* UPDATE — Cyber Ruby Grid */
-html.dark[data-season="update"], html[data-season="update"] {
-  --bg: #07070f;
-  --card: #101020;
-  --card-2: #17172d;
-  --border: rgba(244, 63, 94, 0.28);
-  --accent: #f43f5e;
-  --accent-dark: #e11d48;
-  --accent-soft: rgba(244, 63, 94, 0.15);
-  --accent-border: rgba(244, 63, 94, 0.48);
-  --season-bg-image:
-    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(244, 63, 94, 0.20), transparent 70%),
-    radial-gradient(circle at 12% 88%, rgba(168, 85, 247, 0.12), transparent 42%);
-}
-
-/* MAINTENANCE — Warm Amber Caution */
-html.dark[data-season="maintenance"], html[data-season="maintenance"] {
-  --bg: #0d0a06;
-  --card: #18130b;
-  --card-2: #221b10;
-  --border: rgba(245, 158, 11, 0.26);
-  --accent: #f59e0b;
-  --accent-dark: #d97706;
-  --accent-soft: rgba(245, 158, 11, 0.15);
-  --accent-border: rgba(245, 158, 11, 0.48);
-  --season-bg-image:
-    radial-gradient(ellipse 72% 40% at 50% 0%, rgba(245, 158, 11, 0.18), transparent 68%);
-}
-
+/* Per-season subtle accent tokens (ONLY for corner SVG glow + thin top bar) */
+html[data-season="ramadan"]        { --s-accent: #f59e0b; --s-glow: rgba(245, 158, 11, 0.30); }
+html[data-season="eid_fitr"]       { --s-accent: #10b981; --s-glow: rgba(16, 185, 129, 0.28); }
+html[data-season="eid_adha"]       { --s-accent: #d97706; --s-glow: rgba(217, 119, 6, 0.28); }
+html[data-season="mawlid"]         { --s-accent: #14b8a6; --s-glow: rgba(20, 184, 166, 0.28); }
+html[data-season="hijri_new_year"] { --s-accent: #818cf8; --s-glow: rgba(129, 140, 248, 0.28); }
+html[data-season="new_year"]       { --s-accent: #eab308; --s-glow: rgba(234, 179, 8, 0.30); }
+html[data-season="national_day"]   { --s-accent: #ef233c; --s-glow: rgba(239, 35, 60, 0.30); }
+html[data-season="sham_el_nessim"] { --s-accent: #22c55e; --s-glow: rgba(34, 197, 94, 0.28); }
+html[data-season="new_semester"]   { --s-accent: #38bdf8; --s-glow: rgba(56, 189, 248, 0.28); }
+html[data-season="exams"]          { --s-accent: #94a3b8; --s-glow: rgba(148, 163, 184, 0.26); }
+html[data-season="summer_break"]   { --s-accent: #f97316; --s-glow: rgba(249, 115, 22, 0.28); }
+html[data-season="update"]         { --s-accent: #f43f5e; --s-glow: rgba(244, 63, 94, 0.28); }
+html[data-season="maintenance"]    { --s-accent: #f59e0b; --s-glow: rgba(245, 158, 11, 0.30); }
 
 /* Mobile bottom-corner clearance */
 @media (max-width: 640px) {
@@ -1036,15 +828,15 @@ html.dark[data-season="maintenance"], html[data-season="maintenance"] {
 #ylhSeasonArt svg {
   position: absolute;
   pointer-events: none;
-  opacity: 0.78;
-  filter: drop-shadow(0 0 18px var(--accent-soft, rgba(239, 35, 60, 0.2)));
+  opacity: 0.72;
+  filter: drop-shadow(0 0 14px var(--s-glow, rgba(239, 35, 60, 0.18)));
 }
 #ylhSeasonArt .sa-tl { top: 44px; left: 6px; width: clamp(92px, 14vw, 170px); height: auto; }
 #ylhSeasonArt .sa-tr { top: 44px; right: 6px; width: clamp(56px, 8vw, 96px); height: auto; }
 #ylhSeasonArt .sa-bl { bottom: 64px; left: 8px; width: clamp(76px, 11vw, 130px); height: auto; }
 #ylhSeasonArt .sa-br { bottom: 64px; right: 8px; width: clamp(72px, 10vw, 120px); height: auto; }
 @media (max-width: 640px) {
-  #ylhSeasonArt svg { opacity: 0.45; }
+  #ylhSeasonArt svg { opacity: 0.38; }
 }
 @media print { #ylhSeasonArt { display: none !important; } }
 main, header, .topbar, .wrap, .container { position: relative; z-index: 1; }
