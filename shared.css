@@ -685,3 +685,72 @@ html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(239, 35, 60, 0.65);
     border-radius: 18px !important;
   }
 }
+
+/* [AR] شريط أوضاع المناسبات والمواسم (Remote Config) | [EN] Occasions & Seasonal Mode Strip */
+.ylh-season-strip {
+  position: relative;
+  z-index: 46;
+  width: 100%;
+  background: var(--s-bg, rgba(239, 35, 60, 0.14));
+  border-bottom: 1px solid var(--s-border, rgba(239, 35, 60, 0.45));
+  color: #f8fafc;
+  font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+  backdrop-filter: blur(8px);
+}
+[data-theme="light"] .ylh-season-strip,
+body.light .ylh-season-strip,
+body.light-mode .ylh-season-strip {
+  color: #0f172a;
+}
+.ylh-season-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.79rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.ylh-season-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--s-accent, #ef233c);
+  flex-shrink: 0;
+}
+.ylh-season-text {
+  line-height: 1.45;
+  text-align: center;
+}
+.ylh-season-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: inherit;
+  opacity: 0.72;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.ylh-season-close:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+[data-theme="light"] .ylh-season-close,
+body.light .ylh-season-close,
+body.light-mode .ylh-season-close {
+  border-color: rgba(15, 23, 42, 0.2);
+}
+[data-season="new_year"] .ylh-season-strip,
+[data-season="eid_fitr"] .ylh-season-strip,
+[data-season="eid_adha"] .ylh-season-strip {
+  box-shadow: 0 2px 18px -6px var(--s-accent, #f59e0b);
+}

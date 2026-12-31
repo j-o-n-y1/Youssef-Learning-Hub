@@ -485,31 +485,135 @@
   const STATE_CACHE_KEY = 'ylh_portal_state_cache_v1';
   const SEASON_KEY = 'ylh_seasonal_mode_v1';
 
-  /* [AR] تطبيق وضع الموسم عن بُعد (Remote Config) بدون رفع ملفات جديدة | [EN] Remote Config seasonal accent banner */
+  /* [AR] نظام أوضاع المناسبات والمواسم الموحّد (Remote Config) — 14 مناسبة بأيقونات SVG نظيفة | [EN] Unified Occasions & Seasonal Modes */
+  const YLH_SEASONS = {
+    ramadan: {
+      ar: 'رمضان كريم — نظّم وقت مذاكرتك بهدوء وثبات',
+      en: 'Ramadan Mubarak — Stay calm, focused & consistent',
+      accent: '#f59e0b', bg: 'rgba(245,158,11,0.13)', border: 'rgba(245,158,11,0.45)',
+      icon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    },
+    eid_fitr: {
+      ar: 'عيد الفطر المبارك — كل عام وأنتم بخير وسعادة',
+      en: 'Eid Al-Fitr Mubarak — Wishing you joy & success',
+      accent: '#10b981', bg: 'rgba(16,185,129,0.13)', border: 'rgba(16,185,129,0.45)',
+      icon: '<path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1L12 3z"/>'
+    },
+    eid_adha: {
+      ar: 'عيد الأضحى المبارك — أعاده الله عليكم بالخير واليمن',
+      en: 'Eid Al-Adha Mubarak — Warm wishes to you & your family',
+      accent: '#d97706', bg: 'rgba(217,119,6,0.14)', border: 'rgba(217,119,6,0.48)',
+      icon: '<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z"/>'
+    },
+    mawlid: {
+      ar: 'المولد النبوي الشريف — كل عام والأمة بخير',
+      en: 'Mawlid Al-Nabi — Blessed occasion to all',
+      accent: '#14b8a6', bg: 'rgba(20,184,166,0.13)', border: 'rgba(20,184,166,0.45)',
+      icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>'
+    },
+    hijri_new_year: {
+      ar: 'عام هجري سعيد — بداية جديدة مليئة بالتوفيق والإنجاز',
+      en: 'Happy Hijri New Year — Wishing you a blessed year ahead',
+      accent: '#818cf8', bg: 'rgba(129,140,248,0.14)', border: 'rgba(129,140,248,0.45)',
+      icon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    },
+    new_year: {
+      ar: 'عام ميلادي جديد سعيد — خطوة جديدة نحو أهدافك',
+      en: 'Happy New Year — Here is to new goals & breakthroughs',
+      accent: '#eab308', bg: 'rgba(234,179,8,0.13)', border: 'rgba(234,179,8,0.48)',
+      icon: '<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>'
+    },
+    national_day: {
+      ar: 'يوم الفخر والمناسبات الوطنية — تحية لكل طموح يصنع المستقبل',
+      en: 'National Pride Day — Celebrating strength & ambition',
+      accent: '#ef233c', bg: 'rgba(239,35,60,0.15)', border: 'rgba(239,35,60,0.52)',
+      icon: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>'
+    },
+    sham_el_nessim: {
+      ar: 'ربيع سعيد — طاقة متجددة وبداية فصل جديد',
+      en: 'Happy Spring Season — Fresh energy & bright days ahead',
+      accent: '#22c55e', bg: 'rgba(34,197,94,0.13)', border: 'rgba(34,197,94,0.44)',
+      icon: '<path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 4c0 5 3 8 9 8z"/><path d="M12 12c0-5 5-8 9-8 0 5-3 8-9 8z"/>'
+    },
+    new_semester: {
+      ar: 'أهلاً ببداية الترم الجديد — خطتك جاهزة من اليوم الأول',
+      en: 'New Semester Live — Start strong from day one',
+      accent: '#38bdf8', bg: 'rgba(56,189,248,0.13)', border: 'rgba(56,189,248,0.45)',
+      icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
+    },
+    exams: {
+      ar: 'موسم الامتحانات شغال — ركّز وابدأ بخطة مراجعة يومية',
+      en: 'Exams Season — Stay sharp with a daily review plan',
+      accent: '#ef233c', bg: 'rgba(239,35,60,0.16)', border: 'rgba(239,35,60,0.52)',
+      icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
+    },
+    summer_break: {
+      ar: 'إجازة الصيف — وقت مثالي لتطوير مهاراتك وبناء الـ CV',
+      en: 'Summer Break — Perfect time to upskill & build projects',
+      accent: '#f97316', bg: 'rgba(249,115,22,0.13)', border: 'rgba(249,115,22,0.45)',
+      icon: '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'
+    },
+    update: {
+      ar: 'تحديث جديد متاح على Almohamady Hub — استكشف الإضافات الآن',
+      en: 'New Update Live on Almohamady Hub — Explore what is new',
+      accent: '#ef233c', bg: 'rgba(239,35,60,0.14)', border: 'rgba(239,35,60,0.48)',
+      icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
+    },
+    maintenance: {
+      ar: 'تنبيه: يجري تحديث وصيانة سريعة — قد تتأخر بعض البيانات لحظياً',
+      en: 'Notice: Quick maintenance in progress — some data may pause',
+      accent: '#f59e0b', bg: 'rgba(245,158,11,0.15)', border: 'rgba(245,158,11,0.50)',
+      icon: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+    }
+  };
+  window.YLH_SEASONS = YLH_SEASONS;
+
   function applySeasonalMode(mode) {
     const m = String(mode || localStorage.getItem(SEASON_KEY) || 'normal').toLowerCase().trim();
-    document.documentElement.setAttribute('data-season', m);
+    document.documentElement.setAttribute('data-season', YLH_SEASONS[m] ? m : 'normal');
     const oldBadge = document.getElementById('ylhSeasonStrip');
-    if (m === 'normal' || !m) {
+    const cfg = YLH_SEASONS[m];
+    if (!cfg || m === 'normal') {
+      if (oldBadge) oldBadge.remove();
+      document.documentElement.style.removeProperty('--season-accent');
+      return;
+    }
+    document.documentElement.style.setProperty('--season-accent', cfg.accent);
+    const dismissKey = 'ylh_season_dismissed_' + m;
+    if (sessionStorage.getItem(dismissKey) === '1') {
       if (oldBadge) oldBadge.remove();
       return;
     }
-    const labels = {
-      exams: 'موسم الامتحانات شغال — ركّز وابدأ بخطة مراجعة يومية · Exams Season',
-      ramadan: 'رمضان كريم — نظّم وقت مذاكرتك بهدوء وثبات · Ramadan Mubarak',
-      update: 'تم إطلاق تحديث جديد على Almohamady Hub — استكشف الإضافات الآن · New Update Live'
-    };
-    const text = labels[m];
-    if (!text) return;
     let strip = oldBadge;
     if (!strip) {
       strip = document.createElement('div');
       strip.id = 'ylhSeasonStrip';
-      strip.setAttribute('dir', 'rtl');
-      strip.style.cssText = 'position:relative;z-index:46;text-align:center;padding:6px 14px;background:rgba(239,35,60,0.14);border-bottom:1px solid rgba(239,35,60,0.45);color:#f8fafc;font-family:Cairo,Inter,sans-serif;font-size:0.78rem;font-weight:800;letter-spacing:0.01em;';
+      strip.className = 'ylh-season-strip';
+      strip.setAttribute('role', 'status');
       document.body.insertBefore(strip, document.body.firstChild);
     }
-    strip.textContent = text;
+    const isEn = (document.documentElement.lang || 'ar').toLowerCase().startsWith('en');
+    strip.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+    strip.style.setProperty('--s-accent', cfg.accent);
+    strip.style.setProperty('--s-bg', cfg.bg);
+    strip.style.setProperty('--s-border', cfg.border);
+    strip.innerHTML =
+      '<div class="ylh-season-inner">' +
+        '<span class="ylh-season-ico" aria-hidden="true">' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + cfg.icon + '</svg>' +
+        '</span>' +
+        '<span class="ylh-season-text">' + (isEn ? cfg.en : cfg.ar) + '</span>' +
+        '<button type="button" class="ylh-season-close" aria-label="Close" title="إخفاء">' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
+        '</button>' +
+      '</div>';
+    const closeBtn = strip.querySelector('.ylh-season-close');
+    if (closeBtn) {
+      closeBtn.onclick = () => {
+        try { sessionStorage.setItem(dismissKey, '1'); } catch (_) {}
+        strip.remove();
+      };
+    }
   }
 
   function applyPortalStateObject(d) {
