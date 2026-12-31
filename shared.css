@@ -1000,3 +1000,23 @@ html.dark[data-season="maintenance"], html[data-season="maintenance"] {
   --season-bg-image:
     radial-gradient(ellipse 72% 40% at 50% 0%, rgba(245, 158, 11, 0.18), transparent 68%);
 }
+
+
+/* Mobile bottom-corner clearance */
+@media (max-width: 640px) {
+  .container, .wrap, .ylh-wrap, main {
+    padding-bottom: 112px !important;
+  }
+  #ylhNotifBell {
+    bottom: 14px !important;
+    right: 14px !important;
+    width: 42px !important;
+    height: 42px !important;
+  }
+  #ylhAiFab, .ylh-ai-fab {
+    bottom: 14px !important;
+    left: 14px !important;
+    padding: 10px 14px !important;
+    font-size: 0.84rem !important;
+  }
+}
