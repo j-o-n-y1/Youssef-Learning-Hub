@@ -1,5 +1,5 @@
-/* Almohamady Hub — Lightweight Service Worker (v3) */
-const CACHE_NAME = 'almohamady-hub-v3';
+/* Almohamady Hub — Lightweight Service Worker (v4) */
+const CACHE_NAME = 'almohamady-hub-v4';
 const STATIC_ASSETS = [
   './',
   './index.html',
