@@ -568,149 +568,18 @@
   };
   window.YLH_SEASONS = YLH_SEASONS;
 
-  const YLH_SEASON_ART = {
-    ramadan: (c) => `
-      <svg class="sa-tl" viewBox="0 0 180 180" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round">
-        <path d="M98 22a52 52 0 1 0 38 86A42 42 0 0 1 98 22z" fill="${c}" fill-opacity="0.06"/>
-        <path d="M138 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="${c}" fill-opacity="0.35"/>
-        <path d="M40 58l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
-        <path d="M36 0v32M22 44h28l-4 28H26z" stroke-opacity="0.55"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.5">
-        <path d="M60 10v16M44 36h32l6 28-22 30-22-30z" fill="${c}" fill-opacity="0.06"/>
-        <circle cx="60" cy="60" r="8" fill="${c}" fill-opacity="0.22"/>
-      </svg>`,
-    eid_fitr: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="#eab308" stroke-width="1.6">
-        <circle cx="50" cy="50" r="28" fill="${c}" fill-opacity="0.14"/>
-        <path d="M50 28l6 15 16 2-12 11 3 16-13-8-13 8 3-16-12-11 16-2z" fill="#eab308" fill-opacity="0.25"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="#eab308" stroke-width="1.8">
-        <path d="M70 102C42 82 22 64 22 42a22 22 0 0 1 42-8 6 6 0 0 0 12 0 22 22 0 0 1 42 8c0 22-20 40-48 60z" fill="#eab308" fill-opacity="0.07"/>
-      </svg>`,
-    eid_adha: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.6">
-        <path d="M50 14l9 18 20 3-14 14 3 20-18-9-18 9 3-20-14-14 20-3z" fill="${c}" fill-opacity="0.12"/>
-        <circle cx="50" cy="48" r="14" stroke="#f59e0b"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.5">
-        <path d="M24 88h72M36 88V54a24 24 0 0 1 48 0v34" fill="${c}" fill-opacity="0.07"/>
-        <path d="M60 16v14M52 24h16"/>
-      </svg>`,
-    mawlid: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 120" fill="none" stroke="${c}" stroke-width="1.6">
-        <path d="M50 0v20M34 32h32l8 26-24 28-24-28z" fill="${c}" fill-opacity="0.12"/>
-        <circle cx="50" cy="54" r="9" fill="#f8fafc" fill-opacity="0.22"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.5">
-        <path d="M62 20a38 38 0 1 0 32 62A30 30 0 0 1 62 20z" fill="${c}" fill-opacity="0.08"/>
-      </svg>`,
-    hijri_new_year: (c) => `
-      <svg class="sa-tl" viewBox="0 0 160 160" fill="none" stroke="#eab308" stroke-width="1.6">
-        <path d="M74 22a42 42 0 1 0 36 68A34 34 0 0 1 74 22z" fill="#eab308" fill-opacity="0.1"/>
-        <path d="M122 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="${c}" fill-opacity="0.5"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="#eab308" stroke-width="1.5">
-        <path d="M22 92h96M38 92V66a22 22 0 0 1 44 0v26M92 92V48h12v44" fill="${c}" fill-opacity="0.08"/>
-      </svg>`,
-    new_year: (c) => `
-      <svg class="sa-tl" viewBox="0 0 160 160" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round">
-        <path d="M80 18v26M80 116v26M18 80h26M116 80h26M36 36l18 18M106 106l18 18M124 36l-18 18M54 106l-18 18"/>
-        <circle cx="80" cy="80" r="10" fill="${c}" fill-opacity="0.18"/>
-      </svg>
-      <svg class="sa-tr" viewBox="0 0 100 80" fill="none">
-        <rect x="8" y="18" width="84" height="40" rx="12" fill="${c}" fill-opacity="0.14" stroke="${c}" stroke-width="1.5"/>
-        <text x="50" y="45" text-anchor="middle" fill="${c}" font-family="Inter,sans-serif" font-size="22" font-weight="900">2027</text>
-      </svg>`,
-    national_day: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="#eab308" stroke-width="1.7">
-        <rect x="20" y="16" width="60" height="16" fill="#ef233c" fill-opacity="0.35"/>
-        <rect x="20" y="32" width="60" height="16" fill="#f8fafc" fill-opacity="0.18"/>
-        <rect x="20" y="48" width="60" height="16" fill="#000000" fill-opacity="0.45"/>
-        <circle cx="50" cy="40" r="5" fill="#eab308"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="${c}" stroke-width="1.8">
-        <path d="M18 92c28-24 56-48 104-60M28 104c28-20 52-40 94-50" stroke-opacity="0.5"/>
-      </svg>`,
-    sham_el_nessim: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
-        <path d="M50 14c18 0 30 28 30 44a30 30 0 0 1-60 0c0-16 12-44 30-44z" fill="${c}" fill-opacity="0.14"/>
-        <path d="M23 58h54M29 44q21 10 42 0" stroke="#ec4899" stroke-opacity="0.75"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="1.6">
-        <path d="M60 104V48M60 72c-18 0-28-14-28-28 16 0 28 10 28 28zM60 62c18 0 28-14 28-28-16 0-28 10-28 28z" fill="${c}" fill-opacity="0.1"/>
-      </svg>`,
-    new_semester: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
-        <path d="M14 42l36-18 36 18-36 18z" fill="${c}" fill-opacity="0.18"/>
-        <path d="M28 50v18c0 6 10 10 22 10s22-4 22-10V50"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 140 120" fill="none" stroke="${c}" stroke-width="1.5">
-        <path d="M20 40c18-6 36-4 50 6 14-10 32-12 50-6v52c-18-6-36-4-50 6-14-10-32-12-50-6z" fill="${c}" fill-opacity="0.08"/>
-        <path d="M70 46v52"/>
-      </svg>`,
-    exams: (c) => `
-      <svg class="sa-tl" viewBox="0 0 150 150" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.6">
-        <circle cx="72" cy="72" r="46"/>
-        <path d="M72 40v34l22 14"/>
-      </svg>
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
-        <path d="M30 20h40M30 80h40M34 20c0 22 16 26 16 30s-16 8-16 30M66 20c0 22-16 26-16 30s16 8 16 30" fill="${c}" fill-opacity="0.12"/>
-      </svg>`,
-    summer_break: (c) => `
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.8">
-        <circle cx="50" cy="50" r="20" fill="${c}" fill-opacity="0.24"/>
-        <path d="M50 14v10M50 76v10M14 50h10M76 50h10M24 24l8 8M68 68l8 8M76 24l-8 8M32 68l-8 8"/>
-      </svg>
-      <svg class="sa-bl" viewBox="0 0 140 100" fill="none" stroke="${c}" stroke-width="1.7">
-        <path d="M12 64c18-16 36-16 54 0s36 16 62 0M12 80c18-16 36-16 54 0s36 16 62 0" stroke-opacity="0.55"/>
-      </svg>`,
-    update: (c) => `
-      <svg class="sa-tl" viewBox="0 0 140 150" fill="none" stroke="${c}" stroke-width="1.5">
-        <path d="M70 18c18 16 26 42 26 68H44c0-26 8-52 26-68z" fill="${c}" fill-opacity="0.08"/>
-        <circle cx="70" cy="56" r="8"/>
-        <path d="M44 74l-14 18h18M96 74l14 18H92"/>
-      </svg>
-      <svg class="sa-tr" viewBox="0 0 100 70" fill="none">
-        <rect x="10" y="16" width="80" height="36" rx="10" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.5"/>
-        <text x="50" y="40" text-anchor="middle" fill="#fff" font-family="Cairo,Inter,sans-serif" font-size="16" font-weight="900">NEW</text>
-      </svg>`,
-    maintenance: (c) => `
-      <svg class="sa-tl" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="1.6">
-        <circle cx="56" cy="56" r="24" fill="${c}" fill-opacity="0.1"/>
-        <circle cx="56" cy="56" r="9"/>
-        <circle cx="98" cy="86" r="15" stroke-opacity="0.65"/>
-      </svg>
-      <svg class="sa-tr" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="1.7">
-        <circle cx="50" cy="50" r="24" fill="${c}" fill-opacity="0.16"/>
-        <path d="M50 34v18l12 8"/>
-      </svg>`
-  };
-
   function applySeasonalMode(mode) {
     const m = String(mode || localStorage.getItem(SEASON_KEY) || 'normal').toLowerCase().trim();
     const valid = (m && m !== 'normal' && YLH_SEASONS[m]) ? m : 'normal';
     document.documentElement.setAttribute('data-season', valid);
     const oldBadge = document.getElementById('ylhSeasonStrip');
     if (oldBadge) oldBadge.remove();
-    let artEl = document.getElementById('ylhSeasonArt');
     const cfg = YLH_SEASONS[valid];
     if (!cfg || valid === 'normal') {
       document.documentElement.style.removeProperty('--season-accent');
-      if (artEl) artEl.remove();
       return;
     }
     document.documentElement.style.setProperty('--season-accent', cfg.accent);
-    const renderFn = YLH_SEASON_ART[valid];
-    if (renderFn && document.body) {
-      if (!artEl) {
-        artEl = document.createElement('div');
-        artEl.id = 'ylhSeasonArt';
-        artEl.setAttribute('aria-hidden', 'true');
-        document.body.insertBefore(artEl, document.body.firstChild);
-      }
-      artEl.innerHTML = renderFn(cfg.accent);
-    }
   }
 
   function applyPortalStateObject(d) {
@@ -865,20 +734,20 @@
     style.textContent = `
       #ylhNotifBell {
         position: fixed; bottom: 20px; right: 20px; z-index: 9990;
-        width: 46px; height: 46px; border-radius: 50%;
-        background: #111318; color: #f8fafc;
-        border: 1.5px solid rgba(239, 35, 60, 0.55);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        width: 48px; height: 48px; border-radius: 50%;
+        background: #ef233c; color: #ffffff;
+        border: 1.5px solid rgba(255, 255, 255, 0.28);
+        box-shadow: 0 10px 26px rgba(239, 35, 60, 0.52);
         display: inline-flex; align-items: center; justify-content: center;
-        cursor: pointer; transition: transform .16s ease, border-color .16s ease;
+        cursor: pointer; transition: transform .16s ease, filter .16s ease;
       }
-      #ylhNotifBell:hover { transform: translateY(-2px); border-color: #ef233c; }
+      #ylhNotifBell:hover { transform: translateY(-2px); filter: brightness(1.08); }
       #ylhNotifBadge {
         position: absolute; top: -4px; right: -4px;
         min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
-        background: #ef233c; color: #fff; font-size: 11px; font-weight: 800;
+        background: #111318; color: #fff; border: 2px solid #ef233c; font-size: 11px; font-weight: 800;
         display: none; align-items: center; justify-content: center;
-        box-shadow: 0 0 10px rgba(239,35,60,0.6);
+        box-shadow: 0 0 10px rgba(0,0,0,0.55);
       }
       #ylhNotifPanel {
         position: fixed; bottom: 76px; right: 20px; z-index: 9991;
@@ -891,8 +760,20 @@
       }
       #ylhNotifPanel.open { display: flex; }
       .ynp-head {
-        padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.09);
-        display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800;
+        padding: 11px 13px; border-bottom: 1px solid rgba(255,255,255,0.09);
+        display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800;
+      }
+      .ynp-clear-btn {
+        background: rgba(239,35,60,0.12); color: #ef233c;
+        border: 1px solid rgba(239,35,60,0.38); border-radius: 999px;
+        padding: 3px 9px; font-size: 10.5px; font-weight: 800;
+        cursor: pointer; font-family: inherit; white-space: nowrap;
+        transition: background .15s ease, color .15s ease;
+      }
+      .ynp-clear-btn:hover { background: #ef233c; color: #fff; }
+      .ynp-empty {
+        text-align: center; color: #9ca3af; font-size: 12px;
+        padding: 20px 12px; line-height: 1.5;
       }
       .ynp-list { overflow-y: auto; max-height: 280px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
       .ynp-item {
@@ -903,17 +784,28 @@
       .ynp-item:hover { border-color: rgba(239,35,60,0.5); }
       .ynp-item b { display: block; margin-bottom: 2px; font-size: 12.5px; }
       .ynp-item span { color: #9ca3af; font-size: 11px; }
+      .ynp-sec-lbl {
+        font-size: 10.5px; font-weight: 800; color: #9ca3af;
+        padding: 4px 4px 2px; letter-spacing: 0.2px;
+      }
       .ynp-foot {
         padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.09);
-        display: flex; gap: 6px;
+        display: flex; flex-direction: column; gap: 7px;
+        background: #0d0f14;
       }
+      .ynp-foot-row { display: flex; gap: 6px; align-items: center; }
       .ynp-btn {
-        flex: 1; text-align: center; padding: 7px 10px; border-radius: 999px;
-        font-size: 11.5px; font-weight: 800; cursor: pointer; text-decoration: none;
-        border: 1px solid rgba(239,35,60,0.45); background: rgba(239,35,60,0.14); color: #ef233c;
-        font-family: inherit;
+        flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        text-align: center; min-height: 36px; padding: 7px 10px; border-radius: 10px;
+        font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none;
+        border: 1px solid rgba(255,255,255,0.14); background: #171a21; color: #f8fafc;
+        font-family: inherit; transition: border-color .15s ease, background .15s ease;
       }
+      .ynp-btn:hover { border-color: rgba(239,35,60,0.55); }
       .ynp-btn.solid { background: #ef233c; color: #fff; border-color: #ef233c; }
+      .ynp-btn.ok { background: rgba(16,185,129,0.14); color: #34d399; border-color: rgba(16,185,129,0.45); cursor: default; }
+      .ynp-btn.muted { background: #171a21; color: #9ca3af; border-color: rgba(255,255,255,0.09); cursor: default; }
+      .ynp-hint { font-size: 10.5px; color: #9ca3af; text-align: center; line-height: 1.35; }
       @media print { #ylhNotifBell, #ylhNotifPanel { display: none !important; } }
     `;
     document.head.appendChild(style);
@@ -926,19 +818,54 @@
 
     const panel = document.createElement('div');
     panel.id = 'ylhNotifPanel';
+    const initialNewsHtml = [
+      { t: 'جديد: Career Compass', s: 'اختبار 5 أسئلة لتحديد مسارك + خطة 2027', u: 'career-compass.html' },
+      { t: 'جديد: Interview Prep Studio', s: 'أسس HR + محاكاة بالصوت AI + تقرير PDF', u: 'interview-prep.html' },
+      { t: 'جديد: Certificates Hub', s: '15 شهادة لمصر (مجاني وبفلوس) + XP ومستويات', u: 'certificates.html' },
+      { t: 'تحديث: Cloud Sync للـ CV وLinkedIn', s: 'حفظ تلقائي ومزامنة مسوداتك على كل أجهزتك', u: 'cv-builder.html' },
+      { t: 'تحديث: تصميم الموبايل الموحّد', s: 'هيدر متناسق + جرس أحمر + بدون سكرول جانبي', u: 'linkedin-studio.html' }
+    ].map(n => `<a class="ynp-item" style="border-color:rgba(239,35,60,0.32);" href="${escH(n.u)}"><b style="color:#ef233c;">${escH(n.t)}</b><span>${escH(n.s)}</span></a>`).join('');
     panel.innerHTML = `
-      <div class="ynp-head"><span>الفرص والمنح الجديدة</span><span style="color:#ef233c;font-size:11px;">تحديث حي</span></div>
-      <div class="ynp-list" id="ylhNotifList"><div style="color:#9ca3af;font-size:12px;text-align:center;padding:12px;">جاري تحميل أحدث الفرص...</div></div>
+      <div class="ynp-head"><span>إشعارات وتحديثات المنصة</span><button type="button" class="ynp-clear-btn" id="ylhClearNotifsBtn">مسح الكل</button></div>
+      <div class="ynp-list" id="ylhNotifList">${localStorage.getItem('ylh_notifs_cleared_v1') === '1' ? '<div class="ynp-empty">مفيش إشعارات دلوقتي — كل التحديثات اتقرأت ✓</div>' : initialNewsHtml}</div>
       <div class="ynp-foot">
-        <a href="opportunities.html" class="ynp-btn solid">كل الفرص</a>
-        <button type="button" class="ynp-btn" id="ylhEnablePushBtn">تفعيل التنبيهات</button>
+        <div class="ynp-foot-row">
+          <button type="button" class="ynp-btn solid" id="ylhEnablePushBtn">تفعيل إشعارات المتصفح</button>
+          <a href="opportunities.html" class="ynp-btn">الفرص والمنح ↗</a>
+        </div>
+        <div class="ynp-hint" id="ylhPushHint">صوت وإشعارات خارج الموقع لما تنزل فرصة أو تحديث جديد</div>
       </div>
     `;
 
     document.body.appendChild(bell);
     document.body.appendChild(panel);
 
-    bell.addEventListener('click', () => {
+    panel.addEventListener('click', (e) => e.stopPropagation());
+    const clearBtn = panel.querySelector('#ylhClearNotifsBtn');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        try {
+          localStorage.setItem('ylh_notifs_cleared_v1', '1');
+          localStorage.removeItem('ylh_platform_feed_v1');
+          if (latestItems.length) {
+            localStorage.setItem(SEEN_KEY, JSON.stringify(latestItems.map(x => x.OpportunityId || x.opportunityId)));
+          }
+        } catch {}
+        const listEl = document.getElementById('ylhNotifList');
+        if (listEl) listEl.innerHTML = '<div class="ynp-empty">مفيش إشعارات دلوقتي — كل التحديثات اتقرأت ✓</div>';
+        const b = document.getElementById('ylhNotifBadge');
+        if (b) b.style.display = 'none';
+      });
+    }
+    document.addEventListener('click', () => {
+      if (panel.classList.contains('open')) panel.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel.classList.contains('open')) panel.classList.remove('open');
+    });
+
+    bell.addEventListener('click', (e) => {
+      e.stopPropagation();
       const open = panel.classList.toggle('open');
       if (open && latestItems.length) {
         try { localStorage.setItem(SEEN_KEY, JSON.stringify(latestItems.map(x => x.OpportunityId || x.opportunityId))); } catch {}
@@ -947,11 +874,36 @@
       }
     });
 
-    panel.querySelector('#ylhEnablePushBtn').addEventListener('click', async () => {
-      if (!('Notification' in window)) return;
+    const pushBtn = panel.querySelector('#ylhEnablePushBtn');
+    const pushHint = panel.querySelector('#ylhPushHint');
+    function syncPushBtn() {
+      if (!('Notification' in window)) {
+        pushBtn.className = 'ynp-btn muted';
+        pushBtn.textContent = 'غير مدعوم بالمتصفح';
+        pushHint.textContent = 'الإشعارات هتفضل ظاهرة جوه الجرس ده دايماً';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        pushBtn.className = 'ynp-btn ok';
+        pushBtn.textContent = 'الإشعارات مفعّلة ✓';
+        pushHint.textContent = 'هيوصلك إشعار فوري بأي تحديث أو فرصة جديدة';
+      } else if (Notification.permission === 'denied') {
+        pushBtn.className = 'ynp-btn muted';
+        pushBtn.textContent = 'مقفولة من المتصفح';
+        pushHint.textContent = 'فعّلها من علامة القفل جنب رابط الموقع فوق';
+      } else {
+        pushBtn.className = 'ynp-btn solid';
+        pushBtn.textContent = 'تفعيل إشعارات المتصفح';
+        pushHint.textContent = 'صوت وإشعارات خارج الموقع لما تنزل فرصة أو تحديث جديد';
+      }
+    }
+    syncPushBtn();
+    pushBtn.addEventListener('click', async () => {
+      if (!('Notification' in window) || Notification.permission !== 'default') return;
       const perm = await Notification.requestPermission();
+      syncPushBtn();
       if (perm === 'granted') {
-        new Notification('Almohamady Hub', { body: 'تم تفعيل إشعارات المنح والكورسات الجديدة!' });
+        new Notification('Almohamady Hub', { body: 'تم تفعيل إشعارات المنصة والفرص الجديدة!' });
       }
     });
   }
@@ -978,14 +930,27 @@
         }
       }
 
+      const isCleared = (function(){ try { return localStorage.getItem('ylh_notifs_cleared_v1') === '1'; } catch { return false; } })();
+      if (isCleared && unread.length > 0 && seen.size > 0) {
+        try { localStorage.removeItem('ylh_notifs_cleared_v1'); } catch {}
+      }
       const list = document.getElementById('ylhNotifList');
-      if (list) {
-        list.innerHTML = latestItems.slice(0, 6).map(x => {
+      if (list && (function(){ try { return localStorage.getItem('ylh_notifs_cleared_v1') !== '1'; } catch { return true; } })()) {
+        const platformNews = [
+          { t: 'جديد: Career Compass', s: 'اختبار 5 أسئلة لتحديد مسارك + خطة 2027', u: 'career-compass.html' },
+          { t: 'جديد: Interview Prep Studio', s: 'أسس HR + محاكاة بالصوت AI + تقرير PDF', u: 'interview-prep.html' },
+          { t: 'جديد: Certificates Hub', s: '15 شهادة لمصر (مجاني وبفلوس) + XP ومستويات', u: 'certificates.html' },
+          { t: 'تحديث: Cloud Sync للـ CV وLinkedIn', s: 'حفظ تلقائي ومزامنة مسوداتك على كل أجهزتك', u: 'cv-builder.html' },
+          { t: 'تحديث: تصميم الموبايل الموحّد', s: 'هيدر متناسق + جرس أحمر + بدون سكرول جانبي', u: 'linkedin-studio.html' }
+        ];
+        const newsHtml = `<div class="ynp-sec-lbl">تحديثات وإضافات المنصة</div>` + platformNews.map(n => `<a class="ynp-item" style="border-color:rgba(239,35,60,0.32);" href="${escH(n.u)}"><b style="color:#ef233c;">${escH(n.t)}</b><span>${escH(n.s)}</span></a>`).join('');
+        const oppHtml = latestItems.length ? `<div class="ynp-sec-lbl" style="margin-top:4px;">أحدث الفرص والمنح</div>` + latestItems.slice(0, 4).map(x => {
           const title = x.TitleAr || x.titleAr || x.TitleEn || x.titleEn || '';
           const org = x.Organization || x.organization || '';
           const url = x.ApplyUrl || x.applyUrl || 'opportunities.html';
           return `<a class="ynp-item" href="${escH(url)}" target="_blank" rel="noopener"><b>${escH(title)}</b><span>${escH(org)}</span></a>`;
-        }).join('');
+        }).join('') : '';
+        list.innerHTML = newsHtml + oppHtml;
       }
 
       // Browser native notification for genuinely new opportunities
@@ -1124,125 +1089,150 @@
     } catch (_) { return 0; }
   };
 
-/* =====================================================================
-   [AR] محرك الإشعارات الموحّد (Toasts) لكل صفحات المنصة
-   [EN] Unified Global Toast Engine — offline/online, copy, lang, API errors
-   ===================================================================== */
-(function () {
-  if (window.ylhToast) return;
+/* [AR] متابع التغييرات الحي للمنصة (يرصد أي إضافة أو إخفاء أو إعلان أو امتحان أو عنصر كتالوج جديد ويضيفه للجرس)
+   [EN] Live Global Platform Change Tracker feeding the Red Notification Bell */
+(function initYlhGlobalChangeFeed() {
+  if (/admin\.html/i.test(location.pathname)) return;
+  const SNAP_KEY = 'ylh_platform_snapshot_v1';
+  const FEED_KEY = 'ylh_platform_feed_v1';
+  const STATE_URL = 'https://youssefhub.tryasp.net/api/public/portal-state';
 
-  const isAr = () => (document.documentElement.lang === 'ar') || (localStorage.getItem('ylh_lang_v1') === 'ar');
-
-  function ensureStack() {
-    let stack = document.getElementById('ylhToastStack');
-    if (!stack) {
-      stack = document.createElement('div');
-      stack.id = 'ylhToastStack';
-      stack.setAttribute('role', 'status');
-      stack.setAttribute('aria-live', 'polite');
-      document.body.appendChild(stack);
-    }
-    return stack;
+  function escH(s) {
+    return String(s ?? '').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function loadJson(k, fb) {
+    try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fb; } catch (_) { return fb; }
+  }
+  function saveJson(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
   }
 
-  let lastMsg = '';
-  let lastTs = 0;
-
-  window.ylhToast = function (msg, type = 'info', ms = 3200) {
-    if (!msg || !document.body) return;
-    const now = Date.now();
-    if (msg === lastMsg && now - lastTs < 900) return; // dedupe rapid repeats
-    lastMsg = msg;
-    lastTs = now;
-
-    const stack = ensureStack();
-    const el = document.createElement('div');
-    el.className = 'ylh-toast ' + type;
-    el.textContent = String(msg);
-    const dismiss = () => {
-      el.classList.add('out');
-      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 220);
-    };
-    el.addEventListener('click', dismiss);
-    stack.appendChild(el);
-    // keep max 3 toasts visible cleanly
-    while (stack.children.length > 3) stack.removeChild(stack.firstChild);
-    setTimeout(dismiss, ms);
-  };
-
-  // Mark global language toggle active so duplicate per-page EN/AR buttons stay hidden
-  document.addEventListener('DOMContentLoaded', () => {
-    const hasGlobalLang = Boolean(
-      document.getElementById('ylhLangToggle') ||
-      document.querySelector('.ylh-lang-switch, .ylh-lang-toggle, [data-ylh-lang]')
-    );
-    if (hasGlobalLang) {
-      document.documentElement.setAttribute('data-ylh-global-lang', '1');
-    }
-  });
-
-  // 1) Offline / Online notifications
-  window.addEventListener('offline', () => {
-    window.ylhToast(isAr() ? 'انقطع الاتصال بالإنترنت — شغّال محلياً' : 'You are offline — working locally', 'warn', 4200);
-  });
-  window.addEventListener('online', () => {
-    window.ylhToast(isAr() ? 'رجع الاتصال بالإنترنت ✓' : 'Back online ✓', 'success', 2800);
-  });
-
-  // 2) Language switch notification
-  let langInitDone = false;
-  setTimeout(() => { langInitDone = true; }, 600);
-  window.addEventListener('ylh:langchange', (ev) => {
-    if (!langInitDone) return;
-    const l = (ev && ev.detail && (ev.detail.lang || ev.detail)) || 'ar';
-    window.ylhToast(l === 'ar' ? 'تم التبديل للعربية' : 'Switched to English', 'info', 2000);
-  });
-
-  // 3) Clipboard copy confirmation toast (wraps writeText cleanly)
-  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-    const origWrite = navigator.clipboard.writeText.bind(navigator.clipboard);
-    navigator.clipboard.writeText = async function (text) {
-      const res = await origWrite(text);
-      window.ylhToast(isAr() ? 'تم النسخ للحافظة ✓' : 'Copied to clipboard ✓', 'success', 1900);
-      return res;
+  function makeSnap(d) {
+    const cc = (d && d.customCatalog) || {};
+    return {
+      anns: (d.announcements || []).map(function (a) { return String(a.AnnouncementId ?? a.announcementId ?? '') + '|' + String(a.TitleAr ?? a.titleAr ?? ''); }),
+      exams: (d.exams || []).map(function (e) { return String(e.ExamId ?? e.examId ?? '') + '|' + String(e.TitleAr ?? e.titleAr ?? '') + '|' + String(e.ExamDate ?? e.examDate ?? ''); }),
+      hidden: (d.hiddenCourses || []).map(function (k) { return String(k).toLowerCase(); }),
+      web: (cc.websites || []).map(function (x) { return String(x.id || x.name || ''); }),
+      res: (cc.resources || []).map(function (x) { return String(x.id || x.title || ''); }),
+      tools: (cc.tools || []).map(function (x) { return String(x.id || x.name || ''); }),
+      road: (cc.roadmaps || []).map(function (x) { return String(x.id || x.title || ''); })
     };
   }
 
-  // 4) Friendly API error toast for youssefhub.tryasp.net only (never exposes raw traces)
-  if (typeof window.fetch === 'function') {
-    const origFetch = window.fetch.bind(window);
-    let lastNetToast = 0;
-    window.fetch = async function (...args) {
-      const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url) || '';
-      const isApi = url.includes('youssefhub.tryasp.net');
-      try {
-        const resp = await origFetch(...args);
-        if (isApi && resp.status >= 500) {
-          const now = Date.now();
-          if (now - lastNetToast > 6000) {
-            lastNetToast = now;
-            window.ylhToast(isAr() ? 'السيرفر بياخد نفسه — جرّب بعد لحظة' : 'Server is warming up — try again shortly', 'warn', 4000);
-          }
-        }
-        return resp;
-      } catch (err) {
-        if (isApi) {
-          const now = Date.now();
-          if (now - lastNetToast > 6000) {
-            lastNetToast = now;
-            window.ylhToast(isAr() ? 'تعذّر الاتصال بالسيرفر — شغّال أوفلاين مؤقتاً' : 'Cannot reach server — offline mode', 'error', 4200);
-          }
-        }
-        throw err;
+  function diffFeed(prev, curr) {
+    const events = [];
+    const nowLabel = new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+    if (!prev) return events;
+
+    const pAnns = new Set(prev.anns || []);
+    (curr.anns || []).forEach(function (x) {
+      if (!pAnns.has(x)) {
+        const title = x.split('|')[1] || 'إعلان جديد';
+        events.push({ t: 'إعلان جديد: ' + title, s: 'تم نشره من الإدارة · ' + nowLabel, u: 'index.html', kind: 'add' });
       }
-    };
+    });
+
+    const pEx = new Set(prev.exams || []);
+    (curr.exams || []).forEach(function (x) {
+      if (!pEx.has(x)) {
+        const parts = x.split('|');
+        events.push({ t: 'تحديث امتحان: ' + (parts[1] || 'مادة'), s: 'الموعد: ' + (parts[2] || '') + ' · ' + nowLabel, u: 'index.html', kind: 'exam' });
+      }
+    });
+
+    const pHid = new Set(prev.hidden || []);
+    const cHid = new Set(curr.hidden || []);
+    (curr.hidden || []).forEach(function (k) {
+      if (!pHid.has(k)) events.push({ t: 'تم إخفاء/نقص مادة: ' + k, s: 'اتحدثت من لوحة الأدمن · ' + nowLabel, u: 'index.html', kind: 'remove' });
+    });
+    (prev.hidden || []).forEach(function (k) {
+      if (!cHid.has(k)) events.push({ t: 'تمت إعادة نشر مادة: ' + k, s: 'رجعت ظاهرة على المنصة · ' + nowLabel, u: 'index.html', kind: 'add' });
+    });
+
+    [
+      ['web', 'موقع مفيد', 'websites.html'],
+      ['res', 'مصدر/كورس', 'resources.html'],
+      ['tools', 'أداة جديدة', 'tools.html'],
+      ['road', 'مسار Roadmap', 'roadmaps.html']
+    ].forEach(function (meta) {
+      const key = meta[0], label = meta[1], url = meta[2];
+      const pSet = new Set(prev[key] || []);
+      const cSet = new Set(curr[key] || []);
+      (curr[key] || []).forEach(function (id) {
+        if (id && !pSet.has(id)) events.push({ t: 'اتضاف ' + label + ': ' + id, s: 'تحديث حي على المنصة · ' + nowLabel, u: url, kind: 'add' });
+      });
+      (prev[key] || []).forEach(function (id) {
+        if (id && !cSet.has(id)) events.push({ t: 'اتشال ' + label + ': ' + id, s: 'اتعدل من لوحة الأدمن · ' + nowLabel, u: url, kind: 'remove' });
+      });
+    });
+
+    return events;
   }
+
+  function renderFeedIntoBell() {
+    const list = document.getElementById('ylhNotifList');
+    if (!list) return;
+    const feed = loadJson(FEED_KEY, []);
+    if (!feed.length) return;
+    const existing = list.querySelector('#ylhLiveFeedBlock');
+    const html = feed.slice(0, 6).map(function (ev) {
+      const col = ev.kind === 'remove' ? '#f59e0b' : '#ef233c';
+      return '<a class="ynp-item" style="border-color:rgba(239,35,60,0.28);" href="' + escH(ev.u) + '"><b style="color:' + col + ';">' + escH(ev.t) + '</b><span>' + escH(ev.s) + '</span></a>';
+    }).join('');
+    if (existing) {
+      existing.innerHTML = html;
+    } else {
+      const wrap = document.createElement('div');
+      wrap.id = 'ylhLiveFeedBlock';
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+      wrap.innerHTML = html;
+      list.insertBefore(wrap, list.firstChild);
+    }
+  }
+
+  async function checkPlatformChanges() {
+    try {
+      const r = await fetch(STATE_URL + '?_t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json();
+      const prev = loadJson(SNAP_KEY, null);
+      const curr = makeSnap(d);
+      const newEvents = diffFeed(prev, curr);
+      saveJson(SNAP_KEY, curr);
+
+      if (newEvents.length) {
+        try { localStorage.removeItem('ylh_notifs_cleared_v1'); } catch (_) {}
+        const oldFeed = loadJson(FEED_KEY, []);
+        const merged = newEvents.concat(oldFeed).slice(0, 15);
+        saveJson(FEED_KEY, merged);
+        const badge = document.getElementById('ylhNotifBadge');
+        if (badge) {
+          badge.textContent = newEvents.length > 9 ? '9+' : String(newEvents.length);
+          badge.style.display = 'inline-flex';
+        }
+      }
+      renderFeedIntoBell();
+    } catch (_) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(renderFeedIntoBell, 150);
+      setTimeout(checkPlatformChanges, 700);
+    });
+  } else {
+    setTimeout(renderFeedIntoBell, 150);
+    setTimeout(checkPlatformChanges, 700);
+  }
+  setInterval(checkPlatformChanges, 90000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) checkPlatformChanges();
+  });
 })();
 
-/* =====================================================================
-   [AR] محرك الـ Micro-interactions الموحّد (موجة ضغط + نسخ بصح + هزّة خطأ + لف العداد)
-   [EN] Unified v12 Micro-interactions Engine (Ripple, Copy Check, Shake, Counter Roll)
-   ===================================================================== */
 (function initYlhMicroInteractions() {
   if (window.__YLH_MICRO_V12__) return;
   window.__YLH_MICRO_V12__ = true;
