@@ -1577,3 +1577,10 @@
     mo.observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+/* === Register Lightweight PWA Service Worker === */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}

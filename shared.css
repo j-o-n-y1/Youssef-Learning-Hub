@@ -1374,7 +1374,7 @@ body::before {
   direction: ltr;
 }
 
-/* === Universal Responsive System v18 (Phone / Tablet / Desktop) === */
+/* === Professional Multi-Device Header & Layout System v19 === */
 html, body {
   overflow-x: clip;
   max-width: 100%;
@@ -1383,138 +1383,222 @@ html, body {
 img, svg, video, canvas {
   max-width: 100%;
 }
-table {
-  max-width: 100%;
+
+/* Base Header (All Pages: index, tools, roadmaps, cv-builder, linkedin, etc.) */
+header.topbar, .topbar {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 10px 16px !important;
 }
 
-/* Unified header base (topbar + cv-head) */
-header.topbar, .topbar, header.cv-head, .cv-head {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
+/* Brand block ALWAYS start-aligned (NEVER centered) */
+header.topbar .brand,
+header.topbar .tb-brand,
+header.topbar .tb-left {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: start !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  flex: 0 1 auto !important;
 }
-.tb-right, .cv-actions, .cv-head-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.tb-back, .tb-pill, .tb-home {
-  height: 34px;
-  padding: 0 11px;
-  font-size: 0.78rem;
-  line-height: 1;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  white-space: nowrap;
-  box-sizing: border-box;
-}
-.tb-back svg, .tb-pill svg, .tb-home svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-.ylh-lang-switch {
-  height: 34px;
-  padding: 2px;
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-}
-.ylh-lang-opt {
-  height: 28px;
-  padding: 0 9px;
-  font-size: 0.74rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+header.topbar .brand-logo,
+header.topbar .tb-brand img {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border-radius: 10px !important;
+  flex-shrink: 0 !important;
+  object-fit: cover !important;
 }
 
-/* Tablet (769px - 1024px): clean compact wrapping */
-@media (min-width: 769px) and (max-width: 1024px) {
-  header.topbar, .topbar, header.cv-head, .cv-head {
-    flex-wrap: wrap;
-    padding: 8px 14px;
-  }
-  .tb-right, .cv-actions, .cv-head-right {
-    gap: 6px;
-  }
+/* Uniform crisp controls (Desktop & Tablet) */
+header.topbar .header-actions,
+header.topbar .tb-right {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0 !important;
+}
+header.topbar .hdr-mini-pair {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
 }
 
-/* Mobile (<= 768px): clean 3-buttons-per-row grid, zero overlap, zero hidden overflow */
+/* Every button/pill gets exact uniform 36px height */
+header.topbar .theme-pill,
+header.topbar .hdr-admin-pill,
+header.topbar .tb-pill,
+header.topbar .tb-back,
+header.topbar .tb-home {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 13px !important;
+  font-size: 0.80rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+header.topbar .theme-pill svg,
+header.topbar .tb-pill svg,
+header.topbar .tb-back svg,
+header.topbar .tb-home svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Icon-only Theme button: ALWAYS crisp 36x36 square */
+header.topbar #themeBtn,
+header.topbar .ylh-theme-btn {
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  flex: 0 0 36px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Language switch pill: crisp symmetric proportions */
+header.topbar .ylh-lang-switch {
+  height: 36px !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+}
+header.topbar .ylh-lang-opt {
+  height: 28px !important;
+  min-width: 36px !important;
+  padding: 0 10px !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Mobile & Small Tablet (<= 768px): Professional 2-Tier App Bar */
 @media (max-width: 768px) {
-  header.topbar, .topbar, header.cv-head, .cv-head {
-    flex-wrap: wrap;
-    padding: 8px 10px;
-    gap: 8px;
+  header.topbar, .topbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: 10px 12px !important;
   }
-  .tb-right, .cv-actions, .cv-head-right {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    align-items: stretch;
+  /* Tier 1: Brand strictly start-aligned, NEVER centered */
+  header.topbar .brand,
+  header.topbar .tb-brand,
+  header.topbar .tb-left {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    text-align: start !important;
   }
-  .tb-right > .tb-back,
-  .tb-right > .tb-pill,
-  .tb-right > .tb-home,
-  .tb-right > button,
-  .tb-right > a,
-  .tb-right > .ylh-lang-switch,
-  .cv-actions > button,
-  .cv-actions > a,
-  .cv-head-right > button,
-  .cv-head-right > a {
-    width: 100%;
-    min-width: 0;
-    height: 32px;
-    padding: 0 6px;
-    font-size: 0.72rem;
-    justify-content: center;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  header.topbar .brand-logo,
+  header.topbar .tb-brand img {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
   }
-  .tb-back svg, .tb-pill svg, .tb-home svg {
-    width: 13px;
-    height: 13px;
+  /* Tier 2: Controls cleanly aligned & proportional */
+  header.topbar .header-actions,
+  header.topbar .tb-right {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
   }
-  .ylh-lang-opt {
-    flex: 1;
-    height: 26px;
-    padding: 0 4px;
-    font-size: 0.70rem;
+  header.topbar .hdr-mini-pair {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 1 1 auto !important;
   }
-}
-
-/* Extra-small phones (<= 400px): slightly tighter gap & font so Arabic/English stay crisp */
-@media (max-width: 400px) {
-  .tb-right, .cv-actions, .cv-head-right {
-    gap: 4px;
+  /* Account button & Home & Action pills breathe evenly */
+  header.topbar .header-actions > #openAccountBtn,
+  header.topbar .hdr-mini-pair > .theme-pill {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 36px !important;
+    padding: 0 10px !important;
+    font-size: 0.78rem !important;
+    justify-content: center !important;
   }
-  .tb-right > .tb-back,
-  .tb-right > .tb-pill,
-  .tb-right > .tb-home,
-  .tb-right > button,
-  .tb-right > a {
-    font-size: 0.68rem;
-    padding: 0 4px;
+  header.topbar .tb-right > .tb-pill,
+  header.topbar .tb-right > .tb-back,
+  header.topbar .tb-right > .tb-home,
+  header.topbar .tb-right > label.tb-pill {
+    flex: 1 1 auto !important;
+    min-width: 72px !important;
+    height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 0.77rem !important;
+    justify-content: center !important;
   }
-}
-
-/* Scrollable tables wrapper safety on narrow viewports */
-@media (max-width: 768px) {
+  /* Keep Theme Icon ALWAYS crisp 36x36 circle even on mobile */
+  header.topbar #themeBtn,
+  header.topbar .ylh-theme-btn {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+  }
+  /* Keep Language Switcher neat & non-warped */
+  header.topbar .ylh-lang-switch {
+    flex: 0 0 auto !important;
+    height: 36px !important;
+  }
+  /* Admin badge full-width cleanly when shown */
+  header.topbar .hdr-admin-pill {
+    width: 100% !important;
+    flex: 1 0 100% !important;
+    height: 34px !important;
+  }
+  /* Scrollable table safety */
   .table-wrap, .tbl-wrap {
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  header.topbar, .topbar {
+    flex-wrap: wrap !important;
+    padding: 10px 14px !important;
+  }
+  header.topbar .tb-right {
+    flex-wrap: wrap !important;
   }
 }

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="shared.css?v=18" />
+  <link rel="stylesheet" href="shared.css?v=19" />
   <style>
     :root { --bg:#f4f5f7; --card:#ffffff; --card-2:#f9fafb; --ink:#0f172a; --muted:#4b5563; --border:#e5e7eb; --accent:#dc2626; --accent-dark:#b91c1c; --accent-soft:rgba(220,38,38,.09); --accent-border:rgba(220,38,38,.34); --ok:#16a34a; --warn: #6b7280; --blue:#2563eb; }
     html.dark { --bg:#08090c; --card:#111318; --card-2:#171a21; --ink:#f8fafc; --muted:#9ca3af; --border:rgba(255,255,255,.09); --accent:#ef233c; --accent-dark:#dc2626; --accent-soft:rgba(239,35,60,.14); --accent-border:rgba(239,35,60,.38); --ok:#22c55e; --warn: #d1d5db; --blue:#60a5fa; }
@@ -291,10 +291,10 @@
     });
 
     const CERTS = [
-      { id:'iti', title:'منح معهد تكنولوجيا المعلومات (ITI)', org:'ITI · وزارة الاتصالات مصر', field:'WEB', price:'EGYPT', top:true, lang:'عربي / إنجليزي', cost:'مجانية 100%', xp:120, desc:'أقوى منحة تقنية في مصر (3 شهور مكثف أو 9 شهور) وتُعد علامة جودة حقيقية عند كل شركات السوفتوير والبنوك.', url:'https://iti.gov.eg' },
-      { id:'depi', title:'مبادرة رواد مصر الرقمية (DEPI)', org:'MCIT · مصر الرقمية', field:'DATA', price:'EGYPT', top:true, lang:'عربي / إنجليزي', cost:'مجانية 100%', xp:110, desc:'تغطي تحليل البيانات، البرمجة، الـ AI، والـ Digital Marketing بشهادات معتمدة ومشاريع حقيقية + English.', url:'https://depi.gov.eg' },
+      { id:'iti', title:'منح معهد تكنولوجيا المعلومات (ITI)', org:'ITI · وزارة الاتصالات مصر', field:'WEB', price:'EGYPT', top:true, lang:'عربي / إنجليزي', cost:'مجانية 100%', xp:120, desc:'أقوى منحة تقنية في مصر (3 شهور مكثف أو 9 شهور) وتُعد علامة جودة حقيقية عند كل شركات السوفتوير والبنوك.', url:'https://iti.gov.eg/categories/90eb9189-6cd2-4ed1-6890-08dbe5cce072' },
+      { id:'depi', title:'مبادرة رواد مصر الرقمية (DEPI)', org:'MCIT · مصر الرقمية', field:'DATA', price:'EGYPT', top:true, lang:'عربي / إنجليزي', cost:'مجانية 100%', xp:110, desc:'تغطي تحليل البيانات، البرمجة، الـ AI، والـ Digital Marketing بشهادات معتمدة ومشاريع حقيقية + English.', url:'https://www.depi.gov.eg/StaticContent/tracks' },
       { id:'maharatech', title:'شهادات منصة مهارة-تك (Mahara-Tech)', org:'ITI · Mahara-Tech', field:'WEB', price:'FREE', top:true, lang:'عربي 100%', cost:'مجانية بالكامل', xp:70, desc:'أفضل منصة عربية مجانية تماماً بشهادات فورية من معهد ITI في SQL وPython وWeb وUX وأساسيات الأعمال.', url:'https://maharatech.gov.eg' },
-      { id:'nti', title:'مبادرات المعهد القومي للاتصالات (NTI)', org:'NTI · مصر', field:'BIZ', price:'EGYPT', top:true, lang:'عربي / إنجليزي', cost:'مجانية 100%', xp:100, desc:'تدريبات عملية متخصصة جداً في الشبكات، الأمن السيبراني، Cloud، وSAP/ERP مع شهادة معتمدة.', url:'https://www.nti.sci.eg' },
+      { id:'nti', title:'مبادرات المعهد القومي للاتصالات (NTI)', org:'NTI · مصر', field:'BIZ', price:'EGYPT', top:true, lang:'عربي / إنجليزي', cost:'مجانية 100%', xp:100, desc:'تدريبات عملية متخصصة جداً في الشبكات، الأمن السيبراني، Cloud، وSAP/ERP مع شهادة معتمدة.', url:'https://www.nti.sci.eg/dey/specialized_programs.html' },
       { id:'google_da', title:'Google Data Analytics Professional', org:'Google · Coursera', field:'DATA', price:'PAID', top:true, lang:'إنجليزي (ترجمة عربي)', cost:'مدفوعة / متاح دعم مالي 100%', xp:130, desc:'واحدة من أشهر شهادات البداية في تحليل البيانات عالمياً وفي مصر (Excel, SQL, Tableau, R).', url:'https://www.coursera.org/professional-certificates/google-data-analytics' },
       { id:'ms_pl300', title:'Microsoft Power BI Data Analyst (PL-300)', org:'Microsoft Learn', field:'DATA', price:'PAID', top:true, lang:'إنجليزي (المذاكرة مجانية)', cost:'امتحان مدفوع (خصومات طلابية)', xp:150, desc:'أقوى شهادة متخصصة في Power BI تفتح أبواب وظائف BI وReporting في الشركات الكبيرة والبنوك بمصر.', url:'https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/' },
       { id:'fcc_web', title:'freeCodeCamp Responsive Web & JS', org:'freeCodeCamp', field:'WEB', price:'FREE', top:true, lang:'إنجليزي سهل', cost:'مجانية 100%', xp:90, desc:'شهادات عملية مبنية على مشاريع حقيقية (HTML, CSS, JS, Backend APIs) ممتازة كـ Portfolio عملي.', url:'https://www.freecodecamp.org' },

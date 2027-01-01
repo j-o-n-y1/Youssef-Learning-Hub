@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- [AR] ربط ملفات التصميم والمحرك المشترك (تشمل مساعد AI) | [EN] Link shared design system and Global AI Assistant engine -->
-  <link rel="stylesheet" href="shared.css?v=18" />
+  <link rel="stylesheet" href="shared.css?v=19" />
   <style>
     /* [AR] هوية الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Almohamady Hub Black & Red Palette */
     :root {
@@ -396,16 +396,10 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     <div class="tb-right">
       <button type="button" class="tb-pill" id="saveDraftBtn">Save Draft</button>
       <button type="button" class="tb-pill solid" id="copyBtn">Copy Post</button>
-      <div class="li-more-wrap">
-        <button type="button" class="tb-pill" id="liMoreMenuBtn" aria-label="More options" title="More options" style="padding:7px 10px;font-weight:900;">⋯</button>
-      </div>
+      <button type="button" class="tb-pill" id="dirBtn">EN / AR</button>
+      <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
     </div>
   </header>
-  <div class="li-more-menu" id="liMoreMenu" role="menu">
-    <button type="button" class="tb-pill" id="dirBtn">EN / AR</button>
-    <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
-  </div>
-
   <main class="container">
     <!-- Left: Composer + Formatter + Hook Library + Drafts -->
     <section>
