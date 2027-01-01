@@ -893,7 +893,7 @@
         pushHint.textContent = 'فعّلها من علامة القفل جنب رابط الموقع فوق';
       } else {
         pushBtn.className = 'ynp-btn solid';
-        pushBtn.textContent = 'تفعيل إشعارات المتصفح';
+        pushBtn.textContent = '🔔 تفعيل';
         pushHint.textContent = 'صوت وإشعارات خارج الموقع لما تنزل فرصة أو تحديث جديد';
       }
     }
@@ -1000,9 +1000,9 @@
           </button>
         </div>
         <form id="ylhFbForm" style="display:flex;flex-direction:column;gap:10px;">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <input id="ylhFbName" type="text" placeholder="اسمك (اختياري)" maxlength="120" style="background:#171a21;border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.86rem;" />
-            <input id="ylhFbEmail" type="email" placeholder="إيميل للرد (اختياري)" maxlength="180" style="background:#171a21;border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.86rem;" />
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:8px;">
+            <input id="ylhFbName" type="text" placeholder="اسمك (اختياري)" maxlength="120" style="min-width:0;width:100%;box-sizing:border-box;background:#171a21;border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.86rem;" />
+            <input id="ylhFbEmail" type="email" placeholder="إيميل للرد (اختياري)" maxlength="180" style="min-width:0;width:100%;box-sizing:border-box;background:#171a21;border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.86rem;" />
           </div>
           <select id="ylhFbCategory" style="background:#171a21;border:1px solid rgba(255,255,255,0.12);color:#f4f5f7;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:0.88rem;">
             <option value="شكوى">شكوى</option>
