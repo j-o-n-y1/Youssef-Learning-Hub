@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- [AR] ربط ملفات التصميم والمحرك المشترك (تشمل مساعد AI) | [EN] Link shared design system and Global AI Assistant engine -->
-  <link rel="stylesheet" href="shared.css?v=15" />
+  <link rel="stylesheet" href="shared.css?v=16" />
   <style>
     /* [AR] هوية الألوان الأساسية للمنصة (الأسود والأحمر) | [EN] Unified Almohamady Hub Black & Red Palette */
     :root {
@@ -273,7 +273,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
       .topbar {
-        padding: 6px 10px !important;
+        padding: 8px 10px !important;
         gap: 8px !important;
         flex-wrap: nowrap !important;
       }
@@ -383,265 +383,6 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
   <link rel="canonical" href="https://j-o-n-y1.github.io/Youssef-Learning-Hub/linkedin-studio.html" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#ef233c" />
-
-  <style id="ylhMobileHotfixCss">
-    /* === Unified Red Notification Bell & Zero Horizontal Overflow === */
-    html, body {
-      overflow-x: clip;
-      max-width: 100%;
-    }
-    #ylhNotifBell {
-      background: #ef233c !important;
-      border-color: #ff4d63 !important;
-      color: #ffffff !important;
-      box-shadow: 0 8px 24px rgba(239, 35, 60, 0.42) !important;
-    }
-    #ylhNotifBell:hover {
-      background: #d91c34 !important;
-      filter: brightness(1.04);
-    }
-    #ylhNotifBell svg {
-      stroke: #ffffff !important;
-      color: #ffffff !important;
-    }
-    #ylhNotifBadge {
-      background: #111318 !important;
-      color: #ffffff !important;
-      border: 2px solid #ef233c !important;
-    }
-  </style>
-
-  <style id="ylhLiMobileFix">
-    @media (max-width: 768px) {
-      html, body, main.container, .container, main.container > section, .card, .li-card {
-        max-width: 100% !important;
-        min-width: 0 !important;
-        box-sizing: border-box !important;
-      }
-      main.container, .container {
-        width: 100% !important;
-        overflow-x: clip !important;
-        padding: 10px 10px 104px !important;
-      }
-      .topbar {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 6px !important;
-        padding: 7px 10px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        overflow: visible !important;
-      }
-      .tb-left {
-        display: flex !important;
-        align-items: center !important;
-        flex-shrink: 0 !important;
-        min-width: 0 !important;
-      }
-      .tb-title { display: none !important; }
-      .tb-right {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 5px !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        flex-shrink: 0 !important;
-      }
-      .tb-back,
-      #saveDraftBtn,
-      #copyBtn,
-      #dirBtn,
-      #themeToggleBtn {
-        height: 30px !important;
-        padding: 0 8px !important;
-        font-size: 0.7rem !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 4px !important;
-        white-space: nowrap !important;
-        flex-shrink: 0 !important;
-        box-sizing: border-box !important;
-        line-height: 1 !important;
-        position: static !important;
-        margin: 0 !important;
-      }
-      #ylhLangSwitch { display: none !important; }
-      .fmt-bar {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 5px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-      }
-      .fmt-btn {
-        font-size: 0.72rem !important;
-        padding: 6px 8px !important;
-        white-space: nowrap !important;
-      }
-      #postInput,
-      .card textarea,
-      .card input[type="text"],
-      .card select {
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        font-size: 16px !important;
-      }
-      .chips {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 6px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: visible !important;
-      }
-      .hook-item, .hook-list {
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        word-break: break-word !important;
-        overflow-wrap: anywhere !important;
-      }
-    }
-  </style>
-
-  <style id="ylhLiPreviewThemeCss">
-    .li-prev-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
-    }
-    .li-prev-bar-lbl {
-      font-size: 0.76rem; font-weight: 800; color: var(--muted, #9aa3b2);
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .li-prev-toggle {
-      display: inline-flex; padding: 2px; border-radius: 999px;
-      background: var(--card-2, #181b22); border: 1px solid var(--border-strong, rgba(255,255,255,0.14));
-      gap: 2px;
-    }
-    .li-prev-btn {
-      border: none; background: transparent; color: var(--muted, #9aa3b2);
-      padding: 4px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
-      cursor: pointer; font-family: inherit; transition: background .15s ease, color .15s ease;
-    }
-    .li-prev-btn.active {
-      background: #0a66c2; color: #ffffff;
-    }
-
-    /* High-specificity overrides so White/Dark ALWAYS win over html.dark & shared.css */
-    html .li-real-card.li-force-light,
-    html.dark .li-real-card.li-force-light,
-    body .li-real-card.li-force-light,
-    body.dark .li-real-card.li-force-light {
-      background: #ffffff !important;
-      color: #191919 !important;
-      border: 1px solid #d9dce0 !important;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14) !important;
-    }
-    html .li-real-card.li-force-light .li-real-name,
-    html.dark .li-real-card.li-force-light .li-real-name,
-    html .li-real-card.li-force-light .li-body,
-    html.dark .li-real-card.li-force-light .li-body {
-      color: #191919 !important;
-      background: transparent !important;
-    }
-    html .li-real-card.li-force-light .li-real-sub,
-    html.dark .li-real-card.li-force-light .li-real-sub,
-    html .li-real-card.li-force-light .li-real-time,
-    html.dark .li-real-card.li-force-light .li-real-time,
-    html .li-real-card.li-force-light .li-real-more-icons,
-    html.dark .li-real-card.li-force-light .li-real-more-icons,
-    html .li-real-card.li-force-light .li-real-stats,
-    html.dark .li-real-card.li-force-light .li-real-stats,
-    html .li-real-card.li-force-light .li-act-btn,
-    html.dark .li-real-card.li-force-light .li-act-btn,
-    html .li-real-card.li-force-light .fold-line,
-    html.dark .li-real-card.li-force-light .fold-line {
-      color: #5e5e5e !important;
-    }
-    html .li-real-card.li-force-light .li-real-deg,
-    html.dark .li-real-card.li-force-light .li-real-deg {
-      color: #666666 !important;
-    }
-    html .li-real-card.li-force-light .li-act-btn svg,
-    html.dark .li-real-card.li-force-light .li-act-btn svg {
-      stroke: #5e5e5e !important;
-    }
-    html .li-real-card.li-force-light .li-real-stats,
-    html.dark .li-real-card.li-force-light .li-real-stats {
-      border-bottom: 1px solid #e5e5e5 !important;
-    }
-    html .li-real-card.li-force-light .li-comment-preview,
-    html.dark .li-real-card.li-force-light .li-comment-preview {
-      background: #f3f2ef !important;
-      color: #191919 !important;
-    }
-    html .li-real-card.li-force-light .fold-line,
-    html.dark .li-real-card.li-force-light .fold-line {
-      background: transparent !important;
-      border: none !important;
-      text-transform: lowercase !important;
-      font-weight: 600 !important;
-    }
-    html .li-real-card.li-force-light .fold-line:hover,
-    html.dark .li-real-card.li-force-light .fold-line:hover {
-      color: #0a66c2 !important;
-    }
-
-    /* Authentic LinkedIn Dark App Mode */
-    html .li-real-card.li-force-dark,
-    html.dark .li-real-card.li-force-dark,
-    body .li-real-card.li-force-dark,
-    body.dark .li-real-card.li-force-dark {
-      background: #1b1f23 !important;
-      color: rgba(255, 255, 255, 0.92) !important;
-      border: 1px solid rgba(255, 255, 255, 0.14) !important;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4) !important;
-    }
-    html .li-real-card.li-force-dark .li-real-name,
-    html.dark .li-real-card.li-force-dark .li-real-name,
-    html .li-real-card.li-force-dark .li-body,
-    html.dark .li-real-card.li-force-dark .li-body {
-      color: rgba(255, 255, 255, 0.92) !important;
-      background: transparent !important;
-    }
-    html .li-real-card.li-force-dark .li-real-sub,
-    html.dark .li-real-card.li-force-dark .li-real-sub,
-    html .li-real-card.li-force-dark .li-real-time,
-    html.dark .li-real-card.li-force-dark .li-real-time,
-    html .li-real-card.li-force-dark .li-real-more-icons,
-    html.dark .li-real-card.li-force-dark .li-real-more-icons,
-    html .li-real-card.li-force-dark .li-real-stats,
-    html.dark .li-real-card.li-force-dark .li-real-stats,
-    html .li-real-card.li-force-dark .li-act-btn,
-    html.dark .li-real-card.li-force-dark .li-act-btn,
-    html .li-real-card.li-force-dark .fold-line,
-    html.dark .li-real-card.li-force-dark .fold-line {
-      color: #b0b7bf !important;
-    }
-    html .li-real-card.li-force-dark .li-real-deg,
-    html.dark .li-real-card.li-force-dark .li-real-deg {
-      color: #9ba3ab !important;
-    }
-    html .li-real-card.li-force-dark .li-act-btn svg,
-    html.dark .li-real-card.li-force-dark .li-act-btn svg {
-      stroke: #b0b7bf !important;
-    }
-    html .li-real-card.li-force-dark .li-real-stats,
-    html.dark .li-real-card.li-force-dark .li-real-stats {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-    }
-    html .li-real-card.li-force-dark .li-comment-preview,
-    html.dark .li-real-card.li-force-dark .li-comment-preview {
-      background: #293038 !important;
-      color: rgba(255, 255, 255, 0.92) !important;
-    }
-  </style>
 </head>
 <body>
   <header class="topbar">
@@ -652,13 +393,18 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       </a>
       <span class="tb-title">LinkedIn Posts</span>
     </div>
-    <div class="tb-right" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+    <div class="tb-right">
       <button type="button" class="tb-pill" id="saveDraftBtn">Save Draft</button>
       <button type="button" class="tb-pill solid" id="copyBtn">Copy Post</button>
-      <button type="button" class="tb-pill" id="dirBtn">EN / AR</button>
-      <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
+      <div class="li-more-wrap">
+        <button type="button" class="tb-pill" id="liMoreMenuBtn" aria-label="More options" title="More options" style="padding:7px 10px;font-weight:900;">⋯</button>
+      </div>
     </div>
   </header>
+  <div class="li-more-menu" id="liMoreMenu" role="menu">
+    <button type="button" class="tb-pill" id="dirBtn">EN / AR</button>
+    <button type="button" class="tb-pill" id="themeToggleBtn">Light</button>
+  </div>
 
   <main class="container">
     <!-- Left: Composer + Formatter + Hook Library + Drafts -->
@@ -776,13 +522,6 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 
     <!-- Right: Live LinkedIn Preview + "See More" Fold + Live Post Scorer -->
     <aside class="li-card">
-      <div class="li-prev-bar">
-        <span class="li-prev-bar-lbl">LinkedIn Feed Preview</span>
-        <div class="li-prev-toggle" role="group" aria-label="LinkedIn preview theme">
-          <button type="button" class="li-prev-btn" id="liCardLightBtn">White</button>
-          <button type="button" class="li-prev-btn" id="liCardDarkBtn">Dark</button>
-        </div>
-      </div>
       <div class="li-real-card" id="liRealCard">
         <div class="li-real-head">
           <div class="li-real-ava" id="liAuthorAva" style="background:#0a66c2;"><svg viewBox="0 0 24 24" width="26" height="26" fill="#ffffff" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
@@ -1046,7 +785,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
   
   <!-- [AR] زر مساعد الذكاء الاصطناعي الموحّد (ثابت في كل الصفحات) | [EN] Unified Global AI Assistant FAB -->
   <button type="button" id="ylhAiFab" class="ylh-ai-fab" aria-label="Open AI Assistant" style="position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#ef233c;color:#ffffff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;font-family:'Cairo','Inter',sans-serif;box-shadow: none;cursor:pointer;"><svg class="ylh-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>مساعد AI</span></button>
-  <script src="shared.js?v=14"></script>
+  <script src="shared.js?v=16"></script>
 
   <script>
   (function () {
@@ -1537,62 +1276,6 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       if (e.key === 'Escape') menu.classList.remove('open');
     });
   })();
-  </script>
-
-  <script id="ylhNotifHotfixJs">
-    (function () {
-      document.addEventListener('click', function (ev) {
-        var panel = document.getElementById('ylhNotifPanel');
-        var bell = document.getElementById('ylhNotifBell');
-        if (!panel || !panel.classList.contains('open')) return;
-        if (panel.contains(ev.target)) return;
-        if (bell && bell.contains(ev.target)) return;
-        panel.classList.remove('open');
-      });
-      document.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape') {
-          var panel = document.getElementById('ylhNotifPanel');
-          if (panel) panel.classList.remove('open');
-        }
-      });
-      // Close more-menus when clicking outside
-      ['cvMoreMenu', 'liMoreMenu'].forEach(function (id) {
-        var btnId = id === 'cvMoreMenu' ? 'cvMoreMenuBtn' : 'liMoreMenuBtn';
-        document.addEventListener('click', function (ev) {
-          var menu = document.getElementById(id);
-          var btn = document.getElementById(btnId);
-          if (!menu || !menu.classList.contains('open')) return;
-          if (menu.contains(ev.target) || (btn && btn.contains(ev.target))) return;
-          menu.classList.remove('open');
-        });
-      });
-    })();
-  </script>
-
-  <script id="ylhLiPreviewThemeJs">
-    (function () {
-      var KEY = 'ylh_li_card_theme_v1';
-      var card = document.getElementById('liRealCard');
-      var lightBtn = document.getElementById('liCardLightBtn');
-      var darkBtn = document.getElementById('liCardDarkBtn');
-      if (!card || !lightBtn || !darkBtn) return;
-
-      function apply(mode) {
-        var isLight = mode === 'light';
-        card.classList.toggle('li-force-light', isLight);
-        card.classList.toggle('li-force-dark', !isLight);
-        lightBtn.classList.toggle('active', isLight);
-        darkBtn.classList.toggle('active', !isLight);
-        try { localStorage.setItem(KEY, isLight ? 'light' : 'dark'); } catch (_) {}
-      }
-
-      var saved = 'light';
-      try { saved = localStorage.getItem(KEY) || 'light'; } catch (_) {}
-      apply(saved);
-
-      lightBtn.addEventListener('click', function () { apply('light'); });
-      darkBtn.addEventListener('click', function () { apply('dark'); });
-    })();
   </script>
 </body>
 </html>

@@ -1373,3 +1373,71 @@ body::before {
   margin-top: 10px;
   direction: ltr;
 }
+
+
+/* === Unified Button & Header Alignment v16 === */
+header.topbar, .topbar {
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+}
+.tb-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.tb-back, .tb-pill, .tb-home {
+  height: 34px;
+  padding: 0 11px;
+  font-size: 0.78rem;
+  line-height: 1;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.tb-back svg, .tb-pill svg, .tb-home svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.ylh-lang-switch {
+  height: 34px;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.ylh-lang-opt {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 0.74rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 768px) {
+  header.topbar, .topbar {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  .tb-right { gap: 4px; }
+  .tb-back, .tb-pill, .tb-home {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+  .tb-back svg, .tb-pill svg, .tb-home svg {
+    width: 14px;
+    height: 14px;
+  }
+  .ylh-lang-switch { height: 32px; padding: 2px; }
+  .ylh-lang-opt { height: 26px; padding: 0 8px; font-size: 0.71rem; }
+}
