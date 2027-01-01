@@ -428,7 +428,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 
       <div class="card" style="margin-top:14px;" id="liAiCard">
       <h2 style="font-size:0.96rem;margin:0 0 8px;">AI Post Helper · مساعد كتابة البوست بالـ AI</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:8px;margin-bottom:8px;">
         <select id="liPostType" style="padding:8px 10px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-family:inherit;font-size:0.82rem;">
           <option value="lesson">Lesson / Value · درس مفيد</option>
           <option value="story">Personal Story · قصة شخصية</option>
@@ -438,7 +438,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
         <button type="button" class="mini-btn" id="liInsertTplBtn" style="padding:8px 10px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-weight:700;cursor:pointer;font-size:0.82rem;">+ Insert Skeleton</button>
       </div>
       <input type="text" id="liAiIdea" placeholder="اكتب فكرة البوست في سطر واحد (مثلاً: أول مشروع SQL خلصته)" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-family:inherit;font-size:0.83rem;margin-bottom:8px;" />
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:8px;">
         <button type="button" id="liCopyAiBtn" style="padding:9px 10px;border-radius:10px;border:none;background:var(--accent,#ef233c);color:#fff;font-weight:800;cursor:pointer;font-family:inherit;font-size:0.82rem;">Copy AI Prompt</button>
         <button type="button" id="liOpenAiBtn" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-weight:700;cursor:pointer;font-family:inherit;font-size:0.82rem;">Open AI Assistant</button>
       </div>
@@ -463,7 +463,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
       </div>
 
       <label style="display:block;font-size:0.76rem;font-weight:700;color:var(--muted);margin-bottom:4px;">Hook A / B Comparator (الأفضل أقل من 210 حرف)</label>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:8px;margin-bottom:10px;">
         <div style="display:flex;flex-direction:column;gap:4px;">
           <textarea id="liHookA" rows="2" placeholder="Hook A..." style="width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--border-strong,rgba(255,255,255,.16));background:var(--card-2,#181b22);color:var(--ink,#fff);font-family:inherit;font-size:0.78rem;resize:vertical;"></textarea>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--muted);">
@@ -500,7 +500,7 @@ a.tb-back svg, a.home svg { stroke: #ffffff !important; }
 
     <div class="card">
         <h2>Headline Generator · مولّد عنوان البروفايل</h2>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:8px;">
           <input id="hlRole" placeholder="Target Role · الوظيفة (مثال: Data Analyst)" />
           <input id="hlSkill" placeholder="Top Skills · المهارات (مثال: SQL, Excel)" />
         </div>

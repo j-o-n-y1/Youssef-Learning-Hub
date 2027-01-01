@@ -215,7 +215,8 @@
     }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
     textarea { resize: vertical; min-height: 68px; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 520px) { .row-2, .pro-tools-row, .pro-btn-grid { grid-template-columns: 1fr !important; } }
     .item-box {
       background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
       padding: 10px; margin-bottom: 8px;
